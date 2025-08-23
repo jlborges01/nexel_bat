@@ -1,0 +1,64 @@
+
+
+
+[] abrir main
+
+        - busca as preferencias, para identificar o idioma, caso não tenha nada, define English 
+
+        - pergunta sobre as permissões 
+
+        - pesquisa dados do Device 
+
+        - configura os serviços que rodarão em background
+
+        - direciona para a tela Splah
+
+
+[] screen Splah
+
+        mostra o icone, texto loading e circular 
+
+        no init carrega as configurações atuais, caso não encontre nada, direciona para a tela de configurar servidor
+        caso encontre as configurações, vai para a tela de login
+
+        - WidgetsBinding.instance.addPostFrameCallback((_) 
+          {  _chamarAFuncaoAquidentro caso ela já redirecione para outra tela });
+
+        
+[] tela de configurar servidor 
+
+        - pede o IP do servidor 
+        - quando clicar em confirmar, verifica se está null, 
+        - mostra um Dialog de aguarde 
+        - chama api para fazer o teste do servidor 
+        - se o servidor responder... então o valor é gravado em Preferences e no Usuario 
+        - se não responder.. mostra mensagem de erro 
+
+
+[] tela Login 
+
+        - ao inicializar, busca o ultimo usuario digitado 
+        - verifica se todos os campos foram preenchidos.. senão alarme
+        - mostrar Dialog Aguarde
+        - chama api para validar usuario e senha 
+        - caso sucesso, grava em preferencias, Token e usuario digitado 
+        - busca lista de fábricas associadas ao usuario 
+        - se não tiver nenhuma .. mostra tela de nenhuma fábricas
+        - se tiver mais de uma, mostra tela com a lista 
+        - se tiver só uma, já vai pra tela de home 
+
+
+[] tela nenhuma fabrica 
+
+        - mostra icone 
+        - texto 
+
+
+[] tela lista de fábricas 
+
+        - lista com as fábricas associadas ao usuário
+        - após seleciona a fábrica, grava nos dados do usuario
+        - chama api para atualizar dados 
+        - vai para tela Home 
+
+[] Home 
