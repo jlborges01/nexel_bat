@@ -62,3 +62,21 @@
         - vai para tela Home 
 
 [] Home 
+
+
+
+
+
+===========================
+
+[ ] - adicionei pluggin flutter_background_service_android
+
+[ ] - 
+
+[ ] - 
+
+[ ] - 
+
+[ ] - 
+
+[ ] - 

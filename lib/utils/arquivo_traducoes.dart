@@ -95,7 +95,10 @@ class LocalString extends Translations {
       't_088': 'Tickets Requests',
       't_089': 'Request Help',
       't_090': 'User settings',
-      't_091': 'Chat',    },
+      't_091': 'Chat',
+      't_092': 'Nexel',
+      't_093': 'Monitoring service started',
+    },
 
     'pt_BR': {
       't_000': 'idioma',
@@ -190,8 +193,9 @@ class LocalString extends Translations {
       't_089': 'Solicitar ajuda',
       't_090': 'Configurar usuários',
       't_091': 'Mensagem',
+      't_092': 'Nexel',
+      't_093': 'Serviço de monitoria iniciado',
     },
-
 
     'es_ES': {
       't_000': 'idioma',
@@ -287,6 +291,8 @@ class LocalString extends Translations {
       't_089': 'Solicitar ayuda',
       't_090': 'Configurar usuarios',
       't_091': 'Mensaje',
+      't_092': 'Nexel',
+      't_093': 'Servicio de monitorización iniciado',
     },
   };
 }

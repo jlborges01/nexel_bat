@@ -4,8 +4,10 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
+import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/teste_servidor.dart';
+import 'package:nexel/main.dart';
 import 'package:nexel/preferences/preferences.dart';
 import 'package:nexel/screens/screen_login.dart';
 import 'package:nexel/widget_comum/bandeira_idiomas.dart';
@@ -137,6 +139,32 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
                               const Color.fromARGB(255, 255, 255, 255),
                             ),
                           ),
+                        ),
+
+                        ElevatedButton(
+                          onPressed: () {
+                            final service = FlutterBackgroundService();
+
+                            usuario.codRecord = '1234567890';
+
+                            service.invoke('usuario', usuario.toJson());
+
+                            return;
+                          },
+                          child: Text('teste'),
+                        ),
+
+                        ElevatedButton(
+                          onPressed: () {
+                            final service = FlutterBackgroundService();
+
+                            usuario.codRecord = '';
+
+                            service.invoke('usuario', usuario.toJson());
+
+                            return;
+                          },
+                          child: Text('teste 2'),
                         ),
                       ],
                     ),

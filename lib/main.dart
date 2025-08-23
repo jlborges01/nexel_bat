@@ -6,6 +6,7 @@ import 'package:get/get_navigation/get_navigation.dart';
 import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/preferences/preferences.dart';
 import 'package:nexel/screens/screen_splah.dart';
+import 'package:nexel/services/servicos_background.dart';
 import 'package:nexel/utils/arquivo_traducoes.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -34,7 +35,7 @@ void main() async {
   getDeviceName();
 
   //
-  //iniciarServicoBackground();
+  ininializarConfiguracoesServicoBackground();
 
   //
   var idiomaAnteriorA = Globais.idiomaGravadoA;
