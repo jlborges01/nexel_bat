@@ -29,6 +29,8 @@ dependencies:
   material_color_utilities: ^0.11.1
   meta: ^1.16.0
   test_api: ^0.7.6
+  awesome_notifications: ^0.10.1
+  flutter_background_service_android: ^6.3.1
   
 
 dev_dependencies:

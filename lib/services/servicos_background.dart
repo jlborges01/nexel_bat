@@ -8,6 +8,8 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get_utils/src/extensions/export.dart';
 import 'package:nexel/models/model_usuario.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
+import 'package:awesome_notifications/awesome_notifications.dart';
+import 'package:nexel/services/servicos_buscar_novos_chamados.dart';
 
 //
 //
@@ -63,10 +65,46 @@ void ininializarConfiguracoesServicoBackground() async {
       ),
       iosConfiguration: IosConfiguration(),
     );
+
+    //
+    // awesome notification
+    AwesomeNotifications().initialize('resource://drawable/logo_nexel', [
+      NotificationChannel(
+        channelKey: 'call_channel',
+        enableVibration: true,
+        enableLights: true,
+        channelName: 'Chamadas',
+        channelDescription: 'Notificações de chamadas recebidas',
+        importance: NotificationImportance.High,
+        defaultColor: const Color.fromARGB(255, 16, 24, 146),
+        playSound: true,
+        channelShowBadge: true,
+        criticalAlerts: true,
+        locked: true, // impede que seja removida sem ação
+      ),
+    ]);
+
+    // Listener para ações
+    AwesomeNotifications().setListeners(
+      onActionReceivedMethod: onActionReceivedMethod,
+    );
+
     //
     //
   } catch (e) {
     print('erro inicializarConfiguracaoServicoBackground() [$e]');
+  }
+}
+
+//
+//
+//
+@pragma('vm:entry-point')
+Future<void> onActionReceivedMethod(ReceivedAction action) async {
+  if (action.buttonKeyPressed == 'ACCEPT') {
+    debugPrint('✅ Atendeu a chamada');
+  } else if (action.buttonKeyPressed == 'DECLINE') {
+    debugPrint('❌ Recusou a chamada');
   }
 }
 
@@ -111,7 +149,11 @@ void onStart(ServiceInstance service) {
       if (usuario.codRecord == null || usuario.codRecord.toString().isEmpty) {
         print('não vai fazer nada, nenhum usuario conectado');
       } else {
-        print('executado dentro do timer usuario [${usuario.codRecord}]');
+        print('usuario [${usuario.codRecord}] nome [${usuario.nomeUsuario}]');
+
+        //
+        // verificar se tem novo chamado
+        buscarNovosChamado(usuario);
       }
 
       //

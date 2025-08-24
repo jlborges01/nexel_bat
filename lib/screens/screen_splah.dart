@@ -7,6 +7,7 @@
 import 'package:flutter/material.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/screens/screen_configurar_servidor.dart';
+import 'package:nexel/screens/screen_home.dart';
 import 'package:nexel/screens/screen_login.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
@@ -88,11 +89,19 @@ class _ScreenSplashState extends State<ScreenSplash> {
           MaterialPageRoute(builder: (context) => ScreenConfigurarServidor()),
         );
       } else {
-        await Navigator.pushReplacement(
-          // ignore: use_build_context_synchronously
-          context,
-          MaterialPageRoute(builder: (context) => ScreenLogin()),
-        );
+        if (usuario.codRecord.toString().isNotEmpty) {
+          await Navigator.pushReplacement(
+            // ignore: use_build_context_synchronously
+            context,
+            MaterialPageRoute(builder: (context) => ScreenHome()),
+          );
+        } else {
+          await Navigator.pushReplacement(
+            // ignore: use_build_context_synchronously
+            context,
+            MaterialPageRoute(builder: (context) => ScreenLogin()),
+          );
+        }
       }
       //
     } catch (e) {

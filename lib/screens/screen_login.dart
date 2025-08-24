@@ -50,118 +50,124 @@ class _ScreenLoginState extends State<ScreenLogin> {
   //
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: SingleChildScrollView(
-        padding: EdgeInsets.only(left: 20.0, right: 20.0, top: 70.0),
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
+        backgroundColor: Colors.white,
+        body: SingleChildScrollView(
+          padding: EdgeInsets.only(left: 20.0, right: 20.0, top: 70.0),
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 400),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
 
-              children: [
-                //
-                // Row com as bandeiras de idiomas
-                BandeiraIdiomas(),
+                children: [
+                  //
+                  // Row com as bandeiras de idiomas
+                  BandeiraIdiomas(),
 
-                // espaçamento
-                SizedBox(height: 50),
+                  // espaçamento
+                  SizedBox(height: 50),
 
-                // logo do sistema
-                Image.asset('lib/assets/logo_nexel.png', height: 70),
+                  // logo do sistema
+                  Image.asset('lib/assets/logo_nexel.png', height: 70),
 
-                //
-                SizedBox(height: 16),
-                //
-                Center(
-                  child: Text(
-                    't_004'.tr,
-                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                  ),
-                ),
-
-                //
-                SizedBox(height: 32),
-                //
-                // input user
-                EntradaDadosSimples(
-                  controllerServidor: userController,
-                  iconeSufixo: Icon(Icons.person),
-                  labelText: 't_001'.tr,
-                ),
-
-                //
-                SizedBox(height: 16),
-
-                // input senha
-                EntradaDadosPassword(
-                  controllerPassword: _passwordController,
-                  labelTextParameter: 't_002'.tr,
-                ),
-
-                //
-                SizedBox(height: 10),
-
-                // botão esqueci a senha
-                Center(
-                  child: TextButton(
-                    style: TextButton.styleFrom(
-                      foregroundColor: Color(0xFF0062C3),
-                    ),
-                    onPressed: () {},
-                    child: TextoSimples(
-                      texto: 't_003'.tr,
-                      tamanho: 12,
-                    ), // senha // esqueci a senha
-                  ),
-                ),
-
-                // linha divisão - não faz nada
-                Row(
-                  children: [
-                    Expanded(
-                      child: Divider(
-                        color: const Color.fromARGB(255, 181, 182, 182),
-                        thickness: 1,
+                  //
+                  SizedBox(height: 16),
+                  //
+                  Center(
+                    child: Text(
+                      't_004'.tr,
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 10),
-                      child: Text('or', style: TextStyle(color: Colors.grey)),
-                    ),
-                    Expanded(
-                      child: Divider(
-                        color: const Color.fromARGB(255, 181, 182, 182),
-                        thickness: 1,
-                      ),
-                    ),
-                  ],
-                ),
+                  ),
 
-                // espacamento
-                SizedBox(height: 10),
+                  //
+                  SizedBox(height: 32),
+                  //
+                  // input user
+                  EntradaDadosSimples(
+                    controllerServidor: userController,
+                    iconeSufixo: Icon(Icons.person),
+                    labelText: 't_001'.tr,
+                  ),
 
-                // Botão Entrar
-                ElevatedButton(
-                  onPressed: _validarLogin,
-                  style: ButtonStyle(
-                    shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                      RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.0),
+                  //
+                  SizedBox(height: 16),
+
+                  // input senha
+                  EntradaDadosPassword(
+                    controllerPassword: _passwordController,
+                    labelTextParameter: 't_002'.tr,
+                  ),
+
+                  //
+                  SizedBox(height: 10),
+
+                  // botão esqueci a senha
+                  Center(
+                    child: TextButton(
+                      style: TextButton.styleFrom(
+                        foregroundColor: Color(0xFF0062C3),
                       ),
-                    ),
-                    backgroundColor: WidgetStateProperty.all(
-                      const Color(0xFF0062C3),
-                    ),
-                    foregroundColor: WidgetStateProperty.all(
-                      const Color.fromARGB(255, 255, 255, 255),
+                      onPressed: () {},
+                      child: TextoSimples(
+                        texto: 't_003'.tr,
+                        tamanho: 12,
+                      ), // senha // esqueci a senha
                     ),
                   ),
-                  child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
-                ),
-              ],
+
+                  // linha divisão - não faz nada
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Divider(
+                          color: const Color.fromARGB(255, 181, 182, 182),
+                          thickness: 1,
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        child: Text('or', style: TextStyle(color: Colors.grey)),
+                      ),
+                      Expanded(
+                        child: Divider(
+                          color: const Color.fromARGB(255, 181, 182, 182),
+                          thickness: 1,
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  // espacamento
+                  SizedBox(height: 10),
+
+                  // Botão Entrar
+                  ElevatedButton(
+                    onPressed: _validarLogin,
+                    style: ButtonStyle(
+                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                        RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10.0),
+                        ),
+                      ),
+                      backgroundColor: WidgetStateProperty.all(
+                        const Color(0xFF0062C3),
+                      ),
+                      foregroundColor: WidgetStateProperty.all(
+                        const Color.fromARGB(255, 255, 255, 255),
+                      ),
+                    ),
+                    child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
