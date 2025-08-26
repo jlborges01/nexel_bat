@@ -98,6 +98,7 @@ class LocalString extends Translations {
       't_091': 'Chat',
       't_092': 'Nexel',
       't_093': 'Monitoring service started',
+      't_094': 'hello:',
     },
 
     'pt_BR': {
@@ -195,6 +196,7 @@ class LocalString extends Translations {
       't_091': 'Mensagem',
       't_092': 'Nexel',
       't_093': 'Serviço de monitoria iniciado',
+      't_094': 'olá:',
     },
 
     'es_ES': {
@@ -293,6 +295,7 @@ class LocalString extends Translations {
       't_091': 'Mensaje',
       't_092': 'Nexel',
       't_093': 'Servicio de monitorización iniciado',
+      't_094': 'hola:',
     },
   };
 }

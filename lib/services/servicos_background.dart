@@ -4,11 +4,12 @@
 import 'dart:async';
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter_callkit_incoming/entities/entities.dart';
+import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get_utils/src/extensions/export.dart';
 import 'package:nexel/models/model_usuario.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
-import 'package:awesome_notifications/awesome_notifications.dart';
 import 'package:nexel/services/servicos_buscar_novos_chamados.dart';
 
 //
@@ -16,6 +17,8 @@ import 'package:nexel/services/servicos_buscar_novos_chamados.dart';
 //
 
 Usuario usuario = Usuario();
+
+bool pararTimer = false;
 
 final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
     FlutterLocalNotificationsPlugin();
@@ -28,6 +31,9 @@ void ininializarConfiguracoesServicoBackground() async {
   try {
     //
     print('iniciou a configuração');
+
+    //
+    final service = FlutterBackgroundService();
 
     //
     const AndroidNotificationChannel channel = AndroidNotificationChannel(
@@ -51,9 +57,6 @@ void ininializarConfiguracoesServicoBackground() async {
     //
     await flutterLocalNotificationsPlugin.initialize(initializationSettings);
 
-    //
-    final service = FlutterBackgroundService();
-
     await service.configure(
       androidConfiguration: AndroidConfiguration(
         onStart: onStart,
@@ -61,50 +64,14 @@ void ininializarConfiguracoesServicoBackground() async {
         isForegroundMode: true,
         notificationChannelId: 'canal_mensagem',
         initialNotificationTitle: 't_092'.tr,
-        initialNotificationContent: 't_093'.tr, // deve estar no AndroidManifest
+        initialNotificationContent: 't_093'.tr,
       ),
       iosConfiguration: IosConfiguration(),
     );
 
     //
-    // awesome notification
-    AwesomeNotifications().initialize('resource://drawable/logo_nexel', [
-      NotificationChannel(
-        channelKey: 'call_channel',
-        enableVibration: true,
-        enableLights: true,
-        channelName: 'Chamadas',
-        channelDescription: 'Notificações de chamadas recebidas',
-        importance: NotificationImportance.High,
-        defaultColor: const Color.fromARGB(255, 16, 24, 146),
-        playSound: true,
-        channelShowBadge: true,
-        criticalAlerts: true,
-        locked: true, // impede que seja removida sem ação
-      ),
-    ]);
-
-    // Listener para ações
-    AwesomeNotifications().setListeners(
-      onActionReceivedMethod: onActionReceivedMethod,
-    );
-
-    //
-    //
   } catch (e) {
     print('erro inicializarConfiguracaoServicoBackground() [$e]');
-  }
-}
-
-//
-//
-//
-@pragma('vm:entry-point')
-Future<void> onActionReceivedMethod(ReceivedAction action) async {
-  if (action.buttonKeyPressed == 'ACCEPT') {
-    debugPrint('✅ Atendeu a chamada');
-  } else if (action.buttonKeyPressed == 'DECLINE') {
-    debugPrint('❌ Recusou a chamada');
   }
 }
 
@@ -122,16 +89,65 @@ void onStart(ServiceInstance service) {
 
     //
     if (service is AndroidServiceInstance) {
-      //service.setForegroundNotificationInfo(
-      //  title: "Nexel",
-      //  content: "monitorando chamados para o usuário logado...",
-      //);
-
       service.on('stopService').listen((event) {
         service.stopSelf();
       });
       //
     }
+
+    // monita eventos de chamada
+    //iniciaMonitorEventosChamado();
+    FlutterCallkitIncoming.onEvent.listen((CallEvent? event) {
+      switch (event!.event) {
+        //
+        case Event.actionCallDecline:
+          print('chamado Decline');
+          FlutterCallkitIncoming.endAllCalls();
+          break;
+
+        //
+        case Event.actionCallAccept:
+          print('chamado Accept');
+          FlutterCallkitIncoming.endAllCalls();
+          break;
+
+        //
+        case Event.actionCallTimeout:
+          FlutterCallkitIncoming.endAllCalls();
+          break;
+
+        case Event.actionCallIncoming:
+          break;
+
+        case Event.actionCallStart:
+          break;
+
+        case Event.actionCallEnded:
+          break;
+
+        case Event.actionCallConnected:
+          break;
+
+        case Event.actionCallCallback:
+          break;
+
+        case Event.actionCallCustom:
+          break;
+
+        case Event.actionCallToggleHold:
+          break;
+        case Event.actionCallToggleMute:
+          break;
+        case Event.actionCallToggleDmtf:
+          break;
+        case Event.actionCallToggleGroup:
+          break;
+        case Event.actionCallToggleAudioSession:
+          break;
+        case Event.actionDidUpdateDevicePushTokenVoip:
+          break;
+      }
+    });
 
     //
     service.on('usuario').listen((event) {
@@ -140,20 +156,30 @@ void onStart(ServiceInstance service) {
 
     //
     Timer.periodic(Duration(seconds: 5), (timer) async {
-      //
-      if (service is AndroidServiceInstance &&
-          !await service.isForegroundService()) {
-        return;
-      }
-
-      if (usuario.codRecord == null || usuario.codRecord.toString().isEmpty) {
-        print('não vai fazer nada, nenhum usuario conectado');
-      } else {
-        print('usuario [${usuario.codRecord}] nome [${usuario.nomeUsuario}]');
-
+      try {
         //
-        // verificar se tem novo chamado
-        buscarNovosChamado(usuario);
+        if (service is AndroidServiceInstance &&
+            !await service.isForegroundService()) {
+          print('passou aqui teste teste test');
+          return;
+        }
+
+        //if (pararTimer) {
+        //  print('parou o serviço');
+        // timer.cancel();
+        //}
+
+        if (usuario.codRecord == null || usuario.codRecord.toString().isEmpty) {
+          print('não vai fazer nada, nenhum usuario conectado');
+        } else {
+          print('usuario [${usuario.codRecord}] nome [${usuario.nomeUsuario}]');
+
+          //
+          // verificar se tem novo chamado
+          buscarNovosChamado(usuario);
+        }
+      } catch (t) {
+        print('erro timer [$t]');
       }
 
       //

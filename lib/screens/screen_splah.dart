@@ -78,6 +78,8 @@ class _ScreenSplashState extends State<ScreenSplash> {
   //
   //
   _carregarPreferencias() async {
+    print('codRecord = ${usuario.codRecord}');
+
     //
     try {
       // caso encontre valores já passa para tela de Login
@@ -89,7 +91,7 @@ class _ScreenSplashState extends State<ScreenSplash> {
           MaterialPageRoute(builder: (context) => ScreenConfigurarServidor()),
         );
       } else {
-        if (usuario.codRecord.toString().isNotEmpty) {
+        if (usuario.codRecord.toString() != '') {
           await Navigator.pushReplacement(
             // ignore: use_build_context_synchronously
             context,

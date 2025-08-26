@@ -17,7 +17,7 @@ Future<void> buscarPreferencias() async {
     final prefs = await SharedPreferences.getInstance();
 
     usuario.token = prefs.getString('token') ?? '';
-    usuario.codRecord = prefs.getString('codRecord') ?? '';
+    usuario.codRecord = prefs.getString('codRecordUser') ?? '';
     usuario.userLogin = prefs.getString('userLogin') ?? '';
     usuario.email = prefs.getString('email') ?? '';
     usuario.nomeUsuario = prefs.getString('nomeUsuario') ?? '';
@@ -117,4 +117,19 @@ void gravarPreferenceToken(String token, String userController) async {
   final prefs = await SharedPreferences.getInstance();
   await prefs.setString('token', token);
   await prefs.setString('userLogin', userController);
+}
+
+//
+//
+//
+void gravarPreferenceUsuario() async {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setString('codRecordUser', usuario.codRecord ?? '');
+  await prefs.setString('nomeUsuario', usuario.nomeUsuario ?? '');
+  await prefs.setString('codRecordFabrica', usuario.codRecordFabrica ?? '');
+  await prefs.setString('codFabrica', usuario.codFabrica ?? '');
+  await prefs.setString('desFabrica', usuario.desFabrica ?? '');
+  await prefs.setString('profile', usuario.profile ?? '');
+
+  print('gravou dados em preferences');
 }

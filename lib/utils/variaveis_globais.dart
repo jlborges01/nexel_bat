@@ -18,6 +18,8 @@ class Globais {
 
   static String nomeLinguagemSelecionada = 'English';
 
+  static bool chamadoSendoNotificado = false;
+
   //
   //
   static List<Fabricas> listaFabricas = [];

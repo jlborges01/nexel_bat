@@ -23,8 +23,8 @@ class BandeiraIdiomas extends StatelessWidget {
             dialogSelecionarIdioma(context);
           },
           child: Container(
-            width: 40,
-            height: 40,
+            width: 30,
+            height: 30,
             decoration: BoxDecoration(
               image: DecorationImage(
                 image: AssetImage(Globais.iconeBandeiraSelecionada),

@@ -2,6 +2,8 @@
 //
 //
 class EstruturaChamadoModel {
+  //
+  String codRecordChamado = '';
   String codRecordFabrica = '';
   String codRecordDepartamento = '';
   String desDepartamento = '';
@@ -11,6 +13,10 @@ class EstruturaChamadoModel {
   String desEquipamento = '';
   String codRecordMotivoChamado = '';
   String desMotivoChamado = '';
-
+  String desComentario = '';
+  String criadoPor = '';
+  String profile = '';
+  String dttRecord = '';
+  //
   EstruturaChamadoModel();
 }
