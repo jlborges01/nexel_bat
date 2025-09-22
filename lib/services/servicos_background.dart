@@ -4,13 +4,12 @@
 import 'dart:async';
 import 'dart:ui';
 import 'package:flutter/material.dart';
-import 'package:flutter_callkit_incoming/entities/entities.dart';
-import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get_utils/src/extensions/export.dart';
 import 'package:nexel/models/model_usuario.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
-import 'package:nexel/services/servicos_buscar_novos_chamados.dart';
+import 'package:nexel/services/servicos_timer_background.dart';
+//import 'package:nexel/services/servicos_monitar_eventos_chamado.dart';
 
 //
 //
@@ -97,93 +96,14 @@ void onStart(ServiceInstance service) {
 
     // monita eventos de chamada
     //iniciaMonitorEventosChamado();
-    FlutterCallkitIncoming.onEvent.listen((CallEvent? event) {
-      switch (event!.event) {
-        //
-        case Event.actionCallDecline:
-          print('chamado Decline');
-          FlutterCallkitIncoming.endAllCalls();
-          break;
-
-        //
-        case Event.actionCallAccept:
-          print('chamado Accept');
-          FlutterCallkitIncoming.endAllCalls();
-          break;
-
-        //
-        case Event.actionCallTimeout:
-          FlutterCallkitIncoming.endAllCalls();
-          break;
-
-        case Event.actionCallIncoming:
-          break;
-
-        case Event.actionCallStart:
-          break;
-
-        case Event.actionCallEnded:
-          break;
-
-        case Event.actionCallConnected:
-          break;
-
-        case Event.actionCallCallback:
-          break;
-
-        case Event.actionCallCustom:
-          break;
-
-        case Event.actionCallToggleHold:
-          break;
-        case Event.actionCallToggleMute:
-          break;
-        case Event.actionCallToggleDmtf:
-          break;
-        case Event.actionCallToggleGroup:
-          break;
-        case Event.actionCallToggleAudioSession:
-          break;
-        case Event.actionDidUpdateDevicePushTokenVoip:
-          break;
-      }
-    });
 
     //
     service.on('usuario').listen((event) {
       usuario = Usuario.fromJson(event!);
     });
 
-    //
-    Timer.periodic(Duration(seconds: 5), (timer) async {
-      try {
-        //
-        if (service is AndroidServiceInstance &&
-            !await service.isForegroundService()) {
-          print('passou aqui teste teste test');
-          return;
-        }
-
-        //if (pararTimer) {
-        //  print('parou o serviço');
-        // timer.cancel();
-        //}
-
-        if (usuario.codRecord == null || usuario.codRecord.toString().isEmpty) {
-          print('não vai fazer nada, nenhum usuario conectado');
-        } else {
-          print('usuario [${usuario.codRecord}] nome [${usuario.nomeUsuario}]');
-
-          //
-          // verificar se tem novo chamado
-          buscarNovosChamado(usuario);
-        }
-      } catch (t) {
-        print('erro timer [$t]');
-      }
-
-      //
-    });
+    // chamar o Timer que fica monitorando
+    timerServicoBackground(service);
 
     //
     //

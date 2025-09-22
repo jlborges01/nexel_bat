@@ -1,12 +1,12 @@
 //
 //
 //
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+//
 import 'package:nexel/main.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+//
 //
 //
 //
@@ -66,70 +66,4 @@ Future<void> buscarPreferencias() async {
   }
   //
   //
-}
-
-//
-//
-//
-Future<void> salvarPreferencesIpServidor(String ipServidor) async {
-  //
-  try {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('ipServidor', ipServidor);
-
-    usuario.ipServidor = ipServidor;
-  } catch (e) {
-    print('erro: [$e]');
-  }
-  //
-}
-
-//
-//
-//
-// atualiza o idioma na tela... e também na base
-// proxima vez que abrir.. já vai abrir com o idioma selecionado
-// ignore: strict_top_level_inference
-updateLanguage(int indexIdioma) async {
-  //
-  Locale locale = Globais.linguagens[indexIdioma]['locale'];
-
-  WidgetsFlutterBinding.ensureInitialized();
-
-  final prefs = await SharedPreferences.getInstance();
-
-  prefs.setString('idioma_a', Globais.linguagens[indexIdioma]['idioma']);
-  prefs.setString('idioma_b', Globais.linguagens[indexIdioma]['idiomab']);
-
-  Globais.iconeBandeiraSelecionada = Globais.linguagens[indexIdioma]['image'];
-  Globais.linguagemSelecionada = '$indexIdioma';
-
-  //Get.back();
-  Get.updateLocale(locale);
-  //
-}
-
-//
-//
-//
-void gravarPreferenceToken(String token, String userController) async {
-  //
-  final prefs = await SharedPreferences.getInstance();
-  await prefs.setString('token', token);
-  await prefs.setString('userLogin', userController);
-}
-
-//
-//
-//
-void gravarPreferenceUsuario() async {
-  final prefs = await SharedPreferences.getInstance();
-  await prefs.setString('codRecordUser', usuario.codRecord ?? '');
-  await prefs.setString('nomeUsuario', usuario.nomeUsuario ?? '');
-  await prefs.setString('codRecordFabrica', usuario.codRecordFabrica ?? '');
-  await prefs.setString('codFabrica', usuario.codFabrica ?? '');
-  await prefs.setString('desFabrica', usuario.desFabrica ?? '');
-  await prefs.setString('profile', usuario.profile ?? '');
-
-  print('gravou dados em preferences');
 }

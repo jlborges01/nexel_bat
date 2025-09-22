@@ -5,14 +5,18 @@ import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/preferences/preferences.dart';
-import 'package:nexel/screens/screen_splah.dart';
-import 'package:nexel/services/servicos_background.dart';
+import 'package:nexel/screens/screen_configuracao_usuario/screen_lista_usuarios.dart';
+import 'package:nexel/screens/screen_configurar_servidor/screen_configurar_servidor.dart';
+import 'package:nexel/screens/screen_home/screen_home.dart';
+import 'package:nexel/screens/screen_lista_fabricas/screen_lista_fabricas.dart';
+import 'package:nexel/screens/screen_login/screen_login.dart';
+import 'package:nexel/screens/screen_nenhuma_fabrica/screen_nenhuma_fabrica.dart';
+import 'package:nexel/screens/screen_sem_comunicacao/screen_sem_comunicacao.dart';
+import 'package:nexel/screens/screen_splash/screen_splah.dart';
 import 'package:nexel/utils/arquivo_traducoes.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:permission_handler/permission_handler.dart';
-import 'package:device_info_plus/device_info_plus.dart';
-import 'package:network_info_plus/network_info_plus.dart';
-import 'dart:io';
+import 'package:nexel/utils/get_device_name.dart';
+import 'package:nexel/services/servicos_permissao_notificacao.dart';
 
 //
 //
@@ -35,9 +39,6 @@ void main() async {
   getDeviceName();
 
   //
-  ininializarConfiguracoesServicoBackground();
-
-  //
   var idiomaAnteriorA = Globais.idiomaGravadoA;
   var idiomaAnteriorB = Globais.idiomaGravadoB;
 
@@ -47,72 +48,17 @@ void main() async {
       translations: LocalString(),
       locale: Locale(idiomaAnteriorA, idiomaAnteriorB),
       debugShowCheckedModeBanner: false,
-      home: ScreenSplash(),
+      initialRoute: '/',
+      getPages: [
+        GetPage(name: '/', page: () => ScreenSplash()),
+        GetPage(name: '/servidor', page: () => ScreenConfigurarServidor()),
+        GetPage(name: '/home', page: () => ScreenHome()),
+        GetPage(name: '/login', page: () => ScreenLogin()),
+        GetPage(name: '/fabricas', page: () => ScreenListaFabricas()),
+        GetPage(name: '/nenhumafabrica', page: () => ScreenNenhumaFabrica()),
+        GetPage(name: '/semcomunicacao', page: () => ScreenSemComunicacao()),
+        GetPage(name: '/usuarios', page: () => ScreenConfiguracaoUsuario()),
+      ],
     ),
   );
-}
-
-//
-//
-//
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(debugShowCheckedModeBanner: false, home: ScreenSplash());
-  }
-
-  //
-}
-
-//
-//
-//
-Future<void> solicitarPermissaoNotificacao() async {
-  //
-  try {
-    //
-    if (await Permission.notification.isDenied) {
-      await Permission.notification.request();
-    }
-
-    if (await Permission.phone.status.isDenied) {
-      await Permission.phone.request();
-    }
-    //
-  } catch (e) {
-    print('erro solicitarPermissaoNotificacao(): $e');
-  }
-}
-
-//
-//
-//
-Future<void> getDeviceName() async {
-  try {
-    final deviceInfo = DeviceInfoPlugin();
-    String deviceName;
-
-    if (Platform.isAndroid) {
-      final androidInfo = await deviceInfo.androidInfo;
-      deviceName = androidInfo.model;
-    } else if (Platform.isIOS) {
-      final iosInfo = await deviceInfo.iosInfo;
-      deviceName = iosInfo.name;
-    } else if (Platform.isWindows) {
-      final windowsInfo = await deviceInfo.windowsInfo;
-      deviceName = windowsInfo.computerName;
-    } else {
-      deviceName = "Plataforma desconhecida";
-    }
-
-    final info = NetworkInfo();
-    final wifiIP = await info.getWifiIP();
-
-    usuario.nomeDevice = deviceName;
-    usuario.ipDevice = wifiIP;
-  } catch (e) {
-    print('erro getDeviceName(): $e');
-  }
 }

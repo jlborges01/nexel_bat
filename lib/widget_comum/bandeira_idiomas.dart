@@ -3,7 +3,7 @@
 //
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/preferences/preferences.dart';
+import 'package:nexel/preferences/preferences_update_language.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 

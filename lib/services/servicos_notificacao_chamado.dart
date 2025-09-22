@@ -6,6 +6,7 @@ import 'dart:io';
 import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 import 'package:flutter_callkit_incoming/entities/entities.dart';
 import 'package:nexel/models/model_estrutura_chamado.dart';
+import 'package:nexel/services/servicos_show_notification.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:image/image.dart' as img;
 import 'package:uuid/uuid.dart';
@@ -20,12 +21,70 @@ Future<void> showCallNotificationChamado(EstruturaChamadoModel chamado) async {
     //
     //
     //
+    FlutterCallkitIncoming.onEvent.listen((CallEvent? event) {
+      switch (event!.event) {
+        //
+        case Event.actionCallDecline:
+          print('chamado Decline');
+          FlutterCallkitIncoming.endAllCalls();
+          break;
+
+        //
+        case Event.actionCallAccept:
+          print('chamado Accept');
+          FlutterCallkitIncoming.endAllCalls();
+          break;
+
+        //
+        case Event.actionCallTimeout:
+          FlutterCallkitIncoming.endAllCalls();
+          break;
+
+        case Event.actionCallIncoming:
+          break;
+
+        case Event.actionCallStart:
+          break;
+
+        case Event.actionCallEnded:
+          break;
+
+        case Event.actionCallConnected:
+          break;
+
+        case Event.actionCallCallback:
+          break;
+
+        case Event.actionCallCustom:
+          break;
+
+        case Event.actionCallToggleHold:
+          break;
+        case Event.actionCallToggleMute:
+          break;
+        case Event.actionCallToggleDmtf:
+          break;
+        case Event.actionCallToggleGroup:
+          break;
+        case Event.actionCallToggleAudioSession:
+          break;
+        case Event.actionDidUpdateDevicePushTokenVoip:
+          break;
+      }
+    });
+
     //String filePath = await base64ToCallKitAvatar(
     //  chamado.profile,
     //  "avatar_123.jpeg",
     //);
 
     //print('file [$filePath]');
+
+    await showNotification(
+      chamado.criadoPor,
+      'você tem um novo chamado',
+      '15:00',
+    );
 
     String textoChamado =
         '${chamado.desDepartamento}/${chamado.desWorkcenter}/${chamado.desEquipamento} [${chamado.desMotivoChamado}]';

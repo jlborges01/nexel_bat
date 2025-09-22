@@ -1,0 +1,71 @@
+//
+//
+//
+//
+//
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:nexel/main.dart';
+import 'package:nexel/preferences/preferences_salvar_token.dart';
+import 'package:nexel/widget_comum/awesome_warning.dart';
+import 'package:nexel/widget_comum/dialog_aguarde.dart';
+import 'package:nexel/screens/screen_login/controller/screen_login_api_login.dart';
+import 'package:nexel/screens/screen_login/controller/screen_login_buscar_lista_fabricas.dart';
+
+//
+//
+//
+//
+//
+//
+//
+
+void validarLogin(
+  BuildContext context,
+  String userController,
+  String passwordController,
+) async {
+  //
+  //
+  if (userController.isEmpty || passwordController.isEmpty) {
+    //
+    await awesomeWarning(context, 't_012'.tr);
+    //
+    return;
+  }
+
+  //
+  mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_033'.tr);
+
+  //
+  bool logSucesso = await chamarApiLoginUsuario(
+    userController,
+    passwordController,
+  );
+
+  //
+  if (!logSucesso) {
+    // ignore: use_build_context_synchronously
+    await awesomeWarning(context, 't_017'.tr);
+    //
+    Get.back();
+    //
+    return;
+  }
+
+  //
+  gravarPreferenceToken(usuario.token ?? '', userController);
+
+  //
+  Get.back();
+
+  //
+  // verifica se o usuário está cadastrado em mais de uma fábrica
+  // caso tenha só uma ..  já vai pra tela de Home direto
+  // caso tenha mais de uma ..  vai para uma tela de seleção da fábrica
+  //
+  buscarListaFabricas();
+
+  //
+}

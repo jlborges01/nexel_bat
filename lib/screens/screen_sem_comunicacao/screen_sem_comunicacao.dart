@@ -1,0 +1,90 @@
+//
+//
+//
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:nexel/preferences/preferences_limpar.dart';
+import 'package:nexel/widget_comum/widget_comun.dart';
+
+//
+//
+//
+class ScreenSemComunicacao extends StatefulWidget {
+  const ScreenSemComunicacao({super.key});
+
+  @override
+  State<ScreenSemComunicacao> createState() => _ScreenSemComunicacaoState();
+}
+
+//
+//
+//
+class _ScreenSemComunicacaoState extends State<ScreenSemComunicacao> {
+  //
+  //
+  //
+  @override
+  void initState() {
+    super.initState();
+    //
+    limparPreferences();
+    //
+  }
+
+  //
+  //
+  //
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: Center(
+        child: Column(
+          children: [
+            //
+            SizedBox(height: 150),
+
+            //
+            Image.asset('assets/logo_nexel.png', height: 80),
+
+            //
+            SizedBox(height: 50),
+
+            //
+            TextoSimples(
+              texto: 'você deverá se logar novamente...',
+              tamanho: 20,
+            ),
+
+            //
+            SizedBox(height: 50),
+
+            //
+            SizedBox(
+              width: 300,
+              child: ElevatedButton.icon(
+                onPressed: () {
+                  Get.toNamed('/login');
+                },
+                label: Text('OK'),
+                style: ButtonStyle(
+                  shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10.0),
+                    ),
+                  ),
+                  backgroundColor: WidgetStateProperty.all(
+                    const Color(0xFF0062C3),
+                  ),
+                  foregroundColor: WidgetStateProperty.all(
+                    const Color.fromARGB(255, 255, 255, 255),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -20,8 +20,6 @@ import 'package:nexel/utils/variaveis_globais.dart';
 void buscarNovosChamado(Usuario usuario) async {
   try {
     //
-    //if (Globais.chamadoSendoNotificado) return;
-
     // chama api para pesquisar novos chamados
     String listaNovoChamado = await pesquisarNovoChamado(usuario);
 
