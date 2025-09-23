@@ -1,14 +1,20 @@
 //
 //
 //
-import 'dart:convert';
-import 'package:awesome_dialog/awesome_dialog.dart';
-import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/comunicacao_api/api_post.dart';
-import 'package:nexel/main.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/screens/screen_configuracao_usuario/methods/screen_usuarios_methods.dart';
+
+//
+//
+//
+final TextEditingController loginController = TextEditingController();
+final TextEditingController nomeController = TextEditingController();
+final TextEditingController emailController = TextEditingController();
+final TextEditingController senhaController = TextEditingController();
+
+bool usuarioAtivoCadastrar = false;
 
 //
 //
@@ -24,12 +30,6 @@ class _ScreenAdicionarUsuarioState extends State<ScreenAdicionarUsuario> {
   //
   //
   //
-
-  final TextEditingController _loginController = TextEditingController();
-  final TextEditingController _nomeController = TextEditingController();
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _senhaController = TextEditingController();
-  bool usuarioAtivo = false;
 
   //
   //
@@ -49,28 +49,28 @@ class _ScreenAdicionarUsuarioState extends State<ScreenAdicionarUsuario> {
                 SizedBox(height: 10),
                 //
                 EntradaDadosSimples(
-                  controllerServidor: _loginController,
+                  controllerServidor: loginController,
                   labelText: 't_001'.tr,
                 ),
                 //
                 SizedBox(height: 20),
                 //
                 EntradaDadosSimples(
-                  controllerServidor: _nomeController,
+                  controllerServidor: nomeController,
                   labelText: 't_061'.tr,
                 ),
                 //
                 SizedBox(height: 20),
                 //
                 EntradaDadosSimples(
-                  controllerServidor: _emailController,
+                  controllerServidor: emailController,
                   labelText: 't_051'.tr,
                 ),
                 //
                 SizedBox(height: 20),
                 //
                 EntradaDadosPassword(
-                  controllerPassword: _senhaController,
+                  controllerPassword: senhaController,
                   labelTextParameter: 't_002'.tr,
                 ),
                 //
@@ -83,10 +83,10 @@ class _ScreenAdicionarUsuarioState extends State<ScreenAdicionarUsuario> {
                       child: TextoSimples(texto: 't_052'.tr, tamanho: 14),
                     ),
                     Checkbox(
-                      value: usuarioAtivo,
+                      value: usuarioAtivoCadastrar,
                       onChanged: (bool? novoValor) {
                         setState(() {
-                          usuarioAtivo = novoValor ?? false;
+                          usuarioAtivoCadastrar = novoValor ?? false;
                         });
                       },
                     ),
@@ -96,7 +96,7 @@ class _ScreenAdicionarUsuarioState extends State<ScreenAdicionarUsuario> {
                 SizedBox(height: 20),
                 // Botão Entrar
                 ElevatedButton(
-                  onPressed: _cadastrarUsuario,
+                  onPressed: () => cadastrarUsuario(context),
                   style: ButtonStyle(
                     shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                       RoundedRectangleBorder(
@@ -118,105 +118,6 @@ class _ScreenAdicionarUsuarioState extends State<ScreenAdicionarUsuario> {
         ),
       ),
     );
-  }
-
-  //
-  //
-  //
-  void _cadastrarUsuario() async {
-    try {
-      if (_loginController.text.trim().isEmpty ||
-          _nomeController.text.trim().isEmpty ||
-          _emailController.text.trim().isEmpty ||
-          _senhaController.text.trim().isEmpty) {
-        await AwesomeDialog(
-          context: context,
-          dialogType: DialogType.warning,
-          width: 500,
-          headerAnimationLoop: false,
-          animType: AnimType.rightSlide,
-          showCloseIcon: true,
-          closeIcon: const Icon(Icons.close_fullscreen_outlined),
-          title: '',
-          desc: 't_012'.tr,
-          onDismissCallback: (type) {},
-          btnOkOnPress: () {},
-        ).show();
-        return;
-      }
-
-      final senhaCriptograda = sha256
-          .convert(utf8.encode(_senhaController.text.trim()))
-          .toString();
-
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "login": _loginController.text.trim(),
-        "nome": _nomeController.text.trim(),
-        "email": _emailController.text.trim(),
-        "password": senhaCriptograda,
-        "active": usuarioAtivo ? '1' : '0',
-      };
-
-      //
-      // monta a url
-      String url = '/nexel/usuario/criarnovo';
-
-      //
-      // aguarda a resposta da API
-      String respostaServidor = await chamarApiPost(
-        bodySend,
-        url,
-        usuario.token ?? '',
-      );
-
-      print('resposta vindo do novo usuario [$respostaServidor]');
-      //
-      // valida a resposta da API
-      if (respostaServidor == 'erro') {
-        if (!mounted) return;
-        await AwesomeDialog(
-          context: context,
-          dialogType: DialogType.warning,
-          width: 500,
-          headerAnimationLoop: false,
-          animType: AnimType.rightSlide,
-          showCloseIcon: true,
-          closeIcon: const Icon(Icons.close_fullscreen_outlined),
-          title: '',
-          desc: 't_015'.tr,
-          onDismissCallback: (type) {},
-          btnOkOnPress: () {},
-        ).show();
-        return;
-      }
-
-      //
-      // valida a resposta da API
-      if (respostaServidor == 'usuário já existe') {
-        if (!mounted) return;
-        await AwesomeDialog(
-          context: context,
-          dialogType: DialogType.warning,
-          width: 500,
-          headerAnimationLoop: false,
-          animType: AnimType.rightSlide,
-          showCloseIcon: true,
-          closeIcon: const Icon(Icons.close_fullscreen_outlined),
-          title: '',
-          desc: 't_062'.tr,
-          onDismissCallback: (type) {},
-          btnOkOnPress: () {},
-        ).show();
-        return;
-      }
-
-      Get.back();
-    } catch (e) {
-      print('erro cadastro usuario [$e]');
-    }
   }
 
   //

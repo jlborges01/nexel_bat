@@ -3,7 +3,7 @@
 //
 import "package:flutter/material.dart";
 import "package:get/get.dart";
-import "package:nexel/screens/screen_lista_fabricas/controller/screen_fabrica_controller.dart";
+import "package:nexel/screens/screen_lista_fabricas/methods/screen_fabrica_methods.dart";
 import "package:nexel/utils/variaveis_globais.dart";
 import "package:nexel/widget_comum/widget_comun.dart";
 

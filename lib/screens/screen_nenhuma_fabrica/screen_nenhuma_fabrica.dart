@@ -30,7 +30,7 @@ class _ScreenNenhumaFabricaState extends State<ScreenNenhumaFabrica> {
         children: [
           //
           // logo do sistema
-          Image.asset('assets/logo_nexel.png', height: 80),
+          Image.asset('lib/assets/logo_nexel.png', height: 80),
 
           //
           // espaçamento
@@ -38,7 +38,7 @@ class _ScreenNenhumaFabricaState extends State<ScreenNenhumaFabrica> {
 
           //
           // logo da fábrica
-          Image.asset('assets/icone-factory.png', height: 140),
+          Image.asset('lib/assets/icone-factory.png', height: 140),
 
           //
           // espaçamento

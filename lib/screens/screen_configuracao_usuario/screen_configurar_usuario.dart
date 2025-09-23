@@ -1,13 +1,10 @@
 //
 //
 //
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/comunicacao_api/api_get.dart';
-import 'package:nexel/comunicacao_api/api_post.dart';
-import 'package:nexel/main.dart';
 import 'package:nexel/models/model_parametros.dart';
+import 'package:nexel/screens/screen_configuracao_usuario/methods/screen_usuarios_methods.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
@@ -20,20 +17,19 @@ List<ParametrosModel> listaParametrosSolucionadores = [];
 
 bool usuarioAtivo = false;
 
+final String codRecordUser = '';
+final String nomeUsuario = '';
+final String emailUsuario = '';
+
 //
 //
 //
 class ScreenParametrosUsuario extends StatefulWidget {
-  //
-  final String codRecordUser;
-  final String nomeUsuario;
-  final String emailUsuario;
-
   const ScreenParametrosUsuario({
     super.key,
-    required this.codRecordUser,
-    required this.nomeUsuario,
-    required this.emailUsuario,
+    required codRecordUser,
+    required nomeUsuario,
+    required emailUsuario,
   });
 
   @override
@@ -52,147 +48,21 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
     //
     super.initState();
 
-    buscaStatusUsuario();
+    inicializarDados();
+  }
 
-    buscaListaParametros();
+  void inicializarDados() async {
+    await buscaStatusUsuario();
+
+    await buscaListaParametros();
 
     Globais.alterouStatusUsuario = false;
-  }
 
-  //
-  //
-  //
-  void buscaStatusUsuario() async {
-    //
-    try {
-      //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "codRecordUserAlterar": widget.codRecordUser,
-      };
-
-      //
-      // monta a url
-      String url = '/nexel/usuario/statususuario';
-
-      //
-      // aguarda a resposta da API
-      String respostaServidor = await chamarApiGet(
-        bodySend,
-        url,
-        usuario.token ?? '',
-      );
-
-      //
-      // resposta com erro
-      if (respostaServidor == 'erro' || respostaServidor == '[]') {
-        return;
-      }
-
-      setState(() {
-        usuarioAtivo = respostaServidor == '1';
-      });
-      //
-    } catch (e) {
-      print('erro: $e');
-    }
-  }
-
-  //
-  //
-  //
-  void buscaListaParametros() async {
-    try {
-      //
-      listaParametros.clear();
-      listaParametrosFabrica.clear();
-      listaParametrosMenu.clear();
-      listaParametrosSolucionadores.clear();
-
-      //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "codRecordUserAlterar": widget.codRecordUser,
-      };
-
-      //
-      // monta a url
-      String url = '/nexel/usuario/listaparametros';
-
-      //
-      // aguarda a resposta da API
-      String respostaServidor = await chamarApiGet(
-        bodySend,
-        url,
-        usuario.token ?? '',
-      );
-
-      //
-      // resposta com erro
-      if (respostaServidor == 'erro' || respostaServidor == '[]') {
-        return;
-      }
-
-      //
-      List<dynamic> jsonParametros = json.decode(respostaServidor);
-
-      for (int x = 0; x < jsonParametros.length; x++) {
-        //
-        ParametrosModel parametro = ParametrosModel();
-        parametro.codRecordParametro =
-            jsonParametros[x]['cod_record_parametro'];
-        parametro.valGrupo = jsonParametros[x]['val_grupo'];
-        parametro.desParametro = jsonParametros[x]['des_parametro'];
-        parametro.valValor = jsonParametros[x]['val_valor'] == '1'
-            ? true
-            : false;
-        listaParametros.add(parametro);
-
-        if (jsonParametros[x]['val_grupo'] == 'fabrica') {
-          ParametrosModel fabrica = ParametrosModel();
-          fabrica.codRecordParametro =
-              jsonParametros[x]['cod_record_parametro'];
-          fabrica.desParametro = jsonParametros[x]['des_parametro'];
-          fabrica.valValor = jsonParametros[x]['val_valor'] == '1'
-              ? true
-              : false;
-          listaParametrosFabrica.add(fabrica);
-        }
-
-        if (jsonParametros[x]['val_grupo'] == 'menu') {
-          ParametrosModel menu = ParametrosModel();
-          menu.codRecordParametro = jsonParametros[x]['cod_record_parametro'];
-          menu.desParametro = jsonParametros[x]['des_parametro'];
-          menu.valValor = jsonParametros[x]['val_valor'] == '1' ? true : false;
-          listaParametrosMenu.add(menu);
-        }
-
-        if (jsonParametros[x]['val_grupo'] == 'solucionadores') {
-          ParametrosModel menu = ParametrosModel();
-          menu.codRecordParametro = jsonParametros[x]['cod_record_parametro'];
-          menu.desParametro = jsonParametros[x]['des_parametro'];
-          menu.valValor = jsonParametros[x]['val_valor'] == '1' ? true : false;
-          listaParametrosSolucionadores.add(menu);
-        }
-
-        //
-      }
-
-      setState(() {
-        listaParametros;
-        listaParametrosFabrica;
-        listaParametrosSolucionadores;
-      });
-      //
-    } catch (e) {
-      print('erro buscaListaParametros, erro: $e');
-    }
+    setState(() {
+      listaParametros;
+      listaParametrosFabrica;
+      listaParametrosSolucionadores;
+    });
   }
 
   //
@@ -264,7 +134,7 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
                 width: 75,
                 child: TextoSimples(texto: 't_050'.tr, tamanho: 12),
               ),
-              TextoSimples(texto: widget.nomeUsuario, tamanho: 16, bold: true),
+              TextoSimples(texto: nomeUsuario, tamanho: 16, bold: true),
             ],
           ),
         ),
@@ -279,7 +149,7 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
               ),
               SizedBox(
                 child: TextoSimples(
-                  texto: widget.emailUsuario,
+                  texto: emailUsuario,
                   tamanho: 16,
                   bold: true,
                 ),
@@ -301,7 +171,7 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
                 onChanged: (bool? novoValor) {
                   setState(() {
                     usuarioAtivo = novoValor ?? false;
-                    alterarStatusUsuario(widget.codRecordUser, usuarioAtivo);
+                    alterarStatusUsuario(codRecordUser, usuarioAtivo);
                     Globais.alterouStatusUsuario = true;
                   });
                 },
@@ -347,7 +217,7 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
                       setState(() {
                         fabrica.valValor = novoValor ?? false;
                         atualizarParametrosUsuario(
-                          widget.codRecordUser,
+                          codRecordUser,
                           fabrica.codRecordParametro,
                           fabrica.valValor,
                         );
@@ -384,7 +254,7 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
                       setState(() {
                         fabrica.valValor = novoValor ?? false;
                         atualizarParametrosUsuario(
-                          widget.codRecordUser,
+                          codRecordUser,
                           fabrica.codRecordParametro,
                           fabrica.valValor,
                         );
@@ -435,7 +305,7 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
                       setState(() {
                         solucionador.valValor = novoValor ?? false;
                         atualizarParametrosUsuario(
-                          widget.codRecordUser,
+                          codRecordUser,
                           solucionador.codRecordParametro,
                           solucionador.valValor,
                         );
@@ -449,85 +319,6 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
         ),
       ],
     );
-  }
-
-  //
-  //
-  //
-  void alterarStatusUsuario(String codRecordUser, bool usuarioAtivo) async {
-    //
-    try {
-      //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "codRecordUserAlterar": codRecordUser,
-        "novoValor": usuarioAtivo ? "1" : "0",
-      };
-
-      //
-      // monta a url
-      String url = '/nexel/usuario/alterarstatususuario';
-
-      //
-      // aguarda a resposta da API
-      String respostaServidor = await chamarApiPost(
-        bodySend,
-        url,
-        usuario.token ?? '',
-      );
-
-      //
-      // resposta com erro
-      if (respostaServidor == 'erro' || respostaServidor == '[]') {
-        return;
-      }
-      //
-    } catch (e) {
-      print('erro: $e');
-    }
-    //
-  }
-
-  //
-  //
-  //
-  void atualizarParametrosUsuario(
-    String codRecordUser,
-    String codRecordParametro,
-    bool indSelecao,
-  ) async {
-    //
-    // json que será enviado para a API
-    var bodySend = {
-      "nomeDevice": usuario.nomeDevice,
-      "ipDevice": usuario.ipDevice,
-      "codRecordUser": usuario.codRecord,
-      "codRecordUserAlterar": codRecordUser,
-      "codRecordParametro": codRecordParametro,
-      "novoValor": indSelecao ? "1" : "0",
-    };
-
-    //
-    // monta a url
-    String url = '/nexel/usuario/alterarparametrosusuario';
-
-    //
-    // aguarda a resposta da API
-    String respostaServidor = await chamarApiPost(
-      bodySend,
-      url,
-      usuario.token ?? '',
-    );
-
-    //
-    // resposta com erro
-    if (respostaServidor == 'erro' || respostaServidor == '[]') {
-      return;
-    }
-    //
   }
 
   //

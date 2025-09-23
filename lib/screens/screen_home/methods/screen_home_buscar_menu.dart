@@ -3,13 +3,16 @@
 //
 //
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:nexel/comunicacao_api/api_get.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/screens/screen_home/screen_home.dart';
 import 'package:get/get.dart';
 
+//
+//
+//
+//
 Future<void> buscaListaMenuUsuario() async {
   //
   try {

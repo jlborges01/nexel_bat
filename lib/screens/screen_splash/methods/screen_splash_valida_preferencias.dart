@@ -4,7 +4,7 @@
 //
 import 'package:nexel/main.dart';
 import 'package:get/get.dart';
-import 'package:nexel/screens/screen_splash/controller/screen_splash_valida_token.dart';
+import 'package:nexel/screens/screen_splash/methods/screen_splash_valida_token.dart';
 
 //
 //

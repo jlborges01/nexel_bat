@@ -5,7 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/main.dart';
-import 'package:nexel/screens/screen_login/controller/screen_login_validar_login.dart';
+import 'package:nexel/screens/screen_login/methods/screen_login_validar_login.dart';
 import 'package:nexel/widget_comum/bandeira_idiomas.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 

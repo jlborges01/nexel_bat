@@ -5,10 +5,8 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/comunicacao_api/api_get.dart';
-import 'package:nexel/main.dart';
 import 'package:nexel/models/model_usuario.dart';
-import 'package:nexel/screens/screen_configuracao_usuario/screen_adicionar_usuario.dart';
+import 'package:nexel/screens/screen_configuracao_usuario/methods/screen_usuarios_methods.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/screen_configurar_usuario.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
@@ -40,73 +38,21 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario>
   @override
   void initState() {
     super.initState();
-
-    gerandoLista = false;
-
-    buscaListaCompletaUsuarios();
+    inicializarLista();
   }
 
   //
   //
   //
-  Future<void> buscaListaCompletaUsuarios() async {
-    try {
-      setState(() {
-        gerandoLista = true;
-      });
+  void inicializarLista() async {
+    gerandoLista = true;
 
-      //
-      listaUsuarioCompleta.clear();
+    await buscaListaCompletaUsuarios();
 
-      //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-      };
-
-      //
-      // monta a url
-      String url = '/nexel/usuario/listacompleta';
-
-      //
-      // aguarda a resposta da API
-      String respostaServidor = await chamarApiGet(
-        bodySend,
-        url,
-        usuario.token ?? '',
-      );
-
-      //
-      // resposta com erro
-      if (respostaServidor == 'erro' || respostaServidor == '[]') {
-        return;
-      }
-
-      //
-      List<dynamic> jsonUsuarios = json.decode(respostaServidor);
-
-      for (int x = 0; x < jsonUsuarios.length; x++) {
-        Usuario user = Usuario();
-        user.codRecord = jsonUsuarios[x]['cod_record'];
-        user.userLogin = jsonUsuarios[x]['user_login'];
-        user.nomeUsuario = jsonUsuarios[x]['nome_usuario'];
-        user.email = jsonUsuarios[x]['email'];
-        user.indActive = jsonUsuarios[x]['ind_active'];
-        user.profile = jsonUsuarios[x]['profile'];
-
-        listaUsuarioCompleta.add(user);
-      }
-
-      setState(() {
-        listaUsuarioCompleta;
-        gerandoLista = false;
-      });
-      //
-    } catch (e) {
-      print('erro ao buscarListaCompletaUsuarios: $e');
-    }
+    setState(() {
+      listaUsuarioCompleta;
+      gerandoLista = false;
+    });
   }
 
   //
@@ -150,10 +96,13 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario>
                                         ),
                                   ),
                                 ).then((_) {
-                                  if (Globais.alterouStatusUsuario)
-                                    //buscaListaCompletaUsuarios();
-                                    // ignore: curly_braces_in_flow_control_structures
-                                    print('buscarListaCompletaUsuarios()');
+                                  if (Globais.alterouStatusUsuario) {
+                                    buscaListaCompletaUsuarios();
+                                    setState(() {
+                                      listaUsuarioCompleta;
+                                      gerandoLista = false;
+                                    });
+                                  }
                                 });
                               },
                               leading: _buildAvatar(user),
@@ -197,12 +146,7 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario>
         IconButton(
           icon: const Icon(Icons.add),
           onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const ScreenAdicionarUsuario(),
-              ),
-            ).then((_) {
+            Get.toNamed('/addusuario')?.then((_) {
               buscaListaCompletaUsuarios();
             });
           },

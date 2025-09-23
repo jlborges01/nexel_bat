@@ -5,6 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/preferences/preferences.dart';
+import 'package:nexel/screens/screen_chat/screen_chat_bat.dart';
+import 'package:nexel/screens/screen_chat/screen_chat_list_bat.dart';
+import 'package:nexel/screens/screen_chat/screen_novo_chat.dart';
+import 'package:nexel/screens/screen_configuracao_usuario/screen_adicionar_usuario.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/screen_lista_usuarios.dart';
 import 'package:nexel/screens/screen_configurar_servidor/screen_configurar_servidor.dart';
 import 'package:nexel/screens/screen_home/screen_home.dart';
@@ -58,6 +62,10 @@ void main() async {
         GetPage(name: '/nenhumafabrica', page: () => ScreenNenhumaFabrica()),
         GetPage(name: '/semcomunicacao', page: () => ScreenSemComunicacao()),
         GetPage(name: '/usuarios', page: () => ScreenConfiguracaoUsuario()),
+        GetPage(name: '/addusuario', page: () => ScreenAdicionarUsuario()),
+        GetPage(name: '/listachat', page: () => ScreenListChat()),
+        GetPage(name: '/chat', page: () => ScreenChatBat()),
+        GetPage(name: '/addchat', page: () => ScreenNovoChat()),
       ],
     ),
   );

@@ -99,6 +99,7 @@ class LocalString extends Translations {
       't_092': 'Nexel',
       't_093': 'Monitoring service started',
       't_094': 'hello:',
+      't_095': 'please wait, generating menu list',
     },
 
     'pt_BR': {
@@ -197,6 +198,7 @@ class LocalString extends Translations {
       't_092': 'Nexel',
       't_093': 'Serviço de monitoria iniciado',
       't_094': 'olá:',
+      't_095': 'aguarde, gerando lista de menu',
     },
 
     'es_ES': {
@@ -296,6 +298,7 @@ class LocalString extends Translations {
       't_092': 'Nexel',
       't_093': 'Servicio de monitorización iniciado',
       't_094': 'hola:',
+      't_095': 'por favor espere, generando lista de menú',
     },
   };
 }

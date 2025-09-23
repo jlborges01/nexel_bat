@@ -10,8 +10,8 @@ import 'package:nexel/main.dart';
 import 'package:nexel/preferences/preferences_salvar_token.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
 import 'package:nexel/widget_comum/dialog_aguarde.dart';
-import 'package:nexel/screens/screen_login/controller/screen_login_api_login.dart';
-import 'package:nexel/screens/screen_login/controller/screen_login_buscar_lista_fabricas.dart';
+import 'package:nexel/screens/screen_login/methods/screen_login_api_login.dart';
+import 'package:nexel/screens/screen_login/methods/screen_login_buscar_lista_fabricas.dart';
 
 //
 //

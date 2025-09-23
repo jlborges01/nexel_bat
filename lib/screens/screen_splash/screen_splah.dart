@@ -4,7 +4,7 @@
 //
 import 'package:flutter/material.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
-import 'package:nexel/screens/screen_splash/controller/screen_splash_valida_preferencias.dart';
+import 'package:nexel/screens/screen_splash/methods/screen_splash_valida_preferencias.dart';
 
 //
 //
