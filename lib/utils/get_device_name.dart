@@ -2,10 +2,10 @@
 //
 //
 //
-import 'package:nexel/services/servicos_background.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:network_info_plus/network_info_plus.dart';
 import 'dart:io';
+import 'package:nexel/main.dart';
 
 //
 //
@@ -34,6 +34,9 @@ Future<void> getDeviceName() async {
 
     usuario.nomeDevice = deviceName;
     usuario.ipDevice = wifiIP;
+
+    print('nomeDevice [${usuario.nomeDevice}]');
+    print('ipDevice   [${usuario.ipDevice}]');
     //
   } catch (e) {
     print('erro getDeviceName(): $e');

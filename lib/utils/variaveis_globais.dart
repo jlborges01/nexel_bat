@@ -1,10 +1,16 @@
-import 'dart:typed_data';
-
+//
+//
+//
+//
 import 'package:flutter/material.dart';
 import 'package:nexel/models/model_fabrica.dart';
 import 'package:nexel/models/model_mensagem_chat.dart';
 import 'package:nexel/models/model_mensagem.dart';
 
+//
+//
+//
+//
 class Globais {
   //
   //
@@ -15,9 +21,7 @@ class Globais {
       "lib/assets/icone-bandeira-inglaterra.png";
 
   static String? linguagemSelecionada = '1';
-
   static String nomeLinguagemSelecionada = 'English';
-
   static bool chamadoSendoNotificado = false;
 
   //
@@ -26,12 +30,8 @@ class Globais {
   static List<Mensagem> listaMensagensOriginal = [];
   static List<MensagemChat> listaMensagensChat = [];
   static List<Mensagem> listaMensagensTemp = [];
-  static List<Mensagem> listaMensagens = [];
   static List<Mensagem> listaMensagensIndividual = [];
   static String chatSelecionadoCodRecord = '';
-  static Uint8List chatSelecionadoProfile = Uint8List(0);
-  static String chatSelecionadoNome = '';
-  static String chatSelecionadoIndGrupo = '';
   static bool alterouStatusUsuario = false;
   static bool procurarNovasMensagens = true;
   static bool procurarNovasMensagensLista = true;

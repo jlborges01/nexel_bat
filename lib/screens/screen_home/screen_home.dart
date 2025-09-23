@@ -328,7 +328,8 @@ class _ScreenHomeState extends State<ScreenHome> {
               child: CircleAvatar(
                 backgroundImage: profilePicture != null
                     ? MemoryImage(profilePicture!)
-                    : AssetImage('assets/user_default.png') as ImageProvider,
+                    : AssetImage('lib/assets/user_default.png')
+                          as ImageProvider,
               ),
             ),
           ),

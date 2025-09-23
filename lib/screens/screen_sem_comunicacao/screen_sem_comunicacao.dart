@@ -45,7 +45,7 @@ class _ScreenSemComunicacaoState extends State<ScreenSemComunicacao> {
             SizedBox(height: 150),
 
             //
-            Image.asset('assets/logo_nexel.png', height: 80),
+            Image.asset('lib/assets/logo_nexel.png', height: 80),
 
             //
             SizedBox(height: 50),

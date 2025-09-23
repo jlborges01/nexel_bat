@@ -8,8 +8,18 @@ import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/api_get.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_usuario.dart';
-import 'package:nexel/utils/variaveis_globais.dart';
+import 'package:nexel/screens/screen_chat/methods/screen_chat_methods.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
+
+//
+//
+//
+//
+final TextEditingController _pesquisaController = TextEditingController();
+List<Usuario> listaUsuarioCompleta = [];
+List<Usuario> listaUsuarioCompletaFiltrada = [];
+bool gerandoLista = true;
+final controller = Get.put(ControllerChat());
 
 //
 //
@@ -27,19 +37,12 @@ class ScreenNovoChat extends StatefulWidget {
 class _ScreenNovoChatState extends State<ScreenNovoChat> {
   //
   //
-  final TextEditingController _pesquisaController = TextEditingController();
-  List<Usuario> listaUsuarioCompleta = [];
-  List<Usuario> listaUsuarioCompletaFiltrada = [];
-  bool gerandoLista = true;
-
-  //
-  //
   //
   @override
   void initState() {
     super.initState();
     //
-    buscaListaCompletaUsuarios();
+    controller.buscaListaCompletaUsuarios();
 
     _pesquisaController.addListener(() {
       setState(() {}); // Reconstrói o widget para atualizar o suffixIcon
@@ -153,9 +156,9 @@ class _ScreenNovoChatState extends State<ScreenNovoChat> {
         Get.toNamed('/semcomunicacao');
       }
 
-      Globais.chatSelecionadoProfile = base64Decode(profile);
-      Globais.chatSelecionadoNome = nomeExibicao;
-      Globais.chatSelecionadoIndGrupo = '0';
+      controller.chatSelecionadoProfile = base64Decode(profile);
+      controller.chatSelecionadoNome = nomeExibicao;
+      controller.chatSelecionadoIndGrupo = '0';
 
       Get.toNamed('/chat');
     } catch (e) {
@@ -301,73 +304,6 @@ class _ScreenNovoChatState extends State<ScreenNovoChat> {
         ),
       ),
     );
-  }
-
-  //
-  //
-  //
-  Future<void> buscaListaCompletaUsuarios() async {
-    //
-    try {
-      //
-      setState(() {
-        gerandoLista = true;
-      });
-
-      //
-      listaUsuarioCompleta.clear();
-      listaUsuarioCompletaFiltrada.clear();
-
-      //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-      };
-
-      //
-      // monta a url
-      String url = '/nexel/usuario/listacompleta';
-
-      //
-      // aguarda a resposta da API
-      String respostaServidor = await chamarApiGet(
-        bodySend,
-        url,
-        usuario.token ?? '',
-      );
-
-      //
-      // resposta com erro
-      if (respostaServidor == 'erro' || respostaServidor == '[]') {
-        return;
-      }
-
-      //
-      List<dynamic> jsonUsuarios = json.decode(respostaServidor);
-
-      for (int x = 0; x < jsonUsuarios.length; x++) {
-        Usuario user = Usuario();
-        user.codRecord = jsonUsuarios[x]['cod_record'];
-        user.nomeUsuario = jsonUsuarios[x]['nome_usuario'];
-        user.email = jsonUsuarios[x]['email'];
-        user.indActive = jsonUsuarios[x]['ind_active'];
-        user.profile = jsonUsuarios[x]['profile'];
-
-        if (user.codRecord != usuario.codRecord) {
-          listaUsuarioCompleta.add(user);
-        }
-      }
-
-      setState(() {
-        listaUsuarioCompletaFiltrada = List.from(listaUsuarioCompleta);
-        gerandoLista = false;
-      });
-      //
-    } catch (e) {
-      print('erro ao buscarListaCompletaUsuarios: $e');
-    }
   }
 
   //

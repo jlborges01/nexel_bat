@@ -5,9 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/preferences/preferences.dart';
-import 'package:nexel/screens/screen_chat/screen_chat_bat.dart';
-import 'package:nexel/screens/screen_chat/screen_chat_list_bat.dart';
-import 'package:nexel/screens/screen_chat/screen_novo_chat.dart';
+import 'package:nexel/screens/screen_chat/screen_chat_direto.dart';
+import 'package:nexel/screens/screen_chat/screen_chat_lista.dart';
+import 'package:nexel/screens/screen_chat/screen_chat_novo.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/screen_adicionar_usuario.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/screen_lista_usuarios.dart';
 import 'package:nexel/screens/screen_configurar_servidor/screen_configurar_servidor.dart';
@@ -34,13 +34,13 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   //
+  getDeviceName();
+
+  //
   await buscarPreferencias();
 
   //
   solicitarPermissaoNotificacao();
-
-  //
-  getDeviceName();
 
   //
   var idiomaAnteriorA = Globais.idiomaGravadoA;

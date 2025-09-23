@@ -15,6 +15,7 @@ import 'package:nexel/comunicacao_api/api_get.dart';
 import 'package:nexel/comunicacao_api/api_post.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_mensagem_chat.dart';
+import 'package:nexel/screens/screen_chat/methods/screen_chat_methods.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
@@ -29,6 +30,8 @@ import 'package:http/http.dart' as http;
 final key = encrypt.Key.fromUtf8('1234512345123451'); // 16 bytes
 final iv = encrypt.IV.fromUtf8('5432154321543215'); // 16 bytes
 final encrypter = encrypt.Encrypter(encrypt.AES(key));
+
+final controller = Get.put(ControllerChat());
 
 //
 //
@@ -809,7 +812,7 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
           _buildAvatarChat(),
           SizedBox(width: 5),
           TextoSimples(
-            texto: Globais.chatSelecionadoNome,
+            texto: controller.chatSelecionadoNome,
             tamanho: 16,
             cor: Colors.white,
           ),
@@ -823,7 +826,7 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
   //
   Widget _buildAvatarChat() {
     //
-    if (Globais.chatSelecionadoIndGrupo == '1') {
+    if (controller.chatSelecionadoIndGrupo == '1') {
       //
       return Container(
         width: 35,
@@ -841,7 +844,7 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
         ),
       );
       //
-    } else if (Globais.chatSelecionadoProfile.isNotEmpty) {
+    } else if (controller.chatSelecionadoProfile.isNotEmpty) {
       //
       return Container(
         height: 35,
@@ -853,7 +856,7 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
           ),
         ),
         child: CircleAvatar(
-          backgroundImage: MemoryImage(Globais.chatSelecionadoProfile),
+          backgroundImage: MemoryImage(controller.chatSelecionadoProfile),
         ),
       );
       //
@@ -892,6 +895,8 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
       //
       // aguarda a resposta da API
       await chamarApiPost(bodySend, url, usuario.token ?? '');
+
+      print('envivou mensagem de texto');
 
       // limpa campo de mensagem
       mensagemTextoController.text = '';
