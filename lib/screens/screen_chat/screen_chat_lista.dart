@@ -4,11 +4,10 @@
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:nexel/models/model_mensagem.dart';
-import 'package:nexel/screens/screen_chat/screen_chat_novo.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:get/get.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
-import 'package:nexel/screens/screen_chat/methods/screen_chat_methods.dart';
+import 'package:nexel/screens/screen_chat/methods/controller_chat_lista.dart';
 
 //
 //
@@ -16,11 +15,6 @@ import 'package:nexel/screens/screen_chat/methods/screen_chat_methods.dart';
 final key = encrypt.Key.fromUtf8('1234512345123451'); // 16 bytes
 final iv = encrypt.IV.fromUtf8('5432154321543215'); // 16 bytes
 final encrypter = encrypt.Encrypter(encrypt.AES(key));
-
-//
-//
-//
-//final controller = Get.put(ControllerChat());
 
 //
 //
@@ -52,8 +46,8 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
 
   @override
   void dispose() {
-    super.dispose();
     Get.delete<ControllerChat>();
+    super.dispose();
   }
 
   //
@@ -78,16 +72,15 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                     children: [
                       ListView(
                         children: [
-                          SizedBox(height: 20),
                           //
-                          barraPesquisa(),
+                          //SizedBox(height: 20),
+                          //barraPesquisa(),
                           //
                           SizedBox(height: 20),
                           //
                           ListView.builder(
                             itemCount: ctl.chatListaMensagens.length,
-                            shrinkWrap:
-                                true, // ← diz para ocupar só o espaço necessário
+                            shrinkWrap: true, // ← diz para ocupar só o espaço necessário
                             physics: NeverScrollableScrollPhysics(),
                             itemBuilder: (context, index) {
                               final chat = ctl.chatListaMensagens[index];
@@ -96,9 +89,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
 
                               if (chat.indTipoMensagem == 'texto') {
                                 textoUltimaMensagem = encrypter.decrypt(
-                                  encrypt.Encrypted.fromBase64(
-                                    chat.valMensagemTexto,
-                                  ),
+                                  encrypt.Encrypted.fromBase64(chat.valMensagemTexto),
                                   iv: iv,
                                 );
                               }
@@ -118,9 +109,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                                       headerAnimationLoop: false,
                                       animType: AnimType.rightSlide,
                                       showCloseIcon: true,
-                                      closeIcon: const Icon(
-                                        Icons.close_fullscreen_outlined,
-                                      ),
+                                      closeIcon: const Icon(Icons.close_fullscreen_outlined),
                                       title: '',
                                       desc: 't_058'.tr,
                                       onDismissCallback: (type) {},
@@ -128,9 +117,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                                         print('cancelar');
                                       },
                                       btnOkOnPress: () {
-                                        ctl.deletarChatSelecionado(
-                                          chat.codRecordChat,
-                                        );
+                                        ctl.deletarChatSelecionado(chat.codRecordChat);
                                       },
                                       btnCancelText: 't_009'.tr,
                                       btnOkText: 't_008'.tr,
@@ -138,16 +125,22 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                                   }
                                 },
                                 onTap: () {
-                                  ctl.chatSelecionadoProfile =
-                                      chat.profilePicture;
+                                  ctl.chatSelecionadoProfile = chat.profilePicture;
                                   ctl.chatSelecionadoNome = chat.nomeExibicao;
                                   ctl.chatSelecionadoIndGrupo = chat.indGrupo;
-
+                                  //
                                   ctl.pararLeituraListaNovasMensagens();
-
-                                  Get.toNamed('/chat')?.then((_) {
-                                    ctl.monitoraListaNovasMensagens();
+                                  Get.toNamed(
+                                    '/chat',
+                                    arguments: {
+                                      'chatSelecionadoCodRecord': chat.codRecordChat,
+                                      'nomeExibicao': chat.nomeExibicao,
+                                      'chatSelecionadoProfile': chat.profilePicture,
+                                    },
+                                  )?.then((valor) {
+                                    ctl.reiniciarLeituraListaNovasMensagens();
                                   });
+                                  //
                                   //
                                 },
                                 leading: _buildAvatar(chat),
@@ -165,14 +158,9 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                                     Row(
                                       children: [
                                         //
-                                        textoUltimaMensagemRecebida(
-                                          chat.indTipoMensagem,
-                                          textoUltimaMensagem,
-                                        ),
+                                        textoUltimaMensagemRecebida(chat.indTipoMensagem, textoUltimaMensagem),
                                         //
-                                        qtdMensagensNaoLidas(
-                                          chat.qtdMensagensNaoLidas,
-                                        ),
+                                        qtdMensagensNaoLidas(chat.qtdMensagensNaoLidas),
                                       ],
                                     ),
                                   ],
@@ -203,14 +191,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
       right: 20,
       child: FloatingActionButton(
         onPressed: () {
-          Get.find<ControllerChat>().pararLeituraListaNovasMensagens();
-          Navigator.push(
-            // ignore: use_build_context_synchronously
-            context,
-            MaterialPageRoute(builder: (context) => ScreenNovoChat()),
-          ).then((_) {
-            Get.find<ControllerChat>().monitoraListaNovasMensagens();
-          });
+          Get.toNamed('/addchat');
         },
         backgroundColor: Color(0xFF1E8521),
         child: Icon(Icons.add_comment, color: Colors.white),
@@ -256,33 +237,19 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
             PopupMenuItem(
               child: InkWell(
                 onTap: () {
-                  Get.find<ControllerChat>().pararLeituraListaNovasMensagens();
-                  Navigator.push(
-                    // ignore: use_build_context_synchronously
-                    context,
-                    MaterialPageRoute(builder: (context) => ScreenNovoChat()),
-                  ).then((_) {
-                    Get.find<ControllerChat>().monitoraListaNovasMensagens();
-                  });
+                  Get.toNamed('/addchat');
                 },
                 child: Text('t_059'.tr),
               ),
             ),
-            PopupMenuItem(
-              child: InkWell(
-                onTap: () {
-                  Get.find<ControllerChat>().pararLeituraListaNovasMensagens();
-                  Navigator.push(
-                    // ignore: use_build_context_synchronously
-                    context,
-                    MaterialPageRoute(builder: (context) => ScreenNovoChat()),
-                  ).then((_) {
-                    Get.find<ControllerChat>().monitoraListaNovasMensagens();
-                  });
-                },
-                child: Text('t_060'.tr),
-              ),
-            ),
+            //PopupMenuItem(
+            //  child: InkWell(
+            //    onTap: () {
+            //      Get.toNamed('/addchat');
+            //    },
+            //    child: Text('t_060'.tr),
+            //  ),
+            //),
           ],
         ),
       ],
@@ -313,10 +280,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                     },
                   )
                 : null,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(25),
-              borderSide: BorderSide.none,
-            ),
+            border: OutlineInputBorder(borderRadius: BorderRadius.circular(25), borderSide: BorderSide.none),
           ),
           //onChanged: (){}//_filtrarChats,
         ),
@@ -334,16 +298,12 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
   //
   //
   //
-  Widget textoUltimaMensagemRecebida(
-    String tipoMensagem,
-    String textoMensagem,
-  ) {
+  Widget textoUltimaMensagemRecebida(String tipoMensagem, String textoMensagem) {
     return Expanded(
       child: Container(
         child: tipoMensagem == 'texto'
             ? TextoSimples(
-                texto:
-                    '${textoMensagem.length < 33 ? textoMensagem : textoMensagem.substring(0, 33)}..',
+                texto: '${textoMensagem.length < 33 ? textoMensagem : textoMensagem.substring(0, 33)}..',
                 tamanho: 12,
               )
             : tipoMensagem == 'imagem'
@@ -365,11 +325,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
             : CircleAvatar(
                 radius: 10,
                 backgroundColor: Colors.green,
-                child: TextoSimples(
-                  texto: quantidade,
-                  tamanho: 12,
-                  cor: Colors.white,
-                ),
+                child: TextoSimples(texto: quantidade, tamanho: 12, cor: Colors.white),
               ),
       ),
     );
@@ -404,10 +360,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
             width: 1, // Largura da borda
           ),
         ),
-        child: CircleAvatar(
-          backgroundColor: Colors.white,
-          child: Icon(Icons.groups),
-        ),
+        child: CircleAvatar(backgroundColor: Colors.white, child: Icon(Icons.groups)),
       );
       //
     } else if (chat.profilePicture.isNotEmpty) {

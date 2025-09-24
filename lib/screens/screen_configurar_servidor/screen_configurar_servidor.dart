@@ -27,7 +27,7 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
   //
   //
   final TextEditingController controllerEnderecoServidor =
-      TextEditingController(text: '10.116.133.245');
+      TextEditingController(text: '10.113.123.80');
 
   //
   //

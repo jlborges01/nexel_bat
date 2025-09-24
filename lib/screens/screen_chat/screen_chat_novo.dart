@@ -5,10 +5,8 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/comunicacao_api/api_get.dart';
-import 'package:nexel/main.dart';
 import 'package:nexel/models/model_usuario.dart';
-import 'package:nexel/screens/screen_chat/methods/screen_chat_methods.dart';
+import 'package:nexel/screens/screen_chat/methods/controller_chat_novo.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
 //
@@ -16,10 +14,6 @@ import 'package:nexel/widget_comum/widget_comun.dart';
 //
 //
 final TextEditingController _pesquisaController = TextEditingController();
-List<Usuario> listaUsuarioCompleta = [];
-List<Usuario> listaUsuarioCompletaFiltrada = [];
-bool gerandoLista = true;
-final controller = Get.put(ControllerChat());
 
 //
 //
@@ -41,13 +35,6 @@ class _ScreenNovoChatState extends State<ScreenNovoChat> {
   @override
   void initState() {
     super.initState();
-    //
-    controller.buscaListaCompletaUsuarios();
-
-    _pesquisaController.addListener(() {
-      setState(() {}); // Reconstrói o widget para atualizar o suffixIcon
-    });
-    //
   }
 
   //
@@ -55,7 +42,7 @@ class _ScreenNovoChatState extends State<ScreenNovoChat> {
   //
   @override
   void dispose() {
-    _pesquisaController.dispose();
+    Get.delete<ControllerChatNovo>();
     super.dispose();
   }
 
@@ -64,106 +51,55 @@ class _ScreenNovoChatState extends State<ScreenNovoChat> {
   //
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: appBar(),
-      body: gerandoLista
-          ? circular()
-          : ListView(
-              children: [
-                //
-                SizedBox(height: 20),
-                //
-                barraPesquisa(),
-                //
-                SizedBox(height: 10),
-                //
-                ListView.builder(
-                  shrinkWrap: true, // ← diz para ocupar só o espaço necessário
-                  physics: NeverScrollableScrollPhysics(),
-                  itemCount: listaUsuarioCompletaFiltrada.length,
-                  itemBuilder: (context, index) {
-                    final user = listaUsuarioCompletaFiltrada[index];
-                    return Center(
-                      child: ListTile(
-                        onTap: () {
-                          buscarCodRecordChat(
-                            user.codRecord ?? '',
-                            user.profile ?? '',
-                            user.nomeUsuario ?? '',
-                          );
-                        },
-                        leading: _buildAvatar(user),
-                        title: TextoSimples(
-                          texto: user.nomeUsuario.toString(),
-                          tamanho: 16,
-                          bold: true,
-                          cor: user.indActive == '1'
-                              ? Colors.black
-                              : Colors.grey,
-                        ),
-                        subtitle: TextoSimples(
-                          texto: user.email.toString(),
-                          tamanho: 12,
-                          cor: user.indActive == '1'
-                              ? Colors.black
-                              : Colors.grey,
-                        ),
-                      ),
-                    );
-                  },
+    return GetBuilder<ControllerChatNovo>(
+      init: ControllerChatNovo(),
+      builder: (ctl) {
+        return Scaffold(
+          backgroundColor: Colors.white,
+          appBar: appBar(),
+          body: ctl.gerandoListaUsuarios
+              ? circular()
+              : ListView(
+                  children: [
+                    //
+                    SizedBox(height: 20),
+                    //
+                    barraPesquisa(),
+                    //
+                    SizedBox(height: 10),
+                    //
+                    ListView.builder(
+                      shrinkWrap: true, // ← diz para ocupar só o espaço necessário
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: ctl.listaUsuarioCompletaFiltrada.length,
+                      itemBuilder: (context, index) {
+                        final user = ctl.listaUsuarioCompletaFiltrada[index];
+                        return Center(
+                          child: ListTile(
+                            onTap: () {
+                              ctl.buscarCodRecordChat(user.codRecord ?? '', user.profile ?? '', user.nomeUsuario ?? '');
+                            },
+                            leading: _buildAvatar(user),
+                            title: TextoSimples(
+                              texto: user.nomeUsuario.toString(),
+                              tamanho: 16,
+                              bold: true,
+                              cor: user.indActive == '1' ? Colors.black : Colors.grey,
+                            ),
+                            subtitle: TextoSimples(
+                              texto: user.email.toString(),
+                              tamanho: 12,
+                              cor: user.indActive == '1' ? Colors.black : Colors.grey,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
                 ),
-              ],
-            ),
+        );
+      },
     );
-  }
-
-  //
-  //
-  //
-  void buscarCodRecordChat(
-    String codRecordUser,
-    String profile,
-    String nomeExibicao,
-  ) async {
-    try {
-      //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "codRecordUserChat": codRecordUser,
-      };
-
-      //
-      // monta a url
-      String url = '/nexel/usuario/codrecordchatusuario';
-
-      //
-      // aguarda a resposta da API
-      String respostaServidor = await chamarApiGet(
-        bodySend,
-        url,
-        usuario.token ?? '',
-      );
-
-      if (respostaServidor == 'erro' || respostaServidor == '') {
-        return;
-      }
-
-      if (respostaServidor == 'autenticacao_token') {
-        Get.toNamed('/semcomunicacao');
-      }
-
-      controller.chatSelecionadoProfile = base64Decode(profile);
-      controller.chatSelecionadoNome = nomeExibicao;
-      controller.chatSelecionadoIndGrupo = '0';
-
-      Get.toNamed('/chat');
-    } catch (e) {
-      print('erro: [$e]');
-    }
   }
 
   //
@@ -226,82 +162,49 @@ class _ScreenNovoChatState extends State<ScreenNovoChat> {
   Padding barraPesquisa() {
     return Padding(
       padding: const EdgeInsets.only(left: 10.0, right: 10.0),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 800),
-        child: TextField(
-          controller: _pesquisaController,
-          decoration: InputDecoration(
-            hintText: 't_057'.tr,
-            fillColor: const Color.fromRGBO(245, 245, 245, 1),
-            filled: true,
-            prefixIcon: IconButton(
-              onPressed: () {
-                //
-                if (_pesquisaController.text.isEmpty) {
-                  //
-                  setState(() {
-                    listaUsuarioCompletaFiltrada = List.from(
-                      listaUsuarioCompleta,
-                    );
-                  });
-                  //
-                } else {
-                  //
-                  List<Usuario> listaUsuarioCompletaFiltradaTemp = [];
-
-                  for (int x = 0; x < listaUsuarioCompleta.length; x++) {
-                    if (listaUsuarioCompleta[x].nomeUsuario.toString().contains(
-                      _pesquisaController.text,
-                    )) {
-                      print(
-                        'usuario selecionado [${listaUsuarioCompleta[x].nomeUsuario}]',
-                      );
-                      listaUsuarioCompletaFiltradaTemp.add(
-                        listaUsuarioCompleta[x],
-                      );
-                    }
-                  }
-
-                  print('tamanho filtrado [${listaUsuarioCompleta.length}]');
-
-                  listaUsuarioCompletaFiltrada.clear();
-
-                  setState(() {
-                    listaUsuarioCompletaFiltrada = List.from(
-                      listaUsuarioCompletaFiltradaTemp,
-                    );
-                  });
-                  //
-                }
-              },
-              icon: Icon(Icons.search),
-            ),
-            suffixIcon: _pesquisaController.text.isNotEmpty
-                ? IconButton(
-                    icon: const Icon(Icons.clear),
-                    onPressed: () {
+      child: GetBuilder<ControllerChatNovo>(
+        builder: (ctl) {
+          return ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 800),
+            child: TextField(
+              controller: _pesquisaController,
+              decoration: InputDecoration(
+                hintText: 't_057'.tr,
+                fillColor: const Color.fromRGBO(245, 245, 245, 1),
+                filled: true,
+                prefixIcon: IconButton(
+                  onPressed: () {
+                    //
+                    if (_pesquisaController.text.isEmpty) {
                       //
-                      _pesquisaController.text = '';
-
-                      print(
-                        'tamanho completa [${listaUsuarioCompleta.length}]',
-                      );
-
-                      setState(() {
-                        listaUsuarioCompletaFiltrada = List.from(
-                          listaUsuarioCompleta,
-                        );
-                      });
-                    },
-                  )
-                : null,
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(25),
-              borderSide: BorderSide.none,
+                      ctl.limparListaUsuarioFiltrado();
+                      //
+                    } else {
+                      //
+                      ctl.filtrarListaUsuario(_pesquisaController.text.trim());
+                      //
+                    }
+                  },
+                  icon: Icon(Icons.search),
+                ),
+                suffixIcon: _pesquisaController.text.isNotEmpty
+                    ? IconButton(
+                        icon: const Icon(Icons.clear),
+                        onPressed: () {
+                          //
+                          _pesquisaController.text = '';
+                          //
+                          ctl.limparListaUsuarioFiltrado();
+                          //
+                        },
+                      )
+                    : null,
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(25), borderSide: BorderSide.none),
+              ),
+              //onChanged: (value){}//_filtrarChats,
             ),
-          ),
-          //onChanged: (value){}//_filtrarChats,
-        ),
+          );
+        },
       ),
     );
   }
