@@ -36,17 +36,12 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
   //final bool _carregando = true;
   final TextEditingController _searchController = TextEditingController();
 
-  final ControllerChat ctl = Get.isRegistered<ControllerChat>()
-      ? Get.find<ControllerChat>()
-      : Get.put(ControllerChat(), permanent: true);
-
   //
   //
   //
   @override
   void initState() {
     super.initState();
-    //ctl = Get.put<ControllerChat>(ControllerChat());
   }
 
   @override
@@ -63,11 +58,12 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
     //
     //final controller = Get.find<ControllerChat>();
     //
-    return Obx(() {
-      return Scaffold(
+    return GetBuilder<ControllerChat>(
+      init: ControllerChat(),
+      builder: (ctl) => Scaffold(
         backgroundColor: Colors.white,
         appBar: appBar(),
-        body: ctl.gerandoListaChats
+        body: ctl.gerandoListaChats.value
             ? circular()
             : ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 800),
@@ -128,11 +124,12 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                                 }
                               },
                               onTap: () {
-                                ctl.chatSelecionadoProfile = chat.profilePicture;
-                                ctl.chatSelecionadoNome = chat.nomeExibicao;
-                                ctl.chatSelecionadoIndGrupo = chat.indGrupo;
+                                ctl.chatSelecionadoProfile.value = chat.profilePicture;
+                                ctl.chatSelecionadoNome.value = chat.nomeExibicao;
+                                ctl.chatSelecionadoIndGrupo.value = chat.indGrupo;
                                 //
-                                //Get.delete<ControllerChat>();
+                                ctl.pararLeituraListaNovasMensagens();
+                                //
                                 Get.toNamed(
                                   '/chat',
                                   arguments: {
@@ -140,10 +137,9 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                                     'nomeExibicao': chat.nomeExibicao,
                                     'chatSelecionadoProfile': chat.profilePicture,
                                   },
-                                );
-                                //)?.then((valor) {
-                                //  ctl = Get.put(ControllerChat());
-                                //});
+                                )?.then((valor) {
+                                  ctl.reiniciarLeituraListaNovasMensagens();
+                                });
                                 //
                                 //
                               },
@@ -181,8 +177,8 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                   ],
                 ),
               ),
-      );
-    });
+      ),
+    );
   }
 
   //

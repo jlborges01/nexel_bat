@@ -29,11 +29,12 @@ Future<String> chamarApiGet(Map<String, String?> bodySend, String url, String to
 
     url = 'http://$ipServidor:5000$url';
 
+    print('================================');
     print('${DateFormat('dd/MM/yyyy HH:mm:ss').format(DateTime.now())} - chamada api get [$url] body [$bodySend] ');
 
     final response = await dio.get(url, data: bodySend);
 
-    print('${DateFormat('dd/MM/yyyy HH:mm:ss').format(DateTime.now())} - resposta chamada api [$response]');
+    //print('${DateFormat('dd/MM/yyyy HH:mm:ss').format(DateTime.now())} - resposta chamada api [$response]');
 
     if (response.statusCode == 401) {
       return "autenticacao_token";

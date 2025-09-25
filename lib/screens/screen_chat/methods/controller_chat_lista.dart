@@ -17,16 +17,16 @@ import 'package:collection/collection.dart';
 //
 class ControllerChat extends GetxController {
   //
-  static ControllerChat get to => Get.find();
+  static ControllerChat get to => Get.find<ControllerChat>();
 
   //
-  bool primeiraPesquisaListaChats = true;
-  bool gerandoListaChats = true;
-  bool procurarNovasMensagensLista = true;
-  List<Mensagem> chatListaMensagens = [];
-  Uint8List chatSelecionadoProfile = Uint8List(0);
-  String chatSelecionadoNome = '';
-  String chatSelecionadoIndGrupo = '';
+  final primeiraPesquisaListaChats = true.obs;
+  final gerandoListaChats = true.obs;
+  final procurarNovasMensagensLista = true.obs;
+  final chatListaMensagens = <Mensagem>[].obs;
+  final chatSelecionadoProfile = Uint8List(0).obs;
+  final chatSelecionadoNome = ''.obs;
+  final chatSelecionadoIndGrupo = ''.obs;
 
   //
   //
@@ -34,6 +34,7 @@ class ControllerChat extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    print('[ControllerChat] onInit hash=$hashCode');
     monitoraListaNovasMensagens();
   }
 
@@ -42,7 +43,7 @@ class ControllerChat extends GetxController {
   //
   @override
   void onClose() {
-    procurarNovasMensagensLista = false;
+    procurarNovasMensagensLista.value = false;
     super.onClose();
   }
 
@@ -50,7 +51,7 @@ class ControllerChat extends GetxController {
   //
   //
   void pararLeituraListaNovasMensagens() {
-    procurarNovasMensagensLista = false;
+    procurarNovasMensagensLista.value = false;
   }
 
   void reiniciarLeituraListaNovasMensagens() {
@@ -62,12 +63,12 @@ class ControllerChat extends GetxController {
   //
   Future<void> monitoraListaNovasMensagens() async {
     //
-    procurarNovasMensagensLista = true;
-    primeiraPesquisaListaChats = true;
+    procurarNovasMensagensLista.value = true;
+    primeiraPesquisaListaChats.value = true;
 
     //
     while (true) {
-      if (procurarNovasMensagensLista) {
+      if (procurarNovasMensagensLista.value) {
         //
         try {
           //
@@ -115,7 +116,7 @@ class ControllerChat extends GetxController {
 
               //
             } else {
-              chatListaMensagens = listaTemporaria;
+              chatListaMensagens.value = listaTemporaria;
               update();
             }
           }
@@ -125,9 +126,9 @@ class ControllerChat extends GetxController {
           print('erro monitarNovasMensagens: $e');
         }
 
-        if (primeiraPesquisaListaChats) {
-          primeiraPesquisaListaChats = false;
-          gerandoListaChats = false;
+        if (primeiraPesquisaListaChats.value) {
+          primeiraPesquisaListaChats.value = false;
+          gerandoListaChats.value = false;
           update();
         }
         //
@@ -164,7 +165,7 @@ class ControllerChat extends GetxController {
       String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
 
       if (respostaServidor == 'autenticacao_token') {
-        procurarNovasMensagensLista = false;
+        procurarNovasMensagensLista.value = false;
         Get.toNamed('/semcomunicacao');
       }
       //
@@ -200,7 +201,7 @@ class ControllerChat extends GetxController {
       String respostaServidor = await chamarApiPost(bodySend, url, usuario.token.toString());
 
       if (respostaServidor == 'autenticacao_token') {
-        Get.toNamed('/semcomunicacao');
+        Get.offNamed('/semcomunicacao');
       }
     } catch (e) {
       print('erro: [$e');
