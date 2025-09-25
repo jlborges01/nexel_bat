@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/preferences/preferences.dart';
+import 'package:nexel/screens/controller_bindings/controller_bindings.dart';
 import 'package:nexel/screens/screen_chat/screen_chat_direto.dart';
 import 'package:nexel/screens/screen_chat/screen_chat_lista.dart';
 import 'package:nexel/screens/screen_chat/screen_chat_novo.dart';
@@ -28,7 +29,7 @@ import 'package:nexel/services/servicos_permissao_notificacao.dart';
 Usuario usuario = Usuario();
 //
 //
-//
+//8
 void main() async {
   //
   WidgetsFlutterBinding.ensureInitialized();
@@ -52,6 +53,7 @@ void main() async {
       translations: LocalString(),
       locale: Locale(idiomaAnteriorA, idiomaAnteriorB),
       debugShowCheckedModeBanner: false,
+      initialBinding: GlobalBindings(),
       initialRoute: '/',
       getPages: [
         GetPage(name: '/', page: () => ScreenSplash()),

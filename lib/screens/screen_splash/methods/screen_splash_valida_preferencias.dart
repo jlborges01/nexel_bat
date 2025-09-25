@@ -18,17 +18,17 @@ void validarPreferencias() async {
     //
     if (usuario.ipServidor == '') {
       //
-      Get.toNamed('/servidor');
+      Get.offNamed('/servidor');
       //
     } else {
       //
       if (await validarTokenAtivo()) {
         //
-        Get.toNamed('/home');
+        Get.offNamed('/home');
         //
       } else {
         //
-        Get.toNamed('/login');
+        Get.offNamed('/login');
         //
       }
       //

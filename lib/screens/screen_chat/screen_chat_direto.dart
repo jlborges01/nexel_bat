@@ -68,22 +68,6 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
   //
   //
   //
-  /*
-  void _rolarParaFinal() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollController.hasClients) {
-        _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 500),
-          curve: Curves.easeOut,
-        );
-      }
-    });
-  }
-  */
-  //
-  //
-  //
   @override
   Widget build(BuildContext context) {
     //
@@ -92,11 +76,13 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
     return GetBuilder<ControllerChatDireto>(
       init: ControllerChatDireto(),
       builder: (ctl) {
-        final args = Get.arguments as Map<String, dynamic>;
+        if (Get.arguments != null) {
+          final args = Get.arguments as Map<String, dynamic>;
 
-        ctl.chatSelecionadoCodRecord = args['chatSelecionadoCodRecord'];
-        ctl.chatSelecionadoNome = args['nomeExibicao'];
-        ctl.chatSelecionadoProfile = args['chatSelecionadoProfile'];
+          ctl.chatSelecionadoCodRecord = args['chatSelecionadoCodRecord'];
+          ctl.chatSelecionadoNome = args['nomeExibicao'];
+          ctl.chatSelecionadoProfile = args['chatSelecionadoProfile'];
+        }
 
         return Scaffold(
           //
@@ -117,30 +103,38 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
                   children: [
                     // area do chat
                     Expanded(
-                      child: Scrollbar(
-                        controller: ctl.scrollController,
-                        interactive: true,
-                        thumbVisibility: true,
-                        // força exibição da barra
-                        trackVisibility: true,
-                        // mostra o trilho se quiser
-                        thickness: 6,
-                        // espessura da barra
-                        radius: Radius.circular(8),
-                        // borda arredondada
-                        child: ListView.builder(
-                          itemCount: ctl.listaMensagensChat.length,
-                          controller: ctl.scrollController,
-                          itemBuilder: (context, index) {
-                            return ctl.listaMensagensChat[index].indTipoMensagem == 'data'
-                                ? mostrarData(index)
-                                : ctl.listaMensagensChat[index].codRecordRemetente != usuario.codRecord
-                                ? mensagemRecebida(index, maxWidthMensagem)
-                                : mensagemEnviada(index, maxWidthMensagem);
-                          },
-                        ),
-                      ),
+                      child: ctl.gerandoListaChatDireto
+                          ? circular()
+                          : Scrollbar(
+                              controller: ctl.scrollController,
+                              interactive: true,
+                              thumbVisibility: true,
+                              // força exibição da barra
+                              trackVisibility: true,
+                              // mostra o trilho se quiser
+                              thickness: 6,
+                              // espessura da barra
+                              radius: Radius.circular(8),
+                              // borda arredondada
+                              child: ListView.builder(
+                                itemCount: ctl.listaMensagensChat.length,
+                                controller: ctl.scrollController,
+                                itemBuilder: (context, index) {
+                                  return ctl.listaMensagensChat[index].indTipoMensagem == 'data'
+                                      ? mostrarData(index)
+                                      : ctl.listaMensagensChat[index].codRecordRemetente != usuario.codRecord
+                                      ? mensagemRecebida(index, maxWidthMensagem)
+                                      : mensagemEnviada(index, maxWidthMensagem);
+                                },
+                              ),
+                            ),
                     ),
+
+                    /*
+                        : Expanded(
+                            child: ,
+                          ),
+                            */
                     //
                     // barra onde digita a mensagem nova
                     barraInferiorDigitarMensagem(),
@@ -152,6 +146,22 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
           ),
         );
       },
+    );
+  }
+
+  //
+  //
+  //
+  Center circular() {
+    return Center(
+      child: ListView(
+        children: [
+          SizedBox(height: 60),
+          Center(child: CircularProgressIndicator()),
+          SizedBox(height: 15),
+          Center(child: TextoSimples(texto: 't_053'.tr, tamanho: 16)),
+        ],
+      ),
     );
   }
 

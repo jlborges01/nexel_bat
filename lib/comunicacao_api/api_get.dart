@@ -4,15 +4,12 @@
 // ignore: non_constant_identifier_names
 import 'package:nexel/main.dart';
 import 'package:dio/dio.dart';
+import 'package:intl/intl.dart';
 
 //
 //
 //
-Future<String> chamarApiGet(
-  Map<String, String?> bodySend,
-  String url,
-  String token,
-) async {
+Future<String> chamarApiGet(Map<String, String?> bodySend, String url, String token) async {
   try {
     // inicializa o DIO
     var dio = Dio(
@@ -32,11 +29,11 @@ Future<String> chamarApiGet(
 
     url = 'http://$ipServidor:5000$url';
 
-    print('chamada api get [$url] body [$bodySend] ');
+    print('${DateFormat('dd/MM/yyyy HH:mm:ss').format(DateTime.now())} - chamada api get [$url] body [$bodySend] ');
 
     final response = await dio.get(url, data: bodySend);
 
-    print('resposta chamada api [$response]');
+    print('${DateFormat('dd/MM/yyyy HH:mm:ss').format(DateTime.now())} - resposta chamada api [$response]');
 
     if (response.statusCode == 401) {
       return "autenticacao_token";

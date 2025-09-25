@@ -12,7 +12,6 @@ import 'package:nexel/comunicacao_api/api_get.dart';
 import 'package:nexel/comunicacao_api/api_post.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_mensagem_chat.dart';
-//import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
 //
@@ -32,26 +31,27 @@ class ControllerChatDireto extends GetxController {
   static ControllerChatDireto get to => Get.find();
 
   bool procurarNovasMensagens = true;
-  bool flagRolarAteFinal = false;
+  bool flagRolarAteFinal = true;
   String ultimoCodRecordMensagemUsuario = '';
   String dataAnterior = '';
   List<MensagemChat> listaMensagensChat = [];
-
+  bool gerandoListaChatDireto = true;
   String? chatSelecionadoNome = '';
   String? chatSelecionadoIndGrupo = '';
   Uint8List? chatSelecionadoProfile = Uint8List(0);
   String? chatSelecionadoCodRecord = '';
-
   ScrollController scrollController = ScrollController();
   FocusNode focusNode = FocusNode();
-
   TextEditingController mensagemTextoController = TextEditingController();
+  bool primeiraAtualizacao = true;
 
   //
   //
   //
   @override
-  void onInit() {
+  void onInit() async {
+    gerandoListaChatDireto = true;
+    primeiraAtualizacao = true;
     ultimoCodRecordMensagemUsuario = '';
     buscarNovasMensagens();
     super.onInit();
@@ -77,9 +77,11 @@ class ControllerChatDireto extends GetxController {
         await pesquisarMensagemNovas();
 
         if (flagRolarAteFinal) {
-          //rolarParaFinal();
+          rolarParaFinal();
           flagRolarAteFinal = false;
         }
+
+        gerandoListaChatDireto = false;
       } catch (e) {
         print('erro buscarNovasMensagens: $e');
       }
@@ -92,11 +94,12 @@ class ControllerChatDireto extends GetxController {
   void rolarParaFinal() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (scrollController.hasClients) {
-        scrollController.animateTo(
-          scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 10),
-          curve: Curves.easeOut,
-        );
+        if (primeiraAtualizacao == true) {
+          primeiraAtualizacao = false;
+          scrollController.jumpTo(scrollController.position.maxScrollExtent * 2);
+        } else {
+          scrollController.jumpTo(scrollController.position.maxScrollExtent);
+        }
       }
     });
   }
@@ -123,6 +126,10 @@ class ControllerChatDireto extends GetxController {
     // aguarda a resposta da API
     String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
 
+    if (respostaServidor == 'autenticacao_token') {
+      Get.offNamed('/semcomunicacao');
+    }
+
     if (respostaServidor == 'erro') return;
 
     List<dynamic> jsonMensagens = json.decode(respostaServidor);
@@ -143,6 +150,16 @@ class ControllerChatDireto extends GetxController {
           );
         }
 
+        String dataAtual = DateFormat('dd/MM/yyyy').format(DateTime.parse(jsonMensagens[x]['dtt_record']));
+
+        if (dataAnterior != dataAtual) {
+          MensagemChat msgData = MensagemChat();
+          msgData.indTipoMensagem = 'data';
+          msgData.dttRecord = dataAtual;
+          dataAnterior = dataAtual;
+          listaMensagensChat.add(msgData);
+        }
+
         msg.dttRecord = DateFormat('HH:mm').format(DateTime.parse(jsonMensagens[x]['dtt_record']));
         msg.codRecordRemetente = jsonMensagens[x]['cod_record_remetente'];
 
@@ -154,7 +171,7 @@ class ControllerChatDireto extends GetxController {
         //
       }
 
-      rolarParaFinal();
+      flagRolarAteFinal = true;
       update();
 
       //
@@ -185,7 +202,7 @@ class ControllerChatDireto extends GetxController {
 
       //
       //flagRolarAteFinal = true;
-      rolarParaFinal();
+      //rolarParaFinal();
       //
       update();
       //
@@ -227,7 +244,7 @@ class ControllerChatDireto extends GetxController {
 
       //flagRolarAteFinal = true;
 
-      rolarParaFinal();
+      //rolarParaFinal();
 
       update();
     } catch (e) {

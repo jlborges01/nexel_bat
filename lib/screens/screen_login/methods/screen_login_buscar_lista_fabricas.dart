@@ -16,11 +16,7 @@ import 'package:nexel/utils/variaveis_globais.dart';
 void buscarListaFabricas() async {
   //
   // json que será enviado para a API
-  var bodySend = {
-    "nomeDevice": usuario.nomeDevice,
-    "ipDevice": usuario.ipDevice,
-    "codRecordUser": usuario.codRecord,
-  };
+  var bodySend = {"nomeDevice": usuario.nomeDevice, "ipDevice": usuario.ipDevice, "codRecordUser": usuario.codRecord};
 
   //
   // monta a url
@@ -28,11 +24,7 @@ void buscarListaFabricas() async {
 
   //
   // aguarda a resposta da API
-  String respostaServidor = await chamarApiGet(
-    bodySend,
-    url,
-    usuario.token ?? '',
-  );
+  String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
 
   //
   // resposta com erro
@@ -50,9 +42,7 @@ void buscarListaFabricas() async {
     Globais.listaFabricas.clear();
 
     for (var fabrica in jsonFabricas) {
-      Globais.listaFabricas.add(
-        Fabricas(fabrica['cod_record_fabrica'], fabrica['des_fabrica']),
-      );
+      Globais.listaFabricas.add(Fabricas(fabrica['cod_record_fabrica'], fabrica['des_fabrica']));
     }
 
     if (Globais.listaFabricas.length > 1) {
@@ -71,7 +61,7 @@ void buscarListaFabricas() async {
 
       //
       // tudo foi validado.. move para a tela principal
-      Get.toNamed('/home');
+      Get.offNamed('/home');
 
       //
       return;
