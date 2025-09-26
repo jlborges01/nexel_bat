@@ -44,12 +44,21 @@ class ControllerChatDireto extends GetxController {
   FocusNode focusNode = FocusNode();
   TextEditingController mensagemTextoController = TextEditingController();
   bool primeiraAtualizacao = true;
+  Color corBackgroundTela = Colors.white;
+  Color corBackgroundMensagemEnviada = Colors.white;
+  Color corLetraMensagemEnviada = Colors.black;
+  double tamanhoFonteMensagemEnviada = 12.0;
+  Color corBackgroundMensagemRecebida = Colors.white;
+  Color corLetraMensagemRecebida = Colors.black;
+  double tamanhoFonteMensagemRecebida = 12.0;
+  bool habilitarSalvarConfiguracao = false;
 
   //
   //
   //
   @override
   void onInit() async {
+    await buscarConfiguracaoTelaChatDireto();
     gerandoListaChatDireto = true;
     primeiraAtualizacao = true;
     ultimoCodRecordMensagemUsuario = '';
@@ -64,6 +73,61 @@ class ControllerChatDireto extends GetxController {
   void onClose() {
     procurarNovasMensagens = false;
     super.onClose();
+  }
+
+  //
+  //
+  //
+  Future<void> buscarConfiguracaoTelaChatDireto() async {
+    //
+    try {
+      var bodySend = {
+        "nomeDevice": usuario.nomeDevice,
+        "ipDevice": usuario.ipDevice,
+        "codRecordUser": usuario.codRecord,
+        "nomeTela": 'chatDireto',
+      };
+
+      String url = '/nexel/usuario/configuracaotela';
+
+      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
+
+      //
+      // valida a resposta da API
+      if (respostaServidor == 'erro') return;
+
+      if (respostaServidor == 'falha') {
+        corBackgroundTela = Colors.white;
+
+        corBackgroundMensagemEnviada = Colors.white;
+        corLetraMensagemEnviada = Colors.black;
+        tamanhoFonteMensagemEnviada = 12.0;
+
+        corBackgroundMensagemRecebida = Colors.white;
+        corLetraMensagemRecebida = Colors.black;
+        tamanhoFonteMensagemRecebida = 12.0;
+      } else {
+        //
+        // API respondeu com sucesso
+        // agora é mapear os dados do usuario que foi selecionado
+        Map<String, dynamic> config = jsonDecode(respostaServidor);
+
+        corBackgroundTela = Color(int.parse(config['corBackgroundTela'], radix: 16));
+        corBackgroundMensagemEnviada = Color(int.parse(config['corBackgroundMensagemEnviada'], radix: 16));
+        corLetraMensagemEnviada = Color(int.parse(config['corLetraMensagemEnviada'], radix: 16));
+        tamanhoFonteMensagemEnviada = double.parse(config['tamanhoFonteMensagemEnviada']);
+        corBackgroundMensagemRecebida = Color(int.parse(config['corBackgroundMensagemRecebida'], radix: 16));
+        corLetraMensagemRecebida = Color(int.parse(config['corLetraMensagemRecebida'], radix: 16));
+        tamanhoFonteMensagemRecebida = double.parse(config['tamanhoFonteMensagemRecebida']);
+
+        update();
+      }
+
+      //
+      //
+    } catch (e) {
+      print('erro buscarConfiguracaoTelaChatDireto: [$e]');
+    }
   }
 
   //

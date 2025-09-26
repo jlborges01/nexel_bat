@@ -96,7 +96,6 @@ class ControllerChat extends GetxController {
               novaMensagem.qtdMensagensNaoLidas = jsonMensagens[x]['qtd_mensagens_nao_lidas'];
               //
               listaTemporaria.add(novaMensagem);
-
               //
             }
             int tamanhoAnterior = chatListaMensagens.length;

@@ -11,6 +11,7 @@ import 'package:nexel/screens/screen_chat/screen_chat_novo.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/screen_adicionar_usuario.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/screen_lista_usuarios.dart';
 import 'package:nexel/screens/screen_configurar_servidor/screen_configurar_servidor.dart';
+import 'package:nexel/screens/screen_configurar_telas/screen_configurar_chat_direto.dart';
 import 'package:nexel/screens/screen_home/screen_home.dart';
 import 'package:nexel/screens/screen_lista_fabricas/screen_lista_fabricas.dart';
 import 'package:nexel/screens/screen_login/screen_login.dart';
@@ -66,6 +67,7 @@ void main() async {
         GetPage(name: '/listachat', page: () => ScreenListChat()),
         GetPage(name: '/chat', page: () => ScreenChatBat()),
         GetPage(name: '/addchat', page: () => ScreenNovoChat()),
+        GetPage(name: '/configurarchatdireto', page: () => ScreenConfigurarChatDireto()),
       ],
     ),
   );

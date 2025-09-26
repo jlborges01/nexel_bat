@@ -6,7 +6,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/models/model_usuario.dart';
-import 'package:nexel/screens/screen_chat/methods/controller_chat_novo.dart';
+import 'package:nexel/screens/screen_chat/controller/controller_chat_novo.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
 //

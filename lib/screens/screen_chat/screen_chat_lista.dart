@@ -7,7 +7,7 @@ import 'package:nexel/models/model_mensagem.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:get/get.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
-import 'package:nexel/screens/screen_chat/methods/controller_chat_lista.dart';
+import 'package:nexel/screens/screen_chat/controller/controller_chat_lista.dart';
 
 //
 //

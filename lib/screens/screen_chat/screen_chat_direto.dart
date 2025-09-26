@@ -12,7 +12,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:nexel/main.dart';
-import 'package:nexel/screens/screen_chat/methods/controller_chat_direto.dart';
+import 'package:nexel/screens/screen_chat/controller/controller_chat_direto.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
@@ -86,7 +86,7 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
 
         return Scaffold(
           //
-          backgroundColor: Colors.white,
+          backgroundColor: ctl.corBackgroundTela,
           //
           appBar: appBar(),
           //
@@ -292,11 +292,9 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
                 constraints: BoxConstraints(maxWidth: maxWidthMensagem, minWidth: 100),
                 child: Card(
                   elevation: 3,
-                  color: ctl.listaMensagensChat[index].indTipoMensagem == 'chamado'
-                      ? Color.fromRGBO(255, 255, 0, 1)
-                      : Color.fromRGBO(57, 213, 61, 1),
+                  color: ctl.corBackgroundMensagemEnviada,
                   child: ctl.listaMensagensChat[index].indTipoMensagem == 'texto'
-                      ? _mensagemTipoTexto(index)
+                      ? _mensagemTipoTexto(index, 'enviada')
                       : ctl.listaMensagensChat[index].indTipoMensagem == 'imagem'
                       ? _mensagemTipoImagem(index)
                       : _mensagemTipoChamado(index),
@@ -328,11 +326,9 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
                 constraints: BoxConstraints(maxWidth: maxWidthMensagem, minWidth: 100),
                 child: Card(
                   elevation: 3,
-                  color: ctl.listaMensagensChat[index].indTipoMensagem == 'chamado'
-                      ? Color.fromRGBO(255, 255, 0, 1)
-                      : Color.fromRGBO(240, 240, 240, 1),
+                  color: ctl.corBackgroundMensagemRecebida,
                   child: ctl.listaMensagensChat[index].indTipoMensagem == 'texto'
-                      ? _mensagemTipoTexto(index)
+                      ? _mensagemTipoTexto(index, 'recebida')
                       : ctl.listaMensagensChat[index].indTipoMensagem == 'imagem'
                       ? _mensagemTipoImagem(index)
                       : _mensagemTipoChamado(index),
@@ -423,7 +419,7 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
   //
   //
   //
-  Padding _mensagemTipoTexto(int index) {
+  Padding _mensagemTipoTexto(int index, String tipo) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: GetBuilder<ControllerChatDireto>(
@@ -432,7 +428,11 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
             onLongPress: () {
               Share.share(ctl.listaMensagensChat[index].valMensagemTexto);
             },
-            child: TextoSimples(texto: ctl.listaMensagensChat[index].valMensagemTexto, tamanho: 14, cor: Colors.black),
+            child: TextoSimples(
+              texto: ctl.listaMensagensChat[index].valMensagemTexto,
+              tamanho: tipo == 'enviada' ? ctl.tamanhoFonteMensagemEnviada : ctl.tamanhoFonteMensagemRecebida,
+              cor: tipo == 'enviada' ? ctl.corLetraMensagemEnviada : ctl.corLetraMensagemRecebida,
+            ),
           );
         },
       ),
@@ -558,6 +558,17 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
           );
         },
       ),
+      actions: [
+        GetBuilder<ControllerChatDireto>(
+          builder: (ctl) => IconButton(
+            onPressed: () => Get.toNamed('configurarchatdireto')?.then((_) {
+              ctl.buscarConfiguracaoTelaChatDireto();
+            }),
+            icon: const Icon(Icons.settings),
+            color: Colors.white,
+          ),
+        ),
+      ],
     );
   }
 
