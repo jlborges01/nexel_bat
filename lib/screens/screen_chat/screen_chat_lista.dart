@@ -4,6 +4,7 @@
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:nexel/models/model_mensagem.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:get/get.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
@@ -219,7 +220,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
   //
   AppBar appBar() {
     return AppBar(
-      backgroundColor: const Color(0xFF0062C3),
+      backgroundColor: Globais.corAppBar,
       title: TextoSimples(texto: 't_025'.tr, tamanho: 18, cor: Colors.white),
       iconTheme: IconThemeData(color: Colors.white),
       actions: [

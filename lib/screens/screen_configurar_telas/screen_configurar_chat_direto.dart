@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_configurar_telas/controller/controller_configurar_chat_direto.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
 //
@@ -122,7 +123,7 @@ class _ScreenConfigurarChatDiretoState extends State<ScreenConfigurarChatDireto>
                         child: Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: Text(
-                            't_097'.tr,
+                            't_098'.tr,
                             style: TextStyle(
                               fontSize: ctl.tamanhoFonteMensagemRecebida,
                               color: ctl.corLetraMensagemRecebida,
@@ -148,7 +149,7 @@ class _ScreenConfigurarChatDiretoState extends State<ScreenConfigurarChatDireto>
   AppBar appBar() {
     return AppBar(
       title: TextoSimples(texto: 't_096'.tr, tamanho: 18, cor: Colors.white),
-      backgroundColor: const Color(0xFF0062C3),
+      backgroundColor: Globais.corAppBar,
       iconTheme: IconThemeData(color: Colors.white),
     );
   }

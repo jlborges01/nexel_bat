@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/screens/screen_login/methods/screen_login_validar_login.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/bandeira_idiomas.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
@@ -71,13 +72,7 @@ class _ScreenLoginState extends State<ScreenLogin> {
                   SizedBox(height: 16),
                   //
                   Center(
-                    child: Text(
-                      't_004'.tr,
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
+                    child: Text('t_004'.tr, style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
                   ),
 
                   //
@@ -94,10 +89,7 @@ class _ScreenLoginState extends State<ScreenLogin> {
                   SizedBox(height: 16),
 
                   // input senha
-                  EntradaDadosPassword(
-                    controllerPassword: passwordController,
-                    labelTextParameter: 't_002'.tr,
-                  ),
+                  EntradaDadosPassword(controllerPassword: passwordController, labelTextParameter: 't_002'.tr),
 
                   //
                   SizedBox(height: 10),
@@ -105,36 +97,21 @@ class _ScreenLoginState extends State<ScreenLogin> {
                   // botão esqueci a senha
                   Center(
                     child: TextButton(
-                      style: TextButton.styleFrom(
-                        foregroundColor: Color(0xFF0062C3),
-                      ),
+                      style: TextButton.styleFrom(foregroundColor: Color(0xFF0062C3)),
                       onPressed: () {},
-                      child: TextoSimples(
-                        texto: 't_003'.tr,
-                        tamanho: 12,
-                      ), // senha // esqueci a senha
+                      child: TextoSimples(texto: 't_003'.tr, tamanho: 12), // senha // esqueci a senha
                     ),
                   ),
 
                   // linha divisão - não faz nada
                   Row(
                     children: [
-                      Expanded(
-                        child: Divider(
-                          color: const Color.fromARGB(255, 181, 182, 182),
-                          thickness: 1,
-                        ),
-                      ),
+                      Expanded(child: Divider(color: const Color.fromARGB(255, 181, 182, 182), thickness: 1)),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 10),
                         child: Text('or', style: TextStyle(color: Colors.grey)),
                       ),
-                      Expanded(
-                        child: Divider(
-                          color: const Color.fromARGB(255, 181, 182, 182),
-                          thickness: 1,
-                        ),
-                      ),
+                      Expanded(child: Divider(color: const Color.fromARGB(255, 181, 182, 182), thickness: 1)),
                     ],
                   ),
 
@@ -144,24 +121,14 @@ class _ScreenLoginState extends State<ScreenLogin> {
                   // Botão Entrar
                   ElevatedButton(
                     onPressed: () {
-                      validarLogin(
-                        context,
-                        userController.text.trim(),
-                        passwordController.text.trim(),
-                      );
+                      validarLogin(context, userController.text.trim(), passwordController.text.trim());
                     },
                     style: ButtonStyle(
                       shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                        RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10.0),
-                        ),
+                        RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
                       ),
-                      backgroundColor: WidgetStateProperty.all(
-                        const Color(0xFF0062C3),
-                      ),
-                      foregroundColor: WidgetStateProperty.all(
-                        const Color.fromARGB(255, 255, 255, 255),
-                      ),
+                      backgroundColor: WidgetStateProperty.all(Globais.corAppBar),
+                      foregroundColor: WidgetStateProperty.all(const Color.fromARGB(255, 255, 255, 255)),
                     ),
                     child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
                   ),

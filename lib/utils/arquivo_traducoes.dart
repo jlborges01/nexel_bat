@@ -110,6 +110,9 @@ class LocalString extends Translations {
       't_103': 'font color',
       't_104': 'font size',
       't_105': 'select color',
+      't_106': 'notification list',
+      't_107': 'delete all notifications ?',
+      't_108': 'delete the selected notification?',
     },
 
     'pt_BR': {
@@ -219,6 +222,9 @@ class LocalString extends Translations {
       't_103': 'cor da letra',
       't_104': 'tamanho da letra',
       't_105': 'selecione a cor',
+      't_106': 'lista de notificações',
+      't_107': 'deletar todas as notificações ?',
+      't_108': 'deletar a notificação selecionada ?',
     },
 
     'es_ES': {
@@ -328,6 +334,9 @@ class LocalString extends Translations {
       't_103': 'color de fuente',
       't_104': 'tamaño de fuente',
       't_105': 'select color',
+      't_106': 'lista de notificaciones',
+      't_107': 'eliminar todas las notificaciones ?',
+      't_108': '¿eliminar la notificación seleccionada?',
     },
   };
 }

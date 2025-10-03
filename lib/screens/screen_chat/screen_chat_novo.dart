@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/screens/screen_chat/controller/controller_chat_novo.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
 //
@@ -151,7 +152,7 @@ class _ScreenNovoChatState extends State<ScreenNovoChat> {
   AppBar appBar() {
     return AppBar(
       title: TextoSimples(texto: 't_056'.tr, tamanho: 18, cor: Colors.white),
-      backgroundColor: const Color(0xFF0062C3),
+      backgroundColor: Globais.corAppBar,
       iconTheme: IconThemeData(color: Colors.white),
     );
   }

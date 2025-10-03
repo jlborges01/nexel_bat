@@ -14,6 +14,7 @@ import 'package:nexel/screens/screen_configurar_servidor/screen_configurar_servi
 import 'package:nexel/screens/screen_configurar_telas/screen_configurar_chat_direto.dart';
 import 'package:nexel/screens/screen_home/screen_home.dart';
 import 'package:nexel/screens/screen_lista_fabricas/screen_lista_fabricas.dart';
+import 'package:nexel/screens/screen_lista_notificacao/screen_lista_notificacao.dart';
 import 'package:nexel/screens/screen_login/screen_login.dart';
 import 'package:nexel/screens/screen_nenhuma_fabrica/screen_nenhuma_fabrica.dart';
 import 'package:nexel/screens/screen_sem_comunicacao/screen_sem_comunicacao.dart';
@@ -29,7 +30,7 @@ import 'package:nexel/services/servicos_permissao_notificacao.dart';
 Usuario usuario = Usuario();
 //
 //
-//8
+//
 void main() async {
   //
   WidgetsFlutterBinding.ensureInitialized();
@@ -68,6 +69,7 @@ void main() async {
         GetPage(name: '/chat', page: () => ScreenChatBat()),
         GetPage(name: '/addchat', page: () => ScreenNovoChat()),
         GetPage(name: '/configurarchatdireto', page: () => ScreenConfigurarChatDireto()),
+        GetPage(name: '/listanotificacao', page: () => ScreenListaNotificacao()),
       ],
     ),
   );

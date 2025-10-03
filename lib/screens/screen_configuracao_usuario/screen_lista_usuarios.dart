@@ -23,15 +23,13 @@ class ScreenConfiguracaoUsuario extends StatefulWidget {
   const ScreenConfiguracaoUsuario({super.key});
 
   @override
-  State<ScreenConfiguracaoUsuario> createState() =>
-      _ScreenConfiguracaoUsuarioState();
+  State<ScreenConfiguracaoUsuario> createState() => _ScreenConfiguracaoUsuarioState();
 }
 
 //
 //
 //
-class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario>
-    with RouteAware {
+class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario> with RouteAware {
   //
   //
   //
@@ -86,14 +84,11 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario>
                                 Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                    builder: (context) =>
-                                        ScreenParametrosUsuario(
-                                          codRecordUser: user.codRecord
-                                              .toString(),
-                                          nomeUsuario: user.nomeUsuario
-                                              .toString(),
-                                          emailUsuario: user.email.toString(),
-                                        ),
+                                    builder: (context) => ScreenParametrosUsuario(
+                                      codRecordUser: user.codRecord.toString(),
+                                      nomeUsuario: user.nomeUsuario.toString(),
+                                      emailUsuario: user.email.toString(),
+                                    ),
                                   ),
                                 ).then((_) {
                                   if (Globais.alterouStatusUsuario) {
@@ -107,20 +102,15 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario>
                               },
                               leading: _buildAvatar(user),
                               title: TextoSimples(
-                                texto:
-                                    '${user.userLogin.toString()} - ${user.nomeUsuario.toString()}',
+                                texto: '${user.userLogin.toString()} - ${user.nomeUsuario.toString()}',
                                 tamanho: 16,
                                 bold: true,
-                                cor: user.indActive == '1'
-                                    ? Colors.black
-                                    : Colors.grey,
+                                cor: user.indActive == '1' ? Colors.black : Colors.grey,
                               ),
                               subtitle: TextoSimples(
                                 texto: user.email.toString(),
                                 tamanho: 12,
-                                cor: user.indActive == '1'
-                                    ? Colors.black
-                                    : Colors.grey,
+                                cor: user.indActive == '1' ? Colors.black : Colors.grey,
                               ),
                             ),
                           );
@@ -139,7 +129,7 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario>
   //
   AppBar appBar() {
     return AppBar(
-      backgroundColor: const Color(0xFF0062C3),
+      backgroundColor: Globais.corAppBar,
       title: TextoSimples(texto: 't_044'.tr, tamanho: 18, cor: Colors.white),
       iconTheme: IconThemeData(color: Colors.white),
       actions: [

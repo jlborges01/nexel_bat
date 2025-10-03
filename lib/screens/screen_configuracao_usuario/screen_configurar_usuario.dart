@@ -25,16 +25,10 @@ final String emailUsuario = '';
 //
 //
 class ScreenParametrosUsuario extends StatefulWidget {
-  const ScreenParametrosUsuario({
-    super.key,
-    required codRecordUser,
-    required nomeUsuario,
-    required emailUsuario,
-  });
+  const ScreenParametrosUsuario({super.key, required codRecordUser, required nomeUsuario, required emailUsuario});
 
   @override
-  State<ScreenParametrosUsuario> createState() =>
-      _ScreenParametrosUsuarioState();
+  State<ScreenParametrosUsuario> createState() => _ScreenParametrosUsuarioState();
 }
 
 //
@@ -74,7 +68,7 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
       backgroundColor: Colors.white,
       appBar: AppBar(
         title: TextoSimples(texto: 't_046'.tr, tamanho: 18, cor: Colors.white),
-        backgroundColor: const Color(0xFF0062C3),
+        backgroundColor: Globais.corAppBar,
         iconTheme: IconThemeData(color: Colors.white),
       ),
       body: Padding(
@@ -130,10 +124,7 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
           height: 30,
           child: Row(
             children: [
-              SizedBox(
-                width: 75,
-                child: TextoSimples(texto: 't_050'.tr, tamanho: 12),
-              ),
+              SizedBox(width: 75, child: TextoSimples(texto: 't_050'.tr, tamanho: 12)),
               TextoSimples(texto: nomeUsuario, tamanho: 16, bold: true),
             ],
           ),
@@ -143,17 +134,8 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
           height: 30,
           child: Row(
             children: [
-              SizedBox(
-                width: 75,
-                child: TextoSimples(texto: 't_051'.tr, tamanho: 12),
-              ),
-              SizedBox(
-                child: TextoSimples(
-                  texto: emailUsuario,
-                  tamanho: 16,
-                  bold: true,
-                ),
-              ),
+              SizedBox(width: 75, child: TextoSimples(texto: 't_051'.tr, tamanho: 12)),
+              SizedBox(child: TextoSimples(texto: emailUsuario, tamanho: 16, bold: true)),
             ],
           ),
         ),
@@ -162,10 +144,7 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
           height: 30,
           child: Row(
             children: [
-              SizedBox(
-                width: 60,
-                child: TextoSimples(texto: 't_052'.tr, tamanho: 12),
-              ),
+              SizedBox(width: 60, child: TextoSimples(texto: 't_052'.tr, tamanho: 12)),
               Checkbox(
                 value: usuarioAtivo,
                 onChanged: (bool? novoValor) {
@@ -184,10 +163,7 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
           height: 30,
           child: Row(
             children: [
-              SizedBox(
-                width: 72,
-                child: TextoSimples(texto: 't_002'.tr, tamanho: 12),
-              ),
+              SizedBox(width: 72, child: TextoSimples(texto: 't_002'.tr, tamanho: 12)),
               SizedBox(child: Icon(Icons.settings)),
             ],
           ),
@@ -216,11 +192,7 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
                     onChanged: (bool? novoValor) {
                       setState(() {
                         fabrica.valValor = novoValor ?? false;
-                        atualizarParametrosUsuario(
-                          codRecordUser,
-                          fabrica.codRecordParametro,
-                          fabrica.valValor,
-                        );
+                        atualizarParametrosUsuario(codRecordUser, fabrica.codRecordParametro, fabrica.valValor);
                       });
                     },
                   ),
@@ -253,11 +225,7 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
                     onChanged: (bool? novoValor) {
                       setState(() {
                         fabrica.valValor = novoValor ?? false;
-                        atualizarParametrosUsuario(
-                          codRecordUser,
-                          fabrica.codRecordParametro,
-                          fabrica.valValor,
-                        );
+                        atualizarParametrosUsuario(codRecordUser, fabrica.codRecordParametro, fabrica.valValor);
                       });
                     },
                   ),

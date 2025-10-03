@@ -13,6 +13,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/screens/screen_chat/controller/controller_chat_direto.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
@@ -545,7 +546,7 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
   //
   AppBar appBar() {
     return AppBar(
-      backgroundColor: const Color(0xFF0062C3),
+      backgroundColor: Globais.corAppBar,
       automaticallyImplyLeading: false,
       title: GetBuilder<ControllerChatDireto>(
         builder: (ctl) {

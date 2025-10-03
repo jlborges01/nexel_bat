@@ -17,8 +17,7 @@ class Globais {
 
   static bool debugarSistemaComPrint = false;
 
-  static String iconeBandeiraSelecionada =
-      "lib/assets/icone-bandeira-inglaterra.png";
+  static String iconeBandeiraSelecionada = "lib/assets/icone-bandeira-inglaterra.png";
 
   static String? linguagemSelecionada = '1';
   static String nomeLinguagemSelecionada = 'English';
@@ -40,6 +39,8 @@ class Globais {
   static String codRecordChamadoCriado = '';
   static String idiomaGravadoA = '';
   static String idiomaGravadoB = '';
+
+  static Color corAppBar = Color(0xFF0062C3);
 
   //
   //

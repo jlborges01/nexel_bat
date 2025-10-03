@@ -167,7 +167,7 @@ class _ScreenHomeState extends State<ScreenHome> {
     olaNomeUsuario = '$olaNomeUsuario ${usuario.nomeUsuario}';
     //
     return Container(
-      color: const Color(0xFF0062C3),
+      color: Globais.corAppBar,
       height: 140,
       width: double.infinity,
       child: Padding(
@@ -188,42 +188,31 @@ class _ScreenHomeState extends State<ScreenHome> {
                         radius: 20,
                         backgroundImage: profilePicture != null
                             ? MemoryImage(profilePicture!)
-                            : const AssetImage('lib/assets/user_default.png')
-                                  as ImageProvider,
+                            : const AssetImage('lib/assets/user_default.png') as ImageProvider,
                       ),
                     );
                   },
                 ),
                 Expanded(child: SizedBox(width: 12)),
-                IconButton(
-                  icon: Icon(Icons.call),
-                  color: Colors.white,
-                  onPressed: () {},
-                ),
+                IconButton(icon: Icon(Icons.call), color: Colors.white, onPressed: () {}),
                 IconButton(
                   icon: Icon(Icons.notifications),
                   color: Colors.white,
-                  onPressed: () {},
-                  tooltip: 'Ajuda',
+                  onPressed: () {
+                    Get.toNamed('/listanotificacao');
+                  },
                 ),
                 IconButton(
                   icon: const Icon(Icons.message),
                   color: Colors.white,
                   onPressed: () => Get.toNamed('/listachat'),
-                  tooltip: 'Ajuda',
                 ),
                 SizedBox(width: 10),
                 BandeiraIdiomas(),
               ],
             ),
             Row(
-              children: [
-                TextoSimples(
-                  texto: olaNomeUsuario,
-                  tamanho: 15,
-                  cor: Colors.white,
-                ),
-              ],
+              children: [TextoSimples(texto: olaNomeUsuario, tamanho: 15, cor: Colors.white)],
             ),
           ],
         ),
@@ -240,31 +229,11 @@ class _ScreenHomeState extends State<ScreenHome> {
         padding: EdgeInsets.only(left: 10.0, right: 10.0),
         child: ResponsiveGridList(
           minItemWidth: containerSizeMinwidth,
-          children: List.generate(menuOptions.length, (index) => index + 1).map((
-            i,
-          ) {
+          children: List.generate(menuOptions.length, (index) => index + 1).map((i) {
             return InkWell(
               onTap: () {
-                print(
-                  'clicoum em abrir chamado: [${menuOptions[i - 1]['screen']}]',
-                );
-
-                if (menuOptions[i - 1]['screen'] ==
-                    'ScreenConfiguracaoUsuario') {
-                  Get.toNamed('/usuarios');
-                }
-
-                if (menuOptions[i - 1]['screen'] == 'ChatListScreenBAT') {
-                  Globais.procurarNovasMensagens = false;
-
-                  Get.toNamed('/listachat');
-                }
-
-                if (menuOptions[i - 1]['screen'] == 'ScreenAberturaChamado') {
-                  Globais.procurarNovasMensagens = false;
-
-                  Get.toNamed('/aberturachamado');
-                }
+                print('clicoum em abrir chamado: [${menuOptions[i - 1]['screen']}]');
+                Get.toNamed(menuOptions[i - 1]['screen']);
               },
               child: Container(
                 margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
@@ -272,12 +241,7 @@ class _ScreenHomeState extends State<ScreenHome> {
                   borderRadius: BorderRadius.circular(5),
                   color: menuOptions[i - 1]['color'],
                   boxShadow: const [
-                    BoxShadow(
-                      color: Colors.black26,
-                      spreadRadius: 1,
-                      blurRadius: 5,
-                      offset: Offset(5, 5),
-                    ),
+                    BoxShadow(color: Colors.black26, spreadRadius: 1, blurRadius: 5, offset: Offset(5, 5)),
                   ],
                 ),
                 width: containerSizelargura,
@@ -286,17 +250,9 @@ class _ScreenHomeState extends State<ScreenHome> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(
-                      menuOptions[i - 1]['icon'],
-                      color: Colors.white,
-                      size: 40,
-                    ),
+                    Icon(menuOptions[i - 1]['icon'], color: Colors.white, size: 40),
                     SizedBox(height: 10),
-                    TextoSimples(
-                      texto: menuOptions[i - 1]['title'],
-                      tamanho: 16,
-                      cor: Colors.white,
-                    ),
+                    TextoSimples(texto: menuOptions[i - 1]['title'], tamanho: 16, cor: Colors.white),
                   ],
                 ),
               ),
@@ -328,8 +284,7 @@ class _ScreenHomeState extends State<ScreenHome> {
               child: CircleAvatar(
                 backgroundImage: profilePicture != null
                     ? MemoryImage(profilePicture!)
-                    : AssetImage('lib/assets/user_default.png')
-                          as ImageProvider,
+                    : AssetImage('lib/assets/user_default.png') as ImageProvider,
               ),
             ),
           ),
@@ -349,11 +304,7 @@ class _ScreenHomeState extends State<ScreenHome> {
           Expanded(
             child: ListView(
               children: [
-                ListTile(
-                  leading: Icon(Icons.home),
-                  title: Text("Início"),
-                  onTap: () => Get.back(),
-                ),
+                ListTile(leading: Icon(Icons.home), title: Text("Início"), onTap: () => Get.back()),
                 ListTile(
                   leading: Icon(Icons.exit_to_app),
                   title: Text("Logout"),
@@ -368,10 +319,7 @@ class _ScreenHomeState extends State<ScreenHome> {
           Divider(height: 1),
           Padding(
             padding: const EdgeInsets.all(8.0),
-            child: Text(
-              'Versão: $versaoAtual',
-              style: TextStyle(fontSize: 12, color: Colors.grey),
-            ),
+            child: Text('Versão: $versaoAtual', style: TextStyle(fontSize: 12, color: Colors.grey)),
           ),
         ],
       ),

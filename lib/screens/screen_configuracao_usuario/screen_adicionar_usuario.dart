@@ -3,6 +3,7 @@
 //
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/methods/screen_usuarios_methods.dart';
 
@@ -48,40 +49,25 @@ class _ScreenAdicionarUsuarioState extends State<ScreenAdicionarUsuario> {
               children: [
                 SizedBox(height: 10),
                 //
-                EntradaDadosSimples(
-                  controllerServidor: loginController,
-                  labelText: 't_001'.tr,
-                ),
+                EntradaDadosSimples(controllerServidor: loginController, labelText: 't_001'.tr),
                 //
                 SizedBox(height: 20),
                 //
-                EntradaDadosSimples(
-                  controllerServidor: nomeController,
-                  labelText: 't_061'.tr,
-                ),
+                EntradaDadosSimples(controllerServidor: nomeController, labelText: 't_061'.tr),
                 //
                 SizedBox(height: 20),
                 //
-                EntradaDadosSimples(
-                  controllerServidor: emailController,
-                  labelText: 't_051'.tr,
-                ),
+                EntradaDadosSimples(controllerServidor: emailController, labelText: 't_051'.tr),
                 //
                 SizedBox(height: 20),
                 //
-                EntradaDadosPassword(
-                  controllerPassword: senhaController,
-                  labelTextParameter: 't_002'.tr,
-                ),
+                EntradaDadosPassword(controllerPassword: senhaController, labelTextParameter: 't_002'.tr),
                 //
                 SizedBox(height: 20),
                 //
                 Row(
                   children: [
-                    SizedBox(
-                      width: 100,
-                      child: TextoSimples(texto: 't_052'.tr, tamanho: 14),
-                    ),
+                    SizedBox(width: 100, child: TextoSimples(texto: 't_052'.tr, tamanho: 14)),
                     Checkbox(
                       value: usuarioAtivoCadastrar,
                       onChanged: (bool? novoValor) {
@@ -99,16 +85,10 @@ class _ScreenAdicionarUsuarioState extends State<ScreenAdicionarUsuario> {
                   onPressed: () => cadastrarUsuario(context),
                   style: ButtonStyle(
                     shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                      RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10.0),
-                      ),
+                      RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
                     ),
-                    backgroundColor: WidgetStateProperty.all(
-                      const Color(0xFF0062C3),
-                    ),
-                    foregroundColor: WidgetStateProperty.all(
-                      const Color.fromARGB(255, 255, 255, 255),
-                    ),
+                    backgroundColor: WidgetStateProperty.all(const Color(0xFF0062C3)),
+                    foregroundColor: WidgetStateProperty.all(const Color.fromARGB(255, 255, 255, 255)),
                   ),
                   child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
                 ),
@@ -125,7 +105,7 @@ class _ScreenAdicionarUsuarioState extends State<ScreenAdicionarUsuario> {
   //
   AppBar appBar() {
     return AppBar(
-      backgroundColor: const Color(0xFF0062C3),
+      backgroundColor: Globais.corAppBar,
       title: TextoSimples(texto: 't_006'.tr, tamanho: 18, cor: Colors.white),
       iconTheme: IconThemeData(color: Colors.white),
     );
