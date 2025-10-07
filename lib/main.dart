@@ -3,8 +3,10 @@
 //
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
+import 'package:get/route_manager.dart';
 import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/preferences/preferences.dart';
+import 'package:nexel/screens/screen_chamado/screen_abertura_chamado.dart';
 import 'package:nexel/screens/screen_chat/screen_chat_direto.dart';
 import 'package:nexel/screens/screen_chat/screen_chat_lista.dart';
 import 'package:nexel/screens/screen_chat/screen_chat_novo.dart';
@@ -70,6 +72,7 @@ void main() async {
         GetPage(name: '/addchat', page: () => ScreenNovoChat()),
         GetPage(name: '/configurarchatdireto', page: () => ScreenConfigurarChatDireto()),
         GetPage(name: '/listanotificacao', page: () => ScreenListaNotificacao()),
+        GetPage(name: '/aberturachamado', page: () => ScreenAberturaChamado()),
       ],
     ),
   );

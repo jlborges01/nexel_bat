@@ -69,7 +69,7 @@ Future<void> buscaListaMenuUsuario() async {
           "title": "t_088".tr,
           "icon": Icons.notifications,
           "color": Colors.teal,
-          "screen": '/abrirchamado',
+          "screen": '/aberturachamado',
         });
       }
 

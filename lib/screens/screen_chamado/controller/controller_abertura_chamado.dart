@@ -1,0 +1,372 @@
+//
+//
+//
+//
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:awesome_dialog/awesome_dialog.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:nexel/comunicacao_api/api_get.dart';
+import 'package:nexel/comunicacao_api/api_post.dart';
+import 'package:nexel/main.dart';
+import 'package:nexel/models/model_estrutura_chamado.dart';
+import 'package:nexel/models/model_imagem_selecionada.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
+import 'package:nexel/widget_comum/dialog_aguarde.dart';
+
+//
+//
+//
+//
+class ControllerAberturaChamado extends GetxController {
+  //
+  //
+  static ControllerAberturaChamado get to => Get.find();
+
+  //
+  //
+  TextEditingController comentarioController = TextEditingController();
+
+  List<EstruturaChamadoModel> listaEstrutura = [];
+  List<EstruturaChamadoModel> listaDepartamento = [];
+  List<EstruturaChamadoModel> listaWorkcenter = [];
+  List<EstruturaChamadoModel> listaEquipamento = [];
+  List<EstruturaChamadoModel> listaMotivo = [];
+  String? codRecordDepartamentoSelecionado;
+  String? codRecordWorkcenterSelecionado;
+  String? codRecordEquipamentoSelecionado;
+  String? codRecordMotivoSelecionado;
+  final List<ImagemSelecionada> imagensSelecionadas = [];
+
+  //
+  //
+  //
+  @override
+  void onInit() {
+    print('init');
+    super.onInit();
+  }
+
+  //
+  //
+  //
+  @override
+  void onClose() {
+    print('close');
+    super.onClose();
+  }
+
+  //
+  //
+  //
+  void carregarListaEstrutura() async {
+    try {
+      // json que será enviado para a API
+      var bodySend = {
+        "nomeDevice": usuario.nomeDevice,
+        "ipDevice": usuario.ipDevice,
+        "codRecordUser": usuario.codRecord,
+        "codRecordFabrica": usuario.codRecordFabrica,
+      };
+
+      //
+      // monta a url
+      String url = '/nexel/chamado/listaestrutura';
+
+      //
+      // aguarda a resposta da API
+      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
+
+      //
+      // valida a resposta da API
+      if (respostaServidor == 'erro') {
+        print('erro [$respostaServidor]');
+      }
+
+      List<dynamic> listaEstruturaJson = json.decode(respostaServidor);
+
+      String departamentoAnterior = '';
+
+      for (int x = 0; x < listaEstruturaJson.length; x++) {
+        //
+        EstruturaChamadoModel estrutura = EstruturaChamadoModel();
+        estrutura.codRecordDepartamento = listaEstruturaJson[x]['cod_record_departamento'];
+        estrutura.desDepartamento = listaEstruturaJson[x]['des_departamento'];
+        estrutura.codRecordWorkcenter = listaEstruturaJson[x]['cod_record_workcenter'];
+        estrutura.desWorkcenter = listaEstruturaJson[x]['des_workcenter'];
+        estrutura.codRecordEquipamento = listaEstruturaJson[x]['cod_record_equipamento'];
+        estrutura.desEquipamento = listaEstruturaJson[x]['des_equipamento'];
+        estrutura.codRecordMotivoChamado = listaEstruturaJson[x]['cod_record_motivo_chamado'];
+        estrutura.desMotivoChamado = listaEstruturaJson[x]['des_motivo_chamado'];
+        listaEstrutura.add(estrutura);
+        //
+        if (departamentoAnterior != listaEstruturaJson[x]['des_departamento']) {
+          EstruturaChamadoModel departamento = EstruturaChamadoModel();
+          departamento.codRecordDepartamento = listaEstruturaJson[x]['cod_record_departamento'];
+          departamento.desDepartamento = listaEstruturaJson[x]['des_departamento'];
+          listaDepartamento.add(departamento);
+          departamentoAnterior = listaEstruturaJson[x]['des_departamento'];
+        }
+        //
+      }
+
+      //
+    } catch (e) {
+      print('erro: $e');
+    }
+    //
+  }
+
+  //
+  //
+  //
+  void gravarAberturaChamado(BuildContext context) async {
+    //
+    try {
+      //
+      if (codRecordDepartamentoSelecionado == null ||
+          codRecordWorkcenterSelecionado == null ||
+          codRecordEquipamentoSelecionado == null ||
+          codRecordMotivoSelecionado == null) {
+        await AwesomeDialog(
+          context: context,
+          dialogType: DialogType.warning,
+          width: 500,
+          headerAnimationLoop: false,
+          animType: AnimType.rightSlide,
+          showCloseIcon: true,
+          closeIcon: const Icon(Icons.close_fullscreen_outlined),
+          title: '',
+          desc: 't_012'.tr,
+          onDismissCallback: (type) {},
+          btnOkOnPress: () {},
+        ).show();
+        return;
+      }
+      //
+      //
+      if (Globais.codRecordUserChamado == '' && Globais.codRecordGrupoChamado == '') {
+        await AwesomeDialog(
+          context: context,
+          dialogType: DialogType.warning,
+          width: 500,
+          headerAnimationLoop: false,
+          animType: AnimType.rightSlide,
+          showCloseIcon: true,
+          closeIcon: const Icon(Icons.close_fullscreen_outlined),
+          title: '',
+          desc: 't_079'.tr,
+          onDismissCallback: (type) {},
+          btnOkOnPress: () {},
+        ).show();
+        return;
+      }
+      //
+
+      //
+      //
+      mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_080'.tr);
+
+      //
+      // json que será enviado para a API
+      var bodySend = {
+        "nomeDevice": usuario.nomeDevice,
+        "ipDevice": usuario.ipDevice,
+        "codRecordUser": usuario.codRecord,
+        "codRecordFabrica": usuario.codRecordFabrica,
+        "codRecordDepartamento": codRecordDepartamentoSelecionado,
+        "codRecordWorkcenter": codRecordWorkcenterSelecionado,
+        "codRecordEquipamento": codRecordEquipamentoSelecionado,
+        "codRecordMotivo": codRecordMotivoSelecionado,
+        "desComentario": comentarioController.text,
+        "codRecordUsuario": Globais.codRecordUserChamado,
+        "codRecordGrupoSolucionador": Globais.codRecordGrupoChamado,
+      };
+
+      //
+      // monta a url
+      String url = '/nexel/chamado/addchamado';
+
+      //
+      // aguarda a resposta da API
+      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '');
+
+      //
+      // valida a resposta da API
+      if (respostaServidor == 'erro' || respostaServidor == 'falha') {
+        Get.back();
+        return;
+      }
+
+      //
+      Globais.codRecordChamadoCriado = respostaServidor;
+
+      for (int x = 0; x < imagensSelecionadas.length; x++) {
+        enviarImagem(imagensSelecionadas[x].bytes);
+      }
+
+      //
+      //
+      Get.toNamed('/chamadoaguardando')?.then((_) {
+        cancelarChamado();
+      });
+
+      //
+    } catch (e) {
+      print('erro: [$e]');
+    }
+    //
+  }
+
+  //
+  //
+  //
+  void enviarImagem(Uint8List imagem) async {
+    try {
+      final imagemBase64 = base64Encode(imagem);
+
+      print('envindo arquivo');
+
+      var bodySend = {
+        "nomeDevice": usuario.nomeDevice,
+        "ipDevice": usuario.ipDevice,
+        "codRecordUser": usuario.codRecord,
+        "codRecordChamado": Globais.codRecordChamadoCriado,
+        "imagemBase64": imagemBase64,
+      };
+
+      String url = '/nexel/chamado/addarquivo';
+
+      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '');
+
+      print('resposta addarquivo [$respostaServidor]');
+    } catch (e) {
+      print('Erro ao enviar imagem: $e');
+    }
+  }
+
+  //
+  //
+  //
+  //
+  void cancelarChamado() async {
+    try {
+      // json que será enviado para a API
+      var bodySend = {
+        "nomeDevice": usuario.nomeDevice,
+        "ipDevice": usuario.ipDevice,
+        "codRecordUser": usuario.codRecord,
+        "codRecordChamado": Globais.codRecordChamadoCriado,
+        "desComentario": '',
+        "desMotivo": 'cancelado',
+      };
+
+      //
+      // monta a url
+      String url = '/nexel/chamado/cancelarchamado';
+
+      //
+      // aguarda a resposta da API
+      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '');
+
+      //
+      // valida a resposta da API
+      if (respostaServidor == 'erro' || respostaServidor == 'falha') {
+        return;
+      }
+    } catch (e) {
+      print('erro: [$e]');
+    }
+    //
+  }
+
+  //
+  //
+  //
+  void atualizarListaWorkcenter(String? valor) {
+    //
+    codRecordDepartamentoSelecionado = valor;
+
+    listaWorkcenter.clear();
+
+    String workcenterAnterior = '';
+
+    for (int x = 0; x < listaEstrutura.length; x++) {
+      if (listaEstrutura[x].codRecordDepartamento == codRecordDepartamentoSelecionado) {
+        if (workcenterAnterior != listaEstrutura[x].desWorkcenter) {
+          EstruturaChamadoModel work = EstruturaChamadoModel();
+          work.codRecordWorkcenter = listaEstrutura[x].codRecordWorkcenter;
+          work.desWorkcenter = listaEstrutura[x].desWorkcenter;
+          listaWorkcenter.add(work);
+
+          workcenterAnterior = listaEstrutura[x].desWorkcenter;
+        }
+      }
+    }
+    //
+    update();
+    //
+  }
+
+  //
+  //
+  //
+  void atualizarListaEquipamento(String? valor) {
+    //
+    codRecordWorkcenterSelecionado = valor;
+
+    listaEquipamento.clear();
+
+    String equipamentoAnterior = '';
+
+    for (int x = 0; x < listaEstrutura.length; x++) {
+      if (listaEstrutura[x].codRecordWorkcenter == codRecordWorkcenterSelecionado) {
+        //
+        if (equipamentoAnterior != listaEstrutura[x].desEquipamento) {
+          EstruturaChamadoModel work = EstruturaChamadoModel();
+          work.codRecordEquipamento = listaEstrutura[x].codRecordEquipamento;
+          work.desEquipamento = listaEstrutura[x].desEquipamento;
+          listaEquipamento.add(work);
+
+          equipamentoAnterior = listaEstrutura[x].desEquipamento;
+        }
+      }
+    }
+    //
+    update();
+    //
+  }
+
+  //
+  //
+  //
+  void atualizarListaMotivo(String? valor) {
+    //
+    codRecordEquipamentoSelecionado = valor;
+
+    listaMotivo.clear();
+
+    String motivoAnterior = '';
+
+    for (int x = 0; x < listaEstrutura.length; x++) {
+      //
+      if (listaEstrutura[x].codRecordEquipamento == codRecordEquipamentoSelecionado) {
+        //
+        if (motivoAnterior != listaEstrutura[x].desMotivoChamado) {
+          EstruturaChamadoModel motivo = EstruturaChamadoModel();
+          motivo.codRecordMotivoChamado = listaEstrutura[x].codRecordMotivoChamado;
+          motivo.desMotivoChamado = listaEstrutura[x].desMotivoChamado;
+          listaMotivo.add(motivo);
+
+          motivoAnterior = listaEstrutura[x].desMotivoChamado;
+        }
+      }
+    }
+
+    //
+    update();
+    //
+  }
+}
