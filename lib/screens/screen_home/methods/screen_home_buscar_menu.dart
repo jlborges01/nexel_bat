@@ -86,7 +86,7 @@ Future<void> buscaListaMenuUsuario() async {
           "title": "t_091".tr,
           "icon": Icons.message_outlined,
           "color": Colors.indigo,
-          "screen": '/chat',
+          "screen": '/listachat',
         });
       }
     }

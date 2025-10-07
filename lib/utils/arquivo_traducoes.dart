@@ -113,6 +113,7 @@ class LocalString extends Translations {
       't_106': 'notification list',
       't_107': 'delete all notifications ?',
       't_108': 'delete the selected notification?',
+      't_109': 'notification detail',
     },
 
     'pt_BR': {
@@ -225,6 +226,7 @@ class LocalString extends Translations {
       't_106': 'lista de notificações',
       't_107': 'deletar todas as notificações ?',
       't_108': 'deletar a notificação selecionada ?',
+      't_109': 'detalhe da notificação',
     },
 
     'es_ES': {
@@ -337,6 +339,7 @@ class LocalString extends Translations {
       't_106': 'lista de notificaciones',
       't_107': 'eliminar todas las notificaciones ?',
       't_108': '¿eliminar la notificación seleccionada?',
+      't_109': 'detalle de la notificación',
     },
   };
 }

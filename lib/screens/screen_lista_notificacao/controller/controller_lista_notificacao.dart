@@ -3,11 +3,11 @@
 //
 //
 import 'dart:convert';
-
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/api_get.dart';
 import 'package:nexel/comunicacao_api/api_post.dart';
 import 'package:nexel/main.dart';
+import 'package:nexel/models/model_mensagem.dart';
 import 'package:nexel/models/model_notificacao.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
@@ -29,6 +29,7 @@ class ControllerListaNotificacao extends GetxController {
 
   List<Notificacao> listaNotificacao = [];
   bool carregando = true;
+  Mensagem mensagemDetalhe = Mensagem();
 
   //
   //
@@ -81,6 +82,11 @@ class ControllerListaNotificacao extends GetxController {
       // resposta com erro
       if (respostaServidor == 'erro') {
         print('erro ao buscar novas notificaçoes');
+        //
+        carregando = true;
+        //
+        update();
+        //
         return;
       }
 
@@ -98,6 +104,8 @@ class ControllerListaNotificacao extends GetxController {
           Map<String, dynamic> jsonNot = jsonDecode(novaNotificacao.jsonNotificacao);
 
           novaNotificacao.remetente = jsonNot['remetente'];
+          novaNotificacao.codRecordMensagem = jsonNot['codRecordMensagem'];
+          novaNotificacao.profilePicture = base64Decode(jsonNot['profilePicture'] ?? '');
 
           if (novaNotificacao.tipoNotificacao == 'texto') {
             novaNotificacao.mensagem = encrypter.decrypt(encrypt.Encrypted.fromBase64(jsonNot['mensagem']), iv: iv);
@@ -197,4 +205,60 @@ class ControllerListaNotificacao extends GetxController {
       print('erro em excluirTodasNotificacao: $e');
     }
   }
+
+  //
+  //
+  //
+  Future<void> buscarDetalheMensagem(String codRecordMensagem) async {
+    try {
+      //
+      // json que será enviado para a API
+      var bodySend = {
+        "nomeDevice": usuario.nomeDevice,
+        "ipDevice": usuario.ipDevice,
+        "codRecordUser": usuario.codRecord,
+        "codRecordMensagem": codRecordMensagem,
+      };
+
+      //
+      // monta a url
+      String url = '/nexel/usuario/detalhemensagem';
+
+      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
+
+      if (respostaServidor == 'autenticacao_token') {
+        Get.toNamed('/semcomunicacao');
+      }
+      //
+      // resposta com erro
+      if (respostaServidor == 'erro') {
+        print('erro ao buscar detalhe da mensagem');
+        return;
+      }
+
+      List<dynamic> jsonMensagem = json.decode(respostaServidor);
+
+      mensagemDetalhe.profilePicture = base64Decode(jsonMensagem[0]['profile_picture']);
+
+      mensagemDetalhe.nomeExibicao = jsonMensagem[0]['nome_exibicao'] ?? '';
+      mensagemDetalhe.dttRecord = jsonMensagem[0]['dtt_record'] ?? '';
+      mensagemDetalhe.indTipoMensagem = jsonMensagem[0]['ind_tipo_mensagem'] ?? '';
+      mensagemDetalhe.valMensagemTexto = encrypter.decrypt(
+        encrypt.Encrypted.fromBase64(jsonMensagem[0]['val_mensagem_texto']),
+        iv: iv,
+      );
+
+      print('detalhe da mensagem: $jsonMensagem');
+      //
+      update();
+      //
+    } catch (e) {
+      print('erro em buscarDetalheMensagem: $e');
+      //
+    }
+  }
+
+  //
+  //
+  //
 }

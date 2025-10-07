@@ -16,8 +16,7 @@ class ScreenConfigurarServidor extends StatefulWidget {
   const ScreenConfigurarServidor({super.key});
 
   @override
-  State<ScreenConfigurarServidor> createState() =>
-      _ScreenConfigurarServidorState();
+  State<ScreenConfigurarServidor> createState() => _ScreenConfigurarServidorState();
 }
 
 //
@@ -26,8 +25,7 @@ class ScreenConfigurarServidor extends StatefulWidget {
 class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
   //
   //
-  final TextEditingController controllerEnderecoServidor =
-      TextEditingController(text: '10.113.123.80');
+  final TextEditingController controllerEnderecoServidor = TextEditingController(text: 'AZCRPBRNEVLA23');
 
   //
   //
@@ -57,11 +55,7 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(
-                    top: 60,
-                    left: 20.0,
-                    right: 20.0,
-                  ),
+                  padding: const EdgeInsets.only(top: 60, left: 20.0, right: 20.0),
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 300),
                     child: Column(
@@ -81,23 +75,13 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
                         SizedBox(height: 10),
 
                         //
-                        Center(
-                          child: TextoSimples(
-                            texto: 't_013'.tr,
-                            tamanho: 20,
-                            bold: true,
-                          ),
-                        ),
+                        Center(child: TextoSimples(texto: 't_013'.tr, tamanho: 20, bold: true)),
 
                         //
                         SizedBox(height: 20),
 
                         //
-                        Text(
-                          't_022'.tr,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 16),
-                        ),
+                        Text('t_022'.tr, textAlign: TextAlign.center, style: const TextStyle(fontSize: 16)),
 
                         //
                         SizedBox(height: 20),
@@ -116,26 +100,16 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
                         //
                         ElevatedButton.icon(
                           onPressed: () {
-                            salvarConfiguracao(
-                              context,
-                              controllerEnderecoServidor.text.trim(),
-                            );
+                            salvarConfiguracao(context, controllerEnderecoServidor.text.trim());
                           },
                           icon: const Icon(Icons.save),
                           label: Text('t_023'.tr),
                           style: ButtonStyle(
-                            shape:
-                                WidgetStateProperty.all<RoundedRectangleBorder>(
-                                  RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(10.0),
-                                  ),
-                                ),
-                            backgroundColor: WidgetStateProperty.all(
-                              const Color(0xFF0062C3),
+                            shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
                             ),
-                            foregroundColor: WidgetStateProperty.all(
-                              const Color.fromARGB(255, 255, 255, 255),
-                            ),
+                            backgroundColor: WidgetStateProperty.all(const Color(0xFF0062C3)),
+                            foregroundColor: WidgetStateProperty.all(const Color.fromARGB(255, 255, 255, 255)),
                           ),
                         ),
                       ],
