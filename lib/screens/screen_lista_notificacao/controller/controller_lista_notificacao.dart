@@ -30,6 +30,7 @@ class ControllerListaNotificacao extends GetxController {
   List<Notificacao> listaNotificacao = [];
   bool carregando = true;
   Mensagem mensagemDetalhe = Mensagem();
+  bool erroLeitura = false;
 
   //
   //
@@ -56,6 +57,7 @@ class ControllerListaNotificacao extends GetxController {
     try {
       //
       carregando = true;
+      erroLeitura = false;
       //
       update();
 
@@ -83,7 +85,9 @@ class ControllerListaNotificacao extends GetxController {
       if (respostaServidor == 'erro') {
         print('erro ao buscar novas notificaçoes');
         //
-        carregando = true;
+        carregando = false;
+        //
+        erroLeitura = true;
         //
         update();
         //
@@ -138,6 +142,7 @@ class ControllerListaNotificacao extends GetxController {
   //
   void excluirNotificacao(String codRecordNotificacao) async {
     try {
+      erroLeitura = false;
       //
       // json que será enviado para a API
       var bodySend = {
@@ -159,7 +164,8 @@ class ControllerListaNotificacao extends GetxController {
       //
       // resposta com erro
       if (respostaServidor == 'erro') {
-        print('erro ao buscar novas notificaçoes');
+        erroLeitura = true;
+        update();
         return;
       }
 

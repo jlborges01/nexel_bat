@@ -27,6 +27,7 @@ class ControllerChat extends GetxController {
   final chatSelecionadoProfile = Uint8List(0).obs;
   final chatSelecionadoNome = ''.obs;
   final chatSelecionadoIndGrupo = ''.obs;
+  final erroLeitura = false.obs;
 
   //
   //
@@ -75,6 +76,8 @@ class ControllerChat extends GetxController {
           // ignore: use_build_context_synchronously
           String listaMensagens = await pesquisarMensagemListaChat();
 
+          print('status erroLeitura [$erroLeitura]');
+
           List<Mensagem> listaTemporaria = [];
 
           if (listaMensagens == 'erro') {
@@ -116,9 +119,10 @@ class ControllerChat extends GetxController {
               //
             } else {
               chatListaMensagens.value = listaTemporaria;
-              update();
             }
           }
+
+          update();
 
           //
         } catch (e) {
@@ -147,6 +151,7 @@ class ControllerChat extends GetxController {
   //
   Future<String> pesquisarMensagemListaChat() async {
     try {
+      erroLeitura.value = false;
       //
       // json que será enviado para a API
       var bodySend = {
@@ -171,6 +176,8 @@ class ControllerChat extends GetxController {
       // resposta com erro
       if (respostaServidor == 'erro') {
         print('erro ao buscar novas notificaçoes');
+        erroLeitura.value = true;
+        update();
       }
 
       return respostaServidor;

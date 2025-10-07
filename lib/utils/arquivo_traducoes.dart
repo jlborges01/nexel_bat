@@ -114,6 +114,7 @@ class LocalString extends Translations {
       't_107': 'delete all notifications ?',
       't_108': 'delete the selected notification?',
       't_109': 'notification detail',
+      't_110': 'Error reading data from server',
     },
 
     'pt_BR': {
@@ -227,6 +228,7 @@ class LocalString extends Translations {
       't_107': 'deletar todas as notificações ?',
       't_108': 'deletar a notificação selecionada ?',
       't_109': 'detalhe da notificação',
+      't_110': 'Erro ao ler dados no servidor',
     },
 
     'es_ES': {
@@ -340,6 +342,7 @@ class LocalString extends Translations {
       't_107': 'eliminar todas las notificaciones ?',
       't_108': '¿eliminar la notificación seleccionada?',
       't_109': 'detalle de la notificación',
+      't_110': 'Error al leer datos del servidor',
     },
   };
 }

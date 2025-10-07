@@ -106,6 +106,8 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
                     Expanded(
                       child: ctl.gerandoListaChatDireto
                           ? circular()
+                          : ctl.erroLeitura
+                          ? mensagemErroLeitura()
                           : Scrollbar(
                               controller: ctl.scrollController,
                               interactive: true,
@@ -130,15 +132,10 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
                               ),
                             ),
                     ),
-
-                    /*
-                        : Expanded(
-                            child: ,
-                          ),
-                            */
                     //
                     // barra onde digita a mensagem nova
                     barraInferiorDigitarMensagem(),
+                    //
                     //
                   ],
                 ),
@@ -308,6 +305,26 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
             ],
           );
         },
+      ),
+    );
+  }
+
+  //
+  //
+  //
+  //
+  Widget mensagemErroLeitura() {
+    return Center(
+      child: ListView(
+        children: [
+          SizedBox(height: 60),
+          Center(child: Icon(Icons.error, size: 50, color: Colors.red)),
+          SizedBox(height: 15),
+          Center(
+            child: TextoSimples(texto: 't_110'.tr, tamanho: 16, cor: Colors.red),
+          ),
+          SizedBox(height: 15),
+        ],
       ),
     );
   }

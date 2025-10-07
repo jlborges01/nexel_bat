@@ -52,6 +52,7 @@ class ControllerChatDireto extends GetxController {
   Color corLetraMensagemRecebida = Colors.black;
   double tamanhoFonteMensagemRecebida = 12.0;
   bool habilitarSalvarConfiguracao = false;
+  bool erroLeitura = false;
 
   //
   //
@@ -146,6 +147,9 @@ class ControllerChatDireto extends GetxController {
         }
 
         gerandoListaChatDireto = false;
+
+        update();
+        //
       } catch (e) {
         print('erro buscarNovasMensagens: $e');
       }
@@ -172,6 +176,7 @@ class ControllerChatDireto extends GetxController {
   //
   //
   Future<void> pesquisarMensagemNovas() async {
+    erroLeitura = false;
     //
     // json que será enviado para a API
     var bodySend = {
@@ -194,7 +199,11 @@ class ControllerChatDireto extends GetxController {
       Get.offNamed('/semcomunicacao');
     }
 
-    if (respostaServidor == 'erro') return;
+    if (respostaServidor == 'erro') {
+      erroLeitura = true;
+      update();
+      return;
+    }
 
     List<dynamic> jsonMensagens = json.decode(respostaServidor);
 

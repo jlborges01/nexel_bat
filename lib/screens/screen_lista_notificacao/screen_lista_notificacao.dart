@@ -41,6 +41,8 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
         appBar: appBar(),
         body: ctl.carregando
             ? circular()
+            : ctl.erroLeitura
+            ? mensagemErroLeitura()
             : ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 800),
                 child: Stack(
@@ -79,6 +81,26 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
                   ],
                 ),
               ),
+      ),
+    );
+  }
+
+  //
+  //
+  //
+  //
+  Widget mensagemErroLeitura() {
+    return Center(
+      child: ListView(
+        children: [
+          SizedBox(height: 60),
+          Center(child: Icon(Icons.error, size: 50, color: Colors.red)),
+          SizedBox(height: 15),
+          Center(
+            child: TextoSimples(texto: 't_110'.tr, tamanho: 16, cor: Colors.red),
+          ),
+          SizedBox(height: 15),
+        ],
       ),
     );
   }
