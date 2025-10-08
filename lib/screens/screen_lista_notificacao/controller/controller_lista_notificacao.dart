@@ -104,7 +104,9 @@ class ControllerListaNotificacao extends GetxController {
         novaNotificacao.dataHoraNotificacao = jsonNotificacoes[x]['data_hora_notificacao'];
         novaNotificacao.jsonNotificacao = jsonNotificacoes[x]['des_notificacao'];
 
-        if (novaNotificacao.tipoNotificacao == 'texto' || novaNotificacao.tipoNotificacao == 'imagem') {
+        // quando for mensagem do chat
+        if (novaNotificacao.tipoNotificacao == 'texto' ||
+            novaNotificacao.tipoNotificacao == 'imagem') {
           Map<String, dynamic> jsonNot = jsonDecode(novaNotificacao.jsonNotificacao);
 
           novaNotificacao.remetente = jsonNot['remetente'];
@@ -112,11 +114,22 @@ class ControllerListaNotificacao extends GetxController {
           novaNotificacao.profilePicture = base64Decode(jsonNot['profilePicture'] ?? '');
 
           if (novaNotificacao.tipoNotificacao == 'texto') {
-            novaNotificacao.mensagem = encrypter.decrypt(encrypt.Encrypted.fromBase64(jsonNot['mensagem']), iv: iv);
+            novaNotificacao.mensagem = encrypter.decrypt(
+              encrypt.Encrypted.fromBase64(jsonNot['mensagem']),
+              iv: iv,
+            );
           } else {
             novaNotificacao.mensagem = '\uD83D\uDCF7';
           }
         }
+
+        // quando for chamado
+        if (novaNotificacao.tipoNotificacao == 'chamado') {
+          Map<String, dynamic> jsonNot = jsonDecode(novaNotificacao.jsonNotificacao);
+
+          novaNotificacao.remetente = jsonNot['remetente'];
+        }
+
         //
         listaNotificacao.add(novaNotificacao);
         //

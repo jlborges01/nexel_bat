@@ -101,7 +101,7 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
                   SizedBox(height: 10),
 
                   //
-                  botaoSolicitarAjuda(),
+                  botaoAbrirChamado(),
                 ],
               ),
             ),
@@ -127,7 +127,12 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
               children: [
                 Card(
                   elevation: 2,
-                  child: Image.memory(ctl.imagensSelecionadas[index].bytes, width: 80, height: 80, fit: BoxFit.cover),
+                  child: Image.memory(
+                    ctl.imagensSelecionadas[index].bytes,
+                    width: 80,
+                    height: 80,
+                    fit: BoxFit.cover,
+                  ),
                 ),
                 Positioned(
                   right: 5,
@@ -345,7 +350,10 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
         ),
         child: CircleAvatar(
           backgroundColor: Globais.codRecordUserChamado == '' ? Colors.white : Colors.green,
-          child: Icon(Icons.person, color: Globais.codRecordUserChamado == '' ? Color(0xFF0062C3) : Colors.white),
+          child: Icon(
+            Icons.person,
+            color: Globais.codRecordUserChamado == '' ? Color(0xFF0062C3) : Colors.white,
+          ),
         ),
       ),
     );
@@ -377,7 +385,10 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
         ),
         child: CircleAvatar(
           backgroundColor: Globais.codRecordGrupoChamado == '' ? Colors.white : Colors.green,
-          child: Icon(Icons.groups, color: Globais.codRecordGrupoChamado == '' ? Color(0xFF0062C3) : Colors.white),
+          child: Icon(
+            Icons.groups,
+            color: Globais.codRecordGrupoChamado == '' ? Color(0xFF0062C3) : Colors.white,
+          ),
         ),
       ),
     );
@@ -387,7 +398,11 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
   //
   //
   Widget botaoAdicionarImagem() {
-    return ElevatedButton.icon(onPressed: _selecionarImagens, icon: Icon(Icons.add_a_photo), label: Text('t_073'.tr));
+    return ElevatedButton.icon(
+      onPressed: _selecionarImagens,
+      icon: Icon(Icons.add_a_photo),
+      label: Text('t_073'.tr),
+    );
   }
 
   //
@@ -411,7 +426,7 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
   //
   //
   //
-  Widget botaoSolicitarAjuda() {
+  Widget botaoAbrirChamado() {
     return ElevatedButton(
       onPressed: () {
         Get.find<ControllerAberturaChamado>().gravarAberturaChamado(context);

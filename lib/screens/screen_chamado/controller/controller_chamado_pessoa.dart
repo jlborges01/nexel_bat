@@ -80,6 +80,7 @@ class ControllerChamadoPessoa extends GetxController {
       if (respostaServidor == 'erro' || respostaServidor == '[]') {
         carregando = false;
         erroLeitura = true;
+        update();
         return;
       }
 
@@ -127,7 +128,9 @@ class ControllerChamadoPessoa extends GetxController {
       List<Usuario> listaUsuarioCompletaFiltradaTemp = [];
 
       for (int x = 0; x < listaUsuariosChamado.length; x++) {
-        if (listaUsuariosChamado[x].nomeUsuario.toString().contains(searchController.text)) {
+        if (listaUsuariosChamado[x].nomeUsuario.toString().toLowerCase().contains(
+          searchController.text.toLowerCase(),
+        )) {
           listaUsuarioCompletaFiltradaTemp.add(listaUsuariosChamado[x]);
         }
       }
