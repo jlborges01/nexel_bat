@@ -7,6 +7,7 @@ import 'package:get/route_manager.dart';
 import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/preferences/preferences.dart';
 import 'package:nexel/screens/screen_chamado/screen_abertura_chamado.dart';
+import 'package:nexel/screens/screen_chamado/screen_chamado_pessoa.dart';
 import 'package:nexel/screens/screen_chat/screen_chat_direto.dart';
 import 'package:nexel/screens/screen_chat/screen_chat_lista.dart';
 import 'package:nexel/screens/screen_chat/screen_chat_novo.dart';
@@ -21,6 +22,7 @@ import 'package:nexel/screens/screen_login/screen_login.dart';
 import 'package:nexel/screens/screen_nenhuma_fabrica/screen_nenhuma_fabrica.dart';
 import 'package:nexel/screens/screen_sem_comunicacao/screen_sem_comunicacao.dart';
 import 'package:nexel/screens/screen_splash/screen_splah.dart';
+import 'package:nexel/teste.dart';
 import 'package:nexel/utils/arquivo_traducoes.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/utils/get_device_name.dart';
@@ -59,6 +61,7 @@ void main() async {
       initialRoute: '/',
       getPages: [
         GetPage(name: '/', page: () => ScreenSplash()),
+        GetPage(name: '/teste', page: () => Teste()),
         GetPage(name: '/servidor', page: () => ScreenConfigurarServidor()),
         GetPage(name: '/home', page: () => ScreenHome()),
         GetPage(name: '/login', page: () => ScreenLogin()),
@@ -73,6 +76,7 @@ void main() async {
         GetPage(name: '/configurarchatdireto', page: () => ScreenConfigurarChatDireto()),
         GetPage(name: '/listanotificacao', page: () => ScreenListaNotificacao()),
         GetPage(name: '/aberturachamado', page: () => ScreenAberturaChamado()),
+        GetPage(name: '/chamadopessoa', page: () => ScreenChamadoPessoa()),
       ],
     ),
   );

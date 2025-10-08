@@ -30,10 +30,10 @@ class ControllerAberturaChamado extends GetxController {
   TextEditingController comentarioController = TextEditingController();
 
   List<EstruturaChamadoModel> listaEstrutura = [];
-  List<EstruturaChamadoModel> listaDepartamento = [];
-  List<EstruturaChamadoModel> listaWorkcenter = [];
-  List<EstruturaChamadoModel> listaEquipamento = [];
-  List<EstruturaChamadoModel> listaMotivo = [];
+  List<DropdownMenuItem<String>> listaDepartamento = [];
+  List<DropdownMenuItem<String>> listaWorkcenter = [];
+  List<DropdownMenuItem<String>> listaEquipamento = [];
+  List<DropdownMenuItem<String>> listaMotivo = [];
   String? codRecordDepartamentoSelecionado;
   String? codRecordWorkcenterSelecionado;
   String? codRecordEquipamentoSelecionado;
@@ -45,7 +45,7 @@ class ControllerAberturaChamado extends GetxController {
   //
   @override
   void onInit() {
-    print('init');
+    carregarListaEstrutura();
     super.onInit();
   }
 
@@ -85,6 +85,8 @@ class ControllerAberturaChamado extends GetxController {
         print('erro [$respostaServidor]');
       }
 
+      print('respostaServidor: $respostaServidor');
+
       List<dynamic> listaEstruturaJson = json.decode(respostaServidor);
 
       String departamentoAnterior = '';
@@ -103,14 +105,23 @@ class ControllerAberturaChamado extends GetxController {
         listaEstrutura.add(estrutura);
         //
         if (departamentoAnterior != listaEstruturaJson[x]['des_departamento']) {
-          EstruturaChamadoModel departamento = EstruturaChamadoModel();
-          departamento.codRecordDepartamento = listaEstruturaJson[x]['cod_record_departamento'];
-          departamento.desDepartamento = listaEstruturaJson[x]['des_departamento'];
-          listaDepartamento.add(departamento);
+          listaDepartamento.add(
+            DropdownMenuItem<String>(
+              value: listaEstruturaJson[x]['cod_record_departamento'],
+              child: Text(listaEstruturaJson[x]['des_departamento']),
+            ),
+          );
+
+          print(
+            'departamento = ${listaEstruturaJson[x]['cod_record_departamento']} - ${listaEstruturaJson[x]['des_departamento']}',
+          );
+
           departamentoAnterior = listaEstruturaJson[x]['des_departamento'];
         }
         //
       }
+
+      update();
 
       //
     } catch (e) {
@@ -285,88 +296,145 @@ class ControllerAberturaChamado extends GetxController {
   //
   //
   //
-  void atualizarListaWorkcenter(String? valor) {
-    //
-    codRecordDepartamentoSelecionado = valor;
+  void atualizarListaWorkcenter() {
+    try {
+      listaWorkcenter.clear();
+      listaEquipamento.clear();
+      listaMotivo.clear();
 
-    listaWorkcenter.clear();
+      codRecordWorkcenterSelecionado = null;
+      codRecordEquipamentoSelecionado = null;
+      codRecordMotivoSelecionado = null;
 
-    String workcenterAnterior = '';
+      String workcenterAnterior = '';
 
-    for (int x = 0; x < listaEstrutura.length; x++) {
-      if (listaEstrutura[x].codRecordDepartamento == codRecordDepartamentoSelecionado) {
-        if (workcenterAnterior != listaEstrutura[x].desWorkcenter) {
-          EstruturaChamadoModel work = EstruturaChamadoModel();
-          work.codRecordWorkcenter = listaEstrutura[x].codRecordWorkcenter;
-          work.desWorkcenter = listaEstrutura[x].desWorkcenter;
-          listaWorkcenter.add(work);
+      print('==================================');
 
-          workcenterAnterior = listaEstrutura[x].desWorkcenter;
+      print('codRecordDepartamentoSelecionado: $codRecordDepartamentoSelecionado');
+
+      for (int x = 0; x < listaEstrutura.length; x++) {
+        if (listaEstrutura[x].codRecordDepartamento == codRecordDepartamentoSelecionado) {
+          if (workcenterAnterior != listaEstrutura[x].desWorkcenter) {
+            //
+            listaWorkcenter.add(
+              DropdownMenuItem<String>(
+                value: listaEstrutura[x].codRecordWorkcenter,
+                child: Text(listaEstrutura[x].desWorkcenter),
+              ),
+            );
+
+            print('workcenter = ${listaEstrutura[x].codRecordWorkcenter} - ${listaEstrutura[x].desWorkcenter}');
+
+            workcenterAnterior = listaEstrutura[x].desWorkcenter;
+          }
         }
       }
-    }
-    //
-    update();
-    //
-  }
 
-  //
-  //
-  //
-  void atualizarListaEquipamento(String? valor) {
-    //
-    codRecordWorkcenterSelecionado = valor;
+      print('==================================');
 
-    listaEquipamento.clear();
-
-    String equipamentoAnterior = '';
-
-    for (int x = 0; x < listaEstrutura.length; x++) {
-      if (listaEstrutura[x].codRecordWorkcenter == codRecordWorkcenterSelecionado) {
-        //
-        if (equipamentoAnterior != listaEstrutura[x].desEquipamento) {
-          EstruturaChamadoModel work = EstruturaChamadoModel();
-          work.codRecordEquipamento = listaEstrutura[x].codRecordEquipamento;
-          work.desEquipamento = listaEstrutura[x].desEquipamento;
-          listaEquipamento.add(work);
-
-          equipamentoAnterior = listaEstrutura[x].desEquipamento;
-        }
-      }
-    }
-    //
-    update();
-    //
-  }
-
-  //
-  //
-  //
-  void atualizarListaMotivo(String? valor) {
-    //
-    codRecordEquipamentoSelecionado = valor;
-
-    listaMotivo.clear();
-
-    String motivoAnterior = '';
-
-    for (int x = 0; x < listaEstrutura.length; x++) {
       //
-      if (listaEstrutura[x].codRecordEquipamento == codRecordEquipamentoSelecionado) {
-        //
-        if (motivoAnterior != listaEstrutura[x].desMotivoChamado) {
-          EstruturaChamadoModel motivo = EstruturaChamadoModel();
-          motivo.codRecordMotivoChamado = listaEstrutura[x].codRecordMotivoChamado;
-          motivo.desMotivoChamado = listaEstrutura[x].desMotivoChamado;
-          listaMotivo.add(motivo);
+      update();
 
-          motivoAnterior = listaEstrutura[x].desMotivoChamado;
-        }
-      }
+      //
+    } catch (e) {
+      print('erro atualizarListaWorkcenter(): $e');
     }
 
     //
-    update();
+  }
+
+  //
+  //
+  //
+  void atualizarListaEquipamento() {
+    try {
+      listaEquipamento.clear();
+      listaMotivo.clear();
+
+      codRecordEquipamentoSelecionado = null;
+      codRecordMotivoSelecionado = null;
+
+      String equipamentoAnterior = '';
+
+      print('==================================');
+
+      print('codRecordWorkcenterSelecionado: $codRecordWorkcenterSelecionado');
+
+      for (int x = 0; x < listaEstrutura.length; x++) {
+        if (listaEstrutura[x].codRecordWorkcenter == codRecordWorkcenterSelecionado) {
+          //
+          if (equipamentoAnterior != listaEstrutura[x].desEquipamento) {
+            listaEquipamento.add(
+              DropdownMenuItem<String>(
+                value: listaEstrutura[x].codRecordEquipamento,
+                child: Text(listaEstrutura[x].desEquipamento),
+              ),
+            );
+            print('equipamento = ${listaEstrutura[x].codRecordEquipamento} - ${listaEstrutura[x].desEquipamento}');
+            equipamentoAnterior = listaEstrutura[x].desEquipamento;
+          }
+        }
+      }
+
+      print('==================================');
+
+      //
+      update();
+
+      //
+    } catch (e) {
+      print('erro atualizarListaEquipamento(): $e');
+    }
+
+    //
+  }
+
+  //
+  //
+  //
+  void atualizarListaMotivo() {
+    try {
+      //
+      //codRecordEquipamentoSelecionado = valor;
+
+      String motivoAnterior = '';
+
+      listaMotivo.clear();
+
+      update();
+      //codRecordMotivoSelecionado = null;
+
+      print('==================================');
+
+      print('codRecordEquipamentoSelecionado: $codRecordEquipamentoSelecionado');
+
+      for (int x = 0; x < listaEstrutura.length; x++) {
+        //
+        if (listaEstrutura[x].codRecordEquipamento == codRecordEquipamentoSelecionado) {
+          //
+          if (motivoAnterior != listaEstrutura[x].desMotivoChamado) {
+            listaMotivo.add(
+              DropdownMenuItem<String>(
+                value: listaEstrutura[x].codRecordMotivoChamado,
+                child: Text(listaEstrutura[x].desMotivoChamado),
+              ),
+            );
+
+            print('motivo = ${listaEstrutura[x].codRecordMotivoChamado} - ${listaEstrutura[x].desMotivoChamado}');
+            motivoAnterior = listaEstrutura[x].desMotivoChamado;
+          }
+        }
+      }
+
+      print('==================================');
+
+      update();
+      //
+    } catch (e) {
+      print('erro atualizarListaMotivo(): $e');
+    }
+
+    //
     //
   }
 }

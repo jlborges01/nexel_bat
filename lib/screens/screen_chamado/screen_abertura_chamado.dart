@@ -2,7 +2,6 @@
 //
 //
 // ignore_for_file: deprecated_member_use
-
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -25,8 +24,6 @@ class ScreenAberturaChamado extends StatefulWidget {
 //
 //
 class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
-  //
-
   //
   //
   //
@@ -128,15 +125,23 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
           itemBuilder: (context, index) {
             return Stack(
               children: [
-                Image.memory(ctl.imagensSelecionadas[index].bytes, width: 100, height: 100, fit: BoxFit.cover),
+                Card(
+                  elevation: 2,
+                  child: Image.memory(ctl.imagensSelecionadas[index].bytes, width: 80, height: 80, fit: BoxFit.cover),
+                ),
                 Positioned(
-                  right: 0,
-                  top: 0,
-                  child: InkWell(
-                    onTap: () {
-                      ctl.imagensSelecionadas.removeAt(index);
-                    },
-                    child: Icon(Icons.cancel, color: Colors.red),
+                  right: 5,
+                  top: 5,
+                  child: CircleAvatar(
+                    backgroundColor: Colors.red,
+                    radius: 10,
+                    child: InkWell(
+                      onTap: () {
+                        ctl.imagensSelecionadas.removeAt(index);
+                        ctl.update();
+                      },
+                      child: Icon(Icons.delete, color: Colors.white, size: 18),
+                    ),
                   ),
                 ),
               ],
@@ -153,32 +158,27 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
   SizedBox dropDownDepartamento() {
     return SizedBox(
       width: double.infinity,
-      height: 50,
       child: GetBuilder<ControllerAberturaChamado>(
-        builder: (ctl) => DropdownButtonFormField<String>(
-          decoration: InputDecoration(
-            labelText: 't_065'.tr,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-            contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+        builder: (ctl) => Container(
+          width: 300,
+          height: 30,
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.grey, width: 1),
+            borderRadius: BorderRadius.circular(5),
           ),
-          isExpanded: true,
-          hint: TextoSimples(texto: 't_064'.tr, tamanho: 13),
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.normal),
-          value:
-              ctl.listaDepartamento.any((opcao) => opcao.codRecordDepartamento == ctl.codRecordDepartamentoSelecionado)
-              ? ctl.codRecordDepartamentoSelecionado
-              : null,
-          items: ctl.listaDepartamento
-              .map(
-                (opcao) =>
-                    DropdownMenuItem<String>(value: opcao.codRecordDepartamento, child: Text(opcao.desDepartamento)),
-              )
-              .toList(),
-          onChanged: (valor) {
-            //
-            ctl.atualizarListaWorkcenter(valor);
-            //
-          },
+          padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
+          child: DropdownButton<String>(
+            isExpanded: true,
+            value: ctl.codRecordDepartamentoSelecionado,
+            items: ctl.listaDepartamento,
+            onChanged: (String? newValue) {
+              ctl.codRecordDepartamentoSelecionado = newValue;
+              ctl.atualizarListaWorkcenter();
+            },
+            style: TextStyle(color: Colors.black, fontSize: 12, fontFamily: 'Roboto-Light'),
+            hint: TextoSimples(texto: 't_065'.tr, tamanho: 12), // Optional hint text
+            underline: SizedBox(),
+          ),
         ),
       ),
     );
@@ -191,28 +191,26 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
     return SizedBox(
       width: double.infinity,
       child: GetBuilder<ControllerAberturaChamado>(
-        builder: (ctl) => DropdownButtonFormField<String>(
-          decoration: InputDecoration(
-            labelText: 't_066'.tr,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-            contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+        builder: (ctl) => Container(
+          width: 300,
+          height: 30,
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.grey, width: 1),
+            borderRadius: BorderRadius.circular(5),
           ),
-          isExpanded: true,
-          hint: TextoSimples(texto: 't_069'.tr, tamanho: 13),
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.normal),
-          value: ctl.listaWorkcenter.any((opcao) => opcao.codRecordWorkcenter == ctl.codRecordWorkcenterSelecionado)
-              ? ctl.codRecordWorkcenterSelecionado
-              : null,
-          items: ctl.listaWorkcenter
-              .map(
-                (opcao) => DropdownMenuItem<String>(value: opcao.codRecordWorkcenter, child: Text(opcao.desWorkcenter)),
-              )
-              .toList(),
-          onChanged: (valor) {
-            //
-            ctl.atualizarListaEquipamento(valor);
-            //
-          },
+          padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
+          child: DropdownButton<String>(
+            isExpanded: true,
+            value: ctl.codRecordWorkcenterSelecionado,
+            items: ctl.listaWorkcenter,
+            onChanged: (String? newValue) {
+              ctl.codRecordWorkcenterSelecionado = newValue;
+              ctl.atualizarListaEquipamento();
+            },
+            style: TextStyle(color: Colors.black, fontSize: 12, fontFamily: 'Roboto-Light'),
+            hint: TextoSimples(texto: 't_066'.tr, tamanho: 12), // Optional hint text
+            underline: SizedBox(),
+          ),
         ),
       ),
     );
@@ -225,29 +223,27 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
     return SizedBox(
       width: double.infinity,
       child: GetBuilder<ControllerAberturaChamado>(
-        builder: (ctl) => DropdownButtonFormField<String>(
-          decoration: InputDecoration(
-            labelText: 't_067'.tr,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-            contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+        builder: (ctl) => Container(
+          width: 300,
+          height: 30,
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.grey, width: 1),
+            borderRadius: BorderRadius.circular(5),
           ),
-          isExpanded: true,
-          hint: TextoSimples(texto: 't_070'.tr, tamanho: 13),
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.normal),
-          value: ctl.listaEquipamento.any((opcao) => opcao.codRecordEquipamento == ctl.codRecordEquipamentoSelecionado)
-              ? ctl.codRecordEquipamentoSelecionado
-              : null,
-          items: ctl.listaEquipamento
-              .map(
-                (opcao) =>
-                    DropdownMenuItem<String>(value: opcao.codRecordEquipamento, child: Text(opcao.desEquipamento)),
-              )
-              .toList(),
-          onChanged: (valor) {
-            //
-            ctl.atualizarListaMotivo(valor);
-            //
-          },
+          padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
+          child: DropdownButton<String>(
+            isExpanded: true,
+            value: ctl.codRecordEquipamentoSelecionado,
+            items: ctl.listaEquipamento,
+            onChanged: (String? newValue) {
+              ctl.codRecordEquipamentoSelecionado = newValue;
+              ctl.codRecordMotivoSelecionado = null;
+              ctl.atualizarListaMotivo();
+            },
+            style: TextStyle(color: Colors.black, fontSize: 12, fontFamily: 'Roboto-Light'),
+            hint: TextoSimples(texto: 't_067'.tr, tamanho: 12), // Optional hint text
+            underline: SizedBox(),
+          ),
         ),
       ),
     );
@@ -260,27 +256,26 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
     return SizedBox(
       width: double.infinity,
       child: GetBuilder<ControllerAberturaChamado>(
-        builder: (ctl) => DropdownButtonFormField<String>(
-          decoration: InputDecoration(
-            labelText: 't_068'.tr,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(8)),
-            contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+        builder: (ctl) => Container(
+          width: 300,
+          height: 30,
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.grey, width: 1),
+            borderRadius: BorderRadius.circular(5),
           ),
-          isExpanded: true,
-          hint: TextoSimples(texto: 't_071'.tr, tamanho: 13),
-          style: TextStyle(color: Colors.black, fontWeight: FontWeight.normal),
-          value: ctl.listaMotivo.any((opcao) => opcao.codRecordMotivoChamado == ctl.codRecordMotivoSelecionado)
-              ? ctl.codRecordMotivoSelecionado
-              : null,
-          items: ctl.listaMotivo
-              .map(
-                (opcao) =>
-                    DropdownMenuItem<String>(value: opcao.codRecordMotivoChamado, child: Text(opcao.desMotivoChamado)),
-              )
-              .toList(),
-          onChanged: (valor) {
-            ctl.codRecordMotivoSelecionado = valor;
-          },
+          padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
+          child: DropdownButton<String>(
+            isExpanded: true,
+            value: ctl.codRecordMotivoSelecionado,
+            items: ctl.listaMotivo,
+            onChanged: (String? newValue) {
+              ctl.codRecordMotivoSelecionado = newValue;
+              ctl.update();
+            },
+            style: TextStyle(color: Colors.black, fontSize: 12, fontFamily: 'Roboto-Light'),
+            hint: TextoSimples(texto: 't_068'.tr, tamanho: 12), // Optional hint text
+            underline: SizedBox(),
+          ),
         ),
       ),
     );
@@ -409,6 +404,7 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
       Get.find<ControllerAberturaChamado>().imagensSelecionadas.addAll(
         result.files.map((file) => ImagemSelecionada(bytes: file.bytes!, nomeArquivo: file.name)),
       );
+      Get.find<ControllerAberturaChamado>().update();
     }
   }
 
