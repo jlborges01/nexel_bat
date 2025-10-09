@@ -161,7 +161,10 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                                   Row(
                                     children: [
                                       //
-                                      textoUltimaMensagemRecebida(chat.indTipoMensagem, textoUltimaMensagem),
+                                      textoUltimaMensagemRecebida(
+                                        chat.indTipoMensagem,
+                                        textoUltimaMensagem,
+                                      ),
                                       //
                                       qtdMensagensNaoLidas(chat.qtdMensagensNaoLidas),
                                     ],
@@ -264,14 +267,6 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                 child: Text('t_059'.tr),
               ),
             ),
-            //PopupMenuItem(
-            //  child: InkWell(
-            //    onTap: () {
-            //      Get.toNamed('/addchat');
-            //    },
-            //    child: Text('t_060'.tr),
-            //  ),
-            //),
           ],
         ),
       ],
@@ -302,7 +297,10 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                     },
                   )
                 : null,
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(25), borderSide: BorderSide.none),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(25),
+              borderSide: BorderSide.none,
+            ),
           ),
           //onChanged: (){}//_filtrarChats,
         ),
@@ -325,7 +323,8 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
       child: Container(
         child: tipoMensagem == 'texto'
             ? TextoSimples(
-                texto: '${textoMensagem.length < 33 ? textoMensagem : textoMensagem.substring(0, 33)}..',
+                texto:
+                    '${textoMensagem.length < 33 ? textoMensagem : textoMensagem.substring(0, 33)}..',
                 tamanho: 12,
               )
             : tipoMensagem == 'imagem'

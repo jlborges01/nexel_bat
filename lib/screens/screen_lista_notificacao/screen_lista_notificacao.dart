@@ -3,7 +3,6 @@
 //
 //
 import 'dart:typed_data';
-
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -33,12 +32,18 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
   //
   //
   //
+  final Color corMensagem = const Color.fromARGB(255, 236, 15, 45);
+  final Color corChamado = const Color.fromARGB(255, 34, 147, 240);
+  final Color corPerformance = const Color.fromARGB(255, 24, 228, 109);
+  //
+  //
+  //
   @override
   Widget build(BuildContext context) {
     return GetBuilder<ControllerListaNotificacao>(
       init: ControllerListaNotificacao(),
       builder: (ctl) => Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: const Color.fromARGB(255, 240, 240, 240),
         appBar: appBar(),
         body: ctl.carregando
             ? circular()
@@ -69,6 +74,8 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
                                 return notificacaoMensagem(chat);
                               } else if (chat.tipoNotificacao == 'chamado') {
                                 return notificacaoChamado(chat);
+                              } else if (chat.tipoNotificacao == 'performance') {
+                                return notificacaoPerformance(chat);
                               } else {
                                 return SizedBox.shrink();
                               }
@@ -91,26 +98,6 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
   //
   //
   //
-  Widget mensagemErroLeitura() {
-    return Center(
-      child: ListView(
-        children: [
-          SizedBox(height: 60),
-          Center(child: Icon(Icons.error, size: 50, color: Colors.red)),
-          SizedBox(height: 15),
-          Center(
-            child: TextoSimples(texto: 't_110'.tr, tamanho: 16, cor: Colors.red),
-          ),
-          SizedBox(height: 15),
-        ],
-      ),
-    );
-  }
-
-  //
-  //
-  //
-  //
   Widget notificacaoMensagem(Notificacao chat) {
     //
     return GestureDetector(
@@ -120,40 +107,124 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
       child: Card(
         elevation: 3,
         color: Colors.white,
-        child: Padding(
-          padding: EdgeInsets.all(10.0),
+        child: IntrinsicHeight(
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // borda lateral
+              ClipRRect(
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(6),
+                  bottomLeft: Radius.circular(6),
+                ),
+                child: Container(width: 10, color: corMensagem),
+              ),
+              // icone para identificar chamado ou mensagem
               _buildAvatar(chat.tipoNotificacao),
+              //
               SizedBox(width: 10),
+              //
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: TextoSimples(texto: chat.remetente, tamanho: 15, bold: true),
-                        ),
-                        TextoSimples(texto: chat.dataHoraNotificacao, tamanho: 12),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: TextoSimples(texto: chat.mensagem, tamanho: 12, cor: Colors.grey),
-                        ),
-                        SizedBox(width: 10),
-                        GestureDetector(
-                          onTap: () {
-                            excluirNotificacaoIndividual(chat.codRecordNotificacao);
-                          },
-                          child: Icon(Icons.delete, size: 18, color: Colors.red),
-                        ),
-                      ],
-                    ),
-                  ],
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextoSimples(texto: chat.remetente, tamanho: 15, bold: true),
+                          ),
+                          TextoSimples(texto: chat.dataHoraNotificacao, tamanho: 12),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextoSimples(
+                              texto: chat.mensagem,
+                              tamanho: 12,
+                              cor: Colors.grey,
+                            ),
+                          ),
+                          SizedBox(width: 10),
+                          //
+                          iconeLixeiraExcluirNotificacao(chat.codRecordNotificacao),
+                          //
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  //
+  //
+  //
+  //
+  Widget notificacaoPerformance(Notificacao chat) {
+    //
+    return GestureDetector(
+      onTap: () async {
+        openDialogDetalheNotificacao(chat);
+      },
+      child: Card(
+        elevation: 3,
+        color: Colors.white,
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // borda lateral
+              ClipRRect(
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(6),
+                  bottomLeft: Radius.circular(6),
+                ),
+                child: Container(width: 10, color: corPerformance),
+              ),
+              // icone para identificar chamado ou mensagem
+              _buildAvatar(chat.tipoNotificacao),
+              //
+              SizedBox(width: 10),
+              //
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextoSimples(texto: chat.remetente, tamanho: 15, bold: true),
+                          ),
+                          TextoSimples(texto: chat.dataHoraNotificacao, tamanho: 12),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextoSimples(
+                              texto: chat.mensagem,
+                              tamanho: 12,
+                              cor: Colors.grey,
+                            ),
+                          ),
+                          SizedBox(width: 10),
+                          //
+                          iconeLixeiraExcluirNotificacao(chat.codRecordNotificacao),
+                          //
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -176,40 +247,83 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
       child: Card(
         elevation: 3,
         color: Colors.white,
-        child: Padding(
-          padding: EdgeInsets.all(10.0),
+        child: IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              ClipRRect(
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(6),
+                  bottomLeft: Radius.circular(6),
+                ),
+                child: Container(width: 10, color: corChamado),
+              ),
               _buildAvatar(chat.tipoNotificacao),
               SizedBox(width: 10),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: TextoSimples(texto: chat.remetente, tamanho: 15, bold: true),
-                        ),
-                        TextoSimples(texto: chat.dataHoraNotificacao, tamanho: 12),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: TextoSimples(texto: chat.mensagem, tamanho: 12, cor: Colors.grey),
-                        ),
-                        SizedBox(width: 10),
-                        GestureDetector(
-                          onTap: () {
-                            excluirNotificacaoIndividual(chat.codRecordNotificacao);
-                          },
-                          child: Icon(Icons.delete, size: 18, color: Colors.red),
-                        ),
-                      ],
-                    ),
-                  ],
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextoSimples(texto: chat.remetente, tamanho: 15, bold: true),
+                          ),
+                          TextoSimples(texto: chat.dataHoraNotificacao, tamanho: 12),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextoSimples(
+                              texto: 'departamento: [${chat.departamento}]',
+                              tamanho: 12,
+                              cor: Colors.grey,
+                            ),
+                          ),
+                          SizedBox(width: 10),
+                          //
+                          iconeLixeiraExcluirNotificacao(chat.codRecordNotificacao),
+                          //
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextoSimples(
+                              texto: 'workcenter: [${chat.workcenter}]',
+                              tamanho: 12,
+                              cor: Colors.grey,
+                            ),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextoSimples(
+                              texto: 'equipamento: [${chat.equipamento}]',
+                              tamanho: 12,
+                              cor: Colors.grey,
+                            ),
+                          ),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextoSimples(
+                              texto: 'motivo: [${chat.motivo}]',
+                              tamanho: 12,
+                              cor: Colors.grey,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
@@ -219,6 +333,20 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
     );
   }
 
+  //
+  //
+  //
+  //
+  Widget iconeLixeiraExcluirNotificacao(String codRecordNotificacao) {
+    return GestureDetector(
+      onTap: () {
+        excluirNotificacaoIndividual(codRecordNotificacao);
+      },
+      child: Icon(Icons.delete, size: 22, color: Colors.red),
+    );
+  }
+
+  //
   //
   //
   //
@@ -308,9 +436,6 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
   //
   //
   //
-  //
-  //
-  //
   Widget _buildAvatar(String tipoMensagem) {
     //
     if (tipoMensagem == 'texto' || tipoMensagem == 'imagem') {
@@ -321,7 +446,7 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
         decoration: BoxDecoration(shape: BoxShape.circle),
         child: CircleAvatar(
           backgroundColor: Colors.white,
-          child: Icon(Icons.message, color: Colors.blue),
+          child: Icon(Icons.message, color: corMensagem, size: 30),
         ),
       );
       //
@@ -336,7 +461,22 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
         decoration: BoxDecoration(shape: BoxShape.circle),
         child: CircleAvatar(
           backgroundColor: Colors.white,
-          child: Icon(Icons.call, color: Colors.blue),
+          child: Icon(Icons.call, color: corChamado, size: 30),
+        ),
+      );
+      //
+    }
+
+    //
+    if (tipoMensagem == 'performance') {
+      //
+      return Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(shape: BoxShape.circle),
+        child: CircleAvatar(
+          backgroundColor: Colors.white,
+          child: Icon(Icons.bar_chart, color: corPerformance, size: 30),
         ),
       );
       //
@@ -368,71 +508,143 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
   //
   void openDialogDetalheNotificacao(Notificacao chat) {
     //
+    Color corTipo = (chat.tipoNotificacao == 'texto' || chat.tipoNotificacao == 'imagem')
+        ? corMensagem
+        : chat.tipoNotificacao == 'chamado'
+        ? corChamado
+        : corPerformance;
+    //
     showDialog(
       context: context,
       builder: (context) {
         return Dialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: double.infinity,
-                  color: Globais.corAppBar,
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: TextoSimples(
-                      texto: 't_109'.tr,
-                      tamanho: 14,
-                      bold: false,
-                      cor: Colors.white,
+          backgroundColor: Colors.white,
+          child: SingleChildScrollView(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(10),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: double.infinity,
+                    color: corTipo,
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: TextoSimples(
+                        texto: 't_109'.tr,
+                        tamanho: 14,
+                        bold: false,
+                        cor: Colors.white,
+                      ),
                     ),
                   ),
-                ),
-                Padding(
-                  padding: EdgeInsets.only(left: 8.0, right: 8.0, top: 10.0, bottom: 8.0),
-                  child: Row(
-                    children: [
-                      buildAvatarNotificacao(chat.profilePicture),
-                      SizedBox(width: 10),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          TextoSimples(texto: chat.remetente, tamanho: 17, bold: true),
-                          TextoSimples(texto: chat.dataHoraNotificacao, tamanho: 12, bold: false),
-                        ],
+                  Padding(
+                    padding: EdgeInsets.only(left: 8.0, right: 8.0, top: 10.0, bottom: 8.0),
+                    child: Row(
+                      children: [
+                        chat.tipoNotificacao == 'performance'
+                            ? _buildAvatar(chat.tipoNotificacao)
+                            : buildAvatarNotificacao(chat.profilePicture),
+                        SizedBox(width: 10),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            TextoSimples(texto: chat.remetente, tamanho: 17, bold: true),
+                            TextoSimples(texto: chat.dataHoraNotificacao, tamanho: 12, bold: false),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: chat.tipoNotificacao == 'texto'
+                          ? detalheTipoTexto(chat.mensagem)
+                          : chat.tipoNotificacao == 'imagem'
+                          ? detalheTipoImagem(chat.codRecordMensagem)
+                          : chat.tipoNotificacao == 'chamado'
+                          ? detalheTipoChamado(chat)
+                          : detalheTipoPerformance(chat),
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  Divider(height: 2),
+                  Center(
+                    child: ElevatedButton(
+                      onPressed: () => Get.back(),
+                      style: ButtonStyle(
+                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                          RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+                        ),
+                        backgroundColor: WidgetStateProperty.all(corTipo),
+                        foregroundColor: WidgetStateProperty.all(
+                          const Color.fromARGB(255, 255, 255, 255),
+                        ),
                       ),
-                    ],
+                      child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
+                    ),
                   ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: chat.tipoNotificacao == 'texto'
-                        ? detalheTipoTexto(chat.mensagem)
-                        : detalheTipoImagem(chat.codRecordMensagem),
-                  ),
-                ),
-                Divider(height: 2),
-                Center(
-                  child: OutlinedButton(
-                    child: Text('t_008'.tr),
-                    onPressed: () {
-                      Get.back();
-                    },
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         );
       },
     );
     //
+  }
+
+  //
+  //
+  //
+  //
+  Widget detalheTipoChamado(Notificacao chat) {
+    return Column(
+      children: [
+        Row(
+          children: [
+            SizedBox(width: 70, child: TextoSimples(texto: 't_065'.tr, tamanho: 12)),
+            TextoSimples(texto: chat.departamento, tamanho: 14, bold: true),
+          ],
+        ),
+        Row(
+          children: [
+            SizedBox(width: 70, child: TextoSimples(texto: 't_066'.tr, tamanho: 12)),
+            TextoSimples(texto: chat.workcenter, tamanho: 14, bold: true),
+          ],
+        ),
+        Row(
+          children: [
+            SizedBox(width: 70, child: TextoSimples(texto: 't_067'.tr, tamanho: 12)),
+            TextoSimples(texto: chat.equipamento, tamanho: 14, bold: true),
+          ],
+        ),
+        Row(
+          children: [
+            SizedBox(width: 70, child: TextoSimples(texto: 't_068'.tr, tamanho: 12)),
+            TextoSimples(texto: chat.motivo, tamanho: 14, bold: true),
+          ],
+        ),
+        SizedBox(height: 20),
+      ],
+    );
+  }
+
+  //
+  //
+  //
+  //
+  Widget detalheTipoPerformance(Notificacao chat) {
+    return Column(
+      children: [
+        Row(children: [TextoSimples(texto: chat.mensagem, tamanho: 14, bold: true)]),
+        SizedBox(height: 20),
+      ],
+    );
   }
 
   //
@@ -477,54 +689,20 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
   //
   //
   //
-
-  void teste(Notificacao chat) {
-    //
-    showDialog(
-      context: context,
-      builder: (context) {
-        return AlertDialog(
-          title: Text('t_109'.tr),
-          content: Card(
-            color: Colors.white,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Divider(height: 2),
-                SizedBox(height: 10),
-                Row(
-                  children: [
-                    buildAvatarNotificacao(chat.profilePicture),
-                    SizedBox(width: 10),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        TextoSimples(texto: chat.remetente, tamanho: 17, bold: true),
-                        TextoSimples(texto: chat.dataHoraNotificacao, tamanho: 12, bold: false),
-                        SizedBox(height: 5),
-                      ],
-                    ),
-                  ],
-                ),
-                Row(
-                  children: [
-                    SizedBox(width: 50),
-                    TextoSimples(texto: chat.mensagem, tamanho: 15, bold: false),
-                  ],
-                ),
-              ],
-            ),
+  //
+  Widget mensagemErroLeitura() {
+    return Center(
+      child: ListView(
+        children: [
+          SizedBox(height: 60),
+          Center(child: Icon(Icons.error, size: 50, color: Colors.red)),
+          SizedBox(height: 15),
+          Center(
+            child: TextoSimples(texto: 't_110'.tr, tamanho: 16, cor: Colors.red),
           ),
-          actions: [
-            OutlinedButton(
-              child: Text('t_008'.tr),
-              onPressed: () {
-                Get.back();
-              },
-            ),
-          ],
-        );
-      },
+          SizedBox(height: 15),
+        ],
+      ),
     );
   }
 }

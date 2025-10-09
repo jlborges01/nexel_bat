@@ -19,6 +19,10 @@ class Notificacao {
   String jsonNotificacao = '';
   String codRecordMensagem = '';
   Uint8List profilePicture = Uint8List(0);
+  String departamento = '';
+  String workcenter = '';
+  String equipamento = '';
+  String motivo = '';
 
   //
   //

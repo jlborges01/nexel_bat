@@ -42,6 +42,10 @@ class Globais {
 
   static Color corAppBar = Color(0xFF0062C3);
 
+  static String parametroCodRecordUser = '';
+  static String parametroNomeUsuario = '';
+  static String parametroEmailUsuario = '';
+
   //
   //
   static List<Map> linguagens = [

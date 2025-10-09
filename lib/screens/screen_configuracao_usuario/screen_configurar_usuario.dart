@@ -3,29 +3,15 @@
 //
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/models/model_parametros.dart';
-import 'package:nexel/screens/screen_configuracao_usuario/methods/screen_usuarios_methods.dart';
+import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_configurar_usuario.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
 //
 //
-List<ParametrosModel> listaParametros = [];
-List<ParametrosModel> listaParametrosFabrica = [];
-List<ParametrosModel> listaParametrosMenu = [];
-List<ParametrosModel> listaParametrosSolucionadores = [];
-
-bool usuarioAtivo = false;
-
-final String codRecordUser = '';
-final String nomeUsuario = '';
-final String emailUsuario = '';
-
-//
-//
 //
 class ScreenParametrosUsuario extends StatefulWidget {
-  const ScreenParametrosUsuario({super.key, required codRecordUser, required nomeUsuario, required emailUsuario});
+  const ScreenParametrosUsuario({super.key});
 
   @override
   State<ScreenParametrosUsuario> createState() => _ScreenParametrosUsuarioState();
@@ -35,31 +21,6 @@ class ScreenParametrosUsuario extends StatefulWidget {
 //
 //
 class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
-  //
-  //
-  @override
-  void initState() {
-    //
-    super.initState();
-
-    inicializarDados();
-  }
-
-  void inicializarDados() async {
-    await buscaStatusUsuario();
-
-    await buscaListaParametros();
-
-    Globais.alterouStatusUsuario = false;
-
-    setState(() {
-      listaParametros;
-      listaParametrosFabrica;
-      listaParametrosSolucionadores;
-    });
-  }
-
-  //
   //
   //
   @override
@@ -114,127 +75,136 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
   //
   //
   //
-  Column dadosUsuario() {
-    return Column(
-      children: [
-        //
-        SizedBox(height: 20),
-        // nome
-        SizedBox(
-          height: 30,
-          child: Row(
-            children: [
-              SizedBox(width: 75, child: TextoSimples(texto: 't_050'.tr, tamanho: 12)),
-              TextoSimples(texto: nomeUsuario, tamanho: 16, bold: true),
-            ],
+  Widget dadosUsuario() {
+    return GetBuilder<ControllerConfigurarUsuario>(
+      init: ControllerConfigurarUsuario(),
+      builder: (ctl) => Column(
+        children: [
+          //
+          SizedBox(height: 20),
+          // nome
+          SizedBox(
+            height: 30,
+            child: Row(
+              children: [
+                SizedBox(width: 75, child: TextoSimples(texto: 't_050'.tr, tamanho: 12)),
+                TextoSimples(texto: ctl.nomeUsuario, tamanho: 16, bold: true),
+              ],
+            ),
           ),
-        ),
-        // email
-        SizedBox(
-          height: 30,
-          child: Row(
-            children: [
-              SizedBox(width: 75, child: TextoSimples(texto: 't_051'.tr, tamanho: 12)),
-              SizedBox(child: TextoSimples(texto: emailUsuario, tamanho: 16, bold: true)),
-            ],
+          // email
+          SizedBox(
+            height: 30,
+            child: Row(
+              children: [
+                SizedBox(width: 75, child: TextoSimples(texto: 't_051'.tr, tamanho: 12)),
+                SizedBox(child: TextoSimples(texto: ctl.emailUsuario, tamanho: 16, bold: true)),
+              ],
+            ),
           ),
-        ),
-        // active
-        SizedBox(
-          height: 30,
-          child: Row(
-            children: [
-              SizedBox(width: 60, child: TextoSimples(texto: 't_052'.tr, tamanho: 12)),
-              Checkbox(
-                value: usuarioAtivo,
-                onChanged: (bool? novoValor) {
-                  setState(() {
-                    usuarioAtivo = novoValor ?? false;
-                    alterarStatusUsuario(codRecordUser, usuarioAtivo);
+          // active
+          SizedBox(
+            height: 30,
+            child: Row(
+              children: [
+                SizedBox(width: 60, child: TextoSimples(texto: 't_052'.tr, tamanho: 12)),
+                Checkbox(
+                  value: ctl.usuarioAtivo,
+                  onChanged: (bool? novoValor) {
+                    ctl.usuarioAtivo = novoValor ?? false;
+                    ctl.alterarStatusUsuario(ctl.codRecordUser, ctl.usuarioAtivo);
                     Globais.alterouStatusUsuario = true;
-                  });
-                },
-              ),
-            ],
+                  },
+                ),
+              ],
+            ),
           ),
-        ),
-        // password
-        SizedBox(
-          height: 30,
-          child: Row(
-            children: [
-              SizedBox(width: 72, child: TextoSimples(texto: 't_002'.tr, tamanho: 12)),
-              SizedBox(child: Icon(Icons.settings)),
-            ],
+          // password
+          SizedBox(
+            height: 30,
+            child: Row(
+              children: [
+                SizedBox(width: 72, child: TextoSimples(texto: 't_002'.tr, tamanho: 12)),
+                SizedBox(child: Icon(Icons.settings)),
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
   //
   //
   //
-  ExpansionTile parametrosFabrica() {
-    return ExpansionTile(
-      title: Text('t_047'.tr), // fabrica
-      leading: Icon(Icons.factory),
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 20.0, right: 20.0),
-          child: Column(
-            children: listaParametrosFabrica.map((fabrica) {
-              return Row(
-                children: [
-                  Expanded(child: Text(fabrica.desParametro)),
-                  Checkbox(
-                    value: fabrica.valValor,
-                    onChanged: (bool? novoValor) {
-                      setState(() {
+  Widget parametrosFabrica() {
+    return GetBuilder<ControllerConfigurarUsuario>(
+      builder: (ctl) => ExpansionTile(
+        title: Text('t_047'.tr), // fabrica
+        leading: Icon(Icons.factory),
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 20.0, right: 20.0),
+            child: Column(
+              children: ctl.listaParametrosFabrica.map((fabrica) {
+                return Row(
+                  children: [
+                    Expanded(child: Text(fabrica.desParametro)),
+                    Checkbox(
+                      value: fabrica.valValor,
+                      onChanged: (bool? novoValor) {
                         fabrica.valValor = novoValor ?? false;
-                        atualizarParametrosUsuario(codRecordUser, fabrica.codRecordParametro, fabrica.valValor);
-                      });
-                    },
-                  ),
-                ],
-              );
-            }).toList(),
+                        ctl.atualizarParametrosUsuario(
+                          ctl.codRecordUser,
+                          fabrica.codRecordParametro,
+                          fabrica.valValor,
+                        );
+                      },
+                    ),
+                  ],
+                );
+              }).toList(),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
   //
   //
   //
-  ExpansionTile parametrosMenu() {
-    return ExpansionTile(
-      title: Text('t_048'.tr),
-      leading: Icon(Icons.menu),
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 20.0, right: 20.0),
-          child: Column(
-            children: listaParametrosMenu.map((fabrica) {
-              return Row(
-                children: [
-                  Expanded(child: Text(fabrica.desParametro)),
-                  Checkbox(
-                    value: fabrica.valValor,
-                    onChanged: (bool? novoValor) {
-                      setState(() {
+  Widget parametrosMenu() {
+    return GetBuilder<ControllerConfigurarUsuario>(
+      builder: (ctl) => ExpansionTile(
+        title: Text('t_048'.tr),
+        leading: Icon(Icons.menu),
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 20.0, right: 20.0),
+            child: Column(
+              children: ctl.listaParametrosMenu.map((fabrica) {
+                return Row(
+                  children: [
+                    Expanded(child: Text(fabrica.desParametro)),
+                    Checkbox(
+                      value: fabrica.valValor,
+                      onChanged: (bool? novoValor) {
                         fabrica.valValor = novoValor ?? false;
-                        atualizarParametrosUsuario(codRecordUser, fabrica.codRecordParametro, fabrica.valValor);
-                      });
-                    },
-                  ),
-                ],
-              );
-            }).toList(),
+                        ctl.atualizarParametrosUsuario(
+                          ctl.codRecordUser,
+                          fabrica.codRecordParametro,
+                          fabrica.valValor,
+                        );
+                      },
+                    ),
+                  ],
+                );
+              }).toList(),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -255,37 +225,37 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
   //
   //
   //
-  ExpansionTile parametrosSolucionadores() {
-    return ExpansionTile(
-      title: Text('t_077'.tr),
-      leading: Icon(Icons.group, color: Colors.black87),
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 20.0, right: 20.0),
-          child: Column(
-            children: listaParametrosSolucionadores.map((solucionador) {
-              return Row(
-                children: [
-                  Expanded(child: Text(solucionador.desParametro)),
-                  Checkbox(
-                    value: solucionador.valValor,
-                    onChanged: (bool? novoValor) {
-                      setState(() {
+  Widget parametrosSolucionadores() {
+    return GetBuilder<ControllerConfigurarUsuario>(
+      builder: (ctl) => ExpansionTile(
+        title: Text('t_077'.tr),
+        leading: Icon(Icons.group, color: Colors.black87),
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 20.0, right: 20.0),
+            child: Column(
+              children: ctl.listaParametrosSolucionadores.map((solucionador) {
+                return Row(
+                  children: [
+                    Expanded(child: Text(solucionador.desParametro)),
+                    Checkbox(
+                      value: solucionador.valValor,
+                      onChanged: (bool? novoValor) {
                         solucionador.valValor = novoValor ?? false;
-                        atualizarParametrosUsuario(
-                          codRecordUser,
+                        ctl.atualizarParametrosUsuario(
+                          ctl.codRecordUser,
                           solucionador.codRecordParametro,
                           solucionador.valValor,
                         );
-                      });
-                    },
-                  ),
-                ],
-              );
-            }).toList(),
+                      },
+                    ),
+                  ],
+                );
+              }).toList(),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 

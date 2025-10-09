@@ -14,6 +14,7 @@ import 'package:nexel/screens/screen_chat/screen_chat_direto.dart';
 import 'package:nexel/screens/screen_chat/screen_chat_lista.dart';
 import 'package:nexel/screens/screen_chat/screen_chat_novo.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/screen_adicionar_usuario.dart';
+import 'package:nexel/screens/screen_configuracao_usuario/screen_configurar_usuario.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/screen_lista_usuarios.dart';
 import 'package:nexel/screens/screen_configurar_servidor/screen_configurar_servidor.dart';
 import 'package:nexel/screens/screen_configurar_telas/screen_configurar_chat_direto.dart';
@@ -81,6 +82,7 @@ void main() async {
         GetPage(name: '/chamadopessoa', page: () => ScreenChamadoPessoa()),
         GetPage(name: '/chamadogrupo', page: () => ScreenChamadoGrupo()),
         GetPage(name: '/chamadoaguardando', page: () => ScreenChamadoAguardando()),
+        GetPage(name: '/configurarusuario', page: () => ScreenParametrosUsuario()),
       ],
     ),
   );

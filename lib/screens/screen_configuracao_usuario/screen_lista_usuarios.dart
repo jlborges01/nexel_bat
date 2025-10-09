@@ -6,15 +6,9 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/models/model_usuario.dart';
-import 'package:nexel/screens/screen_configuracao_usuario/methods/screen_usuarios_methods.dart';
-import 'package:nexel/screens/screen_configuracao_usuario/screen_configurar_usuario.dart';
+import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
-
-//
-//
-List<Usuario> listaUsuarioCompleta = [];
-bool gerandoLista = true;
 
 //
 //
@@ -36,21 +30,6 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario> w
   @override
   void initState() {
     super.initState();
-    inicializarLista();
-  }
-
-  //
-  //
-  //
-  void inicializarLista() async {
-    gerandoLista = true;
-
-    await buscaListaCompletaUsuarios();
-
-    setState(() {
-      listaUsuarioCompleta;
-      gerandoLista = false;
-    });
   }
 
   //
@@ -58,66 +37,62 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario> w
   //
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      //
-      appBar: appBar(),
-      //
-      body: Padding(
-        padding: const EdgeInsets.only(left: 20.0),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 400),
-          child: Column(
-            children: [
-              gerandoLista
-                  ? circular()
-                  : Expanded(
-                      child: ListView.builder(
-                        itemCount: listaUsuarioCompleta.length,
-                        itemBuilder: (context, index) {
-                          final user = listaUsuarioCompleta[index];
-                          return Center(
-                            child: ListTile(
-                              onTap: () {
-                                print("index da ida [$index]");
-
-                                Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (context) => ScreenParametrosUsuario(
-                                      codRecordUser: user.codRecord.toString(),
-                                      nomeUsuario: user.nomeUsuario.toString(),
-                                      emailUsuario: user.email.toString(),
-                                    ),
-                                  ),
-                                ).then((_) {
-                                  if (Globais.alterouStatusUsuario) {
-                                    buscaListaCompletaUsuarios();
-                                    setState(() {
-                                      listaUsuarioCompleta;
-                                      gerandoLista = false;
-                                    });
-                                  }
-                                });
-                              },
-                              leading: _buildAvatar(user),
-                              title: TextoSimples(
-                                texto: '${user.userLogin.toString()} - ${user.nomeUsuario.toString()}',
-                                tamanho: 16,
-                                bold: true,
-                                cor: user.indActive == '1' ? Colors.black : Colors.grey,
+    return GetBuilder<ControllerListaUsuario>(
+      init: ControllerListaUsuario(),
+      builder: (ctl) => Scaffold(
+        backgroundColor: Colors.white,
+        //
+        appBar: appBar(),
+        //
+        body: Padding(
+          padding: const EdgeInsets.only(left: 20.0),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 400),
+            child: Column(
+              children: [
+                ctl.gerandoLista
+                    ? circular()
+                    : ctl.erroLeitura
+                    ? mensagemErroLeitura()
+                    : Expanded(
+                        child: ListView.builder(
+                          itemCount: ctl.listaUsuarioCompleta.length,
+                          itemBuilder: (context, index) {
+                            final user = ctl.listaUsuarioCompleta[index];
+                            return Center(
+                              child: ListTile(
+                                onTap: () {
+                                  //
+                                  Globais.parametroCodRecordUser = user.codRecord.toString();
+                                  Globais.parametroNomeUsuario = user.nomeUsuario.toString();
+                                  Globais.parametroEmailUsuario = user.email.toString();
+                                  //
+                                  Get.toNamed('/configurarusuario')?.then((_) {
+                                    if (Globais.alterouStatusUsuario) {
+                                      ctl.buscaListaCompletaUsuarios();
+                                    }
+                                  });
+                                },
+                                leading: _buildAvatar(user),
+                                title: TextoSimples(
+                                  texto:
+                                      '${user.userLogin.toString()} - ${user.nomeUsuario.toString()}',
+                                  tamanho: 16,
+                                  bold: true,
+                                  cor: user.indActive == '1' ? Colors.black : Colors.grey,
+                                ),
+                                subtitle: TextoSimples(
+                                  texto: user.email.toString(),
+                                  tamanho: 12,
+                                  cor: user.indActive == '1' ? Colors.black : Colors.grey,
+                                ),
                               ),
-                              subtitle: TextoSimples(
-                                texto: user.email.toString(),
-                                tamanho: 12,
-                                cor: user.indActive == '1' ? Colors.black : Colors.grey,
-                              ),
-                            ),
-                          );
-                        },
+                            );
+                          },
+                        ),
                       ),
-                    ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -134,10 +109,17 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario> w
       iconTheme: IconThemeData(color: Colors.white),
       actions: [
         IconButton(
+          onPressed: () async {
+            await Get.find<ControllerListaUsuario>().buscaListaCompletaUsuarios();
+          },
+          icon: Icon(Icons.refresh),
+          color: Colors.white,
+        ),
+        IconButton(
           icon: const Icon(Icons.add),
           onPressed: () {
-            Get.toNamed('/addusuario')?.then((_) {
-              buscaListaCompletaUsuarios();
+            Get.toNamed('/addusuario')?.then((_) async {
+              await Get.find<ControllerListaUsuario>().buscaListaCompletaUsuarios();
             });
           },
         ),
@@ -186,5 +168,25 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario> w
       return const CircleAvatar(child: Icon(Icons.person));
       //
     }
+  }
+
+  //
+  //
+  //
+  //
+  Widget mensagemErroLeitura() {
+    return Center(
+      child: ListView(
+        children: [
+          SizedBox(height: 60),
+          Center(child: Icon(Icons.error, size: 50, color: Colors.red)),
+          SizedBox(height: 15),
+          Center(
+            child: TextoSimples(texto: 't_110'.tr, tamanho: 16, cor: Colors.red),
+          ),
+          SizedBox(height: 15),
+        ],
+      ),
+    );
   }
 }

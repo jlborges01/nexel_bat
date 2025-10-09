@@ -56,7 +56,9 @@ class _ScreenChamadoAguardandoState extends State<ScreenChamadoAguardando>
     //
     while (loopContadorAguardando) {
       //
-      tempoAguardandoAtendimento--;
+      setState(() {
+        tempoAguardandoAtendimento--;
+      });
       //
       if (tempoAguardandoAtendimento <= 0) {
         loopContadorAguardando = false;

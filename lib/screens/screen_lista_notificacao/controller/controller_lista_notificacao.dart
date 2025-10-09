@@ -108,11 +108,9 @@ class ControllerListaNotificacao extends GetxController {
         if (novaNotificacao.tipoNotificacao == 'texto' ||
             novaNotificacao.tipoNotificacao == 'imagem') {
           Map<String, dynamic> jsonNot = jsonDecode(novaNotificacao.jsonNotificacao);
-
           novaNotificacao.remetente = jsonNot['remetente'];
           novaNotificacao.codRecordMensagem = jsonNot['codRecordMensagem'];
           novaNotificacao.profilePicture = base64Decode(jsonNot['profilePicture'] ?? '');
-
           if (novaNotificacao.tipoNotificacao == 'texto') {
             novaNotificacao.mensagem = encrypter.decrypt(
               encrypt.Encrypted.fromBase64(jsonNot['mensagem']),
@@ -126,8 +124,19 @@ class ControllerListaNotificacao extends GetxController {
         // quando for chamado
         if (novaNotificacao.tipoNotificacao == 'chamado') {
           Map<String, dynamic> jsonNot = jsonDecode(novaNotificacao.jsonNotificacao);
+          novaNotificacao.remetente = jsonNot['remetente'] ?? '';
+          novaNotificacao.departamento = jsonNot['departamento'] ?? '';
+          novaNotificacao.workcenter = jsonNot['workcenter'] ?? '';
+          novaNotificacao.equipamento = jsonNot['equipamento'] ?? '';
+          novaNotificacao.motivo = jsonNot['motivo'] ?? '';
+          novaNotificacao.profilePicture = base64Decode(jsonNot['profilePicture'] ?? '');
+        }
 
-          novaNotificacao.remetente = jsonNot['remetente'];
+        // quando for chamado
+        if (novaNotificacao.tipoNotificacao == 'performance') {
+          Map<String, dynamic> jsonNot = jsonDecode(novaNotificacao.jsonNotificacao);
+          novaNotificacao.remetente = jsonNot['remetente'] ?? '';
+          novaNotificacao.mensagem = jsonNot['mensagem'] ?? '';
         }
 
         //
@@ -182,7 +191,10 @@ class ControllerListaNotificacao extends GetxController {
         return;
       }
 
-      buscaListaNotificacao();
+      listaNotificacao.removeWhere((notif) => notif.codRecordNotificacao == codRecordNotificacao);
+
+      //buscaListaNotificacao();
+      update();
       //
     } catch (e) {
       print('erro em excluirNotificacao: $e');
