@@ -64,7 +64,7 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
                             itemCount: ctl.listaNotificacao.length,
                             separatorBuilder: (context, index) => SizedBox(height: 10),
                             shrinkWrap: true, // ← diz para ocupar só o espaço necessário
-                            physics: NeverScrollableScrollPhysics(),
+                            //physics: NeverScrollableScrollPhysics(),
                             itemBuilder: (context, index) {
                               //
                               final chat = ctl.listaNotificacao[index];

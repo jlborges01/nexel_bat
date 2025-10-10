@@ -25,6 +25,7 @@ class ScreenAberturaChamado extends StatefulWidget {
 //
 class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
   //
+  double tamanhoFonte = 14.0;
   //
   //
   @override
@@ -166,7 +167,7 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
       child: GetBuilder<ControllerAberturaChamado>(
         builder: (ctl) => Container(
           width: 300,
-          height: 30,
+          height: 40,
           decoration: BoxDecoration(
             border: Border.all(color: Colors.grey, width: 1),
             borderRadius: BorderRadius.circular(5),
@@ -180,8 +181,12 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
               ctl.codRecordDepartamentoSelecionado = newValue;
               ctl.atualizarListaWorkcenter();
             },
-            style: TextStyle(color: Colors.black, fontSize: 12, fontFamily: 'Roboto-Light'),
-            hint: TextoSimples(texto: 't_065'.tr, tamanho: 12), // Optional hint text
+            style: TextStyle(
+              color: Colors.black,
+              fontSize: tamanhoFonte,
+              fontFamily: 'Roboto-Light',
+            ),
+            hint: TextoSimples(texto: 't_065'.tr, tamanho: tamanhoFonte), // Optional hint text
             underline: SizedBox(),
           ),
         ),
@@ -198,7 +203,7 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
       child: GetBuilder<ControllerAberturaChamado>(
         builder: (ctl) => Container(
           width: 300,
-          height: 30,
+          height: 40,
           decoration: BoxDecoration(
             border: Border.all(color: Colors.grey, width: 1),
             borderRadius: BorderRadius.circular(5),
@@ -212,8 +217,12 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
               ctl.codRecordWorkcenterSelecionado = newValue;
               ctl.atualizarListaEquipamento();
             },
-            style: TextStyle(color: Colors.black, fontSize: 12, fontFamily: 'Roboto-Light'),
-            hint: TextoSimples(texto: 't_066'.tr, tamanho: 12), // Optional hint text
+            style: TextStyle(
+              color: Colors.black,
+              fontSize: tamanhoFonte,
+              fontFamily: 'Roboto-Light',
+            ),
+            hint: TextoSimples(texto: 't_066'.tr, tamanho: tamanhoFonte), // Optional hint text
             underline: SizedBox(),
           ),
         ),
@@ -230,7 +239,7 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
       child: GetBuilder<ControllerAberturaChamado>(
         builder: (ctl) => Container(
           width: 300,
-          height: 30,
+          height: 40,
           decoration: BoxDecoration(
             border: Border.all(color: Colors.grey, width: 1),
             borderRadius: BorderRadius.circular(5),
@@ -245,8 +254,12 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
               ctl.codRecordMotivoSelecionado = null;
               ctl.atualizarListaMotivo();
             },
-            style: TextStyle(color: Colors.black, fontSize: 12, fontFamily: 'Roboto-Light'),
-            hint: TextoSimples(texto: 't_067'.tr, tamanho: 12), // Optional hint text
+            style: TextStyle(
+              color: Colors.black,
+              fontSize: tamanhoFonte,
+              fontFamily: 'Roboto-Light',
+            ),
+            hint: TextoSimples(texto: 't_067'.tr, tamanho: tamanhoFonte), // Optional hint text
             underline: SizedBox(),
           ),
         ),
@@ -263,7 +276,7 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
       child: GetBuilder<ControllerAberturaChamado>(
         builder: (ctl) => Container(
           width: 300,
-          height: 30,
+          height: 40,
           decoration: BoxDecoration(
             border: Border.all(color: Colors.grey, width: 1),
             borderRadius: BorderRadius.circular(5),
@@ -277,8 +290,12 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
               ctl.codRecordMotivoSelecionado = newValue;
               ctl.update();
             },
-            style: TextStyle(color: Colors.black, fontSize: 12, fontFamily: 'Roboto-Light'),
-            hint: TextoSimples(texto: 't_068'.tr, tamanho: 12), // Optional hint text
+            style: TextStyle(
+              color: Colors.black,
+              fontSize: tamanhoFonte,
+              fontFamily: 'Roboto-Light',
+            ),
+            hint: TextoSimples(texto: 't_068'.tr, tamanho: tamanhoFonte), // Optional hint text
             underline: SizedBox(),
           ),
         ),

@@ -83,7 +83,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                         ListView.builder(
                           itemCount: ctl.chatListaMensagens.length,
                           shrinkWrap: true, // ← diz para ocupar só o espaço necessário
-                          physics: NeverScrollableScrollPhysics(),
+                          //physics: NeverScrollableScrollPhysics(),
                           itemBuilder: (context, index) {
                             final chat = ctl.chatListaMensagens[index];
 

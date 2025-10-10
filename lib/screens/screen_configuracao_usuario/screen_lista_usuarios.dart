@@ -56,6 +56,8 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario> w
                     ? mensagemErroLeitura()
                     : Expanded(
                         child: ListView.builder(
+                          shrinkWrap: true,
+                          //physics: NeverScrollableScrollPhysics(),
                           itemCount: ctl.listaUsuarioCompleta.length,
                           itemBuilder: (context, index) {
                             final user = ctl.listaUsuarioCompleta[index];

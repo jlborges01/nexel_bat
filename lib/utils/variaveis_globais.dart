@@ -13,6 +13,7 @@ import 'package:nexel/models/model_mensagem.dart';
 //
 class Globais {
   //
+  Globais._();
   //
 
   static bool debugarSistemaComPrint = false;
