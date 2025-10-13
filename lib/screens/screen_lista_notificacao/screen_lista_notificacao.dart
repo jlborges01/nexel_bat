@@ -55,33 +55,25 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(10.0),
-                      child: ListView(
-                        children: [
+                      child: ListView.separated(
+                        itemCount: ctl.listaNotificacao.length,
+                        separatorBuilder: (context, index) => SizedBox(height: 10),
+                        shrinkWrap: true, // ← diz para ocupar só o espaço necessário
+                        //physics: NeverScrollableScrollPhysics(),
+                        itemBuilder: (context, index) {
                           //
-                          SizedBox(height: 10),
-                          //
-                          ListView.separated(
-                            itemCount: ctl.listaNotificacao.length,
-                            separatorBuilder: (context, index) => SizedBox(height: 10),
-                            shrinkWrap: true, // ← diz para ocupar só o espaço necessário
-                            //physics: NeverScrollableScrollPhysics(),
-                            itemBuilder: (context, index) {
-                              //
-                              final chat = ctl.listaNotificacao[index];
+                          final chat = ctl.listaNotificacao[index];
 
-                              if (chat.tipoNotificacao == 'texto' ||
-                                  chat.tipoNotificacao == 'imagem') {
-                                return notificacaoMensagem(chat);
-                              } else if (chat.tipoNotificacao == 'chamado') {
-                                return notificacaoChamado(chat);
-                              } else if (chat.tipoNotificacao == 'performance') {
-                                return notificacaoPerformance(chat);
-                              } else {
-                                return SizedBox.shrink();
-                              }
-                            },
-                          ),
-                        ],
+                          if (chat.tipoNotificacao == 'texto' || chat.tipoNotificacao == 'imagem') {
+                            return notificacaoMensagem(chat);
+                          } else if (chat.tipoNotificacao == 'chamado') {
+                            return notificacaoChamado(chat);
+                          } else if (chat.tipoNotificacao == 'performance') {
+                            return notificacaoPerformance(chat);
+                          } else {
+                            return SizedBox.shrink();
+                          }
+                        },
                       ),
                     ),
                     //

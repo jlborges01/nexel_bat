@@ -102,7 +102,7 @@ Future<void> buscaListaMenuUsuario() async {
           "title": "t_088".tr,
           "icon": Icons.help,
           "color": Colors.teal,
-          "screen": '/listachamados',
+          "screen": '/listachamado',
         });
       }
 
