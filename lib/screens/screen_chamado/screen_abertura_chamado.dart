@@ -52,63 +52,80 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
         builder: (ctl) => Padding(
           padding: const EdgeInsets.only(top: 20.0, left: 15.0, right: 15.0),
           child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 400),
-              child: ListView(
-                children: [
-                  //
-                  dropDownDepartamento(),
+            child: ctl.aguardeGravandoChamado
+                ? aguardeGravandoChamado()
+                : ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 400),
+                    child: ListView(
+                      children: [
+                        //
+                        dropDownDepartamento(),
 
-                  //
-                  SizedBox(height: 10),
+                        //
+                        SizedBox(height: 10),
 
-                  //
-                  dropDownWorkcenter(),
+                        //
+                        dropDownWorkcenter(),
 
-                  //
-                  SizedBox(height: 10),
+                        //
+                        SizedBox(height: 10),
 
-                  //
-                  dropDownEquipamento(),
+                        //
+                        dropDownEquipamento(),
 
-                  //
-                  SizedBox(height: 10),
+                        //
+                        SizedBox(height: 10),
 
-                  //
-                  dropDownMotivo(),
+                        //
+                        dropDownMotivo(),
 
-                  //
-                  SizedBox(height: 10),
+                        //
+                        SizedBox(height: 10),
 
-                  //
-                  comentarioAdicional(),
+                        //
+                        comentarioAdicional(),
 
-                  //
-                  SizedBox(height: 10),
+                        //
+                        SizedBox(height: 10),
 
-                  //
-                  atendidoPor(),
+                        //
+                        atendidoPor(),
 
-                  //
-                  SizedBox(height: 10),
+                        //
+                        SizedBox(height: 10),
 
-                  //
-                  botaoAdicionarImagem(),
+                        //
+                        botaoAdicionarImagem(),
 
-                  // lista de imagens do chamado
-                  if (ctl.imagensSelecionadas.isNotEmpty) listaImagensChamado(),
+                        // lista de imagens do chamado
+                        if (ctl.imagensSelecionadas.isNotEmpty) listaImagensChamado(),
 
-                  //
-                  SizedBox(height: 10),
+                        //
+                        SizedBox(height: 10),
 
-                  //
-                  botaoAbrirChamado(),
-                ],
-              ),
-            ),
+                        //
+                        botaoAbrirChamado(),
+                      ],
+                    ),
+                  ),
           ),
         ),
       ),
+    );
+  }
+
+  //
+  //
+  //
+  Widget aguardeGravandoChamado() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(Icons.save, size: 50, color: Colors.green),
+        SizedBox(height: 30),
+        TextoSimples(texto: 't_116'.tr, tamanho: 20),
+      ],
     );
   }
 

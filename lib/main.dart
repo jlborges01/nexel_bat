@@ -24,6 +24,10 @@ import 'package:nexel/screens/screen_lista_fabricas/screen_lista_fabricas.dart';
 import 'package:nexel/screens/screen_lista_notificacao/screen_lista_notificacao.dart';
 import 'package:nexel/screens/screen_login/screen_login.dart';
 import 'package:nexel/screens/screen_nenhuma_fabrica/screen_nenhuma_fabrica.dart';
+import 'package:nexel/screens/screen_performance/screen_performance_celula.dart';
+import 'package:nexel/screens/screen_performance/screen_performance_linha.dart';
+import 'package:nexel/screens/screen_performance/screen_performance_principal.dart';
+import 'package:nexel/screens/screen_performance/screen_performance_workcenter.dart';
 import 'package:nexel/screens/screen_sem_comunicacao/screen_sem_comunicacao.dart';
 import 'package:nexel/screens/screen_splash/screen_splah.dart';
 import 'package:nexel/teste.dart';
@@ -85,6 +89,10 @@ void main() async {
         GetPage(name: '/chamadogrupo', page: () => ScreenChamadoGrupo()),
         GetPage(name: '/chamadoaguardando', page: () => ScreenChamadoAguardando()),
         GetPage(name: '/configurarusuario', page: () => ScreenParametrosUsuario()),
+        GetPage(name: '/performanceprincipal', page: () => ScreenPerformancePrincipal()),
+        GetPage(name: '/performancecelula', page: () => ScreenPerformanceCelula()),
+        GetPage(name: '/performancelinha', page: () => ScreenPerformanceLinha()),
+        GetPage(name: '/performanceworkcenter', page: () => ScreenPerformanceWorkcenter()),
       ],
     ),
   );

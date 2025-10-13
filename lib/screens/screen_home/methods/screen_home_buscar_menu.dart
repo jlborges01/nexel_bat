@@ -129,7 +129,7 @@ Future<void> buscaListaMenuUsuario() async {
           "title": "t_111".tr,
           "icon": Icons.bar_chart,
           "color": const Color.fromARGB(255, 50, 132, 199),
-          "screen": '/performance',
+          "screen": '/performanceprincipal',
         });
       }
     }

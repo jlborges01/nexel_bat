@@ -53,7 +53,7 @@ class ControllerChamadoAguardando extends GetxController {
         "codRecordUser": usuario.codRecord,
         "codRecordChamado": Globais.codRecordChamadoCriado,
         "desComentario": comentarioController.text,
-        "desMotivo": 'não atendido',
+        "desMotivo": 'not_answered',
       };
 
       //
@@ -79,4 +79,45 @@ class ControllerChamadoAguardando extends GetxController {
     }
     //
   }
+
+  //
+  //
+  //
+  //
+  void chamadoCanceladoPeloUsuario() async {
+    //
+    try {
+      // json que será enviado para a API
+      var bodySend = {
+        "nomeDevice": usuario.nomeDevice,
+        "ipDevice": usuario.ipDevice,
+        "codRecordUser": usuario.codRecord,
+        "codRecordChamado": Globais.codRecordChamadoCriado,
+        "desComentario": '',
+        "desMotivo": 'canceled_user',
+      };
+
+      //
+      // monta a url
+      String url = '/nexel/chamado/cancelarchamado';
+
+      //
+      // aguarda a resposta da API
+      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '');
+
+      //
+      // valida a resposta da API
+      if (respostaServidor == 'erro' || respostaServidor == 'falha') {
+        return;
+      }
+      //
+    } catch (e) {
+      print('erro: [$e]');
+    }
+    //
+  }
+
+  //
+  //
+  //
 }

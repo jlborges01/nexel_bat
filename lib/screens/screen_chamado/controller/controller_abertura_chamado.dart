@@ -4,7 +4,6 @@
 //
 import 'dart:convert';
 import 'dart:typed_data';
-
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -14,7 +13,6 @@ import 'package:nexel/main.dart';
 import 'package:nexel/models/model_estrutura_chamado.dart';
 import 'package:nexel/models/model_imagem_selecionada.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/widget_comum/dialog_aguarde.dart';
 
 //
 //
@@ -39,6 +37,7 @@ class ControllerAberturaChamado extends GetxController {
   String? codRecordEquipamentoSelecionado;
   String? codRecordMotivoSelecionado;
   final List<ImagemSelecionada> imagensSelecionadas = [];
+  bool aguardeGravandoChamado = false;
 
   //
   //
@@ -176,9 +175,9 @@ class ControllerAberturaChamado extends GetxController {
       }
       //
 
-      //
-      //
-      mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_080'.tr);
+      aguardeGravandoChamado = true;
+
+      update();
 
       //
       // json que será enviado para a API
@@ -207,7 +206,22 @@ class ControllerAberturaChamado extends GetxController {
       //
       // valida a resposta da API
       if (respostaServidor == 'erro' || respostaServidor == 'falha') {
-        Get.back();
+        await AwesomeDialog(
+          // ignore: use_build_context_synchronously
+          context: context,
+          dialogType: DialogType.warning,
+          width: 500,
+          headerAnimationLoop: false,
+          animType: AnimType.rightSlide,
+          showCloseIcon: true,
+          closeIcon: const Icon(Icons.close_fullscreen_outlined),
+          title: '',
+          desc: 'erro ao gravar chamado, tente novamente',
+          onDismissCallback: (type) {},
+          btnOkOnPress: () {},
+        ).show();
+        aguardeGravandoChamado = false;
+        update();
         return;
       }
 
@@ -218,11 +232,13 @@ class ControllerAberturaChamado extends GetxController {
         enviarImagem(imagensSelecionadas[x].bytes);
       }
 
+      aguardeGravandoChamado = false;
+
+      update();
+
       //
       //
-      Get.toNamed('/chamadoaguardando')?.then((_) {
-        cancelarChamado();
-      });
+      Get.toNamed('/chamadoaguardando');
 
       //
     } catch (e) {
@@ -323,7 +339,9 @@ class ControllerAberturaChamado extends GetxController {
               ),
             );
 
-            print('workcenter = ${listaEstrutura[x].codRecordWorkcenter} - ${listaEstrutura[x].desWorkcenter}');
+            print(
+              'workcenter = ${listaEstrutura[x].codRecordWorkcenter} - ${listaEstrutura[x].desWorkcenter}',
+            );
 
             workcenterAnterior = listaEstrutura[x].desWorkcenter;
           }
@@ -370,7 +388,9 @@ class ControllerAberturaChamado extends GetxController {
                 child: Text(listaEstrutura[x].desEquipamento),
               ),
             );
-            print('equipamento = ${listaEstrutura[x].codRecordEquipamento} - ${listaEstrutura[x].desEquipamento}');
+            print(
+              'equipamento = ${listaEstrutura[x].codRecordEquipamento} - ${listaEstrutura[x].desEquipamento}',
+            );
             equipamentoAnterior = listaEstrutura[x].desEquipamento;
           }
         }
@@ -420,7 +440,9 @@ class ControllerAberturaChamado extends GetxController {
               ),
             );
 
-            print('motivo = ${listaEstrutura[x].codRecordMotivoChamado} - ${listaEstrutura[x].desMotivoChamado}');
+            print(
+              'motivo = ${listaEstrutura[x].codRecordMotivoChamado} - ${listaEstrutura[x].desMotivoChamado}',
+            );
             motivoAnterior = listaEstrutura[x].desMotivoChamado;
           }
         }

@@ -116,6 +116,11 @@ class LocalString extends Translations {
       't_109': 'notification detail',
       't_110': 'Error reading data from server',
       't_111': 'Performance',
+      't_112': 'SMD Results',
+      't_113': 'Cell Results',
+      't_114': 'Line Results',
+      't_115': 'Workcenter Results',
+      't_116': 'Please wait, call being recorded...',
     },
 
     'pt_BR': {
@@ -231,6 +236,11 @@ class LocalString extends Translations {
       't_109': 'detalhe da notificação',
       't_110': 'Erro ao ler dados no servidor',
       't_111': 'Performance',
+      't_112': 'Resultados SMD',
+      't_113': 'Resultados Célula',
+      't_114': 'Resultados Linha',
+      't_115': 'Resultados Workcenter',
+      't_116': 'Aguarde, chamado sendo gravado...',
     },
 
     'es_ES': {
@@ -346,6 +356,11 @@ class LocalString extends Translations {
       't_109': 'detalle de la notificación',
       't_110': 'Error al leer datos del servidor',
       't_111': 'Performance',
+      't_112': 'Resultados SMD',
+      't_113': 'Resultados de celda',
+      't_114': 'Resultados de línea',
+      't_115': 'Resultados del centro de trabajo',
+      't_116': 'Por favor espere, llamada siendo grabada...',
     },
   };
 }

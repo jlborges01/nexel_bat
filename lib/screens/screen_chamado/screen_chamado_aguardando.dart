@@ -149,6 +149,7 @@ class _ScreenChamadoAguardandoState extends State<ScreenChamadoAguardando>
         if (tempoAguardandoAtendimento <= 0) {
           dialogChamadoNaoAceito();
         } else {
+          Get.find<ControllerChamadoAguardando>().chamadoCanceladoPeloUsuario();
           Get.back();
         }
       },
