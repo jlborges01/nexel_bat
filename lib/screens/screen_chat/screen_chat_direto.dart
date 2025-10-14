@@ -6,6 +6,7 @@
 
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -44,10 +45,6 @@ class ScreenChatBat extends StatefulWidget {
 //
 class _ScreenChatBatState extends State<ScreenChatBat> {
   //
-  //
-  //TextEditingController mensagemTextoController = TextEditingController();
-  //final ScrollController _scrollController = ScrollController();
-  //final FocusNode _focusNode = FocusNode();
   bool _emojiVisible = false;
 
   //
@@ -105,7 +102,7 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
                     // area do chat
                     Expanded(
                       child: ctl.gerandoListaChatDireto
-                          ? circular()
+                          ? mensagemErroLeitura()
                           : ctl.erroLeitura
                           ? mensagemErroLeitura()
                           : Scrollbar(
@@ -125,7 +122,8 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
                                 itemBuilder: (context, index) {
                                   return ctl.listaMensagensChat[index].indTipoMensagem == 'data'
                                       ? mostrarData(index)
-                                      : ctl.listaMensagensChat[index].codRecordRemetente != usuario.codRecord
+                                      : ctl.listaMensagensChat[index].codRecordRemetente !=
+                                            usuario.codRecord
                                       ? mensagemRecebida(index, maxWidthMensagem)
                                       : mensagemEnviada(index, maxWidthMensagem);
                                 },
@@ -150,22 +148,6 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
   //
   //
   //
-  Center circular() {
-    return Center(
-      child: ListView(
-        children: [
-          SizedBox(height: 60),
-          Center(child: CircularProgressIndicator()),
-          SizedBox(height: 15),
-          Center(child: TextoSimples(texto: 't_053'.tr, tamanho: 16)),
-        ],
-      ),
-    );
-  }
-
-  //
-  //
-  //
   Widget mostrarData(int index) {
     return Center(
       child: GetBuilder<ControllerChatDireto>(
@@ -178,7 +160,9 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
               color: Color.fromRGBO(240, 240, 240, 1), // cor de fundo
               borderRadius: BorderRadius.circular(12), // borda arredondada
             ),
-            child: Center(child: TextoSimples(texto: ctl.listaMensagensChat[index].dttRecord, tamanho: 12)),
+            child: Center(
+              child: TextoSimples(texto: ctl.listaMensagensChat[index].dttRecord, tamanho: 12),
+            ),
           );
         },
       ),
@@ -205,7 +189,9 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
                   children: [
                     IconButton(
                       icon: Icon(
-                        !_emojiVisible ? Icons.emoji_emotions_outlined : Icons.keyboard_alt_outlined,
+                        !_emojiVisible
+                            ? Icons.emoji_emotions_outlined
+                            : Icons.keyboard_alt_outlined,
                         color: Colors.white,
                       ),
                       onPressed: () {
@@ -250,7 +236,8 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
                     ),
                     IconButton(
                       icon: Icon(Icons.send_outlined, color: Colors.green),
-                      onPressed: () => ctl.enviarMensagemTexto(ctl.mensagemTextoController.text.trim()),
+                      onPressed: () =>
+                          ctl.enviarMensagemTexto(ctl.mensagemTextoController.text.trim()),
                     ),
                   ],
                 ),
@@ -266,7 +253,10 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
                       TextPosition(offset: ctl.mensagemTextoController.text.length),
                     );
                   },
-                  config: Config(emojiViewConfig: EmojiViewConfig(emojiSizeMax: 28), checkPlatformCompatibility: true),
+                  config: Config(
+                    emojiViewConfig: EmojiViewConfig(emojiSizeMax: 28),
+                    checkPlatformCompatibility: true,
+                  ),
                 ),
               ),
           ],
@@ -294,37 +284,21 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
                   child: ctl.listaMensagensChat[index].indTipoMensagem == 'texto'
                       ? _mensagemTipoTexto(index, 'enviada')
                       : ctl.listaMensagensChat[index].indTipoMensagem == 'imagem'
-                      ? _mensagemTipoImagem(index)
+                      ? _mensagemTipoImagem(ctl.listaMensagensChat[index].codRecord)
                       : _mensagemTipoChamado(index),
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.only(right: 8.0),
-                child: TextoSimples(texto: ctl.listaMensagensChat[index].dttRecord, tamanho: 12, cor: Colors.black),
+                child: TextoSimples(
+                  texto: ctl.listaMensagensChat[index].dttRecord,
+                  tamanho: 12,
+                  cor: Colors.black,
+                ),
               ),
             ],
           );
         },
-      ),
-    );
-  }
-
-  //
-  //
-  //
-  //
-  Widget mensagemErroLeitura() {
-    return Center(
-      child: ListView(
-        children: [
-          SizedBox(height: 60),
-          Center(child: Icon(Icons.error, size: 50, color: Colors.red)),
-          SizedBox(height: 15),
-          Center(
-            child: TextoSimples(texto: 't_110'.tr, tamanho: 16, cor: Colors.red),
-          ),
-          SizedBox(height: 15),
-        ],
       ),
     );
   }
@@ -348,13 +322,17 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
                   child: ctl.listaMensagensChat[index].indTipoMensagem == 'texto'
                       ? _mensagemTipoTexto(index, 'recebida')
                       : ctl.listaMensagensChat[index].indTipoMensagem == 'imagem'
-                      ? _mensagemTipoImagem(index)
+                      ? _mensagemTipoImagem(ctl.listaMensagensChat[index].codRecord)
                       : _mensagemTipoChamado(index),
                 ),
               ),
               Padding(
                 padding: const EdgeInsets.only(left: 8.0),
-                child: TextoSimples(texto: ctl.listaMensagensChat[index].dttRecord, tamanho: 12, cor: Colors.black),
+                child: TextoSimples(
+                  texto: ctl.listaMensagensChat[index].dttRecord,
+                  tamanho: 12,
+                  cor: Colors.black,
+                ),
               ),
             ],
           );
@@ -368,13 +346,17 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
   //
   Padding _mensagemTipoChamado(int index) {
     //
-    var jsonChamado = json.decode(Get.put(ControllerChatDireto()).listaMensagensChat[index].valMensagemTexto);
+    var jsonChamado = json.decode(
+      Get.put(ControllerChatDireto()).listaMensagensChat[index].valMensagemTexto,
+    );
 
     var departamento = jsonChamado[0]['departamento'];
     var workcenter = jsonChamado[0]['workcenter'];
     var equipamento = jsonChamado[0]['equipamento'];
     var motivo = jsonChamado[0]['motivo'];
-    var dataChamado = DateFormat('dd/MM/2025 HH:mm').format(DateTime.parse(jsonChamado[0]['data_chamado']));
+    var dataChamado = DateFormat(
+      'dd/MM/2025 HH:mm',
+    ).format(DateTime.parse(jsonChamado[0]['data_chamado']));
 
     return Padding(
       padding: const EdgeInsets.all(8.0),
@@ -412,7 +394,12 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
                     SizedBox(width: 80, child: TextoSimples(texto: 'motivo:', tamanho: 12)),
                     SizedBox(
                       width: 140,
-                      child: TextoSimples(texto: motivo, tamanho: 14, cor: Colors.black, bold: true),
+                      child: TextoSimples(
+                        texto: motivo,
+                        tamanho: 14,
+                        cor: Colors.black,
+                        bold: true,
+                      ),
                     ),
                   ],
                 ),
@@ -422,7 +409,12 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
                     SizedBox(width: 80, child: TextoSimples(texto: 'data chamado:', tamanho: 12)),
                     SizedBox(
                       width: 140,
-                      child: TextoSimples(texto: dataChamado, tamanho: 14, cor: Colors.black, bold: true),
+                      child: TextoSimples(
+                        texto: dataChamado,
+                        tamanho: 14,
+                        cor: Colors.black,
+                        bold: true,
+                      ),
                     ),
                   ],
                 ),
@@ -448,7 +440,9 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
             },
             child: TextoSimples(
               texto: ctl.listaMensagensChat[index].valMensagemTexto,
-              tamanho: tipo == 'enviada' ? ctl.tamanhoFonteMensagemEnviada : ctl.tamanhoFonteMensagemRecebida,
+              tamanho: tipo == 'enviada'
+                  ? ctl.tamanhoFonteMensagemEnviada
+                  : ctl.tamanhoFonteMensagemRecebida,
               cor: tipo == 'enviada' ? ctl.corLetraMensagemEnviada : ctl.corLetraMensagemRecebida,
             ),
           );
@@ -460,48 +454,49 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
   //
   //
   //
-  GetBuilder _mensagemTipoImagem(int index) {
-    return GetBuilder<ControllerChatDireto>(
-      builder: (ctl) {
-        return SizedBox(
-          width: 150,
-          height: 150,
-          child: GestureDetector(
-            onLongPress: () async {
-              final response = await http.get(
-                Uri.parse(
-                  'http://${usuario.ipServidor}:5000/nexel/usuario/arquivomensagem?cod_record_mensagem=${ctl.listaMensagensChat[index].codRecord}',
-                ),
-              );
+  Widget _mensagemTipoImagem(String codRecord) {
+    return SizedBox(
+      width: 150,
+      height: 150,
+      child: GestureDetector(
+        onLongPress: () async {
+          final response = await http.get(
+            Uri.parse(
+              'http://${usuario.ipServidor}:5000/nexel/usuario/arquivomensagem?cod_record_mensagem=$codRecord',
+            ),
+          );
 
-              if (response.statusCode == 200) {
-                final tempDir = await getTemporaryDirectory();
-                final filePath = '${tempDir.path}/image_temp.png';
-                final file = File(filePath);
-                await file.writeAsBytes(response.bodyBytes);
-                Share.shareXFiles([XFile(file.path)], text: 'Nexel');
-              }
-              //
-            },
-            onTap: () {
-              String urlImagem =
-                  'http://${usuario.ipServidor}:5000/nexel/usuario/arquivomensagem?cod_record_mensagem=${ctl.listaMensagensChat[index].codRecord}';
-              mostrarImagemEmDestaque(context, urlImagem);
-            },
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: CachedNetworkImage(
-                imageUrl:
-                    'http://${usuario.ipServidor}:5000/nexel/usuario/arquivomensagem?cod_record_mensagem=${ctl.listaMensagensChat[index].codRecord}',
-                placeholder: (context, url) =>
-                    Center(child: SizedBox(height: 30, width: 30, child: CircularProgressIndicator(strokeWidth: 2))),
-                errorWidget: (context, url, error) => Icon(Icons.error),
-                fit: BoxFit.cover,
+          if (response.statusCode == 200) {
+            final tempDir = await getTemporaryDirectory();
+            final filePath = '${tempDir.path}/image_temp.png';
+            final file = File(filePath);
+            await file.writeAsBytes(response.bodyBytes);
+            Share.shareXFiles([XFile(file.path)], text: 'Nexel');
+          }
+          //
+        },
+        onTap: () {
+          String urlImagem =
+              'http://${usuario.ipServidor}:5000/nexel/usuario/arquivomensagem?cod_record_mensagem=$codRecord';
+          mostrarImagemEmDestaque(context, urlImagem);
+        },
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: CachedNetworkImage(
+            imageUrl:
+                'http://${usuario.ipServidor}:5000/nexel/usuario/arquivomensagem?cod_record_mensagem=$codRecord',
+            placeholder: (context, url) => Center(
+              child: SizedBox(
+                height: 30,
+                width: 30,
+                child: CircularProgressIndicator(strokeWidth: 2),
               ),
             ),
+            errorWidget: (context, url, error) => Icon(Icons.error),
+            fit: BoxFit.cover,
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 
@@ -569,7 +564,7 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
         builder: (ctl) {
           return Row(
             children: [
-              _buildAvatarChat(),
+              _buildAvatarChat(ctl.chatSelecionadoIndGrupo, ctl.chatSelecionadoProfile),
               SizedBox(width: 5),
               TextoSimples(texto: '${ctl.chatSelecionadoNome}', tamanho: 16, cor: Colors.white),
             ],
@@ -577,14 +572,12 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
         },
       ),
       actions: [
-        GetBuilder<ControllerChatDireto>(
-          builder: (ctl) => IconButton(
-            onPressed: () => Get.toNamed('configurarchatdireto')?.then((_) {
-              ctl.buscarConfiguracaoTelaChatDireto();
-            }),
-            icon: const Icon(Icons.settings),
-            color: Colors.white,
-          ),
+        IconButton(
+          onPressed: () => Get.toNamed('configurarchatdireto')?.then((_) {
+            Get.find<ControllerChatDireto>().buscarConfiguracaoTelaChatDireto();
+          }),
+          icon: const Icon(Icons.settings),
+          color: Colors.white,
         ),
       ],
     );
@@ -593,9 +586,9 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
   //
   //
   //
-  Widget _buildAvatarChat() {
+  Widget _buildAvatarChat(String? indGrupo, Uint8List? chatSelecionadoProfile) {
     //
-    if (Get.put(ControllerChatDireto()).chatSelecionadoIndGrupo == '1') {
+    if (indGrupo == '1') {
       //
       return Container(
         width: 35,
@@ -610,22 +603,18 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
         child: CircleAvatar(backgroundColor: Colors.white, child: Icon(Icons.groups)),
       );
       //
-    } else if (Get.put(ControllerChatDireto()).chatSelecionadoProfile!.isNotEmpty) {
+    } else if (chatSelecionadoProfile!.isNotEmpty) {
       //
-      return GetBuilder<ControllerChatDireto>(
-        builder: (ctl) {
-          return Container(
-            height: 35,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              border: Border.all(
-                color: Color.fromRGBO(240, 240, 240, 1), // Cor da borda
-                width: 1, // Largura da borda
-              ),
-            ),
-            child: CircleAvatar(backgroundImage: MemoryImage(ctl.chatSelecionadoProfile!)),
-          );
-        },
+      return Container(
+        height: 35,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: Color.fromRGBO(240, 240, 240, 1), // Cor da borda
+            width: 1, // Largura da borda
+          ),
+        ),
+        child: CircleAvatar(backgroundImage: MemoryImage(chatSelecionadoProfile)),
       );
       //
     } else {

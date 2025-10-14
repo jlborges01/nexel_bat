@@ -5,7 +5,6 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/screens/screen_chamado/controller/controller_chamado_pessoa.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
@@ -44,7 +43,7 @@ class _ScreenChamadoPessoaState extends State<ScreenChamadoPessoa> {
         appBar: appBar(),
         backgroundColor: Colors.white,
         body: ctl.carregando
-            ? circular()
+            ? mensagemAguardeGerandoLista()
             : ctl.erroLeitura
             ? mensagemErroLeitura()
             : ConstrainedBox(
@@ -73,26 +72,6 @@ class _ScreenChamadoPessoaState extends State<ScreenChamadoPessoa> {
   //
   //
   //
-  //
-  Widget mensagemErroLeitura() {
-    return Center(
-      child: ListView(
-        children: [
-          SizedBox(height: 60),
-          Center(child: Icon(Icons.error, size: 50, color: Colors.red)),
-          SizedBox(height: 15),
-          Center(
-            child: TextoSimples(texto: 't_110'.tr, tamanho: 16, cor: Colors.red),
-          ),
-          SizedBox(height: 15),
-        ],
-      ),
-    );
-  }
-
-  //
-  //
-  //
   Widget listaPessoas() {
     return GetBuilder<ControllerChamadoPessoa>(
       builder: (ctl) => ListView.builder(
@@ -108,7 +87,7 @@ class _ScreenChamadoPessoaState extends State<ScreenChamadoPessoa> {
                 Globais.codRecordGrupoChamado = '';
                 Get.back();
               },
-              leading: _buildAvatar(user),
+              leading: _buildAvatar(user.profile.toString()),
               title: TextoSimples(
                 texto: user.nomeUsuario.toString(),
                 tamanho: 16,
@@ -130,26 +109,10 @@ class _ScreenChamadoPessoaState extends State<ScreenChamadoPessoa> {
   //
   //
   //
-  Center circular() {
-    return Center(
-      child: ListView(
-        children: [
-          SizedBox(height: 60),
-          Center(child: CircularProgressIndicator()),
-          SizedBox(height: 15),
-          Center(child: TextoSimples(texto: 't_045'.tr, tamanho: 16)),
-        ],
-      ),
-    );
-  }
-
-  //
-  //
-  //
-  Widget _buildAvatar(Usuario user) {
+  Widget _buildAvatar(String profile) {
     //
-    if (user.profile.toString().isNotEmpty) {
-      Uint8List profilePicture = base64Decode(user.profile.toString());
+    if (profile.isNotEmpty) {
+      Uint8List profilePicture = base64Decode(profile);
       //
       return Container(
         height: 40,
@@ -186,13 +149,19 @@ class _ScreenChamadoPessoaState extends State<ScreenChamadoPessoa> {
               fillColor: const Color.fromRGBO(245, 245, 245, 1),
               filled: true,
               //
-              prefixIcon: IconButton(onPressed: () => ctl.pesquisarUsuarioNaLista(), icon: Icon(Icons.search)),
+              prefixIcon: IconButton(
+                onPressed: () => ctl.pesquisarUsuarioNaLista(),
+                icon: Icon(Icons.search),
+              ),
               //
               suffixIcon: ctl.searchController.text.isNotEmpty
                   ? IconButton(icon: const Icon(Icons.clear), onPressed: () => ctl.limparPesquisa())
                   : null,
               //
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(25), borderSide: BorderSide.none),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(25),
+                borderSide: BorderSide.none,
+              ),
             ),
           ),
         ),

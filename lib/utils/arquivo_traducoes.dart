@@ -79,7 +79,7 @@ class LocalString extends Translations {
       't_072': 'additional comment',
       't_073': 'add images',
       't_074': 'request help',
-      't_075': 'will be served by:',
+      't_075': 'served by:',
       't_076': 'direct call to:',
       't_077': 'solver group',
       't_078': 'search group',
@@ -122,6 +122,7 @@ class LocalString extends Translations {
       't_115': 'Workcenter Results',
       't_116': 'Please wait, call being recorded...',
       't_117': 'call list',
+      't_118': 'filter call list by:',
     },
 
     'pt_BR': {
@@ -243,6 +244,7 @@ class LocalString extends Translations {
       't_115': 'Resultados Workcenter',
       't_116': 'Aguarde, chamado sendo gravado...',
       't_117': 'lista de chamados',
+      't_118': 'filtrar lista de chamados por:',
     },
 
     'es_ES': {
@@ -364,6 +366,7 @@ class LocalString extends Translations {
       't_115': 'Resultados del centro de trabajo',
       't_116': 'Por favor espere, llamada siendo grabada...',
       't_117': 'lista de llamadas',
+      't_118': 'filtrar lista de llamadas por:',
     },
   };
 }

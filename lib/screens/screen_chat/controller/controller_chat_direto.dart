@@ -114,10 +114,14 @@ class ControllerChatDireto extends GetxController {
         Map<String, dynamic> config = jsonDecode(respostaServidor);
 
         corBackgroundTela = Color(int.parse(config['corBackgroundTela'], radix: 16));
-        corBackgroundMensagemEnviada = Color(int.parse(config['corBackgroundMensagemEnviada'], radix: 16));
+        corBackgroundMensagemEnviada = Color(
+          int.parse(config['corBackgroundMensagemEnviada'], radix: 16),
+        );
         corLetraMensagemEnviada = Color(int.parse(config['corLetraMensagemEnviada'], radix: 16));
         tamanhoFonteMensagemEnviada = double.parse(config['tamanhoFonteMensagemEnviada']);
-        corBackgroundMensagemRecebida = Color(int.parse(config['corBackgroundMensagemRecebida'], radix: 16));
+        corBackgroundMensagemRecebida = Color(
+          int.parse(config['corBackgroundMensagemRecebida'], radix: 16),
+        );
         corLetraMensagemRecebida = Color(int.parse(config['corLetraMensagemRecebida'], radix: 16));
         tamanhoFonteMensagemRecebida = double.parse(config['tamanhoFonteMensagemRecebida']);
 
@@ -139,6 +143,8 @@ class ControllerChatDireto extends GetxController {
     while (procurarNovasMensagens) {
       //
       try {
+        //
+
         await pesquisarMensagemNovas();
 
         if (flagRolarAteFinal) {
@@ -176,7 +182,12 @@ class ControllerChatDireto extends GetxController {
   //
   //
   Future<void> pesquisarMensagemNovas() async {
+    //
     erroLeitura = false;
+    //gerandoListaChatDireto = true;
+
+    update();
+
     //
     // json que será enviado para a API
     var bodySend = {
@@ -223,7 +234,9 @@ class ControllerChatDireto extends GetxController {
           );
         }
 
-        String dataAtual = DateFormat('dd/MM/yyyy').format(DateTime.parse(jsonMensagens[x]['dtt_record']));
+        String dataAtual = DateFormat(
+          'dd/MM/yyyy',
+        ).format(DateTime.parse(jsonMensagens[x]['dtt_record']));
 
         if (dataAnterior != dataAtual) {
           MensagemChat msgData = MensagemChat();
@@ -245,7 +258,6 @@ class ControllerChatDireto extends GetxController {
       }
 
       flagRolarAteFinal = true;
-      update();
 
       //
     }

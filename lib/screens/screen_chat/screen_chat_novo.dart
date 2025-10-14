@@ -59,7 +59,7 @@ class _ScreenNovoChatState extends State<ScreenNovoChat> {
           backgroundColor: Colors.white,
           appBar: appBar(),
           body: ctl.gerandoListaUsuarios
-              ? circular()
+              ? mensagemAguardeGerandoLista()
               : ListView(
                   children: [
                     //
@@ -78,7 +78,11 @@ class _ScreenNovoChatState extends State<ScreenNovoChat> {
                         return Center(
                           child: ListTile(
                             onTap: () {
-                              ctl.buscarCodRecordChat(user.codRecord ?? '', user.profile ?? '', user.nomeUsuario ?? '');
+                              ctl.buscarCodRecordChat(
+                                user.codRecord ?? '',
+                                user.profile ?? '',
+                                user.nomeUsuario ?? '',
+                              );
                             },
                             leading: _buildAvatar(user),
                             title: TextoSimples(
@@ -128,22 +132,6 @@ class _ScreenNovoChatState extends State<ScreenNovoChat> {
       return const CircleAvatar(child: Icon(Icons.person));
       //
     }
-  }
-
-  //
-  //
-  //
-  Center circular() {
-    return Center(
-      child: ListView(
-        children: [
-          SizedBox(height: 60),
-          Center(child: CircularProgressIndicator()),
-          SizedBox(height: 15),
-          Center(child: TextoSimples(texto: 't_045'.tr, tamanho: 16)),
-        ],
-      ),
-    );
   }
 
   //
@@ -200,7 +188,10 @@ class _ScreenNovoChatState extends State<ScreenNovoChat> {
                         },
                       )
                     : null,
-                border: OutlineInputBorder(borderRadius: BorderRadius.circular(25), borderSide: BorderSide.none),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(25),
+                  borderSide: BorderSide.none,
+                ),
               ),
               //onChanged: (value){}//_filtrarChats,
             ),

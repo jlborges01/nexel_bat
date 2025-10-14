@@ -76,8 +76,6 @@ class ControllerChat extends GetxController {
           // ignore: use_build_context_synchronously
           String listaMensagens = await pesquisarMensagemListaChat();
 
-          print('status erroLeitura [$erroLeitura]');
-
           List<Mensagem> listaTemporaria = [];
 
           if (listaMensagens == 'erro') {

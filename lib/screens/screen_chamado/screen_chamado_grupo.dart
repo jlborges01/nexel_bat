@@ -42,7 +42,7 @@ class _ScreenChamadoGrupoState extends State<ScreenChamadoGrupo> {
         appBar: appBar(),
         backgroundColor: Colors.white,
         body: ctl.carregando
-            ? circular()
+            ? mensagemAguardeGerandoLista()
             : ctl.erroLeitura
             ? mensagemErroLeitura()
             : ConstrainedBox(
@@ -71,30 +71,6 @@ class _ScreenChamadoGrupoState extends State<ScreenChamadoGrupo> {
   //
   //
   //
-  //
-  Widget mensagemErroLeitura() {
-    return Center(
-      child: ListView(
-        children: [
-          SizedBox(height: 60),
-          Center(child: Icon(Icons.error, size: 50, color: Colors.red)),
-          SizedBox(height: 15),
-          Center(
-            child: TextoSimples(
-              texto: 't_110'.tr,
-              tamanho: 16,
-              cor: Colors.red,
-            ),
-          ),
-          SizedBox(height: 15),
-        ],
-      ),
-    );
-  }
-
-  //
-  //
-  //
   Widget listaGrupo() {
     return GetBuilder<ControllerChamadoGrupo>(
       builder: (ctl) => ListView.builder(
@@ -116,8 +92,7 @@ class _ScreenChamadoGrupoState extends State<ScreenChamadoGrupo> {
               leading: _buildAvatar(),
               //
               title: TextoSimples(
-                texto: ctl.listaGruposChamadoFiltrada[index].desSolucionadores
-                    .toString(),
+                texto: ctl.listaGruposChamadoFiltrada[index].desSolucionadores.toString(),
                 tamanho: 16,
               ),
             ),
@@ -141,26 +116,7 @@ class _ScreenChamadoGrupoState extends State<ScreenChamadoGrupo> {
           width: 1, // Largura da borda
         ),
       ),
-      child: CircleAvatar(
-        backgroundColor: Colors.white,
-        child: Icon(Icons.group),
-      ),
-    );
-  }
-
-  //
-  //
-  //
-  Center circular() {
-    return Center(
-      child: ListView(
-        children: [
-          SizedBox(height: 60),
-          Center(child: CircularProgressIndicator()),
-          SizedBox(height: 15),
-          Center(child: TextoSimples(texto: 't_045'.tr, tamanho: 16)),
-        ],
-      ),
+      child: CircleAvatar(backgroundColor: Colors.white, child: Icon(Icons.group)),
     );
   }
 

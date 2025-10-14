@@ -53,6 +53,8 @@ class ControllerListaChamado extends GetxController {
       //
       carregandoLista = true;
 
+      update();
+
       listaChamados.clear();
 
       //

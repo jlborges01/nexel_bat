@@ -46,7 +46,7 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
         backgroundColor: const Color.fromARGB(255, 240, 240, 240),
         appBar: appBar(),
         body: ctl.carregando
-            ? circular()
+            ? mensagemAguardeGerandoLista()
             : ctl.erroLeitura
             ? mensagemErroLeitura()
             : ConstrainedBox(
@@ -366,22 +366,6 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
   //
   //
   //
-  Center circular() {
-    return Center(
-      child: ListView(
-        children: [
-          SizedBox(height: 60),
-          Center(child: CircularProgressIndicator()),
-          SizedBox(height: 15),
-          Center(child: TextoSimples(texto: 't_053'.tr, tamanho: 16)),
-        ],
-      ),
-    );
-  }
-
-  //
-  //
-  //
   AppBar appBar() {
     return AppBar(
       backgroundColor: Globais.corAppBar,
@@ -560,7 +544,7 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
                           ? detalheTipoImagem(chat.codRecordMensagem)
                           : chat.tipoNotificacao == 'chamado'
                           ? detalheTipoChamado(chat)
-                          : detalheTipoPerformance(chat),
+                          : detalheTipoPerformance(chat.mensagem),
                     ),
                   ),
                   SizedBox(height: 20),
@@ -630,10 +614,10 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
   //
   //
   //
-  Widget detalheTipoPerformance(Notificacao chat) {
+  Widget detalheTipoPerformance(String mensagem) {
     return Column(
       children: [
-        Row(children: [TextoSimples(texto: chat.mensagem, tamanho: 14, bold: true)]),
+        Row(children: [TextoSimples(texto: mensagem, tamanho: 14, bold: true)]),
         SizedBox(height: 20),
       ],
     );
@@ -642,12 +626,12 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
   //
   //
   //
-  Widget detalheTipoTexto(String msg) {
+  Widget detalheTipoTexto(String mensagem) {
     return Card(
       elevation: 2,
       child: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: TextoSimples(texto: msg, tamanho: 15, bold: false),
+        child: TextoSimples(texto: mensagem, tamanho: 15, bold: false),
       ),
     );
   }
@@ -674,26 +658,6 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
           errorWidget: (context, url, error) => Icon(Icons.error),
           fit: BoxFit.cover,
         ),
-      ),
-    );
-  }
-
-  //
-  //
-  //
-  //
-  Widget mensagemErroLeitura() {
-    return Center(
-      child: ListView(
-        children: [
-          SizedBox(height: 60),
-          Center(child: Icon(Icons.error, size: 50, color: Colors.red)),
-          SizedBox(height: 15),
-          Center(
-            child: TextoSimples(texto: 't_110'.tr, tamanho: 16, cor: Colors.red),
-          ),
-          SizedBox(height: 15),
-        ],
       ),
     );
   }

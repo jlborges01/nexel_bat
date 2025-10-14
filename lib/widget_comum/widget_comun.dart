@@ -2,6 +2,7 @@
 //
 //
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 
 //
 //
@@ -30,17 +31,11 @@ class EntradaDadosSimples extends StatelessWidget {
         labelText: labelText,
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.all(Radius.circular(10)),
-          borderSide: BorderSide(
-            color: const Color.fromARGB(255, 181, 182, 182),
-            width: 1,
-          ),
+          borderSide: BorderSide(color: const Color.fromARGB(255, 181, 182, 182), width: 1),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.all(Radius.circular(10)),
-          borderSide: BorderSide(
-            color: const Color.fromARGB(255, 181, 182, 182),
-            width: 1,
-          ),
+          borderSide: BorderSide(color: const Color.fromARGB(255, 181, 182, 182), width: 1),
         ),
         filled: true,
         fillColor: corPreenchimento,
@@ -81,17 +76,11 @@ class _EntradaDadosPasswordState extends State<EntradaDadosPassword> {
         labelText: widget.labelTextParameter,
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.all(Radius.circular(10)),
-          borderSide: BorderSide(
-            color: const Color.fromARGB(255, 181, 182, 182),
-            width: 1,
-          ),
+          borderSide: BorderSide(color: const Color.fromARGB(255, 181, 182, 182), width: 1),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.all(Radius.circular(10)),
-          borderSide: BorderSide(
-            color: const Color.fromARGB(255, 181, 182, 182),
-            width: 1,
-          ),
+          borderSide: BorderSide(color: const Color.fromARGB(255, 181, 182, 182), width: 1),
         ),
         filled: true,
         fillColor: Colors.white,
@@ -140,3 +129,38 @@ class TextoSimples extends StatelessWidget {
 }
 
 //
+//
+//
+//
+Center mensagemAguardeGerandoLista() {
+  return Center(
+    child: ListView(
+      children: [
+        SizedBox(height: 60),
+        Center(child: CircularProgressIndicator()),
+        SizedBox(height: 15),
+        Center(child: TextoSimples(texto: 't_053'.tr, tamanho: 16)),
+      ],
+    ),
+  );
+}
+
+//
+//
+//
+//
+Widget mensagemErroLeitura() {
+  return Center(
+    child: ListView(
+      children: [
+        SizedBox(height: 60),
+        Center(child: Icon(Icons.error, size: 50, color: Colors.red)),
+        SizedBox(height: 15),
+        Center(
+          child: TextoSimples(texto: 't_110'.tr, tamanho: 16, cor: Colors.red),
+        ),
+        SizedBox(height: 15),
+      ],
+    ),
+  );
+}
