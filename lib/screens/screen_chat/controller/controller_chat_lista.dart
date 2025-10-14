@@ -168,7 +168,7 @@ class ControllerChat extends GetxController {
 
       if (respostaServidor == 'autenticacao_token') {
         procurarNovasMensagensLista.value = false;
-        Get.toNamed('/semcomunicacao');
+        Get.offNamed('/semcomunicacao');
       }
       //
       // resposta com erro

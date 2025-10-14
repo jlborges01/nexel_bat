@@ -22,9 +22,19 @@ class ControllerListaChamado extends GetxController {
   //
   //
   //
+  List<EstruturaChamado> listaChamadosTemp = [];
   List<EstruturaChamado> listaChamados = [];
   bool carregandoLista = false;
   bool erroLeitura = false;
+
+  bool statusTodos = true;
+  bool statusCanceled = true;
+  bool statusCanceledUser = true;
+  bool statusNotAsnwered = true;
+  bool statusCreated = true;
+  bool statusAccepted = true;
+  bool statusWorking = true;
+  bool statusResolved = true;
 
   //
   //
@@ -55,6 +65,7 @@ class ControllerListaChamado extends GetxController {
 
       update();
 
+      listaChamadosTemp.clear();
       listaChamados.clear();
 
       //
@@ -82,8 +93,6 @@ class ControllerListaChamado extends GetxController {
         update();
         return;
       }
-
-      print('resposta = $respostaServidor');
 
       //
       List<dynamic> jsonChamados = json.decode(respostaServidor);
@@ -120,13 +129,16 @@ class ControllerListaChamado extends GetxController {
         chamado.nomeUsuarioAlteradoPor = jsonChamados[x]['nome_usuario_alterado_por'];
         chamado.indActive = jsonChamados[x]['ind_active'];
 
-        listaChamados.add(chamado);
+        listaChamadosTemp.add(chamado);
 
-        print('chamado ${chamado.desWorkcenter}');
         //
       }
 
+      aplicarFiltroListaChamados();
+
       carregandoLista = false;
+
+      erroLeitura = false;
 
       update();
 
@@ -135,5 +147,60 @@ class ControllerListaChamado extends GetxController {
       print('erro carregarListaChamados(): $e');
     }
     //
+  }
+
+  Future<void> aplicarFiltroListaChamados() async {
+    try {
+      //
+      listaChamados.clear();
+      //
+      for (EstruturaChamado chamado in listaChamadosTemp) {
+        switch (chamado.indStatus) {
+          case 'canceled':
+            if (statusCanceled) listaChamados.add(chamado);
+            break;
+          case 'canceled_user':
+            if (statusCanceledUser) listaChamados.add(chamado);
+            break;
+          case 'not_answered':
+            if (statusNotAsnwered) listaChamados.add(chamado);
+            break;
+          case 'created':
+            if (statusCreated) listaChamados.add(chamado);
+            break;
+          case 'accepted':
+            if (statusAccepted) listaChamados.add(chamado);
+            break;
+          case 'working':
+            if (statusWorking) listaChamados.add(chamado);
+            break;
+          case 'resolved':
+            if (statusResolved) listaChamados.add(chamado);
+            break;
+        }
+      }
+      //
+      carregandoLista = false;
+
+      erroLeitura = false;
+
+      update();
+      //
+      //
+    } catch (e) {
+      print('erro aplicarFiltroListaChamados(): $e');
+    }
+  }
+
+  void atualizarTodosStatus() {
+    statusCanceled = statusTodos;
+    statusCanceledUser = statusTodos;
+    statusNotAsnwered = statusTodos;
+    statusCreated = statusTodos;
+    statusAccepted = statusTodos;
+    statusWorking = statusTodos;
+    statusResolved = statusTodos;
+
+    update();
   }
 }

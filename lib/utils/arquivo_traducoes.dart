@@ -123,6 +123,13 @@ class LocalString extends Translations {
       't_116': 'Please wait, call being recorded...',
       't_117': 'call list',
       't_118': 'filter call list by:',
+      't_119': 'ticket created',
+      't_120': 'ticket accepted',
+      't_121': 'in progress',
+      't_122': 'resolved',
+      't_123': 'not answered',
+      't_124': 'canceled',
+      't_125': 'canceled by user',
     },
 
     'pt_BR': {
@@ -245,6 +252,13 @@ class LocalString extends Translations {
       't_116': 'Aguarde, chamado sendo gravado...',
       't_117': 'lista de chamados',
       't_118': 'filtrar lista de chamados por:',
+      't_119': 'chamado criado',
+      't_120': 'chamado aceito',
+      't_121': 'em atendimento',
+      't_122': 'resolvido',
+      't_123': 'não atendido',
+      't_124': 'cancelado',
+      't_125': 'cancelado pelo usuário',
     },
 
     'es_ES': {
@@ -367,6 +381,13 @@ class LocalString extends Translations {
       't_116': 'Por favor espere, llamada siendo grabada...',
       't_117': 'lista de llamadas',
       't_118': 'filtrar lista de llamadas por:',
+      't_119': 'ticket creado',
+      't_120': 'ticket aceptado',
+      't_121': 'en proceso',
+      't_122': 'resuelto',
+      't_123': 'sin respuesta',
+      't_124': 'cancelado',
+      't_125': 'cancelado por el usuario',
     },
   };
 }

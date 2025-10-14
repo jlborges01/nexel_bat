@@ -2,17 +2,14 @@
 //
 //
 // ignore: non_constant_identifier_names
+import 'package:get/get.dart';
 import 'package:nexel/main.dart';
 import 'package:dio/dio.dart';
 
 //
 //
 // ignore: non_constant_identifier_names
-Future<String> chamarApiPost(
-  Map<String, String?> bodySend,
-  String url,
-  String token,
-) async {
+Future<String> chamarApiPost(Map<String, String?> bodySend, String url, String token) async {
   //
   try {
     // inicializa o DIO
@@ -39,14 +36,14 @@ Future<String> chamarApiPost(
       url,
       data: bodySend,
       options: Options(
-        validateStatus: (status) =>
-            true, // Aceita qualquer status, trata manualmente
+        validateStatus: (status) => true, // Aceita qualquer status, trata manualmente
       ),
     );
 
     print('resposta chamada api post [$response]');
 
     if (response.statusCode == 401) {
+      Get.offNamed('/semcomunicacao');
       return "autenticacao_token";
     }
 
@@ -54,9 +51,8 @@ Future<String> chamarApiPost(
       return response.data;
     }
   } catch (e) {
-    print('erro post: [$e]');
-
     if (e.toString().contains('code of 401')) {
+      Get.offNamed('/semcomunicacao');
       return "autenticacao_token";
     }
   }

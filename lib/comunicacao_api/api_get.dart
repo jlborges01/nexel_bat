@@ -2,6 +2,7 @@
 //
 //
 // ignore: non_constant_identifier_names
+import 'package:get/get.dart';
 import 'package:nexel/main.dart';
 import 'package:dio/dio.dart';
 import 'package:intl/intl.dart';
@@ -30,13 +31,16 @@ Future<String> chamarApiGet(Map<String, String?> bodySend, String url, String to
     url = 'http://$ipServidor:5000$url';
 
     print('================================');
-    print('${DateFormat('dd/MM/yyyy HH:mm:ss').format(DateTime.now())} - chamada api get [$url] body [$bodySend] ');
+    print(
+      '${DateFormat('dd/MM/yyyy HH:mm:ss').format(DateTime.now())} - chamada api get [$url] body [$bodySend] ',
+    );
 
     final response = await dio.get(url, data: bodySend);
 
     //print('${DateFormat('dd/MM/yyyy HH:mm:ss').format(DateTime.now())} - resposta chamada api [$response]');
 
     if (response.statusCode == 401) {
+      Get.offNamed('/semcomunicacao');
       return "autenticacao_token";
     }
 
@@ -44,9 +48,8 @@ Future<String> chamarApiGet(Map<String, String?> bodySend, String url, String to
       return response.data;
     }
   } catch (e) {
-    print('erro get: [$e]');
-
     if (e.toString().contains('code of 401')) {
+      Get.offNamed('/semcomunicacao');
       return "autenticacao_token";
     }
   }

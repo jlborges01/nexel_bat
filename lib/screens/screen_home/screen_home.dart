@@ -194,7 +194,13 @@ class _ScreenHomeState extends State<ScreenHome> {
                   },
                 ),
                 Expanded(child: SizedBox(width: 12)),
-                IconButton(icon: Icon(Icons.call), color: Colors.white, onPressed: () {}),
+                IconButton(
+                  icon: Icon(Icons.call),
+                  color: Colors.white,
+                  onPressed: () {
+                    Get.toNamed('/aberturachamado');
+                  },
+                ),
                 IconButton(
                   icon: Icon(Icons.notifications),
                   color: Colors.white,
@@ -208,7 +214,9 @@ class _ScreenHomeState extends State<ScreenHome> {
                   onPressed: () => Get.toNamed('/listachat'),
                 ),
                 SizedBox(width: 10),
+                //
                 BandeiraIdiomas(),
+                //
               ],
             ),
             Row(
@@ -241,7 +249,12 @@ class _ScreenHomeState extends State<ScreenHome> {
                   borderRadius: BorderRadius.circular(5),
                   color: menuOptions[i - 1]['color'],
                   boxShadow: const [
-                    BoxShadow(color: Colors.black26, spreadRadius: 1, blurRadius: 5, offset: Offset(5, 5)),
+                    BoxShadow(
+                      color: Colors.black26,
+                      spreadRadius: 1,
+                      blurRadius: 5,
+                      offset: Offset(5, 5),
+                    ),
                   ],
                 ),
                 width: containerSizelargura,
@@ -252,7 +265,11 @@ class _ScreenHomeState extends State<ScreenHome> {
                   children: [
                     Icon(menuOptions[i - 1]['icon'], color: Colors.white, size: 40),
                     SizedBox(height: 10),
-                    TextoSimples(texto: menuOptions[i - 1]['title'], tamanho: 16, cor: Colors.white),
+                    TextoSimples(
+                      texto: menuOptions[i - 1]['title'],
+                      tamanho: 16,
+                      cor: Colors.white,
+                    ),
                   ],
                 ),
               ),
