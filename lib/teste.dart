@@ -1,53 +1,108 @@
 import 'package:flutter/material.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:syncfusion_flutter_gauges/gauges.dart';
 
-class Teste extends StatefulWidget {
+class Teste extends StatelessWidget {
   const Teste({super.key});
-
-  @override
-  State<Teste> createState() => _TesteState();
-}
-
-class _TesteState extends State<Teste> {
-  String? _selectedValue;
-
-  final List<DropdownMenuItem<String>> _dropdownItems = [
-    DropdownMenuItem(value: 'apple', child: Text('Texto Apple')),
-    DropdownMenuItem(value: 'banana', child: Text('Texto Banana')),
-    DropdownMenuItem(value: 'orange', child: Text('Texto Orange')),
-  ];
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text('Flutter Dropdown')),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+    return MaterialApp(
+      home: Scaffold(
+        appBar: AppBar(title: Text('Gauge com Múltiplos Ranges')),
+        body: ListView(
           children: [
-            Text('Selected Fruit: ${_selectedValue ?? "None"}'),
-            SizedBox(height: 20),
-            Container(
-              width: 300,
-              height: 30,
-              decoration: BoxDecoration(
-                border: Border.all(color: Colors.grey, width: 1),
-                borderRadius: BorderRadius.circular(5),
+            Center(child: TextoSimples(texto: 'OEE SMD', tamanho: 28, bold: true)),
+            SizedBox(
+              height: 220,
+              child: SfRadialGauge(
+                axes: <RadialAxis>[
+                  RadialAxis(
+                    minimum: 0,
+                    maximum: 110,
+                    ranges: <GaugeRange>[
+                      GaugeRange(
+                        startValue: 0,
+                        endValue: 50,
+                        color: Colors.red,
+                        startWidth: 10,
+                        endWidth: 10,
+                      ),
+                      GaugeRange(
+                        startValue: 50,
+                        endValue: 70,
+                        color: Colors.orange,
+                        startWidth: 10,
+                        endWidth: 10,
+                      ),
+                      GaugeRange(
+                        startValue: 70,
+                        endValue: 150,
+                        color: Colors.green,
+                        startWidth: 10,
+                        endWidth: 10,
+                      ),
+                    ],
+                    pointers: <GaugePointer>[NeedlePointer(value: 72.1)],
+                    annotations: <GaugeAnnotation>[
+                      GaugeAnnotation(
+                        widget: Text(
+                          '73.1',
+                          style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                        ),
+                        angle: 90,
+                        positionFactor: 0.5,
+                      ),
+                    ],
+                  ),
+                ],
               ),
-              padding: EdgeInsets.symmetric(horizontal: 5, vertical: 2),
-              child: DropdownButton<String>(
-                isExpanded: true,
-                value: _selectedValue,
-                items: _dropdownItems,
-
-                onChanged: (String? newValue) {
-                  setState(() {
-                    _selectedValue = newValue;
-                  });
-                },
-                style: TextStyle(color: Colors.black, fontSize: 12, fontFamily: 'Roboto-Light'),
-                hint: TextoSimples(texto: 'selecione a fruta', tamanho: 12), // Optional hint text
-                underline: SizedBox(),
+            ),
+            Divider(height: 2),
+            SizedBox(height: 20),
+            Center(child: TextoSimples(texto: 'MTBF SMD', tamanho: 28, bold: true)),
+            SizedBox(
+              height: 220,
+              child: SfRadialGauge(
+                axes: <RadialAxis>[
+                  RadialAxis(
+                    minimum: 0,
+                    maximum: 110,
+                    ranges: <GaugeRange>[
+                      GaugeRange(
+                        startValue: 0,
+                        endValue: 50,
+                        color: Colors.red,
+                        startWidth: 10,
+                        endWidth: 10,
+                      ),
+                      GaugeRange(
+                        startValue: 50,
+                        endValue: 70,
+                        color: Colors.orange,
+                        startWidth: 10,
+                        endWidth: 10,
+                      ),
+                      GaugeRange(
+                        startValue: 70,
+                        endValue: 150,
+                        color: Colors.green,
+                        startWidth: 10,
+                        endWidth: 10,
+                      ),
+                    ],
+                    pointers: <GaugePointer>[NeedlePointer(value: 72.1)],
+                    annotations: <GaugeAnnotation>[
+                      GaugeAnnotation(
+                        widget: Text(
+                          '73.1',
+                          style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                        ),
+                        angle: 90,
+                        positionFactor: 0.5,
+                      ),
+                    ],
+                  ),
+                ],
               ),
             ),
           ],
