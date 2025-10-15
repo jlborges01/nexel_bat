@@ -14,19 +14,9 @@ import 'package:nexel/widget_comum/widget_comun.dart';
 //
 //
 //
-//
-class ScreenConfigurarChatDireto extends StatefulWidget {
+class ScreenConfigurarChatDireto extends StatelessWidget {
   const ScreenConfigurarChatDireto({super.key});
 
-  @override
-  State<ScreenConfigurarChatDireto> createState() => _ScreenConfigurarChatDiretoState();
-}
-
-//
-//
-//
-//
-class _ScreenConfigurarChatDiretoState extends State<ScreenConfigurarChatDireto> {
   //
   //
   //
@@ -48,15 +38,13 @@ class _ScreenConfigurarChatDiretoState extends State<ScreenConfigurarChatDireto>
                 child: Row(
                   children: [
                     OutlinedButton(
-                      onPressed: () => openColorPickerBackgroundTela(),
+                      onPressed: () => openColorPickerBackgroundTela(context),
                       child: Text('t_099'.tr, style: TextStyle(fontSize: 16, color: Colors.black)),
                     ),
                     SizedBox(width: 20),
                     IconButton(
                       icon: const Icon(Icons.save),
-                      color: ctl.habilitarSalvarConfiguracao
-                          ? Color.fromARGB(255, 0, 0, 0)
-                          : Color.fromARGB(255, 207, 207, 207),
+                      color: Color.fromARGB(255, 0, 0, 0),
                       onPressed: () => ctl.salvarConfiguracaoTelaChatDireto(),
                       iconSize: 50,
                     ),
@@ -76,7 +64,7 @@ class _ScreenConfigurarChatDiretoState extends State<ScreenConfigurarChatDireto>
                 children: [
                   //
                   GestureDetector(
-                    onTap: () => openDialogMensagemEnviada(),
+                    onTap: () => openDialogMensagemEnviada(context),
                     child: Container(
                       padding: EdgeInsets.only(top: 10.0, left: 10.0),
                       width: 250,
@@ -112,7 +100,7 @@ class _ScreenConfigurarChatDiretoState extends State<ScreenConfigurarChatDireto>
                 children: [
                   //
                   GestureDetector(
-                    onTap: () => openDialogMensagemRecebida(),
+                    onTap: () => openDialogMensagemRecebida(context),
                     child: Container(
                       padding: EdgeInsets.only(top: 10.0, left: 10.0),
                       width: 250,
@@ -157,7 +145,7 @@ class _ScreenConfigurarChatDiretoState extends State<ScreenConfigurarChatDireto>
   //
   //
   //
-  void openDialogMensagemEnviada() {
+  void openDialogMensagemEnviada(BuildContext context) {
     //
     showDialog(
       context: context,
@@ -198,14 +186,14 @@ class _ScreenConfigurarChatDiretoState extends State<ScreenConfigurarChatDireto>
                 SizedBox(
                   width: 250,
                   child: OutlinedButton(
-                    onPressed: () => openColorPickerBackgroundMensagemEnviada(),
+                    onPressed: () => openColorPickerBackgroundMensagemEnviada(context),
                     child: Text('t_102'.tr, style: TextStyle(fontSize: 16, color: Colors.black)),
                   ),
                 ),
                 SizedBox(
                   width: 250,
                   child: OutlinedButton(
-                    onPressed: () => openColorPickerLetraMensagemEnviada(),
+                    onPressed: () => openColorPickerLetraMensagemEnviada(context),
                     child: Text('t_103'.tr, style: TextStyle(fontSize: 16, color: Colors.black)),
                   ),
                 ),
@@ -241,7 +229,7 @@ class _ScreenConfigurarChatDiretoState extends State<ScreenConfigurarChatDireto>
   //
   //
   //
-  void openDialogMensagemRecebida() {
+  void openDialogMensagemRecebida(BuildContext context) {
     //
     showDialog(
       context: context,
@@ -282,14 +270,14 @@ class _ScreenConfigurarChatDiretoState extends State<ScreenConfigurarChatDireto>
                 SizedBox(
                   width: 250,
                   child: OutlinedButton(
-                    onPressed: () => openColorPickerBackgroundMensagemRecebida(),
+                    onPressed: () => openColorPickerBackgroundMensagemRecebida(context),
                     child: Text('t_102'.tr, style: TextStyle(fontSize: 16, color: Colors.black)),
                   ),
                 ),
                 SizedBox(
                   width: 250,
                   child: OutlinedButton(
-                    onPressed: () => openColorPickerLetraMensagemRecebida(),
+                    onPressed: () => openColorPickerLetraMensagemRecebida(context),
                     child: Text('t_103'.tr, style: TextStyle(fontSize: 16, color: Colors.black)),
                   ),
                 ),
@@ -325,7 +313,7 @@ class _ScreenConfigurarChatDiretoState extends State<ScreenConfigurarChatDireto>
   //
   //
   //
-  void openColorPickerBackgroundTela() {
+  void openColorPickerBackgroundTela(BuildContext context) {
     showDialog(
       context: context,
       builder: (context) {
@@ -360,7 +348,7 @@ class _ScreenConfigurarChatDiretoState extends State<ScreenConfigurarChatDireto>
   //
   //
   //
-  void openColorPickerBackgroundMensagemEnviada() {
+  void openColorPickerBackgroundMensagemEnviada(BuildContext context) {
     showDialog(
       context: context,
       builder: (context) {
@@ -395,7 +383,7 @@ class _ScreenConfigurarChatDiretoState extends State<ScreenConfigurarChatDireto>
   //
   //
   //
-  void openColorPickerLetraMensagemEnviada() {
+  void openColorPickerLetraMensagemEnviada(BuildContext context) {
     showDialog(
       context: context,
       builder: (context) {
@@ -430,7 +418,7 @@ class _ScreenConfigurarChatDiretoState extends State<ScreenConfigurarChatDireto>
   //
   //
   //
-  void openColorPickerBackgroundMensagemRecebida() {
+  void openColorPickerBackgroundMensagemRecebida(BuildContext context) {
     showDialog(
       context: context,
       builder: (context) {
@@ -465,7 +453,7 @@ class _ScreenConfigurarChatDiretoState extends State<ScreenConfigurarChatDireto>
   //
   //
   //
-  void openColorPickerLetraMensagemRecebida() {
+  void openColorPickerLetraMensagemRecebida(BuildContext context) {
     showDialog(
       context: context,
       builder: (context) {

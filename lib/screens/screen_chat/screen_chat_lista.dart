@@ -132,15 +132,14 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                                 ctl.chatSelecionadoIndGrupo.value = chat.indGrupo;
                                 //
                                 ctl.pararLeituraListaNovasMensagens();
+
                                 //
-                                Get.toNamed(
-                                  '/chat',
-                                  arguments: {
-                                    'chatSelecionadoCodRecord': chat.codRecordChat,
-                                    'nomeExibicao': chat.nomeExibicao,
-                                    'chatSelecionadoProfile': chat.profilePicture,
-                                  },
-                                )?.then((valor) {
+                                Globais.chatSelecionadoCodRecord = chat.codRecordChat;
+                                Globais.chatSelecionadoNome = chat.nomeExibicao;
+                                Globais.chatSelecionadoIndGrupo = chat.indGrupo;
+                                Globais.chatSelecionadoProfile = chat.profilePicture;
+                                //
+                                Get.toNamed('/chat')?.then((valor) {
                                   ctl.reiniciarLeituraListaNovasMensagens();
                                 });
                                 //

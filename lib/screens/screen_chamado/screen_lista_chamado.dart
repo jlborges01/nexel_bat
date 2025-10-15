@@ -124,21 +124,24 @@ class ScreenListaChamado extends StatelessWidget {
     return Expanded(
       child: Padding(
         padding: EdgeInsets.only(left: 10.0, top: 10.0),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            //
-            textoWorkCenter(chamado.desWorkcenter),
-            //
-            textoResponsavel(chamado.nomeUsuarioEnderecado),
-            //
-            textoComentario(chamado.desComentario),
-            //
-            textoStatus(chamado.indStatus),
-            //
-            textoDataChamado(chamado.dataCriacao),
-            //
-          ],
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              //
+              textoWorkCenter(chamado.desWorkcenter),
+              //
+              textoResponsavel(chamado.nomeUsuarioEnderecado),
+              //
+              textoComentario(chamado.desComentario),
+              //
+              textoStatus(chamado.indStatus),
+              //
+              textoDataChamado(chamado.dataCriacao),
+              //
+            ],
+          ),
         ),
       ),
     );

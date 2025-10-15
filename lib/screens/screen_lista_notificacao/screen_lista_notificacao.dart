@@ -13,22 +13,8 @@ import 'package:nexel/screens/screen_lista_notificacao/controller/controller_lis
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
-//
-//
-//
-//
-class ScreenListaNotificacao extends StatefulWidget {
+class ScreenListaNotificacao extends StatelessWidget {
   const ScreenListaNotificacao({super.key});
-
-  @override
-  State<ScreenListaNotificacao> createState() => _ScreenListaNotificacaoState();
-}
-
-//
-//
-//
-//
-class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
   //
   //
   //
@@ -44,7 +30,7 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
       init: ControllerListaNotificacao(),
       builder: (ctl) => Scaffold(
         backgroundColor: const Color.fromARGB(255, 240, 240, 240),
-        appBar: appBar(),
+        appBar: appBar(context),
         body: ctl.carregando
             ? mensagemAguardeGerandoLista()
             : ctl.erroLeitura
@@ -65,11 +51,11 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
                           final chat = ctl.listaNotificacao[index];
 
                           if (chat.tipoNotificacao == 'texto' || chat.tipoNotificacao == 'imagem') {
-                            return notificacaoMensagem(chat);
+                            return notificacaoMensagem(context, chat);
                           } else if (chat.tipoNotificacao == 'chamado') {
-                            return notificacaoChamado(chat);
+                            return notificacaoChamado(context, chat);
                           } else if (chat.tipoNotificacao == 'performance') {
-                            return notificacaoPerformance(chat);
+                            return notificacaoPerformance(context, chat);
                           } else {
                             return SizedBox.shrink();
                           }
@@ -90,11 +76,11 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
   //
   //
   //
-  Widget notificacaoMensagem(Notificacao chat) {
+  Widget notificacaoMensagem(BuildContext context, Notificacao chat) {
     //
     return GestureDetector(
       onTap: () async {
-        openDialogDetalheNotificacao(chat);
+        openDialogDetalheNotificacao(context, chat);
       },
       child: Card(
         elevation: 3,
@@ -141,7 +127,7 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
                           ),
                           SizedBox(width: 10),
                           //
-                          iconeLixeiraExcluirNotificacao(chat.codRecordNotificacao),
+                          iconeLixeiraExcluirNotificacao(context, chat.codRecordNotificacao),
                           //
                         ],
                       ),
@@ -160,11 +146,11 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
   //
   //
   //
-  Widget notificacaoPerformance(Notificacao chat) {
+  Widget notificacaoPerformance(BuildContext context, Notificacao chat) {
     //
     return GestureDetector(
       onTap: () async {
-        openDialogDetalheNotificacao(chat);
+        openDialogDetalheNotificacao(context, chat);
       },
       child: Card(
         elevation: 3,
@@ -195,7 +181,7 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
                       Row(
                         children: [
                           Expanded(
-                            child: TextoSimples(texto: chat.remetente, tamanho: 15, bold: true),
+                            child: TextoSimples(texto: chat.remetente, tamanho: 14, bold: true),
                           ),
                           TextoSimples(texto: chat.dataHoraNotificacao, tamanho: 12),
                         ],
@@ -211,7 +197,7 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
                           ),
                           SizedBox(width: 10),
                           //
-                          iconeLixeiraExcluirNotificacao(chat.codRecordNotificacao),
+                          iconeLixeiraExcluirNotificacao(context, chat.codRecordNotificacao),
                           //
                         ],
                       ),
@@ -230,11 +216,11 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
   //
   //
   //
-  Widget notificacaoChamado(Notificacao chat) {
+  Widget notificacaoChamado(BuildContext context, Notificacao chat) {
     //
     return GestureDetector(
       onTap: () async {
-        openDialogDetalheNotificacao(chat);
+        openDialogDetalheNotificacao(context, chat);
       },
       child: Card(
         elevation: 3,
@@ -277,7 +263,7 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
                           ),
                           SizedBox(width: 10),
                           //
-                          iconeLixeiraExcluirNotificacao(chat.codRecordNotificacao),
+                          iconeLixeiraExcluirNotificacao(context, chat.codRecordNotificacao),
                           //
                         ],
                       ),
@@ -306,10 +292,13 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
                       Row(
                         children: [
                           Expanded(
-                            child: TextoSimples(
-                              texto: 'motivo: [${chat.motivo}]',
-                              tamanho: 12,
-                              cor: Colors.grey,
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: TextoSimples(
+                                texto: 'motivo: [${chat.motivo}]',
+                                tamanho: 12,
+                                cor: Colors.grey,
+                              ),
                             ),
                           ),
                         ],
@@ -329,10 +318,10 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
   //
   //
   //
-  Widget iconeLixeiraExcluirNotificacao(String codRecordNotificacao) {
+  Widget iconeLixeiraExcluirNotificacao(BuildContext context, String codRecordNotificacao) {
     return GestureDetector(
       onTap: () {
-        excluirNotificacaoIndividual(codRecordNotificacao);
+        excluirNotificacaoIndividual(context, codRecordNotificacao);
       },
       child: Icon(Icons.delete, size: 22, color: Colors.red),
     );
@@ -342,7 +331,7 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
   //
   //
   //
-  void excluirNotificacaoIndividual(String codRecordNotificacao) {
+  void excluirNotificacaoIndividual(BuildContext context, String codRecordNotificacao) {
     AwesomeDialog(
       context: context,
       dialogType: DialogType.question,
@@ -366,20 +355,18 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
   //
   //
   //
-  AppBar appBar() {
+  AppBar appBar(BuildContext context) {
     return AppBar(
       backgroundColor: Globais.corAppBar,
       title: TextoSimples(texto: 't_106'.tr, tamanho: 18, cor: Colors.white),
       iconTheme: IconThemeData(color: Colors.white),
       actions: [
-        GetBuilder<ControllerListaNotificacao>(
-          builder: (ctl) => IconButton(
-            onPressed: () {
-              ctl.buscaListaNotificacao();
-            },
-            icon: Icon(Icons.refresh),
-            color: Colors.white,
-          ),
+        IconButton(
+          onPressed: () {
+            Get.find<ControllerListaNotificacao>().buscaListaNotificacao();
+          },
+          icon: Icon(Icons.refresh),
+          color: Colors.white,
         ),
         IconButton(
           onPressed: () {
@@ -422,7 +409,7 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
         decoration: BoxDecoration(shape: BoxShape.circle),
         child: CircleAvatar(
           backgroundColor: Colors.white,
-          child: Icon(Icons.message, color: corMensagem, size: 30),
+          child: Icon(Icons.message, color: corMensagem, size: 25),
         ),
       );
       //
@@ -437,7 +424,7 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
         decoration: BoxDecoration(shape: BoxShape.circle),
         child: CircleAvatar(
           backgroundColor: Colors.white,
-          child: Icon(Icons.call, color: corChamado, size: 30),
+          child: Icon(Icons.call, color: corChamado, size: 25),
         ),
       );
       //
@@ -482,7 +469,7 @@ class _ScreenListaNotificacaoState extends State<ScreenListaNotificacao> {
   //
   //
   //
-  void openDialogDetalheNotificacao(Notificacao chat) {
+  void openDialogDetalheNotificacao(BuildContext context, Notificacao chat) {
     //
     Color corTipo = (chat.tipoNotificacao == 'texto' || chat.tipoNotificacao == 'imagem')
         ? corMensagem

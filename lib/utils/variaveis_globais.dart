@@ -2,6 +2,8 @@
 //
 //
 //
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:nexel/models/model_fabrica.dart';
 import 'package:nexel/models/model_mensagem_chat.dart';
@@ -31,7 +33,6 @@ class Globais {
   static List<MensagemChat> listaMensagensChat = [];
   static List<Mensagem> listaMensagensTemp = [];
   static List<Mensagem> listaMensagensIndividual = [];
-  static String chatSelecionadoCodRecord = '';
   static bool alterouStatusUsuario = false;
   static bool procurarNovasMensagens = true;
   static bool procurarNovasMensagensLista = true;
@@ -40,12 +41,34 @@ class Globais {
   static String codRecordChamadoCriado = '';
   static String idiomaGravadoA = '';
   static String idiomaGravadoB = '';
-
+  //
   static Color corAppBar = Color(0xFF0062C3);
-
+  //
   static String parametroCodRecordUser = '';
   static String parametroNomeUsuario = '';
   static String parametroEmailUsuario = '';
+  //
+  //========================================================================
+  // configuracao tela chat direto
+  //
+  static Color corBackgroundTela = Color(0xFFF3F3F3);
+  static Color corBackgroundMensagemEnviada = Color(0xFF36F111);
+  static Color corLetraMensagemEnviada = Colors.black;
+  static double tamanhoFonteMensagemEnviada = 12.0;
+  static Color corBackgroundMensagemRecebida = Colors.white;
+  static Color corLetraMensagemRecebida = Colors.black;
+  static double tamanhoFonteMensagemRecebida = 12.0;
+  //
+  //========================================================================
+  //
+  // parametros para a tela chat direto
+  //
+  static String? chatSelecionadoNome = '';
+  static String? chatSelecionadoIndGrupo = '';
+  static Uint8List? chatSelecionadoProfile = Uint8List(0);
+  static String? chatSelecionadoCodRecord = '';
+  //
+  //========================================================================
 
   //
   //

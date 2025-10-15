@@ -21,7 +21,7 @@ class ScreenPerformancePrincipal extends StatelessWidget {
           SizedBox(height: 20),
           Center(child: TextoSimples(texto: 'OEE SMD', tamanho: 28, bold: true)),
           SizedBox(
-            height: 220,
+            height: 200,
             child: SfRadialGauge(
               axes: <RadialAxis>[
                 RadialAxis(
@@ -50,13 +50,19 @@ class ScreenPerformancePrincipal extends StatelessWidget {
                       endWidth: 10,
                     ),
                   ],
-                  pointers: <GaugePointer>[NeedlePointer(value: 72.1)],
+                  pointers: <GaugePointer>[
+                    NeedlePointer(
+                      value: 72.1, // posicao do ponteiro
+                      enableAnimation: true, // torna o ponteiro animado
+                      animationDuration: 2000, // tempo de animação
+                    ),
+                  ],
                   annotations: <GaugeAnnotation>[
                     GaugeAnnotation(
                       widget: Column(
                         children: [
                           Text('73.1', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
-                          Text('sp: 73.0', style: TextStyle(fontSize: 20)),
+                          TextoSimples(texto: '%', tamanho: 14),
                         ],
                       ),
                       angle: 90,
@@ -64,6 +70,21 @@ class ScreenPerformancePrincipal extends StatelessWidget {
                     ),
                   ],
                 ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: EdgeInsets.only(left: 20.0, right: 20.0),
+            child: Row(
+              children: [
+                TextoSimples(texto: 'vol. produzido:', tamanho: 14),
+                SizedBox(width: 10),
+                TextoSimples(texto: '1.152', tamanho: 20, bold: true),
+                SizedBox(width: 10),
+                Expanded(child: TextoSimples(texto: 'mil', tamanho: 14)),
+                TextoSimples(texto: 'target:', tamanho: 14),
+                SizedBox(width: 20),
+                TextoSimples(texto: '73.1', tamanho: 20, bold: true),
               ],
             ),
           ),
@@ -71,7 +92,7 @@ class ScreenPerformancePrincipal extends StatelessWidget {
           SizedBox(height: 20),
           Center(child: TextoSimples(texto: 'MTBF SMD', tamanho: 28, bold: true)),
           SizedBox(
-            height: 220,
+            height: 200,
             child: SfRadialGauge(
               axes: <RadialAxis>[
                 RadialAxis(
@@ -100,13 +121,19 @@ class ScreenPerformancePrincipal extends StatelessWidget {
                       endWidth: 10,
                     ),
                   ],
-                  pointers: <GaugePointer>[NeedlePointer(value: 55.2)],
+                  pointers: <GaugePointer>[
+                    NeedlePointer(
+                      value: 55.2, // posicao do ponteiro
+                      enableAnimation: true, // torna o ponteiro animado
+                      animationDuration: 1500, // tempo de animação
+                    ),
+                  ],
                   annotations: <GaugeAnnotation>[
                     GaugeAnnotation(
                       widget: Column(
                         children: [
                           Text('55.2', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
-                          Text('sp: 73.0', style: TextStyle(fontSize: 20)),
+                          TextoSimples(texto: 'min.', tamanho: 14),
                         ],
                       ),
                       angle: 90,
@@ -117,10 +144,25 @@ class ScreenPerformancePrincipal extends StatelessWidget {
               ],
             ),
           ),
+          Padding(
+            padding: EdgeInsets.only(right: 20.0),
+            child: Row(
+              children: [
+                Expanded(child: Text('')),
+                TextoSimples(texto: 'target:', tamanho: 14),
+                SizedBox(width: 20),
+                TextoSimples(texto: '70.8', tamanho: 20, bold: true),
+              ],
+            ),
+          ),
           Divider(height: 2),
           Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: TextoSimples(texto: 'scheduleTime: 750 minutos', tamanho: 14),
+            padding: const EdgeInsets.all(10.0),
+            child: TextoSimples(texto: 'scheduleTime: 320 minutos', tamanho: 14),
+          ),
+          Padding(
+            padding: EdgeInsets.only(left: 10.0),
+            child: TextoSimples(texto: 'data atualização: 10/15/2025 07:38', tamanho: 14),
           ),
         ],
       ),

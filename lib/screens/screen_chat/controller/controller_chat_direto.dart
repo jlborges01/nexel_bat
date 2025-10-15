@@ -4,7 +4,6 @@
 //
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -13,6 +12,8 @@ import 'package:nexel/comunicacao_api/api_post.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_mensagem_chat.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
+import 'package:nexel/preferences/preferences_config_chat_direto.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
 
 //
 //
@@ -35,32 +36,26 @@ class ControllerChatDireto extends GetxController {
   String ultimoCodRecordMensagemUsuario = '';
   String dataAnterior = '';
   List<MensagemChat> listaMensagensChat = [];
-  bool gerandoListaChatDireto = true;
-  String? chatSelecionadoNome = '';
-  String? chatSelecionadoIndGrupo = '';
-  Uint8List? chatSelecionadoProfile = Uint8List(0);
-  String? chatSelecionadoCodRecord = '';
   ScrollController scrollController = ScrollController();
   FocusNode focusNode = FocusNode();
   TextEditingController mensagemTextoController = TextEditingController();
   bool primeiraAtualizacao = true;
-  Color corBackgroundTela = Colors.white;
-  Color corBackgroundMensagemEnviada = Colors.white;
-  Color corLetraMensagemEnviada = Colors.black;
-  double tamanhoFonteMensagemEnviada = 12.0;
-  Color corBackgroundMensagemRecebida = Colors.white;
-  Color corLetraMensagemRecebida = Colors.black;
-  double tamanhoFonteMensagemRecebida = 12.0;
+  //
+
   bool habilitarSalvarConfiguracao = false;
   bool erroLeitura = false;
+  bool gerandoListaChatDireto = true;
 
   //
   //
   //
   @override
   void onInit() async {
-    await buscarConfiguracaoTelaChatDireto();
+    //
+    buscarPreferenceConfigChatDireto();
+    //
     gerandoListaChatDireto = true;
+    erroLeitura = false;
     primeiraAtualizacao = true;
     ultimoCodRecordMensagemUsuario = '';
     buscarNovasMensagens();
@@ -98,32 +93,36 @@ class ControllerChatDireto extends GetxController {
       if (respostaServidor == 'erro') return;
 
       if (respostaServidor == 'falha') {
-        corBackgroundTela = Colors.white;
+        Globais.corBackgroundTela = Colors.white;
 
-        corBackgroundMensagemEnviada = Colors.white;
-        corLetraMensagemEnviada = Colors.black;
-        tamanhoFonteMensagemEnviada = 12.0;
+        Globais.corBackgroundMensagemEnviada = Colors.white;
+        Globais.corLetraMensagemEnviada = Colors.black;
+        Globais.tamanhoFonteMensagemEnviada = 12.0;
 
-        corBackgroundMensagemRecebida = Colors.white;
-        corLetraMensagemRecebida = Colors.black;
-        tamanhoFonteMensagemRecebida = 12.0;
+        Globais.corBackgroundMensagemRecebida = Colors.white;
+        Globais.corLetraMensagemRecebida = Colors.black;
+        Globais.tamanhoFonteMensagemRecebida = 12.0;
       } else {
         //
         // API respondeu com sucesso
         // agora é mapear os dados do usuario que foi selecionado
         Map<String, dynamic> config = jsonDecode(respostaServidor);
 
-        corBackgroundTela = Color(int.parse(config['corBackgroundTela'], radix: 16));
-        corBackgroundMensagemEnviada = Color(
+        Globais.corBackgroundTela = Color(int.parse(config['corBackgroundTela'], radix: 16));
+        Globais.corBackgroundMensagemEnviada = Color(
           int.parse(config['corBackgroundMensagemEnviada'], radix: 16),
         );
-        corLetraMensagemEnviada = Color(int.parse(config['corLetraMensagemEnviada'], radix: 16));
-        tamanhoFonteMensagemEnviada = double.parse(config['tamanhoFonteMensagemEnviada']);
-        corBackgroundMensagemRecebida = Color(
+        Globais.corLetraMensagemEnviada = Color(
+          int.parse(config['corLetraMensagemEnviada'], radix: 16),
+        );
+        Globais.tamanhoFonteMensagemEnviada = double.parse(config['tamanhoFonteMensagemEnviada']);
+        Globais.corBackgroundMensagemRecebida = Color(
           int.parse(config['corBackgroundMensagemRecebida'], radix: 16),
         );
-        corLetraMensagemRecebida = Color(int.parse(config['corLetraMensagemRecebida'], radix: 16));
-        tamanhoFonteMensagemRecebida = double.parse(config['tamanhoFonteMensagemRecebida']);
+        Globais.corLetraMensagemRecebida = Color(
+          int.parse(config['corLetraMensagemRecebida'], radix: 16),
+        );
+        Globais.tamanhoFonteMensagemRecebida = double.parse(config['tamanhoFonteMensagemRecebida']);
 
         update();
       }
@@ -165,9 +164,13 @@ class ControllerChatDireto extends GetxController {
     //
   }
 
+  //
+  //
+  //
   void rolarParaFinal() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (scrollController.hasClients) {
+        update();
         if (primeiraAtualizacao == true) {
           primeiraAtualizacao = false;
           scrollController.jumpTo(scrollController.position.maxScrollExtent * 2);
@@ -183,18 +186,12 @@ class ControllerChatDireto extends GetxController {
   //
   Future<void> pesquisarMensagemNovas() async {
     //
-    erroLeitura = false;
-    //gerandoListaChatDireto = true;
-
-    update();
-
-    //
     // json que será enviado para a API
     var bodySend = {
       "nomeDevice": usuario.nomeDevice,
       "ipDevice": usuario.ipDevice,
       "codRecordUser": usuario.codRecord,
-      "codRecordChat": chatSelecionadoCodRecord,
+      "codRecordChat": Globais.chatSelecionadoCodRecord,
       "codRecordMensagem": ultimoCodRecordMensagemUsuario,
     };
 
@@ -212,7 +209,6 @@ class ControllerChatDireto extends GetxController {
 
     if (respostaServidor == 'erro') {
       erroLeitura = true;
-      update();
       return;
     }
 
@@ -251,13 +247,16 @@ class ControllerChatDireto extends GetxController {
 
         listaMensagensChat.add(msg);
 
-        //
+        update();
+
+        // pega o codRecord da mensagem... e só busca a partir dele
         ultimoCodRecordMensagemUsuario = jsonMensagens[x]['cod_record'];
 
         //
       }
 
       flagRolarAteFinal = true;
+      erroLeitura = false;
 
       //
     }
@@ -276,7 +275,7 @@ class ControllerChatDireto extends GetxController {
         "nomeDevice": usuario.nomeDevice,
         "ipDevice": usuario.ipDevice,
         "codRecordUser": usuario.codRecord,
-        "codRecordChat": chatSelecionadoCodRecord,
+        "codRecordChat": Globais.chatSelecionadoCodRecord,
         "imagemBase64": imagemBase64,
         "tipo": "arquivo", // controle no back-end
       };
@@ -286,9 +285,6 @@ class ControllerChatDireto extends GetxController {
       await chamarApiPost(bodySend, url, usuario.token ?? '');
 
       //
-      //flagRolarAteFinal = true;
-      //rolarParaFinal();
-      //
       update();
       //
     } catch (e) {
@@ -296,8 +292,6 @@ class ControllerChatDireto extends GetxController {
     }
   }
 
-  //
-  //
   //
   //
   //
@@ -313,7 +307,7 @@ class ControllerChatDireto extends GetxController {
         "nomeDevice": usuario.nomeDevice,
         "ipDevice": usuario.ipDevice,
         "codRecordUser": usuario.codRecord,
-        "codRecordChat": chatSelecionadoCodRecord,
+        "codRecordChat": Globais.chatSelecionadoCodRecord,
         "textoMensagem": textoMensagemCriptografado.base64.toString(),
       };
 
@@ -336,4 +330,8 @@ class ControllerChatDireto extends GetxController {
       print('erro enviar mensagem: $e');
     }
   }
+
+  //
+  //
+  //
 }

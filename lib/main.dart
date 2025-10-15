@@ -67,6 +67,7 @@ void main() async {
       locale: Locale(idiomaAnteriorA, idiomaAnteriorB),
       debugShowCheckedModeBanner: false,
       initialRoute: '/',
+      //
       getPages: [
         GetPage(name: '/', page: () => ScreenSplash()),
         GetPage(name: '/teste', page: () => Teste()),
@@ -94,6 +95,8 @@ void main() async {
         GetPage(name: '/performancelinha', page: () => ScreenPerformanceLinha()),
         GetPage(name: '/performanceworkcenter', page: () => ScreenPerformanceWorkcenter()),
       ],
+      //
     ),
+    //
   );
 }

@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:nexel/comunicacao_api/api_get.dart';
 import 'package:nexel/comunicacao_api/api_post.dart';
 import 'package:nexel/main.dart';
+import 'package:nexel/preferences/preferences_config_chat_direto.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
 
 //
 //
@@ -86,10 +88,14 @@ class ControllerConfigurarChatDireto extends GetxController {
         Map<String, dynamic> config = jsonDecode(respostaServidor);
 
         corBackgroundTela = Color(int.parse(config['corBackgroundTela'], radix: 16));
-        corBackgroundMensagemEnviada = Color(int.parse(config['corBackgroundMensagemEnviada'], radix: 16));
+        corBackgroundMensagemEnviada = Color(
+          int.parse(config['corBackgroundMensagemEnviada'], radix: 16),
+        );
         corLetraMensagemEnviada = Color(int.parse(config['corLetraMensagemEnviada'], radix: 16));
         tamanhoFonteMensagemEnviada = double.parse(config['tamanhoFonteMensagemEnviada']);
-        corBackgroundMensagemRecebida = Color(int.parse(config['corBackgroundMensagemRecebida'], radix: 16));
+        corBackgroundMensagemRecebida = Color(
+          int.parse(config['corBackgroundMensagemRecebida'], radix: 16),
+        );
         corLetraMensagemRecebida = Color(int.parse(config['corLetraMensagemRecebida'], radix: 16));
         tamanhoFonteMensagemRecebida = double.parse(config['tamanhoFonteMensagemRecebida']);
 
@@ -108,10 +114,21 @@ class ControllerConfigurarChatDireto extends GetxController {
   //
   void salvarConfiguracaoTelaChatDireto() async {
     //
-    if (!habilitarSalvarConfiguracao) return;
 
     try {
       //
+      // atualiza variaveis globais
+      Globais.corBackgroundTela = corBackgroundTela;
+      Globais.corBackgroundMensagemEnviada = corBackgroundMensagemEnviada;
+      Globais.corLetraMensagemEnviada = corLetraMensagemEnviada;
+      Globais.tamanhoFonteMensagemEnviada = tamanhoFonteMensagemEnviada;
+      Globais.corBackgroundMensagemRecebida = corBackgroundMensagemRecebida;
+      Globais.corLetraMensagemRecebida = corLetraMensagemRecebida;
+      Globais.tamanhoFonteMensagemRecebida = tamanhoFonteMensagemRecebida;
+
+      //
+      // gravar em preferences
+      gravarPreferenceConfigChatDireto();
 
       String configuracaoJson =
           '{"corBackgroundTela":"${corBackgroundTela.toARGB32().toRadixString(16).padLeft(8, '0').toUpperCase()}",';
@@ -126,6 +143,8 @@ class ControllerConfigurarChatDireto extends GetxController {
           '"corLetraMensagemRecebida":"${corLetraMensagemRecebida.toARGB32().toRadixString(16).padLeft(8, '0').toUpperCase()}",';
       configuracaoJson += '"tamanhoFonteMensagemRecebida":"$tamanhoFonteMensagemRecebida"}';
 
+      //
+      //
       var bodySend = {
         "nomeDevice": usuario.nomeDevice,
         "ipDevice": usuario.ipDevice,
