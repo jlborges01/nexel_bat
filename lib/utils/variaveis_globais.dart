@@ -5,6 +5,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:nexel/models/model_chamado.dart';
 import 'package:nexel/models/model_fabrica.dart';
 import 'package:nexel/models/model_mensagem_chat.dart';
 import 'package:nexel/models/model_mensagem.dart';
@@ -69,7 +70,7 @@ class Globais {
   static String? chatSelecionadoCodRecord = '';
   //
   //========================================================================
-
+  static EstruturaChamado chamadoSelecionadoParaConsulta = EstruturaChamado();
   //
   //
   static List<Map> linguagens = [
@@ -98,4 +99,7 @@ class Globais {
       'idiomab': 'ES',
     },
   ];
+
+  //
+  //
 }

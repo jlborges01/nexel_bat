@@ -60,7 +60,7 @@ class ScreenListaChamado extends StatelessWidget {
                                 //
                                 dadosDoChamado(chamado),
                                 //
-                                iconeAcaoChamado(chamado.indStatus),
+                                iconeAcaoChamado(chamado.indStatus, chamado),
                                 //
                               ],
                             ),
@@ -150,12 +150,18 @@ class ScreenListaChamado extends StatelessWidget {
   //
   //
   //
-  Widget iconeAcaoChamado(String status) {
+  Widget iconeAcaoChamado(String status, EstruturaChamado chamado) {
     return Column(
       children: [
         SizedBox(
           height: 30,
-          child: IconButton(onPressed: () {}, icon: Icon(Icons.visibility, size: 25)),
+          child: IconButton(
+            onPressed: () {
+              Globais.chamadoSelecionadoParaConsulta = chamado;
+              Get.toNamed('/consultachamado');
+            },
+            icon: Icon(Icons.visibility, size: 25),
+          ),
         ),
         SizedBox(
           height: 35,

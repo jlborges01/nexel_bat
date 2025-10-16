@@ -2,8 +2,7 @@
 //
 //
 import 'dart:convert';
-import 'dart:typed_data';
-
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:get/get.dart';
@@ -103,6 +102,14 @@ class _ScreenHomeState extends State<ScreenHome> {
   //
   @override
   Widget build(BuildContext context) {
+    //
+    SystemChrome.setSystemUIOverlayStyle(
+      SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent, // Mantém a barra transparente
+        statusBarIconBrightness: Brightness.light, // Ícones claros (brancos)
+      ),
+    );
+
     //
     largura = MediaQuery.of(context).size.width;
 
@@ -240,7 +247,6 @@ class _ScreenHomeState extends State<ScreenHome> {
           children: List.generate(menuOptions.length, (index) => index + 1).map((i) {
             return InkWell(
               onTap: () {
-                print('clicoum em abrir chamado: [${menuOptions[i - 1]['screen']}]');
                 Get.toNamed(menuOptions[i - 1]['screen']);
               },
               child: Container(
@@ -266,7 +272,7 @@ class _ScreenHomeState extends State<ScreenHome> {
                     Icon(menuOptions[i - 1]['icon'], color: Colors.white, size: 40),
                     SizedBox(height: 10),
                     TextoSimples(
-                      texto: menuOptions[i - 1]['title'],
+                      texto: '${menuOptions[i - 1]['title']}'.tr,
                       tamanho: 16,
                       cor: Colors.white,
                     ),

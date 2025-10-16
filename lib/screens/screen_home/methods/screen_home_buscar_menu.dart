@@ -54,7 +54,7 @@ Future<void> buscaListaMenuUsuario() async {
       //
       if (menu['des_menu'].toString().toLowerCase() == 'Tabelas') {
         menuOptions.add({
-          "title": "t_085".tr,
+          "title": "t_085",
           "icon": Icons.table_chart,
           "color": Colors.blue,
           "screen": '/tabelas',
@@ -63,7 +63,7 @@ Future<void> buscaListaMenuUsuario() async {
 
       if (menu['des_menu'].toString().toLowerCase() == 'etiquetas') {
         menuOptions.add({
-          "title": "t_086".tr,
+          "title": "t_086",
           "icon": Icons.label,
           "color": Colors.green,
           "screen": '/etiquetas',
@@ -72,7 +72,7 @@ Future<void> buscaListaMenuUsuario() async {
 
       if (menu['des_menu'].toString().toLowerCase() == 'pmcard') {
         menuOptions.add({
-          "title": "t_087".tr,
+          "title": "t_087",
           "icon": Icons.credit_card,
           "color": Colors.orange,
           "screen": '/pmcard',
@@ -90,7 +90,7 @@ Future<void> buscaListaMenuUsuario() async {
 
       if (menu['des_menu'].toString().toLowerCase() == 'abrir chamado') {
         menuOptions.add({
-          "title": "t_089".tr,
+          "title": "t_089",
           "icon": Icons.notifications,
           "color": Colors.red,
           "screen": '/aberturachamado',
@@ -99,7 +99,7 @@ Future<void> buscaListaMenuUsuario() async {
 
       if (menu['des_menu'].toString().toLowerCase() == 'chamados') {
         menuOptions.add({
-          "title": "t_088".tr,
+          "title": "t_088",
           "icon": Icons.help,
           "color": Colors.teal,
           "screen": '/listachamado',
@@ -108,7 +108,7 @@ Future<void> buscaListaMenuUsuario() async {
 
       if (menu['des_menu'].toString().toLowerCase() == 'usuários') {
         menuOptions.add({
-          "title": "t_090".tr,
+          "title": "t_090",
           "icon": Icons.settings,
           "color": Colors.grey,
           "screen": '/usuarios',
@@ -117,7 +117,7 @@ Future<void> buscaListaMenuUsuario() async {
 
       if (menu['des_menu'].toString().toLowerCase() == 'mensagem') {
         menuOptions.add({
-          "title": "t_091".tr,
+          "title": "t_091",
           "icon": Icons.message_outlined,
           "color": Colors.indigo,
           "screen": '/listachat',
@@ -126,7 +126,7 @@ Future<void> buscaListaMenuUsuario() async {
 
       if (menu['des_menu'].toString().toLowerCase() == 'performance') {
         menuOptions.add({
-          "title": "t_111".tr,
+          "title": "t_111",
           "icon": Icons.bar_chart,
           "color": const Color.fromARGB(255, 50, 132, 199),
           "screen": '/performanceprincipal',

@@ -130,6 +130,9 @@ class LocalString extends Translations {
       't_123': 'not answered',
       't_124': 'canceled',
       't_125': 'canceled by user',
+      't_126': 'call details',
+      't_127': 'status',
+      't_128': 'files',
     },
 
     'pt_BR': {
@@ -259,6 +262,9 @@ class LocalString extends Translations {
       't_123': 'não atendido',
       't_124': 'cancelado',
       't_125': 'cancelado pelo usuário',
+      't_126': 'detalhes do chamado',
+      't_127': 'status',
+      't_128': 'arquivos',
     },
 
     'es_ES': {
@@ -388,6 +394,8 @@ class LocalString extends Translations {
       't_123': 'sin respuesta',
       't_124': 'cancelado',
       't_125': 'cancelado por el usuario',
+      't_126': 'detalles de la llamada',
+      't_127': 'archivos',
     },
   };
 }

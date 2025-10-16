@@ -10,6 +10,7 @@ import 'package:nexel/screens/screen_chamado/screen_abertura_chamado.dart';
 import 'package:nexel/screens/screen_chamado/screen_chamado_aguardando.dart';
 import 'package:nexel/screens/screen_chamado/screen_chamado_grupo.dart';
 import 'package:nexel/screens/screen_chamado/screen_chamado_pessoa.dart';
+import 'package:nexel/screens/screen_chamado/screen_consulta_chamado.dart';
 import 'package:nexel/screens/screen_chamado/screen_lista_chamado.dart';
 import 'package:nexel/screens/screen_chat/screen_chat_direto.dart';
 import 'package:nexel/screens/screen_chat/screen_chat_lista.dart';
@@ -94,6 +95,7 @@ void main() async {
         GetPage(name: '/performancecelula', page: () => ScreenPerformanceCelula()),
         GetPage(name: '/performancelinha', page: () => ScreenPerformanceLinha()),
         GetPage(name: '/performanceworkcenter', page: () => ScreenPerformanceWorkcenter()),
+        GetPage(name: '/consultachamado', page: () => ScreenConsultaChamado()),
       ],
       //
     ),
