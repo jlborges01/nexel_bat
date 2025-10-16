@@ -61,7 +61,8 @@ class _ScreenHomeState extends State<ScreenHome> {
     inicializarVariaveis();
 
     //
-    //iniciarServico();
+    atualizaCodRecordServicoBackground();
+    //
   }
 
   //
@@ -84,16 +85,21 @@ class _ScreenHomeState extends State<ScreenHome> {
       listaMenuUsuario;
     });
     //
+    //
   }
 
   //
   //
   //
-  void iniciarServico() async {
+  void atualizaCodRecordServicoBackground() async {
     //
-    final service = FlutterBackgroundService();
-    service.startService();
-    service.invoke('usuario', usuario.toJson());
+    FlutterBackgroundService().invoke('usuario', {
+      'ipServidor': usuario.ipServidor,
+      'nomeDevice': usuario.nomeDevice,
+      'ipDevice': usuario.ipDevice,
+      'codRecordUser': usuario.codRecord,
+      'token': usuario.token,
+    });
     //
   }
 

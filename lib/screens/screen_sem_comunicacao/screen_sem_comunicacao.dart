@@ -2,6 +2,7 @@
 //
 //
 import 'package:flutter/material.dart';
+import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:get/get.dart';
 import 'package:nexel/preferences/preferences_limpar.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
@@ -27,6 +28,14 @@ class _ScreenSemComunicacaoState extends State<ScreenSemComunicacao> {
   void initState() {
     super.initState();
     //
+    FlutterBackgroundService().invoke('usuario', {
+      'ipServidor': '',
+      'nomeDevice': '',
+      'ipDevice': '',
+      'codRecordUser': '',
+      'token': '',
+    }); //
+    //
     limparPreferences();
     //
   }
@@ -51,10 +60,7 @@ class _ScreenSemComunicacaoState extends State<ScreenSemComunicacao> {
             SizedBox(height: 50),
 
             //
-            TextoSimples(
-              texto: 'você deverá se logar novamente...',
-              tamanho: 20,
-            ),
+            TextoSimples(texto: 'você deverá se logar novamente...', tamanho: 20),
 
             //
             SizedBox(height: 50),
@@ -69,13 +75,9 @@ class _ScreenSemComunicacaoState extends State<ScreenSemComunicacao> {
                 label: Text('OK'),
                 style: ButtonStyle(
                   shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                    RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10.0),
-                    ),
+                    RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
                   ),
-                  backgroundColor: WidgetStateProperty.all(
-                    const Color(0xFF0062C3),
-                  ),
+                  backgroundColor: WidgetStateProperty.all(const Color(0xFF0062C3)),
                   foregroundColor: WidgetStateProperty.all(
                     const Color.fromARGB(255, 255, 255, 255),
                   ),

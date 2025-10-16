@@ -31,11 +31,13 @@ import 'package:nexel/screens/screen_performance/screen_performance_principal.da
 import 'package:nexel/screens/screen_performance/screen_performance_workcenter.dart';
 import 'package:nexel/screens/screen_sem_comunicacao/screen_sem_comunicacao.dart';
 import 'package:nexel/screens/screen_splash/screen_splah.dart';
+import 'package:nexel/servico_background/servicos_inicializar_background.dart';
+import 'package:nexel/servico_background/servicos_inicializar_notificacao.dart';
 import 'package:nexel/teste.dart';
 import 'package:nexel/utils/arquivo_traducoes.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/utils/get_device_name.dart';
-import 'package:nexel/services/servicos_permissao_notificacao.dart';
+import 'package:nexel/servico_background/servicos_permissao_notificacao.dart';
 
 //
 //
@@ -46,6 +48,7 @@ Usuario usuario = Usuario();
 //
 void main() async {
   //
+  //
   WidgetsFlutterBinding.ensureInitialized();
 
   //
@@ -55,11 +58,21 @@ void main() async {
   await buscarPreferencias();
 
   //
-  solicitarPermissaoNotificacao();
-
-  //
   var idiomaAnteriorA = Globais.idiomaGravadoA;
   var idiomaAnteriorB = Globais.idiomaGravadoB;
+
+  //=================================================================
+  //
+  // inicializar servidor que rodam em background
+  //
+
+  await solicitarPermissaoNotificacao();
+
+  await inicializaServicoNotificacao();
+
+  await initializeBackgroundService();
+
+  //=================================================================
 
   //
   runApp(

@@ -1,0 +1,54 @@
+//
+//
+//
+// ignore: non_constant_identifier_names
+import 'package:dio/dio.dart';
+
+//
+//
+//
+Future<String> chamarApiGetBackground(
+  String ipServidor,
+  Map<String, String?> bodySend,
+  String url,
+  String token,
+) async {
+  try {
+    // inicializa o DIO
+    var dio = Dio(
+      BaseOptions(
+        connectTimeout: const Duration(seconds: 5),
+        receiveTimeout: const Duration(seconds: 5),
+        sendTimeout: const Duration(seconds: 5),
+      ),
+    );
+
+    if (token != '') {
+      dio.options.headers['Content-type'] = 'application/json';
+      dio.options.headers['Authorization'] = 'Bearer $token';
+    }
+
+    url = 'http://$ipServidor:5000$url';
+
+    print('================================');
+    print(
+      '${DateTime.now().toIso8601String()} - chamada api get background [$url] body [$bodySend] ',
+    );
+
+    final response = await dio.get(url, data: bodySend);
+
+    if (response.statusCode == 401) {
+      return "autenticacao_token";
+    }
+
+    if (response.statusCode == 200) {
+      return response.data;
+    }
+  } catch (e) {
+    if (e.toString().contains('code of 401')) {
+      return "autenticacao_token";
+    }
+  }
+
+  return 'erro';
+}
