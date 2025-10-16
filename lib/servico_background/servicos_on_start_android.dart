@@ -171,6 +171,7 @@ void enviarNotificacao(String notificacaoNova) {
       if (jsonNotificacoes[x]['tipo_notificacao'] == 'performance') {
         //
         remetente = jsonNot['remetente'] ?? '';
+        //
         mensagem = jsonNot['mensagem'] ?? '';
         //
         showNotification('\u{1F4CA} - $remetente', mensagem);
@@ -182,11 +183,12 @@ void enviarNotificacao(String notificacaoNova) {
       if (jsonNotificacoes[x]['tipo_notificacao'] == 'texto') {
         //
         remetente = jsonNot['remetente'] ?? '';
-
+        //
         mensagemDescriptografada = encrypter.decrypt(
           encrypt.Encrypted.fromBase64(jsonNot['mensagem']),
           iv: iv,
         );
+        //
         showNotification('\u{1F4E9} - $remetente', mensagemDescriptografada);
       }
 
@@ -196,7 +198,9 @@ void enviarNotificacao(String notificacaoNova) {
       if (jsonNotificacoes[x]['tipo_notificacao'] == 'imagem') {
         //
         remetente = jsonNot['remetente'] ?? '';
+        //
         mensagem = '\uD83D\uDCF7';
+        //
         showNotification('\u{1F4E9} - $remetente', mensagem);
       }
 

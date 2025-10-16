@@ -9,7 +9,7 @@ import 'package:nexel/servico_background/servicos_on_start_android.dart';
 //
 //
 //
-void confirmarRecebimentoNotificacao(String codRecordNotificacao) async {
+Future<void> confirmarRecebimentoNotificacao(String codRecordNotificacao) async {
   //
   try {
     //
