@@ -63,7 +63,7 @@ class ControllerConfigurarChatDireto extends GetxController {
 
       String url = '/nexel/usuario/configuracaotela';
 
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
+      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
 
       print('resposta [$respostaServidor]');
 
@@ -155,7 +155,7 @@ class ControllerConfigurarChatDireto extends GetxController {
 
       String url = '/nexel/usuario/configuracaotela';
 
-      await chamarApiPost(bodySend, url, usuario.token ?? '');
+      await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
       //
       //

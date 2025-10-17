@@ -84,7 +84,7 @@ class ControllerAdicionarUsuario extends GetxController {
 
       //
       // aguarda a resposta da API
-      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '');
+      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
       //
       // valida a resposta da API

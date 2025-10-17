@@ -12,6 +12,7 @@ Future<String> chamarApiGetBackground(
   Map<String, String?> bodySend,
   String url,
   String token,
+  bool mostrarLog,
 ) async {
   try {
     // inicializa o DIO
@@ -30,10 +31,12 @@ Future<String> chamarApiGetBackground(
 
     url = 'http://$ipServidor:5000$url';
 
-    print('================================');
-    print(
-      '${DateTime.now().toIso8601String()} - chamada api get background [$url] body [$bodySend] ',
-    );
+    if (mostrarLog) {
+      print('================================');
+      print(
+        '${DateTime.now().toIso8601String()} - chamada api get background [$url] body [$bodySend] ',
+      );
+    }
 
     final response = await dio.get(url, data: bodySend);
 

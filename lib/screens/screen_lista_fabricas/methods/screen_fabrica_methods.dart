@@ -32,7 +32,7 @@ void fabricaSelecionada(int index) async {
     String url = '/nexel/log/fabrica';
 
     //
-    chamarApiPost(bodySend, url, usuario.token ?? '');
+    chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
     //
     Get.toNamed('/home');

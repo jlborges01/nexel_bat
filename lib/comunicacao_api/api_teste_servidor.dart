@@ -16,7 +16,7 @@ Future<String> chamarApiTesteServidor(String ipDigitado) async {
 
     print('url teste servidor [$url]');
 
-    String respostaServidor = await chamarApiPost(bodySend, url, '');
+    String respostaServidor = await chamarApiPost(bodySend, url, '', false);
 
     return respostaServidor;
     //

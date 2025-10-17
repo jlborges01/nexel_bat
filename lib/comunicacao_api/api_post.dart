@@ -9,7 +9,12 @@ import 'package:dio/dio.dart';
 //
 //
 // ignore: non_constant_identifier_names
-Future<String> chamarApiPost(Map<String, String?> bodySend, String url, String token) async {
+Future<String> chamarApiPost(
+  Map<String, String?> bodySend,
+  String url,
+  String token,
+  bool mostrarLog,
+) async {
   //
   try {
     // inicializa o DIO
@@ -30,7 +35,10 @@ Future<String> chamarApiPost(Map<String, String?> bodySend, String url, String t
 
     url = 'http://$ipServidor:5000$url';
 
-    print('chamada api post [$url] body [$bodySend] ');
+    if (mostrarLog) {
+      print('================================================');
+      print('chamada api post [$url] body [$bodySend] ');
+    }
 
     final response = await dio.post(
       url,

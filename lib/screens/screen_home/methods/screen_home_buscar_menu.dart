@@ -33,7 +33,7 @@ Future<void> buscaListaMenuUsuario() async {
 
     //
     // aguarda a resposta da API
-    String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
+    String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
 
     if (respostaServidor == 'autenticacao_token') {
       Get.toNamed('/semcomunicacao');

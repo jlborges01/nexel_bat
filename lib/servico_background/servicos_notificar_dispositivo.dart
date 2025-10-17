@@ -18,11 +18,11 @@ Future<void> showNotification(String remetente, String mensagem) async {
     kLocalChannelId,
     kLocalChannelName,
     channelDescription: kLocalChannelDesc,
-    importance: Importance.high,
+    importance: Importance.max,
     priority: Priority.high,
     playSound: true,
     enableVibration: true,
-    ongoing: true,
+    fullScreenIntent: true,
   );
   const details = NotificationDetails(android: androidDetails);
 

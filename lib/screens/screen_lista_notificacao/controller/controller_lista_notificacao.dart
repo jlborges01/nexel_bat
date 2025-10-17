@@ -75,7 +75,7 @@ class ControllerListaNotificacao extends GetxController {
       // monta a url
       String url = '/nexel/usuario/listanotificacao';
 
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
+      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
 
       if (respostaServidor == 'autenticacao_token') {
         Get.toNamed('/semcomunicacao');
@@ -178,7 +178,7 @@ class ControllerListaNotificacao extends GetxController {
       // monta a url
       String url = '/nexel/usuario/excluirnotificacao';
 
-      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '');
+      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
       if (respostaServidor == 'autenticacao_token') {
         Get.toNamed('/semcomunicacao');
@@ -218,7 +218,7 @@ class ControllerListaNotificacao extends GetxController {
       // monta a url
       String url = '/nexel/usuario/excluirtodasnotificacao';
 
-      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '');
+      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
       if (respostaServidor == 'autenticacao_token') {
         Get.toNamed('/semcomunicacao');
@@ -255,7 +255,7 @@ class ControllerListaNotificacao extends GetxController {
       // monta a url
       String url = '/nexel/usuario/detalhemensagem';
 
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
+      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
 
       if (respostaServidor == 'autenticacao_token') {
         Get.toNamed('/semcomunicacao');

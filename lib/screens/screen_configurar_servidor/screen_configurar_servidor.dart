@@ -25,7 +25,10 @@ class ScreenConfigurarServidor extends StatefulWidget {
 class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
   //
   //
-  final TextEditingController controllerEnderecoServidor = TextEditingController(text: 'AZCRPBRNEVLA23');
+  //final TextEditingController controllerEnderecoServidor = TextEditingController(text: 'AZCRPBRNEVLA23');
+  final TextEditingController controllerEnderecoServidor = TextEditingController(
+    text: '10.42.34.186', // default ip do servidor
+  );
 
   //
   //
@@ -81,7 +84,11 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
                         SizedBox(height: 20),
 
                         //
-                        Text('t_022'.tr, textAlign: TextAlign.center, style: const TextStyle(fontSize: 16)),
+                        Text(
+                          't_022'.tr,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(fontSize: 16),
+                        ),
 
                         //
                         SizedBox(height: 20),
@@ -109,7 +116,9 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
                               RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
                             ),
                             backgroundColor: WidgetStateProperty.all(const Color(0xFF0062C3)),
-                            foregroundColor: WidgetStateProperty.all(const Color.fromARGB(255, 255, 255, 255)),
+                            foregroundColor: WidgetStateProperty.all(
+                              const Color.fromARGB(255, 255, 255, 255),
+                            ),
                           ),
                         ),
                       ],

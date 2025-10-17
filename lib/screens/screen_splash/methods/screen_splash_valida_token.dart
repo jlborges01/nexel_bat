@@ -30,11 +30,7 @@ Future<bool> validarTokenAtivo() async {
 
   //
   // aguarda a resposta da API
-  String respostaServidor = await chamarApiPost(
-    bodySend,
-    url,
-    usuario.token ?? '',
-  );
+  String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
   //
   // resposta com erro

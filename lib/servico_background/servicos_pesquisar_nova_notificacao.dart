@@ -24,7 +24,7 @@ Future<String> pesquisarMensagemNovaChat() async {
 
     //
     // aguarda a resposta da API
-    String respostaServidor = await chamarApiGetBackground(ipServidor, bodySend, url, token);
+    String respostaServidor = await chamarApiGetBackground(ipServidor, bodySend, url, token, false);
 
     //
     // resposta com erro

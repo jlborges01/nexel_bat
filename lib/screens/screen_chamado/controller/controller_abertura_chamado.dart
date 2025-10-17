@@ -76,7 +76,7 @@ class ControllerAberturaChamado extends GetxController {
 
       //
       // aguarda a resposta da API
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
+      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
 
       //
       // valida a resposta da API
@@ -201,7 +201,7 @@ class ControllerAberturaChamado extends GetxController {
 
       //
       // aguarda a resposta da API
-      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '');
+      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
       //
       // valida a resposta da API
@@ -266,7 +266,7 @@ class ControllerAberturaChamado extends GetxController {
 
       String url = '/nexel/chamado/addarquivo';
 
-      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '');
+      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
       print('resposta addarquivo [$respostaServidor]');
     } catch (e) {
@@ -296,7 +296,7 @@ class ControllerAberturaChamado extends GetxController {
 
       //
       // aguarda a resposta da API
-      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '');
+      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
       //
       // valida a resposta da API

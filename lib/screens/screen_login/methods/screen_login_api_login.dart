@@ -12,16 +12,11 @@ import 'package:nexel/main.dart';
 //
 //
 //
-Future<bool> chamarApiLoginUsuario(
-  String userController,
-  String passwordController,
-) async {
+Future<bool> chamarApiLoginUsuario(String userController, String passwordController) async {
   try {
     //
     // criptografia da senha
-    final senhaCriptograda = sha256
-        .convert(utf8.encode(passwordController))
-        .toString();
+    final senhaCriptograda = sha256.convert(utf8.encode(passwordController)).toString();
 
     // json que será enviado para a API
     var bodySend = {
@@ -37,11 +32,7 @@ Future<bool> chamarApiLoginUsuario(
 
     //
     // aguarda a resposta da API
-    String respostaServidor = await chamarApiPost(
-      bodySend,
-      url,
-      usuario.token ?? '',
-    );
+    String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
     //
     // valida a resposta da API

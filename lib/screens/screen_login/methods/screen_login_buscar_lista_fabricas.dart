@@ -16,7 +16,11 @@ import 'package:nexel/utils/variaveis_globais.dart';
 void buscarListaFabricas() async {
   //
   // json que será enviado para a API
-  var bodySend = {"nomeDevice": usuario.nomeDevice, "ipDevice": usuario.ipDevice, "codRecordUser": usuario.codRecord};
+  var bodySend = {
+    "nomeDevice": usuario.nomeDevice,
+    "ipDevice": usuario.ipDevice,
+    "codRecordUser": usuario.codRecord,
+  };
 
   //
   // monta a url
@@ -24,7 +28,7 @@ void buscarListaFabricas() async {
 
   //
   // aguarda a resposta da API
-  String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
+  String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
 
   //
   // resposta com erro

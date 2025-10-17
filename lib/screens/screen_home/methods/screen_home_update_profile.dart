@@ -46,7 +46,7 @@ Future<void> updateProfilePicture() async {
 
     //
     // aguarda a resposta da API
-    await chamarApiPost(bodySend, url, tokenProfile);
+    await chamarApiPost(bodySend, url, tokenProfile, false);
 
     usuario.profile = imagemBase64;
   }

@@ -4,14 +4,11 @@
 //
 
 import 'dart:async';
-import 'dart:convert';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
-import 'package:nexel/servico_background/servicos_confirmar_notificacao.dart';
-import 'package:nexel/servico_background/servicos_notificar_dispositivo.dart';
 import 'package:nexel/servico_background/servicos_pesquisar_nova_notificacao.dart';
-import 'package:encrypt/encrypt.dart' as encrypt;
+import 'servicos_enviar_notificacao.dart';
 
 //
 //
@@ -22,14 +19,7 @@ String nomeDevice = '';
 String ipDevice = '';
 String codRecordUser = '';
 String token = '';
-
-//
-//
-//
-//
-final key = encrypt.Key.fromUtf8('1234512345123451'); // 16 bytes
-final iv = encrypt.IV.fromUtf8('5432154321543215'); // 16 bytes
-final encrypter = encrypt.Encrypter(encrypt.AES(key));
+String codRecordChat = '';
 
 //
 //
@@ -72,6 +62,9 @@ void onStart(ServiceInstance service) async {
     contadorTelaAberta = 0;
   });
 
+  //
+  // recebe os dados do usuario
+  //
   service.on('usuario').listen((parametroCodRecordUser) {
     try {
       if (parametroCodRecordUser != null) {
@@ -82,6 +75,21 @@ void onStart(ServiceInstance service) async {
         token = parametroCodRecordUser['token'] ?? '';
       } else {
         codRecordUser = '';
+      }
+    } catch (e) {
+      print('erro');
+    }
+  });
+
+  //
+  // recebe os dados do usuario
+  //
+  service.on('chatAberto').listen((parametroCodRecordChat) {
+    try {
+      if (parametroCodRecordChat != null) {
+        codRecordChat = parametroCodRecordChat['codRecordChat'] ?? '';
+      } else {
+        codRecordChat = '';
       }
     } catch (e) {
       print('erro');
@@ -137,7 +145,7 @@ void onStart(ServiceInstance service) async {
 
       if (notificacaoNova != '' || notificacaoNova != '[]') {
         //
-        enviarNotificacao(notificacaoNova);
+        enviarNotificacao(notificacaoNova, codRecordChat);
 
         //
       }
@@ -146,74 +154,5 @@ void onStart(ServiceInstance service) async {
 
     await Future.delayed(Duration(seconds: 2));
     //
-  }
-}
-
-//
-//
-//
-//
-void enviarNotificacao(String notificacaoNova) {
-  try {
-    List<dynamic> jsonNotificacoes = json.decode(notificacaoNova);
-
-    for (int x = 0; x < jsonNotificacoes.length; x++) {
-      //
-      Map<String, dynamic> jsonNot = jsonDecode(jsonNotificacoes[x]['des_notificacao']);
-
-      String remetente = '';
-      String mensagemDescriptografada = '';
-      String mensagem = '';
-
-      //==============================================================
-      // notificacao de performance
-      //
-      if (jsonNotificacoes[x]['tipo_notificacao'] == 'performance') {
-        //
-        remetente = jsonNot['remetente'] ?? '';
-        //
-        mensagem = jsonNot['mensagem'] ?? '';
-        //
-        showNotification('\u{1F4CA} - $remetente', mensagem);
-      }
-
-      //==============================================================
-      // notificacao de texto
-      //
-      if (jsonNotificacoes[x]['tipo_notificacao'] == 'texto') {
-        //
-        remetente = jsonNot['remetente'] ?? '';
-        //
-        mensagemDescriptografada = encrypter.decrypt(
-          encrypt.Encrypted.fromBase64(jsonNot['mensagem']),
-          iv: iv,
-        );
-        //
-        showNotification('\u{1F4E9} - $remetente', mensagemDescriptografada);
-      }
-
-      //==============================================================
-      // notificacao de imagem
-      //
-      if (jsonNotificacoes[x]['tipo_notificacao'] == 'imagem') {
-        //
-        remetente = jsonNot['remetente'] ?? '';
-        //
-        mensagem = '\uD83D\uDCF7';
-        //
-        showNotification('\u{1F4E9} - $remetente', mensagem);
-      }
-
-      //==============================================================
-      // vai confirmar notificacao
-      //
-      confirmarRecebimentoNotificacao(jsonNotificacoes[x]['cod_record_notificacao']);
-      //
-      //
-    }
-    //
-    //
-  } catch (e) {
-    print('erro enviarNotificao(): $e');
   }
 }

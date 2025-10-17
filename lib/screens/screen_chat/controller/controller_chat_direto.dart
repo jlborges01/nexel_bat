@@ -86,7 +86,7 @@ class ControllerChatDireto extends GetxController {
 
       String url = '/nexel/usuario/configuracaotela';
 
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
+      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
 
       //
       // valida a resposta da API
@@ -201,7 +201,7 @@ class ControllerChatDireto extends GetxController {
 
     //
     // aguarda a resposta da API
-    String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
+    String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
 
     if (respostaServidor == 'autenticacao_token') {
       Get.offNamed('/semcomunicacao');
@@ -282,7 +282,7 @@ class ControllerChatDireto extends GetxController {
 
       String url = '/nexel/usuario/addmensagemimagem';
 
-      await chamarApiPost(bodySend, url, usuario.token ?? '');
+      await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
       //
       update();
@@ -317,7 +317,7 @@ class ControllerChatDireto extends GetxController {
 
       //
       // aguarda a resposta da API
-      await chamarApiPost(bodySend, url, usuario.token ?? '');
+      await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
       mensagemTextoController.text = '';
 

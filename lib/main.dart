@@ -58,8 +58,8 @@ void main() async {
   await buscarPreferencias();
 
   //
-  var idiomaAnteriorA = Globais.idiomaGravadoA;
-  var idiomaAnteriorB = Globais.idiomaGravadoB;
+  var languageCode = Globais.idiomaGravadoA;
+  var countryCode = Globais.idiomaGravadoB;
 
   //=================================================================
   //
@@ -78,7 +78,7 @@ void main() async {
   runApp(
     GetMaterialApp(
       translations: LocalString(),
-      locale: Locale(idiomaAnteriorA, idiomaAnteriorB),
+      locale: Locale(languageCode, countryCode),
       debugShowCheckedModeBanner: false,
       initialRoute: '/',
       //

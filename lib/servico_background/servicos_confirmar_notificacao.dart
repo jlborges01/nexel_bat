@@ -27,7 +27,13 @@ Future<void> confirmarRecebimentoNotificacao(String codRecordNotificacao) async 
 
     //
     // aguarda a resposta da API
-    String respostaServidor = await chamarApiPostBackground(ipServidor, bodySend, url, token);
+    String respostaServidor = await chamarApiPostBackground(
+      ipServidor,
+      bodySend,
+      url,
+      token,
+      false,
+    );
 
     //
     // resposta com erro

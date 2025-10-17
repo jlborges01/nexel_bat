@@ -164,7 +164,7 @@ class ControllerChat extends GetxController {
 
       //
       // aguarda a resposta da API
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
+      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
 
       if (respostaServidor == 'autenticacao_token') {
         procurarNovasMensagensLista.value = false;
@@ -202,7 +202,7 @@ class ControllerChat extends GetxController {
       // monta a url
       String url = '/nexel/usuario/deletarchat';
 
-      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token.toString());
+      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token.toString(), false);
 
       if (respostaServidor == 'autenticacao_token') {
         Get.offNamed('/semcomunicacao');

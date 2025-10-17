@@ -59,7 +59,7 @@ class ControllerChatNovo extends GetxController {
 
       //
       // aguarda a resposta da API
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
+      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
 
       //
       // resposta com erro
@@ -115,7 +115,7 @@ class ControllerChatNovo extends GetxController {
 
       //
       // aguarda a resposta da API
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
+      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
 
       if (respostaServidor == 'erro' || respostaServidor == '') {
         return;
@@ -154,7 +154,9 @@ class ControllerChatNovo extends GetxController {
     List<Usuario> listaUsuarioCompletaFiltradaTemp = [];
 
     for (int x = 0; x < listaUsuarioCompleta.length; x++) {
-      if (listaUsuarioCompleta[x].nomeUsuario.toString().toLowerCase().contains(usuarioFiltrar.toLowerCase())) {
+      if (listaUsuarioCompleta[x].nomeUsuario.toString().toLowerCase().contains(
+        usuarioFiltrar.toLowerCase(),
+      )) {
         listaUsuarioCompletaFiltradaTemp.add(listaUsuarioCompleta[x]);
       }
     }

@@ -12,6 +12,7 @@ Future<String> chamarApiPostBackground(
   Map<String, String?> bodySend,
   String url,
   String token,
+  bool mostrarLog,
 ) async {
   //
   try {
@@ -31,7 +32,10 @@ Future<String> chamarApiPostBackground(
 
     url = 'http://$ipServidor:5000$url';
 
-    print('chamada api post background [$url] body [$bodySend] ');
+    if (mostrarLog) {
+      print('================================================');
+      print('chamada api post background [$url] body [$bodySend] ');
+    }
 
     final response = await dio.post(
       url,

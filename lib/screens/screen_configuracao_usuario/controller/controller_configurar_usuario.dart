@@ -90,7 +90,7 @@ class ControllerConfigurarUsuario extends GetxController {
 
       //
       // aguarda a resposta da API
-      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '');
+      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
       //
       // resposta com erro
@@ -132,7 +132,7 @@ class ControllerConfigurarUsuario extends GetxController {
 
     //
     // aguarda a resposta da API
-    String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '');
+    String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
     //
     // resposta com erro
@@ -166,7 +166,7 @@ class ControllerConfigurarUsuario extends GetxController {
 
       //
       // aguarda a resposta da API
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
+      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
 
       //
       // resposta com erro
@@ -213,7 +213,7 @@ class ControllerConfigurarUsuario extends GetxController {
 
       //
       // aguarda a resposta da API
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '');
+      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
 
       //
       // resposta com erro

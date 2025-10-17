@@ -38,8 +38,8 @@ Future<void> inicializaServicoNotificacao() async {
       kLocalChannelName,
       description: kLocalChannelDesc,
       importance: Importance.high,
-      playSound: true,
-      enableVibration: true,
+      //playSound: true,
+      //enableVibration: true,
     ),
   );
 

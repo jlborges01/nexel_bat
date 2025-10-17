@@ -9,7 +9,12 @@ import 'package:dio/dio.dart';
 //
 //
 //
-Future<String> chamarApiGet(Map<String, String?> bodySend, String url, String token) async {
+Future<String> chamarApiGet(
+  Map<String, String?> bodySend,
+  String url,
+  String token,
+  bool mostraLog,
+) async {
   try {
     // inicializa o DIO
     var dio = Dio(
@@ -29,8 +34,10 @@ Future<String> chamarApiGet(Map<String, String?> bodySend, String url, String to
 
     url = 'http://$ipServidor:5000$url';
 
-    print('================================');
-    print('${DateTime.now().toIso8601String()} - chamada api get [$url] body [$bodySend] ');
+    if (mostraLog) {
+      print('================================');
+      print('${DateTime.now().toIso8601String()} - chamada api get [$url] body [$bodySend] ');
+    }
 
     final response = await dio.get(url, data: bodySend);
 
