@@ -27,8 +27,9 @@ Future<void> buscarPreferencias() async {
     usuario.desFabrica = prefs.getString('desFabrica') ?? '';
     usuario.profile = prefs.getString('profile') ?? '';
 
-    Globais.idiomaGravadoA = prefs.getString('idioma_a') ?? 'en';
-    Globais.idiomaGravadoB = prefs.getString('idioma_b') ?? 'US';
+    Globais.idiomaLanguageCode = prefs.getString('language_code') ?? 'en';
+    Globais.idiomaCountryCode = prefs.getString('country_code') ?? 'US';
+    Globais.idiomaSelecionado = prefs.getString('idioma') ?? '';
 
     //
     print('===============================================');
@@ -43,13 +44,15 @@ Future<void> buscarPreferencias() async {
     print('codFabrica    = [${usuario.codFabrica}]');
     print('desFabrica    = [${usuario.desFabrica}]');
     print('profile       = [${usuario.profile}]');
-    print('idioma_a      = [${Globais.idiomaGravadoA}]');
-    print('idioma_b      = [${Globais.idiomaGravadoB}]');
+    print('language_code = [${Globais.idiomaLanguageCode}]');
+    print('country_code  = [${Globais.idiomaCountryCode}]');
+    print('idioma        = [${Globais.idiomaSelecionado}]');
     print('======================================');
 
     //
     //
-    if (Globais.idiomaGravadoA == '' || Globais.idiomaGravadoA == 'en') {
+    /*
+    if (Globais.idiomaLanguageCode == '' || Globais.idiomaLanguageCode == 'en') {
       Globais.iconeBandeiraSelecionada = Globais.linguagens[1]['image'];
     } else {
       if (Globais.idiomaGravadoA == 'pt') {
@@ -58,7 +61,7 @@ Future<void> buscarPreferencias() async {
         Globais.iconeBandeiraSelecionada = Globais.linguagens[2]['image'];
       }
     }
-
+    */
     //
     //
   } catch (e) {

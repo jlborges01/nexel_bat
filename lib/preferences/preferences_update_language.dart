@@ -15,19 +15,21 @@ import 'package:shared_preferences/shared_preferences.dart';
 //
 void updateLanguage(int indexIdioma) async {
   //
-  Locale locale = Globais.linguagens[indexIdioma]['locale'];
 
   WidgetsFlutterBinding.ensureInitialized();
 
   final prefs = await SharedPreferences.getInstance();
 
-  prefs.setString('idioma_a', Globais.linguagens[indexIdioma]['idioma']);
-  prefs.setString('idioma_b', Globais.linguagens[indexIdioma]['idiomab']);
-
-  Globais.iconeBandeiraSelecionada = Globais.linguagens[indexIdioma]['image'];
-  Globais.linguagemSelecionada = '$indexIdioma';
+  prefs.setString('language_code', Globais.idiomaLanguageCode);
+  prefs.setString('country_code', Globais.idiomaCountryCode);
+  prefs.setString('idioma', Globais.idiomaSelecionado);
 
   //Get.back();
-  Get.updateLocale(locale);
+  Get.updateLocale(
+    Locale(
+      Globais.idiomaLanguageCode, //
+      Globais.idiomaCountryCode,
+    ),
+  );
   //
 }

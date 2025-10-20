@@ -5,11 +5,14 @@
 import 'package:nexel/main.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_splash/methods/screen_splash_valida_token.dart';
+import 'package:nexel/servico_text_translation/buscar_lista_idiomas.dart';
+import 'package:nexel/servico_text_translation/text_translation_buscar_lista.dart';
+import 'package:nexel/servico_text_translation/atualiza_globais_idioma.dart';
 
 //
 //
 //
-void validarPreferencias() async {
+Future<void> validarPreferencias() async {
   //
   try {
     //
@@ -21,6 +24,18 @@ void validarPreferencias() async {
       Get.offNamed('/servidor');
       //
     } else {
+      //
+      //
+
+      print('buscar lista de translations');
+      await buscarListaTextTranslation();
+
+      print('buscar lista de idiomas ');
+      await buscarListaIdiomas();
+
+      print('atualizar dados de idioma nas globais ');
+      await atualizarGlobaisIdioma();
+
       //
       if (await validarTokenAtivo()) {
         //

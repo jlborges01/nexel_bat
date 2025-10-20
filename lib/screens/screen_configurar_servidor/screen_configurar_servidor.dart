@@ -4,8 +4,6 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:nexel/widget_comum/bandeira_idiomas.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:nexel/screens/screen_configurar_servidor/methods/screen_servidor_methods.dart';
 
@@ -66,7 +64,7 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         //
-                        BandeiraIdiomas(),
+                        //BandeiraIdiomas(),
 
                         //
                         SizedBox(height: 70),
@@ -78,14 +76,20 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
                         SizedBox(height: 10),
 
                         //
-                        Center(child: TextoSimples(texto: 't_013'.tr, tamanho: 20, bold: true)),
+                        Center(
+                          child: TextoSimples(
+                            texto: 'Server configuration',
+                            tamanho: 20,
+                            bold: true,
+                          ),
+                        ),
 
                         //
                         SizedBox(height: 20),
 
                         //
                         Text(
-                          't_022'.tr,
+                          'Enter the server IP',
                           textAlign: TextAlign.center,
                           style: const TextStyle(fontSize: 16),
                         ),
@@ -110,7 +114,7 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
                             salvarConfiguracao(context, controllerEnderecoServidor.text.trim());
                           },
                           icon: const Icon(Icons.save),
-                          label: Text('t_023'.tr),
+                          label: Text('Save configuration'),
                           style: ButtonStyle(
                             shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                               RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),

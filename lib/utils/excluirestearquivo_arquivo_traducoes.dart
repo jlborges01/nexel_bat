@@ -1,3 +1,5 @@
+
+/*
 import 'package:get/get.dart';
 
 class LocalString extends Translations {
@@ -395,7 +397,9 @@ class LocalString extends Translations {
       't_124': 'cancelado',
       't_125': 'cancelado por el usuario',
       't_126': 'detalles de la llamada',
-      't_127': 'archivos',
+      't_127': 'status',
+      't_128': 'archivos',
     },
   };
 }
+*/

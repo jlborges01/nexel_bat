@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:nexel/models/model_chamado.dart';
 import 'package:nexel/models/model_fabrica.dart';
+import 'package:nexel/models/model_idiomas.dart';
 import 'package:nexel/models/model_mensagem_chat.dart';
 import 'package:nexel/models/model_mensagem.dart';
 
@@ -28,6 +29,15 @@ class Globais {
   static bool chamadoSendoNotificado = false;
 
   //
+  // idioma e Text_Translations
+  static List<ModelIdiomas> listaIdiomas = [];
+  static Map<String, Map<String, String>> listaTextTranslation = {};
+  static String idiomaLanguageCode = '';
+  static String idiomaCountryCode = '';
+  static Uint8List idiomaPicture = Uint8List(0);
+  static String idiomaSelecionado = '';
+  static String idiomaDescricao = '';
+  //
   //
   static List<Fabricas> listaFabricas = [];
   static List<Mensagem> listaMensagensOriginal = [];
@@ -40,8 +50,8 @@ class Globais {
   static String codRecordUserChamado = '';
   static String codRecordGrupoChamado = '';
   static String codRecordChamadoCriado = '';
-  static String idiomaGravadoA = '';
-  static String idiomaGravadoB = '';
+  //static String idiomaGravadoA = '';
+  //static String idiomaGravadoB = '';
   //
   static Color corAppBar = Color(0xFF0062C3);
   //

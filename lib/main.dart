@@ -33,11 +33,11 @@ import 'package:nexel/screens/screen_sem_comunicacao/screen_sem_comunicacao.dart
 import 'package:nexel/screens/screen_splash/screen_splah.dart';
 import 'package:nexel/servico_background/servicos_inicializar_background.dart';
 import 'package:nexel/servico_background/servicos_inicializar_notificacao.dart';
-import 'package:nexel/teste.dart';
-import 'package:nexel/utils/arquivo_traducoes.dart';
-import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/utils/get_device_name.dart';
 import 'package:nexel/servico_background/servicos_permissao_notificacao.dart';
+import 'package:nexel/servico_text_translation/arquivo_inicial_traducoes.dart';
+import 'package:nexel/servico_text_translation/text_translation_buscar_lista.dart';
+import 'package:nexel/teste.dart';
+import 'package:nexel/utils/get_device_name.dart';
 
 //
 //
@@ -52,19 +52,23 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   //
-  getDeviceName();
+  await getDeviceName();
 
   //
   await buscarPreferencias();
 
   //
-  var languageCode = Globais.idiomaGravadoA;
-  var countryCode = Globais.idiomaGravadoB;
+  var languageCode = 'es';
+  var countryCode = 'US';
 
   //=================================================================
   //
   // inicializar servidor que rodam em background
   //
+
+  if (usuario.ipServidor != '') {
+    await buscarListaTextTranslation();
+  }
 
   await solicitarPermissaoNotificacao();
 
@@ -77,8 +81,11 @@ void main() async {
   //
   runApp(
     GetMaterialApp(
-      translations: LocalString(),
+      //
+      translations: ListaInicialTranslations(),
       locale: Locale(languageCode, countryCode),
+      //fallbackLocale: Locale('en', 'US'),
+      //
       debugShowCheckedModeBanner: false,
       initialRoute: '/',
       //

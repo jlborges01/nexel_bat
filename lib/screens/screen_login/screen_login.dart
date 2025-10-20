@@ -7,8 +7,8 @@ import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:get/get.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/screens/screen_login/methods/screen_login_validar_login.dart';
+import 'package:nexel/servico_text_translation/mostrar_bandeira_idioma_selecionado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/widget_comum/bandeira_idiomas.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
 //
@@ -38,6 +38,10 @@ class _ScreenLoginState extends State<ScreenLogin> {
     //
     super.initState();
 
+    // busca text translation idioma selecionado até o momento
+    //buscarListaTextTranslation();
+
+    //
     FlutterBackgroundService().invoke('usuario', {
       'ipServidor': '',
       'nomeDevice': '',
