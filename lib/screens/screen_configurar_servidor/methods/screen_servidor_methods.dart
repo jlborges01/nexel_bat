@@ -8,9 +8,9 @@ import 'package:nexel/comunicacao_api/api_teste_servidor.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/preferences/preferences_salvar_valor.dart';
 import 'package:nexel/servico_text_translation/atualiza_globais_idioma.dart';
+import 'package:nexel/servico_text_translation/atualizar_locale.dart';
 import 'package:nexel/servico_text_translation/buscar_lista_idiomas.dart';
 import 'package:nexel/servico_text_translation/text_translation_buscar_lista.dart';
-import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
 import 'package:nexel/widget_comum/dialog_aguarde.dart';
 import 'package:flutter/material.dart';
@@ -51,13 +51,13 @@ void salvarConfiguracao(BuildContext context, String ipDigitado) async {
 
   usuario.ipServidor = ipDigitado;
 
+  await buscarListaTextTranslation();
+
   await buscarListaIdiomas();
 
-  atualizarGlobaisIdioma();
+  await atualizarGlobaisIdioma();
 
-  buscarListaTextTranslation();
-
-  Get.updateLocale(Locale(Globais.idiomaLanguageCode, Globais.idiomaCountryCode));
+  await atualizarLocale();
 
   Get.back();
 

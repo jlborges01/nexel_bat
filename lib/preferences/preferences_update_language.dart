@@ -2,7 +2,6 @@
 //
 //
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -13,7 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 // proxima vez que abrir.. já vai abrir com o idioma selecionado
 // ignore: strict_top_level_inference
 //
-void updateLanguage(int indexIdioma) async {
+Future<void> updatePreferenceLanguage() async {
   //
 
   WidgetsFlutterBinding.ensureInitialized();
@@ -24,12 +23,5 @@ void updateLanguage(int indexIdioma) async {
   prefs.setString('country_code', Globais.idiomaCountryCode);
   prefs.setString('idioma', Globais.idiomaSelecionado);
 
-  //Get.back();
-  Get.updateLocale(
-    Locale(
-      Globais.idiomaLanguageCode, //
-      Globais.idiomaCountryCode,
-    ),
-  );
   //
 }

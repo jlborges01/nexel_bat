@@ -38,6 +38,7 @@ import 'package:nexel/servico_text_translation/arquivo_inicial_traducoes.dart';
 import 'package:nexel/servico_text_translation/text_translation_buscar_lista.dart';
 import 'package:nexel/teste.dart';
 import 'package:nexel/utils/get_device_name.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
 
 //
 //
@@ -52,31 +53,52 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   //
+  print('===================================');
+  print('get device name');
   await getDeviceName();
 
   //
+  print('===================================');
+  print('buscarPreferencias');
   await buscarPreferencias();
 
-  //
-  var languageCode = 'es';
-  var countryCode = 'US';
+
+
+  print('===================================');
+  print('atualiza languageCode');
+  var languageCode = Globais.idiomaLanguageCode != '' ? Globais.idiomaLanguageCode : 'es';
+  var countryCode = Globais.idiomaCountryCode != '' ? Globais.idiomaCountryCode : 'US';
+  print('idioma que será utilizado - language [$languageCode] country [$countryCode]');
+
+
+
+  if (usuario.ipServidor != '') {
+    print('===================================');
+    print('buscarListaTextTranslation');
+    await buscarListaTextTranslation();
+  }
 
   //=================================================================
   //
   // inicializar servidor que rodam em background
   //
 
-  if (usuario.ipServidor != '') {
-    await buscarListaTextTranslation();
-  }
-
+  print('===================================');
+  print('solicitarPermissaoNotificacao');
   await solicitarPermissaoNotificacao();
 
+  print('===================================');
+  print('inicializaServicoNotificacao');
   await inicializaServicoNotificacao();
 
+  print('===================================');
+  print('inicializaServicoBackground');
   await initializeBackgroundService();
 
   //=================================================================
+
+  print('===================================');
+  print('runAPP');
 
   //
   runApp(
@@ -84,7 +106,7 @@ void main() async {
       //
       translations: ListaInicialTranslations(),
       locale: Locale(languageCode, countryCode),
-      //fallbackLocale: Locale('en', 'US'),
+      fallbackLocale: Locale(languageCode, countryCode),
       //
       debugShowCheckedModeBanner: false,
       initialRoute: '/',

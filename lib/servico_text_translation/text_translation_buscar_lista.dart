@@ -38,7 +38,7 @@ Future<void> buscarListaTextTranslation() async {
       bodySend, //
       url,
       usuario.token ?? '',
-      true,
+      false,
     );
 
     //
@@ -52,8 +52,6 @@ Future<void> buscarListaTextTranslation() async {
     Globais.listaTextTranslation = toGetXTranslations(jsonDecode(respostaServidor));
 
     Get.addTranslations(Globais.listaTextTranslation);
-
-    print('lista de traduções [${Globais.listaTextTranslation}]');
 
     //
   } catch (exception) {

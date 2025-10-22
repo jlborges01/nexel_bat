@@ -10,7 +10,7 @@ import 'package:nexel/utils/variaveis_globais.dart';
 //
 //
 //
-void atualizarLocale() {
+Future<void> atualizarLocale() async {
   try {
     Get.updateLocale(Locale(Globais.idiomaLanguageCode, Globais.idiomaCountryCode));
   } catch (exception) {

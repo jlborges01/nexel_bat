@@ -5,6 +5,7 @@
 import 'package:nexel/main.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_splash/methods/screen_splash_valida_token.dart';
+import 'package:nexel/servico_text_translation/atualizar_locale.dart';
 import 'package:nexel/servico_text_translation/buscar_lista_idiomas.dart';
 import 'package:nexel/servico_text_translation/text_translation_buscar_lista.dart';
 import 'package:nexel/servico_text_translation/atualiza_globais_idioma.dart';
@@ -25,7 +26,6 @@ Future<void> validarPreferencias() async {
       //
     } else {
       //
-      //
 
       print('buscar lista de translations');
       await buscarListaTextTranslation();
@@ -35,6 +35,9 @@ Future<void> validarPreferencias() async {
 
       print('atualizar dados de idioma nas globais ');
       await atualizarGlobaisIdioma();
+
+      print('atualizar locale');
+      await atualizarLocale();
 
       //
       if (await validarTokenAtivo()) {
