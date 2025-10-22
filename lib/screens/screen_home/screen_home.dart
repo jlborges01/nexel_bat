@@ -11,6 +11,7 @@ import 'package:nexel/preferences/preferences_salvar_usuario.dart';
 import 'package:nexel/screens/screen_home/methods/screen_home_buscar_menu.dart';
 import 'package:nexel/screens/screen_home/methods/screen_home_logout.dart';
 import 'package:nexel/screens/screen_home/methods/screen_home_update_profile.dart';
+import 'package:nexel/servico_background/servicos_tela_sinal_aberta.dart';
 import 'package:nexel/servico_text_translation/mostrar_bandeira_idioma_selecionado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
@@ -57,11 +58,13 @@ class _ScreenHomeState extends State<ScreenHome> {
   @override
   void initState() {
     super.initState();
-
+    //
     inicializarVariaveis();
-
     //
     atualizaCodRecordServicoBackground();
+    //
+        //enviar sinal de tela aberta
+    enviarSinalTelaAberta();
     //
   }
 

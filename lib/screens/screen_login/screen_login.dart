@@ -3,10 +3,13 @@
 //
 //
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:get/get.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/screens/screen_login/methods/screen_login_validar_login.dart';
+import 'package:nexel/servico_background/servicos_recebe_falha_token.dart';
+import 'package:nexel/servico_background/servicos_tela_sinal_aberta.dart';
 import 'package:nexel/servico_text_translation/mostrar_bandeira_idioma_selecionado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
@@ -51,12 +54,26 @@ class _ScreenLoginState extends State<ScreenLogin> {
     }); //
 
     userController.text = usuario.userLogin.toString();
+
+    //enviar sinal de tela aberta
+    enviarSinalTelaAberta();
+
+    // recebe do serviço background falha de token para redirecionar 
+    recebeFalhaToken();
+
   }
 
   //
   //
   @override
   Widget build(BuildContext context) {
+    SystemChrome.setSystemUIOverlayStyle(
+      SystemUiOverlayStyle(
+        statusBarColor: Colors.black, // Mantém a barra transparente
+        statusBarIconBrightness: Brightness.dark, // Ícones claros (brancos)
+      ),
+    );
+
     return PopScope(
       canPop: false,
       child: Scaffold(

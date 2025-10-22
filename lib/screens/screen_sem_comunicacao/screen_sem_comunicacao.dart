@@ -60,7 +60,13 @@ class _ScreenSemComunicacaoState extends State<ScreenSemComunicacao> {
             SizedBox(height: 50),
 
             //
-            TextoSimples(texto: 'você deverá se logar novamente...', tamanho: 20),
+            TextoSimples(texto: 't_129'.tr, tamanho: 20),
+
+            //
+            SizedBox(height: 20),
+
+            //
+            TextoSimples(texto: 't_130'.tr, tamanho: 20),
 
             //
             SizedBox(height: 50),

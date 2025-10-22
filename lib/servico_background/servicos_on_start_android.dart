@@ -118,36 +118,48 @@ void onStart(ServiceInstance service) async {
 
   //
   //
+  // para manter o background ativo
+  if (service is AndroidServiceInstance) {
+    await service.setForegroundNotificationInfo(
+      title: 'Serviço ativo',
+      content: 'Última atualização: ${DateTime.now()}',
+    );
+  }
+
+  //
   // loop principal
   //
   while (continuarRodandoLoopPrincipal) {
     //
     // para manter o background ativo
+    /*
     if (service is AndroidServiceInstance) {
       await service.setForegroundNotificationInfo(
         title: 'Serviço ativo',
         content: 'Última atualização: ${DateTime.now()}',
       );
     }
+    */
 
-    if (telaAberta) {
-      telaAberta = true;
-    }
-
-    //debugPrint(
-    //  'timer tick: ${DateTime.now()} - telaAberta [$telaAberta]  codRecord [$codRecordUser]',
-    //);
+    print('timer tick: ${DateTime.now()} - telaAberta [$telaAberta]  codRecord [$codRecordUser]');
 
     //
     if (codRecordUser != '') {
       //
       String notificacaoNova = await pesquisarMensagemNovaChat();
 
-      if (notificacaoNova != '' || notificacaoNova != '[]') {
+      if (notificacaoNova != 'erro' && notificacaoNova != '' && notificacaoNova != '[]') {
         //
         enviarNotificacao(notificacaoNova, codRecordChat);
 
         //
+      } else {
+        if (notificacaoNova == 'erro') {
+          print('não vai fazer nada porque a API não retornou coisa boa');
+          service.invoke('token');
+        } else {
+          print('nenhuma notificacao');
+        }
       }
     }
     //
