@@ -14,18 +14,24 @@ import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
 class ScreenListaNotificacao extends StatelessWidget {
-  const ScreenListaNotificacao({super.key});
+  ScreenListaNotificacao({super.key});
   //
   //
   //
   final Color corMensagem = const Color.fromARGB(255, 236, 15, 45);
   final Color corChamado = const Color.fromARGB(255, 34, 147, 240);
   final Color corPerformance = const Color.fromARGB(255, 24, 228, 109);
+
+  var largura = 0.0;
   //
   //
   //
   @override
   Widget build(BuildContext context) {
+    largura = MediaQuery.of(context).size.width;
+
+    print('largura [$largura]');
+
     return GetBuilder<ControllerListaNotificacao>(
       init: ControllerListaNotificacao(),
       builder: (ctl) => Scaffold(
@@ -35,39 +41,46 @@ class ScreenListaNotificacao extends StatelessWidget {
             ? mensagemAguardeGerandoLista()
             : ctl.erroLeitura
             ? mensagemErroLeitura()
-            : ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 800),
-                child: Stack(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(10.0),
-                      child: ListView.separated(
-                        itemCount: ctl.listaNotificacao.length,
-                        separatorBuilder: (context, index) => SizedBox(height: 10),
-                        shrinkWrap: true, // ← diz para ocupar só o espaço necessário
-                        //physics: NeverScrollableScrollPhysics(),
-                        itemBuilder: (context, index) {
-                          //
-                          final chat = ctl.listaNotificacao[index];
-
-                          if (chat.tipoNotificacao == 'texto' || chat.tipoNotificacao == 'imagem') {
-                            return notificacaoMensagem(context, chat);
-                          } else if (chat.tipoNotificacao == 'chamado') {
-                            return notificacaoChamado(context, chat);
-                          } else if (chat.tipoNotificacao == 'performance') {
-                            return notificacaoPerformance(context, chat);
-                          } else {
-                            return SizedBox.shrink();
-                          }
-                        },
+            : Center(
+              child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 600),
+                  child: Stack(
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(
+                          left: (largura > 361) ? 50 : 10.0,
+                          right: (largura > 361) ? 50 : 10.0,
+                          top: 10.0,
+                          bottom: 10.0,
+                        ),
+                        child: ListView.separated(
+                          itemCount: ctl.listaNotificacao.length,
+                          separatorBuilder: (context, index) => SizedBox(height: 10),
+                          shrinkWrap: true, // ← diz para ocupar só o espaço necessário
+                          //physics: NeverScrollableScrollPhysics(),
+                          itemBuilder: (context, index) {
+                            //
+                            final chat = ctl.listaNotificacao[index];
+              
+                            if (chat.tipoNotificacao == 'texto' || chat.tipoNotificacao == 'imagem') {
+                              return notificacaoMensagem(context, chat);
+                            } else if (chat.tipoNotificacao == 'chamado') {
+                              return notificacaoChamado(context, chat);
+                            } else if (chat.tipoNotificacao == 'performance') {
+                              return notificacaoPerformance(context, chat);
+                            } else {
+                              return SizedBox.shrink();
+                            }
+                          },
+                        ),
                       ),
-                    ),
-                    //
-                    // icone adicionar novo chat
-                    //
-                  ],
+                      //
+                      // icone adicionar novo chat
+                      //
+                    ],
+                  ),
                 ),
-              ),
+            ),
       ),
     );
   }

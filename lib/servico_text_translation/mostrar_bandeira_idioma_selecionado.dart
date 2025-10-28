@@ -13,21 +13,15 @@ class BandeiraIdiomas extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        GestureDetector(
-          onTap: () {
-            dialogSelecionarIdioma(context);
-          },
-          child: SizedBox(
-            width: 30, //
-            height: 30,
-            child: Image.memory(Globais.idiomaPicture),
-          ),
-        ),
-        SizedBox(width: 10),
-      ],
+    return GestureDetector(
+      onTap: () {
+        dialogSelecionarIdioma(context);
+      },
+      child: SizedBox(
+        width: 30, //
+        height: 30,
+        child: Image.memory(Globais.idiomaPicture),
+      ),
     );
   }
 }

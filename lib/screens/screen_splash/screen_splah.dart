@@ -29,9 +29,7 @@ class _ScreenSplashState extends State<ScreenSplash> {
       backgroundColor: Colors.white,
       //
       body: Center(
-        child: SizedBox(
-          width: 200,
-          height: 200,
+        child: SingleChildScrollView(
           child: Column(
             children: [
               // logo nexel

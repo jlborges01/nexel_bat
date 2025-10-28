@@ -4,6 +4,7 @@
 //
 import 'package:nexel/main.dart';
 import 'package:get/get.dart';
+import 'package:nexel/screens/screen_home/methods/screen_home_buscar_menu.dart';
 import 'package:nexel/screens/screen_splash/methods/screen_splash_valida_token.dart';
 import 'package:nexel/servico_text_translation/atualizar_locale.dart';
 import 'package:nexel/servico_text_translation/buscar_lista_idiomas.dart';
@@ -41,6 +42,10 @@ Future<void> validarPreferencias() async {
 
       //
       if (await validarTokenAtivo()) {
+        //
+        //
+        await buscaListaMenuUsuario();
+
         //
         Get.offNamed('/home');
         //

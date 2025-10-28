@@ -511,7 +511,7 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
         context: context, // ou use seu context, se tiver
         isScrollControlled: true,
         backgroundColor: Colors.transparent,
-        builder: (context) => _BottomSheetConfirmarImagem(imagem: imagem),
+        builder: (context) => BottomSheetConfirmarImagem(imagem: imagem),
       );
 
       // Se o usuário confirmou, envia a imagem
@@ -597,10 +597,10 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
   //
 }
 
-class _BottomSheetConfirmarImagem extends StatelessWidget {
+class BottomSheetConfirmarImagem extends StatelessWidget {
   final File imagem;
 
-  const _BottomSheetConfirmarImagem({required this.imagem});
+  const BottomSheetConfirmarImagem({super.key, required this.imagem});
 
   @override
   Widget build(BuildContext context) {

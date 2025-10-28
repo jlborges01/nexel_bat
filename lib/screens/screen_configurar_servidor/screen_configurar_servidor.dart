@@ -48,15 +48,15 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: SingleChildScrollView(
-        child: Center(
+      body: Center(
+        child: SingleChildScrollView(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 400),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(top: 60, left: 20.0, right: 20.0),
+                  padding: const EdgeInsets.only(left: 20.0, right: 20.0),
                   child: AnimatedSwitcher(
                     duration: const Duration(milliseconds: 300),
                     child: Column(
@@ -65,9 +65,6 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
                       children: [
                         //
                         //BandeiraIdiomas(),
-
-                        //
-                        SizedBox(height: 70),
 
                         //
                         Image.asset('lib/assets/logo_nexel.png', height: 80),

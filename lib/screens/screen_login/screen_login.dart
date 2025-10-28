@@ -33,6 +33,7 @@ class _ScreenLoginState extends State<ScreenLogin> {
   //
   var userController = TextEditingController(text: usuario.userLogin);
   final passwordController = TextEditingController(text: '1');
+  bool mostrarTelaHorizontal = false;
 
   //
   //
@@ -58,11 +59,13 @@ class _ScreenLoginState extends State<ScreenLogin> {
     //enviar sinal de tela aberta
     enviarSinalTelaAberta();
 
-    // recebe do serviço background falha de token para redirecionar 
+    // recebe do serviço background falha de token para redirecionar
     recebeFalhaToken();
-
   }
 
+  //
+  //
+  @override
   //
   //
   @override
@@ -74,123 +77,172 @@ class _ScreenLoginState extends State<ScreenLogin> {
       ),
     );
 
-    return PopScope(
-      canPop: false,
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        body: SingleChildScrollView(
-          padding: EdgeInsets.only(left: 20.0, right: 20.0, top: 70.0),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 400),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+    mostrarTelaHorizontal =
+        (MediaQuery.of(context).size.width > 750 && MediaQuery.of(context).size.height < 500);
 
-                children: [
-                  //
-                  // Row com as bandeiras de idiomas
-                  BandeiraIdiomas(),
+    if (mostrarTelaHorizontal) {
+      return PopScope(
+        canPop: false,
+        child: Scaffold(
+          appBar: appBarCustom(),
+          backgroundColor: Colors.white,
+          body: Row(
+            children: [
+              SizedBox(
+                width: 350,
+                child: SingleChildScrollView(
+                  child: logoTitulo(), //
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.only(right: 50.0),
+                child: entradaDados(), //
+              ),
+            ],
+          ),
+        ),
+      );
+    } else {
+      return PopScope(
+        canPop: false,
+        child: Scaffold(
+          appBar: appBarCustom(),
+          backgroundColor: Colors.white,
+          body: SingleChildScrollView(
+            padding: EdgeInsets.only(left: 20.0, right: 20.0, top: 30.0),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 400),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
 
-                  // espaçamento
-                  SizedBox(height: 50),
+                  children: [
+                    //
+                    // Row com as bandeiras de idiomas
+                    Row(mainAxisAlignment: MainAxisAlignment.end, children: [BandeiraIdiomas()]),
 
-                  // logo do sistema
-                  Image.asset('lib/assets/logo_nexel.png', height: 70),
+                    // espaçamento
+                    SizedBox(height: 50),
 
-                  //
-                  SizedBox(height: 16),
-                  //
-                  Center(
-                    child: Text(
-                      't_004'.tr,
-                      style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
-                    ),
-                  ),
+                    //
+                    logoTitulo(),
 
-                  //
-                  SizedBox(height: 32),
-                  //
-                  // input user
-                  EntradaDadosSimples(
-                    controllerServidor: userController,
-                    iconeSufixo: Icon(Icons.person),
-                    labelText: 't_001'.tr,
-                  ),
-
-                  //
-                  SizedBox(height: 16),
-
-                  // input senha
-                  EntradaDadosPassword(
-                    controllerPassword: passwordController,
-                    labelTextParameter: 't_002'.tr,
-                  ),
-
-                  //
-                  SizedBox(height: 10),
-
-                  // botão esqueci a senha
-                  Center(
-                    child: TextButton(
-                      style: TextButton.styleFrom(foregroundColor: Color(0xFF0062C3)),
-                      onPressed: () {},
-                      child: TextoSimples(
-                        texto: 't_003'.tr,
-                        tamanho: 12,
-                      ), // senha // esqueci a senha
-                    ),
-                  ),
-
-                  // linha divisão - não faz nada
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Divider(
-                          color: const Color.fromARGB(255, 181, 182, 182),
-                          thickness: 1,
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        child: Text('or', style: TextStyle(color: Colors.grey)),
-                      ),
-                      Expanded(
-                        child: Divider(
-                          color: const Color.fromARGB(255, 181, 182, 182),
-                          thickness: 1,
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  // espacamento
-                  SizedBox(height: 10),
-
-                  // Botão Entrar
-                  ElevatedButton(
-                    onPressed: () {
-                      validarLogin(
-                        context,
-                        userController.text.trim(),
-                        passwordController.text.trim(),
-                      );
-                    },
-                    style: ButtonStyle(
-                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                        RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                      ),
-                      backgroundColor: WidgetStateProperty.all(Globais.corAppBar),
-                      foregroundColor: WidgetStateProperty.all(
-                        const Color.fromARGB(255, 255, 255, 255),
-                      ),
-                    ),
-                    child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
-                  ),
-                ],
+                    //
+                    SizedBox(height: 32),
+                    //
+                    // input user
+                    entradaDados(),
+                    //
+                  ],
+                ),
               ),
             ),
           ),
+        ),
+      );
+    }
+  }
+
+  //
+  //
+  //
+  //
+  Widget logoTitulo() {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        // logo do sistema
+        Image.asset('lib/assets/logo_nexel.png', height: 70),
+        //
+        SizedBox(height: 16),
+        //
+        Center(
+          child: Text('t_004'.tr, style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+        ),
+        //
+        if (mostrarTelaHorizontal) SizedBox(height: 20),
+        if (mostrarTelaHorizontal) BandeiraIdiomas(),
+      ],
+    );
+  }
+
+  //
+  //
+  //
+  //
+  AppBar appBarCustom() {
+    return AppBar(
+      backgroundColor: Globais.corAppBar,
+      title: TextoSimples(texto: 'Nexel - Login', cor: Colors.white, tamanho: 16),
+      automaticallyImplyLeading: false,
+    );
+  }
+
+  //
+  //
+  //
+  //
+  Widget entradaDados() {
+    return SingleChildScrollView(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: 350),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+
+          children: [
+            //
+            SizedBox(height: 20),
+
+            // input user
+            EntradaDadosSimples(
+              controllerServidor: userController,
+              iconeSufixo: Icon(Icons.person),
+              labelText: 't_001'.tr,
+            ),
+
+            //
+            SizedBox(height: 16),
+
+            // input senha
+            EntradaDadosPassword(
+              controllerPassword: passwordController,
+              labelTextParameter: 't_002'.tr,
+            ),
+
+            //
+            SizedBox(height: 5),
+
+            // botão esqueci a senha
+            Center(
+              child: TextButton(
+                style: TextButton.styleFrom(foregroundColor: Color(0xFF0062C3)),
+                onPressed: () {},
+                child: TextoSimples(texto: 't_003'.tr, tamanho: 12), // senha // esqueci a senha
+              ),
+            ),
+
+            // Botão Entrar
+            ElevatedButton(
+              onPressed: () {
+                validarLogin(
+                  context,
+                  userController.text.trim(),
+                  passwordController.text.trim(), //
+                );
+              },
+              style: ButtonStyle(
+                shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                  RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+                ),
+                backgroundColor: WidgetStateProperty.all(Globais.corAppBar),
+                foregroundColor: WidgetStateProperty.all(const Color.fromARGB(255, 255, 255, 255)),
+              ),
+              child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
+            ),
+          ],
         ),
       ),
     );

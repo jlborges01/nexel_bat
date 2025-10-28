@@ -8,7 +8,6 @@ import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:get/get.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/preferences/preferences_salvar_usuario.dart';
-import 'package:nexel/screens/screen_home/methods/screen_home_buscar_menu.dart';
 import 'package:nexel/screens/screen_home/methods/screen_home_logout.dart';
 import 'package:nexel/screens/screen_home/methods/screen_home_update_profile.dart';
 import 'package:nexel/servico_background/servicos_tela_sinal_aberta.dart';
@@ -20,8 +19,6 @@ import 'package:responsive_grid_list/responsive_grid_list.dart';
 //
 //
 //
-List<String> listaMenuUsuario = [];
-List<Map<String, dynamic>> menuOptions = [];
 double largura = 0.0;
 double containerSizelargura = 200;
 double containerSizeAltura = 120;
@@ -29,7 +26,7 @@ double containerSizeMinwidth = 120;
 double gridMenuLeftPadding = 10;
 double gridMenuRightPadding = 10;
 bool carregandoMenu = true;
-//final scaffoldKey = GlobalKey<ScaffoldState>();
+bool deviceHorizontal = false;
 
 //
 //
@@ -63,7 +60,7 @@ class _ScreenHomeState extends State<ScreenHome> {
     //
     atualizaCodRecordServicoBackground();
     //
-        //enviar sinal de tela aberta
+    //enviar sinal de tela aberta
     enviarSinalTelaAberta();
     //
   }
@@ -79,13 +76,12 @@ class _ScreenHomeState extends State<ScreenHome> {
     await gravarPreferenceUsuario();
 
     //
-    await buscaListaMenuUsuario();
+    //await buscaListaMenuUsuario();
 
     //
     setState(() {
       carregandoMenu = false;
-      menuOptions;
-      listaMenuUsuario;
+      Globais.menuOptions;
     });
     //
     //
@@ -129,6 +125,7 @@ class _ScreenHomeState extends State<ScreenHome> {
         containerSizeMinwidth = 220;
         gridMenuLeftPadding = 40;
         gridMenuRightPadding = 40;
+        deviceHorizontal = true;
       });
     } else {
       setState(() {
@@ -137,6 +134,7 @@ class _ScreenHomeState extends State<ScreenHome> {
         containerSizeMinwidth = 120;
         gridMenuLeftPadding = 10;
         gridMenuRightPadding = 10;
+        deviceHorizontal = false;
       });
     }
 
@@ -148,7 +146,7 @@ class _ScreenHomeState extends State<ScreenHome> {
         body: Column(
           children: [
             //
-            cabecalhoHome(),
+            deviceHorizontal ? cabecalhoHomeHorizontal() : cabecalhoHomeVertical(),
             //
             carregandoMenu ? circular() : gridMenu(),
             //
@@ -177,7 +175,7 @@ class _ScreenHomeState extends State<ScreenHome> {
   //
   //
   //
-  Widget cabecalhoHome() {
+  Widget cabecalhoHomeVertical() {
     //
     String olaNomeUsuario = 't_094'.tr;
     olaNomeUsuario = '$olaNomeUsuario ${usuario.nomeUsuario}';
@@ -244,25 +242,100 @@ class _ScreenHomeState extends State<ScreenHome> {
     );
   }
 
+
+  //
+  //
+  //
+  Widget cabecalhoHomeHorizontal() {
+    //
+    String olaNomeUsuario = 't_094'.tr;
+    olaNomeUsuario = '$olaNomeUsuario ${usuario.nomeUsuario}';
+    //
+    return Container(
+      color: Globais.corAppBar,
+      height: 80,
+      width: double.infinity,
+      child: Padding(
+        padding: EdgeInsets.only(left: 60.0, right: 10.0, top: 25.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                // profile picture
+                Builder(
+                  builder: (ctx) {
+                    return GestureDetector(
+                      onTap: () {
+                        Scaffold.of(ctx).openDrawer();
+                      },
+                      child: CircleAvatar(
+                        radius: 20,
+                        backgroundImage: profilePicture != null
+                            ? MemoryImage(profilePicture!)
+                            : const AssetImage('lib/assets/user_default.png') as ImageProvider,
+                      ),
+                    );
+                  },
+                ),
+                SizedBox(width: 12),
+                TextoSimples(texto: olaNomeUsuario, tamanho: 15, cor: Colors.white),
+                Expanded(child: SizedBox(width: 12)),
+                IconButton(
+                  icon: Icon(Icons.call),
+                  color: Colors.white,
+                  onPressed: () {
+                    Get.toNamed('/aberturachamado');
+                  },
+                ),
+                IconButton(
+                  icon: Icon(Icons.notifications),
+                  color: Colors.white,
+                  onPressed: () {
+                    Get.toNamed('/listanotificacao');
+                  },
+                ),
+                IconButton(
+                  icon: const Icon(Icons.message),
+                  color: Colors.white,
+                  onPressed: () => Get.toNamed('/listachat'),
+                ),
+                SizedBox(width: 10),
+                //
+                BandeiraIdiomas(),
+                //
+              ],
+            ),
+            Row(
+              children: [],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+
   //
   //
   //
   Widget gridMenu() {
     return Expanded(
       child: Padding(
-        padding: EdgeInsets.only(left: 10.0, right: 10.0),
+        padding: EdgeInsets.only(left: deviceHorizontal ? 60.0 : 10.0, right: deviceHorizontal ? 60.0 : 10.0),
         child: ResponsiveGridList(
           minItemWidth: containerSizeMinwidth,
-          children: List.generate(menuOptions.length, (index) => index + 1).map((i) {
+          children: List.generate(Globais.menuOptions.length, (index) => index + 1).map((i) {
             return InkWell(
               onTap: () {
-                Get.toNamed(menuOptions[i - 1]['screen']);
+                Get.toNamed(Globais.menuOptions[i - 1]['screen']);
               },
               child: Container(
                 margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(5),
-                  color: menuOptions[i - 1]['color'],
+                  color: Globais.menuOptions[i - 1]['color'],
                   boxShadow: const [
                     BoxShadow(
                       color: Colors.black26,
@@ -278,10 +351,10 @@ class _ScreenHomeState extends State<ScreenHome> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(menuOptions[i - 1]['icon'], color: Colors.white, size: 40),
+                    Icon(Globais.menuOptions[i - 1]['icon'], color: Colors.white, size: 40),
                     SizedBox(height: 10),
                     TextoSimples(
-                      texto: '${menuOptions[i - 1]['title']}'.tr,
+                      texto: '${Globais.menuOptions[i - 1]['title']}'.tr,
                       tamanho: 16,
                       cor: Colors.white,
                     ),

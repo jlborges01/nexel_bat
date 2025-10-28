@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/preferences/preferences_salvar_token.dart';
+import 'package:nexel/screens/screen_home/methods/screen_home_buscar_menu.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
 import 'package:nexel/widget_comum/dialog_aguarde.dart';
 import 'package:nexel/screens/screen_login/methods/screen_login_api_login.dart';
@@ -21,11 +22,7 @@ import 'package:nexel/screens/screen_login/methods/screen_login_buscar_lista_fab
 //
 //
 
-void validarLogin(
-  BuildContext context,
-  String userController,
-  String passwordController,
-) async {
+void validarLogin(BuildContext context, String userController, String passwordController) async {
   //
   //
   if (userController.isEmpty || passwordController.isEmpty) {
@@ -39,10 +36,7 @@ void validarLogin(
   mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_033'.tr);
 
   //
-  bool logSucesso = await chamarApiLoginUsuario(
-    userController,
-    passwordController,
-  );
+  bool logSucesso = await chamarApiLoginUsuario(userController, passwordController);
 
   //
   if (!logSucesso) {
@@ -55,7 +49,10 @@ void validarLogin(
   }
 
   //
-  gravarPreferenceToken(usuario.token ?? '', userController);
+  await gravarPreferenceToken(usuario.token ?? '', userController);
+
+  //
+  await buscaListaMenuUsuario();
 
   //
   Get.back();

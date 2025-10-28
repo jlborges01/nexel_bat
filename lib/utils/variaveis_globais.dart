@@ -28,6 +28,8 @@ class Globais {
   static String nomeLinguagemSelecionada = 'English';
   static bool chamadoSendoNotificado = false;
 
+  static List<Map<String, dynamic>> menuOptions = [];
+
   //
   // idioma e Text_Translations
   static List<ModelIdiomas> listaIdiomas = [];

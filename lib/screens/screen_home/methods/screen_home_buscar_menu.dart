@@ -6,8 +6,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:nexel/comunicacao_api/api_get.dart';
 import 'package:nexel/main.dart';
-import 'package:nexel/screens/screen_home/screen_home.dart';
 import 'package:get/get.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
 
 //
 //
@@ -16,9 +16,6 @@ import 'package:get/get.dart';
 Future<void> buscaListaMenuUsuario() async {
   //
   try {
-    //
-    listaMenuUsuario.clear();
-
     //
     // json que será enviado para a API
     var bodySend = {
@@ -33,10 +30,15 @@ Future<void> buscaListaMenuUsuario() async {
 
     //
     // aguarda a resposta da API
-    String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
+    String respostaServidor = await chamarApiGet(
+      bodySend,
+      url,
+      usuario.token ?? '',
+      false, //
+    );
 
     if (respostaServidor == 'autenticacao_token') {
-      Get.toNamed('/semcomunicacao');
+      Get.offNamed('/semcomunicacao');
     }
 
     //
@@ -48,12 +50,12 @@ Future<void> buscaListaMenuUsuario() async {
     //
     List<dynamic> jsonMenu = json.decode(respostaServidor);
 
-    menuOptions.clear();
+    Globais.menuOptions.clear();
 
     for (var menu in jsonMenu) {
       //
       if (menu['des_menu'].toString().toLowerCase() == 'Tabelas') {
-        menuOptions.add({
+        Globais.menuOptions.add({
           "title": "t_085",
           "icon": Icons.table_chart,
           "color": Colors.blue,
@@ -62,7 +64,7 @@ Future<void> buscaListaMenuUsuario() async {
       }
 
       if (menu['des_menu'].toString().toLowerCase() == 'etiquetas') {
-        menuOptions.add({
+        Globais.menuOptions.add({
           "title": "t_086",
           "icon": Icons.label,
           "color": Colors.green,
@@ -71,7 +73,7 @@ Future<void> buscaListaMenuUsuario() async {
       }
 
       if (menu['des_menu'].toString().toLowerCase() == 'pmcard') {
-        menuOptions.add({
+        Globais.menuOptions.add({
           "title": "t_087",
           "icon": Icons.credit_card,
           "color": Colors.orange,
@@ -80,7 +82,7 @@ Future<void> buscaListaMenuUsuario() async {
       }
 
       if (menu['des_menu'].toString().toLowerCase() == 'ips') {
-        menuOptions.add({
+        Globais.menuOptions.add({
           "title": "IPS",
           "icon": Icons.list_alt_rounded,
           "color": Colors.purple,
@@ -89,7 +91,7 @@ Future<void> buscaListaMenuUsuario() async {
       }
 
       if (menu['des_menu'].toString().toLowerCase() == 'abrir chamado') {
-        menuOptions.add({
+        Globais.menuOptions.add({
           "title": "t_089",
           "icon": Icons.notifications,
           "color": Colors.red,
@@ -98,7 +100,7 @@ Future<void> buscaListaMenuUsuario() async {
       }
 
       if (menu['des_menu'].toString().toLowerCase() == 'chamados') {
-        menuOptions.add({
+        Globais.menuOptions.add({
           "title": "t_088",
           "icon": Icons.help,
           "color": Colors.teal,
@@ -107,7 +109,7 @@ Future<void> buscaListaMenuUsuario() async {
       }
 
       if (menu['des_menu'].toString().toLowerCase() == 'usuários') {
-        menuOptions.add({
+        Globais.menuOptions.add({
           "title": "t_090",
           "icon": Icons.settings,
           "color": Colors.grey,
@@ -116,7 +118,7 @@ Future<void> buscaListaMenuUsuario() async {
       }
 
       if (menu['des_menu'].toString().toLowerCase() == 'mensagem') {
-        menuOptions.add({
+        Globais.menuOptions.add({
           "title": "t_091",
           "icon": Icons.message_outlined,
           "color": Colors.indigo,
@@ -125,7 +127,7 @@ Future<void> buscaListaMenuUsuario() async {
       }
 
       if (menu['des_menu'].toString().toLowerCase() == 'performance') {
-        menuOptions.add({
+        Globais.menuOptions.add({
           "title": "t_111",
           "icon": Icons.bar_chart,
           "color": const Color.fromARGB(255, 50, 132, 199),
