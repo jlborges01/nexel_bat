@@ -10,6 +10,7 @@ import 'package:nexel/comunicacao_api/api_post.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_mensagem.dart';
 import 'package:collection/collection.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
 
 //
 //
@@ -28,6 +29,7 @@ class ControllerChat extends GetxController {
   final chatSelecionadoNome = ''.obs;
   final chatSelecionadoIndGrupo = ''.obs;
   final erroLeitura = false.obs;
+  var indiceSelecionado = -1;
 
   //
   //
@@ -36,6 +38,7 @@ class ControllerChat extends GetxController {
   void onInit() {
     super.onInit();
     print('[ControllerChat] onInit hash=$hashCode');
+    Globais.chatSelecionadoCodRecord = '';
     monitoraListaNovasMensagens();
   }
 

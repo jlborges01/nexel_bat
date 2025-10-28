@@ -1,11 +1,9 @@
-
-
-
 //
 //
 //
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
@@ -15,7 +13,6 @@ import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:http/http.dart' as http;
-
 
 //
 //
@@ -37,8 +34,6 @@ Padding mensagemTipoTexto(String mensagem, String tipo) {
     ),
   );
 }
-
-
 
 //
 //
@@ -109,11 +104,6 @@ Padding mensagemTipoChamado(String mensagem) {
   );
 }
 
-
-
-
-
-
 //
 //
 //
@@ -163,11 +153,6 @@ Widget mensagemTipoImagem(BuildContext context, String codRecord) {
   );
 }
 
-
-
-
-
-
 //
 //
 //
@@ -192,8 +177,6 @@ void mostrarImagemEmDestaque(BuildContext context, String urlImagem) {
   );
 }
 
-
-
 //
 //
 //
@@ -210,4 +193,45 @@ Widget mostrarData(String dttRecord) {
       child: Center(child: TextoSimples(texto: dttRecord, tamanho: 12)),
     ),
   );
+}
+
+//
+//
+//
+Widget buildAvatarChat(String? indGrupo, Uint8List? chatSelecionadoProfile) {
+  //
+  if (indGrupo == '1') {
+    //
+    return Container(
+      width: 35,
+      height: 35,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: Color.fromRGBO(240, 240, 240, 1), // Cor da borda
+          width: 1, // Largura da borda
+        ),
+      ),
+      child: CircleAvatar(backgroundColor: Colors.white, child: Icon(Icons.groups)),
+    );
+    //
+  } else if (chatSelecionadoProfile!.isNotEmpty) {
+    //
+    return Container(
+      height: 35,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: Color.fromRGBO(240, 240, 240, 1), // Cor da borda
+          width: 1, // Largura da borda
+        ),
+      ),
+      child: CircleAvatar(backgroundImage: MemoryImage(chatSelecionadoProfile)),
+    );
+    //
+  } else {
+    //
+    return const CircleAvatar(child: Icon(Icons.person));
+    //
+  }
 }

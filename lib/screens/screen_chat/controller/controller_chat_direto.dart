@@ -12,7 +12,7 @@ import 'package:nexel/comunicacao_api/api_post.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_mensagem_chat.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
-import 'package:nexel/preferences/preferences_config_chat_direto.dart';
+//import 'package:nexel/preferences/preferences_config_chat_direto.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 
 //
@@ -22,6 +22,8 @@ import 'package:nexel/utils/variaveis_globais.dart';
 final key = encrypt.Key.fromUtf8('1234512345123451'); // 16 bytes
 final iv = encrypt.IV.fromUtf8('5432154321543215'); // 16 bytes
 final encrypter = encrypt.Encrypter(encrypt.AES(key));
+
+String codRecordAnterior = '';
 
 //
 //
@@ -44,7 +46,7 @@ class ControllerChatDireto extends GetxController {
 
   bool habilitarSalvarConfiguracao = false;
   bool erroLeitura = false;
-  bool gerandoListaChatDireto = true;
+  bool gerandoListaChatDireto = false;
 
   //
   //
@@ -52,10 +54,15 @@ class ControllerChatDireto extends GetxController {
   @override
   void onInit() async {
     //
-    buscarPreferenceConfigChatDireto();
+    print('iniciando controller chat direto $hashCode');
     //
-    gerandoListaChatDireto = true;
-    erroLeitura = false;
+    //buscarPreferenceConfigChatDireto();
+    //
+    if (Globais.chatSelecionadoCodRecord != '') {
+      gerandoListaChatDireto = true;
+      erroLeitura = false;
+    }
+
     primeiraAtualizacao = true;
     ultimoCodRecordMensagemUsuario = '';
     buscarNovasMensagens();
@@ -77,6 +84,10 @@ class ControllerChatDireto extends GetxController {
   Future<void> buscarConfiguracaoTelaChatDireto() async {
     //
     try {
+      if (Globais.chatSelecionadoCodRecord == '') {
+        return;
+      }
+      //
       var bodySend = {
         "nomeDevice": usuario.nomeDevice,
         "ipDevice": usuario.ipDevice,
@@ -144,16 +155,32 @@ class ControllerChatDireto extends GetxController {
       try {
         //
 
-        await pesquisarMensagemNovas();
+        if (Globais.chatSelecionadoCodRecord != '') {
 
-        if (flagRolarAteFinal) {
-          rolarParaFinal();
-          flagRolarAteFinal = false;
+          //
+          if( codRecordAnterior != Globais.chatSelecionadoCodRecord){
+            codRecordAnterior = Globais.chatSelecionadoCodRecord!;
+            listaMensagensChat.clear();
+            ultimoCodRecordMensagemUsuario = '';
+            dataAnterior = '';
+            primeiraAtualizacao = true;
+            flagRolarAteFinal = true;
+            gerandoListaChatDireto = true;
+            update();
+          }
+
+          //
+          await pesquisarMensagemNovas();
+
+          if (flagRolarAteFinal) {
+            rolarParaFinal();
+            flagRolarAteFinal = false;
+          }
+
+          gerandoListaChatDireto = false;
+
+          update();
         }
-
-        gerandoListaChatDireto = false;
-
-        update();
         //
       } catch (e) {
         print('erro buscarNovasMensagens: $e');
@@ -213,6 +240,8 @@ class ControllerChatDireto extends GetxController {
     }
 
     List<dynamic> jsonMensagens = json.decode(respostaServidor);
+
+    erroLeitura = false;
 
     if (jsonMensagens.isNotEmpty) {
       //

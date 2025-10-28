@@ -1,13 +1,12 @@
 //
 //
 //
-import 'dart:typed_data';
-
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_mensagem.dart';
 import 'package:nexel/screens/screen_chat/controller/controller_chat_direto.dart';
+import 'package:nexel/screens/screen_chat/widget_comuns/widget_barra_inferior_mensagem.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_mensagem_enviada.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_mensagem_recebida.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
@@ -198,7 +197,12 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
           ),
         ),
         //
-        //BarraInferiorDigitarMensagem(),
+        Globais.chatSelecionadoCodRecord != ''
+            ? BarraInferiorDigitarMensagem()
+            : Container(color: Colors.transparent),
+
+        //
+        Container(height: 50,color: const Color.fromARGB(255, 227, 226, 226),),
         //
       ],
     );
@@ -216,7 +220,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
       child: Row(
         mainAxisSize: MainAxisSize.max,
         children: [
-          _buildAvatarChat(Globais.chatSelecionadoIndGrupo, Globais.chatSelecionadoProfile),
+          buildAvatarChat(Globais.chatSelecionadoIndGrupo, Globais.chatSelecionadoProfile),
           SizedBox(width: 5),
           TextoSimples(texto: '${Globais.chatSelecionadoNome}', tamanho: 16, cor: Colors.black),
         ],
@@ -224,55 +228,11 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
     );
   }
 
-  //
-  //
-  //
-  Widget _buildAvatarChat(String? indGrupo, Uint8List? chatSelecionadoProfile) {
-    //
-    if (indGrupo == '1') {
-      //
-      return Container(
-        width: 35,
-        height: 35,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: Color.fromRGBO(240, 240, 240, 1), // Cor da borda
-            width: 1, // Largura da borda
-          ),
-        ),
-        child: CircleAvatar(backgroundColor: Colors.white, child: Icon(Icons.groups)),
-      );
-      //
-    } else if (chatSelecionadoProfile!.isNotEmpty) {
-      //
-      return Container(
-        height: 35,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: Color.fromRGBO(240, 240, 240, 1), // Cor da borda
-            width: 1, // Largura da borda
-          ),
-        ),
-        child: CircleAvatar(backgroundImage: MemoryImage(chatSelecionadoProfile)),
-      );
-      //
-    } else {
-      //
-      return const CircleAvatar(child: Icon(Icons.person));
-      //
-    }
-  }
 
   //
   //
   //
   Widget listaChat() {
-
-    //
-    int? indiceSelecionado;
-
     //
     return GetBuilder(
       builder: (ControllerChat ctl) => ListView.builder(
@@ -281,7 +241,11 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
         //physics: NeverScrollableScrollPhysics(),
         itemBuilder: (context, index) {
           final chat = ctl.chatListaMensagens[index];
-          var selecionado = indiceSelecionado == index;
+          var selecionado = ctl.indiceSelecionado == index;
+
+          if (larguraTela < 880) {
+            selecionado = false;
+          }
 
           var textoUltimaMensagem = '';
 
@@ -292,91 +256,97 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
             );
           }
 
-          return ListTile(
-            onLongPress: () {
-              if (chat.indGrupo == '1') {
-                print('VAI ABRIR O GRUPO PARA EDICAO');
-                //_abrirEdicaoGrupo(chat);
-              }
+          return Padding(
+            padding: EdgeInsets.only(left: 8.0, right: 8.0, top: 4.0, bottom: 4.0),
+            child: Container(
+              decoration: BoxDecoration(
+                color: selecionado
+                    ? const Color.fromARGB(255, 204, 203, 203) //
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(10), // bordas arredondadas
+              ),
+              child: ListTile(
+                onLongPress: () {
+                  if (chat.indGrupo == '1') {
+                    print('VAI ABRIR O GRUPO PARA EDICAO');
+                    //_abrirEdicaoGrupo(chat);
+                  }
 
-              if (chat.indGrupo == '0') {
-                AwesomeDialog(
-                  context: context,
-                  dialogType: DialogType.question,
-                  width: 500,
-                  headerAnimationLoop: false,
-                  animType: AnimType.rightSlide,
-                  showCloseIcon: true,
-                  closeIcon: const Icon(Icons.close_fullscreen_outlined),
-                  title: '',
-                  desc: 't_058'.tr,
-                  onDismissCallback: (type) {},
-                  btnCancelOnPress: () {
-                    print('cancelar');
-                  },
-                  btnOkOnPress: () {
-                    ctl.deletarChatSelecionado(chat.codRecordChat);
-                  },
-                  btnCancelText: 't_009'.tr,
-                  btnOkText: 't_008'.tr,
-                ).show();
-              }
-            },
-            onTap: () {
-              setState(() {
-                indiceSelecionado = index;
-                selecionado =indiceSelecionado == index; 
-              });
+                  if (chat.indGrupo == '0') {
+                    AwesomeDialog(
+                      context: context,
+                      dialogType: DialogType.question,
+                      width: 500,
+                      headerAnimationLoop: false,
+                      animType: AnimType.rightSlide,
+                      showCloseIcon: true,
+                      closeIcon: const Icon(Icons.close_fullscreen_outlined),
+                      title: '',
+                      desc: 't_058'.tr,
+                      onDismissCallback: (type) {},
+                      btnCancelOnPress: () {
+                        print('cancelar');
+                      },
+                      btnOkOnPress: () {
+                        ctl.deletarChatSelecionado(chat.codRecordChat);
+                      },
+                      btnCancelText: 't_009'.tr,
+                      btnOkText: 't_008'.tr,
+                    ).show();
+                  }
+                },
+                onTap: () {
+                  //
+                  if (larguraTela >= 880) {
+                    ctl.indiceSelecionado = index;
+                    ctl.update();
+                  }
 
-              ctl.chatSelecionadoProfile.value = chat.profilePicture;
-              ctl.chatSelecionadoNome.value = chat.nomeExibicao;
-              ctl.chatSelecionadoIndGrupo.value = chat.indGrupo;
+                  ctl.chatSelecionadoProfile.value = chat.profilePicture;
+                  ctl.chatSelecionadoNome.value = chat.nomeExibicao;
+                  ctl.chatSelecionadoIndGrupo.value = chat.indGrupo;
 
-              Globais.chatSelecionadoCodRecord = chat.codRecordChat;
-              Globais.chatSelecionadoNome = chat.nomeExibicao;
-              Globais.chatSelecionadoIndGrupo = chat.indGrupo;
-              Globais.chatSelecionadoProfile = chat.profilePicture;
-              //
-              if (larguraTela <= 880) {
-                //
-                ctl.pararLeituraListaNovasMensagens();
+                  Globais.chatSelecionadoCodRecord = chat.codRecordChat;
+                  Globais.chatSelecionadoNome = chat.nomeExibicao;
+                  Globais.chatSelecionadoIndGrupo = chat.indGrupo;
+                  Globais.chatSelecionadoProfile = chat.profilePicture;
+                  //
+                  if (larguraTela <= 880) {
+                    //
+                    ctl.pararLeituraListaNovasMensagens();
 
-                //
-                //
-                Get.toNamed('/chat')?.then((valor) {
-                  ctl.reiniciarLeituraListaNovasMensagens();
-                });
-              }
-              //
-              //
-            },
-            leading: _buildAvatar(chat),
-            title: Column(
-              mainAxisSize: MainAxisSize.max,
-              children: [
-                Container(
-                  color: selecionado ? const Color.fromARGB(255, 120, 120, 120) : Colors.transparent,
-                  child: Row(
-                    children: [
-                      //
-                      nomeExibicao(chat.nomeExibicao),
-                      //
-                      dataUltimaMensagem(chat.dttRecord),
-                    ],
-                  ),
+                    //
+                    //
+                    Get.toNamed('/chat')?.then((valor) {
+                      ctl.reiniciarLeituraListaNovasMensagens();
+                    });
+                  }
+                  //
+                  //
+                },
+                leading: _buildAvatar(chat),
+                title: Column(
+                  mainAxisSize: MainAxisSize.max,
+                  children: [
+                    Row(
+                      children: [
+                        //
+                        nomeExibicao(chat.nomeExibicao),
+                        //
+                        dataUltimaMensagem(chat.dttRecord),
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        //
+                        textoUltimaMensagemRecebida(chat.indTipoMensagem, textoUltimaMensagem),
+                        //
+                        qtdMensagensNaoLidas(chat.qtdMensagensNaoLidas),
+                      ],
+                    ),
+                  ],
                 ),
-                Container(
-                  color: selecionado ? const Color.fromARGB(255, 98, 97, 97) : Colors.transparent,
-                  child: Row(
-                    children: [
-                      //
-                      textoUltimaMensagemRecebida(chat.indTipoMensagem, textoUltimaMensagem),
-                      //
-                      qtdMensagensNaoLidas(chat.qtdMensagensNaoLidas),
-                    ],
-                  ),
-                ),
-              ],
+              ),
             ),
           );
         },

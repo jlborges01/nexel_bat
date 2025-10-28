@@ -20,6 +20,7 @@ String ipDevice = '';
 String codRecordUser = '';
 String token = '';
 String codRecordChat = '';
+bool telaAberta = true;
 
 //
 //
@@ -43,7 +44,6 @@ void onStart(ServiceInstance service) async {
     );
   }
 
-  bool telaAberta = true;
   int contadorTelaAberta = 0;
   bool continuarRodandoLoopPrincipal = true;
 
@@ -141,7 +141,8 @@ void onStart(ServiceInstance service) async {
     }
     */
 
-    print('timer tick: ${DateTime.now()} - telaAberta [$telaAberta]  codRecord [$codRecordUser]');
+    //print('timer tick: ${DateTime.now()} - telaAberta [$telaAberta]  codRecord [$codRecordUser]');
+
 
     //
     if (codRecordUser != '') {
