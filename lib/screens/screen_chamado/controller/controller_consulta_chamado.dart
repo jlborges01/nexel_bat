@@ -47,6 +47,17 @@ class ControllerConsultaChamado extends GetxController {
   void buscarListaArquivosAnexadosChamado() async {
     //
     try {
+      //
+      gerandoLista = true;
+      //
+      listaArquivosAnexados.clear();
+
+      if (Globais.chamadoSelecionadoParaConsulta.codRecordChamado == '') {
+        gerandoLista = false;
+        update();
+        return;
+      }
+
       // json que será enviado para a API
       var bodySend = {
         "nomeDevice": usuario.nomeDevice,

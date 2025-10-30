@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/get_navigation.dart';
 import 'package:get/route_manager.dart';
+import 'package:nexel/database_sqlite/sqlite_criar_tabelas.dart';
 import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/preferences/preferences.dart';
 import 'package:nexel/screens/screen_chamado/screen_abertura_chamado.dart';
@@ -19,7 +20,6 @@ import 'package:nexel/screens/screen_configuracao_usuario/screen_adicionar_usuar
 import 'package:nexel/screens/screen_configuracao_usuario/screen_configurar_usuario.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/screen_lista_usuarios.dart';
 import 'package:nexel/screens/screen_configurar_servidor/screen_configurar_servidor.dart';
-import 'package:nexel/screens/screen_configurar_telas/screen_configurar_chat_direto.dart';
 import 'package:nexel/screens/screen_home/screen_home.dart';
 import 'package:nexel/screens/screen_lista_fabricas/screen_lista_fabricas.dart';
 import 'package:nexel/screens/screen_lista_notificacao/screen_lista_notificacao.dart';
@@ -95,6 +95,11 @@ void main() async {
   print('inicializaServicoBackground');
   await initializeBackgroundService();
 
+
+  print('===================================');
+  print('criarTabelasSqlite');
+  await criarTabelasSqlite();
+
   //=================================================================
 
   print('===================================');
@@ -125,7 +130,6 @@ void main() async {
         GetPage(name: '/listachat', page: () => ScreenListChat()),
         GetPage(name: '/chat', page: () => ScreenChatBat()),
         GetPage(name: '/addchat', page: () => ScreenNovoChat()),
-        GetPage(name: '/configurarchatdireto', page: () => ScreenConfigurarChatDireto()),
         GetPage(name: '/listanotificacao', page: () => ScreenListaNotificacao()),
         GetPage(name: '/aberturachamado', page: () => ScreenAberturaChamado()),
         GetPage(name: '/listachamado', page: () => ScreenListaChamado()),

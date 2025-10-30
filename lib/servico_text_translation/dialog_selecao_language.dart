@@ -26,6 +26,7 @@ void dialogSelecionarIdioma(BuildContext context) {
               padding: const EdgeInsets.all(20.0),
               child: SizedBox(
                 height: 250,
+                width: 300,
                 child: GetBuilder<ControllerIdiomas>(
                   init: ControllerIdiomas(),
                   builder: (ctl) => Padding(

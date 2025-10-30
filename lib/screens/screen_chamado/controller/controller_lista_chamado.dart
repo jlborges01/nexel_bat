@@ -36,6 +36,8 @@ class ControllerListaChamado extends GetxController {
   bool statusWorking = true;
   bool statusResolved = true;
 
+  var indiceSelecionado = -1;
+
   //
   //
   //

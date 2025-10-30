@@ -6,7 +6,9 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:nexel/database_sqlite/sqlite_crud.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
@@ -26,9 +28,7 @@ Padding mensagemTipoTexto(String mensagem, String tipo) {
       },
       child: TextoSimples(
         texto: mensagem,
-        tamanho: tipo == 'enviada'
-            ? Globais.tamanhoFonteMensagemEnviada
-            : Globais.tamanhoFonteMensagemRecebida,
+        tamanho: Globais.tamanhoFonteChat,
         cor: tipo == 'enviada' ? Globais.corLetraMensagemEnviada : Globais.corLetraMensagemRecebida,
       ),
     ),
@@ -162,14 +162,18 @@ void mostrarImagemEmDestaque(BuildContext context, String urlImagem) {
     builder: (_) => Dialog(
       backgroundColor: Colors.white,
       insetPadding: EdgeInsets.all(5),
-      child: GestureDetector(
-        onTap: () => Navigator.of(context).pop(),
-        child: InteractiveViewer(
-          child: CachedNetworkImage(
-            imageUrl: urlImagem,
-            placeholder: (context, url) => Center(child: CircularProgressIndicator()),
-            errorWidget: (context, url, error) => Icon(Icons.error, color: Colors.white),
-            fit: BoxFit.contain,
+      child: Center(
+        child: SizedBox(
+          child: GestureDetector(
+            onTap: () => Navigator.of(context).pop(),
+            child: InteractiveViewer(
+              child: CachedNetworkImage(
+                imageUrl: urlImagem,
+                placeholder: (context, url) => Center(child: CircularProgressIndicator()),
+                errorWidget: (context, url, error) => Icon(Icons.error, color: Colors.white),
+                fit: BoxFit.contain,
+              ),
+            ),
           ),
         ),
       ),
@@ -181,16 +185,35 @@ void mostrarImagemEmDestaque(BuildContext context, String urlImagem) {
 //
 //
 Widget mostrarData(String dttRecord) {
-  return Center(
-    child: Container(
-      width: 100,
-      height: 20,
-      decoration: BoxDecoration(
-        border: Border.all(color: Colors.grey, width: 1),
-        color: Color.fromRGBO(240, 240, 240, 1), // cor de fundo
-        borderRadius: BorderRadius.circular(12), // borda arredondada
-      ),
-      child: Center(child: TextoSimples(texto: dttRecord, tamanho: 12)),
+  return Padding(
+    padding: EdgeInsets.only(left: 15.0, right: 15.0),
+    child: Row(
+      mainAxisSize: MainAxisSize.max,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Expanded(
+          child: Divider(height: 1, color: const Color.fromARGB(255, 207, 207, 207)), //
+        ),
+        Center(
+          child: Container(
+            decoration: BoxDecoration(
+              border: Border.all(color: Colors.grey, width: 1),
+              color: Color.fromRGBO(240, 240, 240, 1), // cor de fundo
+              borderRadius: BorderRadius.circular(12), // borda arredondada
+            ),
+            child: Padding(
+              padding: EdgeInsets.only(left: 12.0, right: 12.0),
+              child: TextoSimples(
+                texto: dttRecord,
+                tamanho: (Globais.tamanhoFonteChat - 4), //
+              ),
+            ),
+          ),
+        ),
+        Expanded(
+          child: Divider(height: 1, color: const Color.fromARGB(255, 207, 207, 207)), //
+        ),
+      ],
     ),
   );
 }
@@ -233,5 +256,113 @@ Widget buildAvatarChat(String? indGrupo, Uint8List? chatSelecionadoProfile) {
     //
     return const CircleAvatar(child: Icon(Icons.person));
     //
+  }
+}
+
+
+//
+//
+//
+void configurarTamanhoFonteChat(BuildContext context) {
+  showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (_) => Dialog(
+      backgroundColor: Colors.white,
+      insetPadding: EdgeInsets.all(5),
+      child: SizedBox(
+        width: 300,
+        height: 300,
+        child: StatefulBuilder(
+          builder: (context, setState) {
+            return Column(
+              children: [
+                SizedBox(height: 20),
+                TextoSimples(texto: 't_104'.tr, tamanho: 14, bold: true),
+                SizedBox(height: 20),
+                SizedBox(
+                  height: 40,
+                  child: TextoSimples(texto: 't_097'.tr, tamanho: Globais.tamanhoFonteChat),
+                ),
+                Slider(
+                  value: Globais.tamanhoFonteChat,
+                  min: 14.0,
+                  max: 20.0,
+                  divisions: 10,
+                  label: Globais.tamanhoFonteChat.toStringAsFixed(0),
+                  onChanged: (novoValor) {
+                    setState(() {
+                      Globais.tamanhoFonteChat = novoValor;
+                    });
+                  },
+                ),
+                SizedBox(height: 20),
+                Row(
+                  mainAxisSize: MainAxisSize.max,
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    ElevatedButton(
+                      onPressed: () {
+                        Globais.tamanhoFonteChat = Globais.tamanhoFonteChatTemp;
+                        Get.back();
+                      },
+                      style: ButtonStyle(
+                        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                          RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+                        ),
+                        backgroundColor: MaterialStateProperty.all(Globais.corAppBar),
+                        foregroundColor: MaterialStateProperty.all(Colors.white),
+                      ),
+                      child: Text('t_009'.tr, style: TextStyle(fontSize: 16)),
+                    ),
+                    ElevatedButton(
+                      onPressed: () {
+                        atualizarTamanhoFonteChat();
+                        Get.back();
+                      },
+                      style: ButtonStyle(
+                        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                          RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+                        ),
+                        backgroundColor: MaterialStateProperty.all(Globais.corAppBar),
+                        foregroundColor: MaterialStateProperty.all(Colors.white),
+                      ),
+                      child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
+                    ),
+                  ],
+                ),
+              ],
+            );
+          },
+        ),
+      ),
+    ),
+  );
+}
+
+//
+//
+//
+Future<void> atualizarTamanhoFonteChat() async {
+  try {
+    Globais.tamanhoFonteChatTemp = Globais.tamanhoFonteChat;
+
+    List<dynamic> parametros = [];
+    parametros.add(Globais.tamanhoFonteChat);
+    parametros.add(usuario.codRecord);
+    parametros.add('chat_font_size');
+
+    //
+    String sql = '''
+                    update tb_parameter 
+                    set val_valor = ?
+                    where cod_record_user = ? 
+                    and val_parameter = ?
+                  ''';
+    //
+    await SqliteCrud.updateSqlite('tb_parameter', sql, parametros);
+    //
+  } catch (exception) {
+    print(exception.toString());
   }
 }

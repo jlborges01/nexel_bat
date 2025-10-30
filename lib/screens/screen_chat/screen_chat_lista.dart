@@ -127,12 +127,10 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
               color: Colors.white,
               height: double.infinity,
               width: 400,
-              child: SingleChildScrollView(
-                child: Padding(
+              child: Padding(
                   padding: EdgeInsets.only(top: 15.0),
                   child: listaChat(), //
-                ),
-              ), //
+                ), //
             ),
             iconeAdicionarNovoChat(),
           ],
@@ -202,7 +200,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
             : Container(color: Colors.transparent),
 
         //
-        Container(height: 50,color: const Color.fromARGB(255, 227, 226, 226),),
+        Container(height: 50, color: const Color.fromARGB(255, 227, 226, 226)),
         //
       ],
     );
@@ -227,7 +225,6 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
       ), //
     );
   }
-
 
   //
   //
@@ -331,7 +328,9 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                     Row(
                       children: [
                         //
-                        nomeExibicao(chat.nomeExibicao),
+                        nomeExibicao(
+                          chat.nomeExibicao //
+                        ),
                         //
                         dataUltimaMensagem(chat.dttRecord),
                       ],
@@ -339,9 +338,14 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                     Row(
                       children: [
                         //
-                        textoUltimaMensagemRecebida(chat.indTipoMensagem, textoUltimaMensagem),
+                        textoUltimaMensagemRecebida(
+                          chat.indTipoMensagem,
+                          textoUltimaMensagem
+                        ),
                         //
-                        qtdMensagensNaoLidas(chat.qtdMensagensNaoLidas),
+                        qtdMensagensNaoLidas(
+                          chat.qtdMensagensNaoLidas //
+                        ),
                       ],
                     ),
                   ],
@@ -400,10 +404,18 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
             ),
           ],
         ),
+        IconButton(
+          onPressed: () {
+            configurarTamanhoFonteChat(context);
+          },
+          icon: const Icon(Icons.settings),
+          color: Colors.white,
+        ),
       ],
     );
   }
 
+  
   //
   //
   //
@@ -443,20 +455,29 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
   //
   //
   Expanded nomeExibicao(String nome) {
-    return Expanded(child: TextoSimples(texto: nome, tamanho: 16, bold: true));
+    return Expanded(
+      child: TextoSimples(
+        texto: nome,
+        tamanho: Globais.tamanhoFonteChat,
+        bold: true, //
+      ),
+    );
   }
 
   //
   //
   //
-  Widget textoUltimaMensagemRecebida(String tipoMensagem, String textoMensagem) {
+  Widget textoUltimaMensagemRecebida(
+    String tipoMensagem,
+    String textoMensagem
+  ) {
     return Expanded(
       child: Container(
         child: tipoMensagem == 'texto'
             ? TextoSimples(
                 texto:
                     '${textoMensagem.length < 33 ? textoMensagem : textoMensagem.substring(0, 33)}..',
-                tamanho: 12,
+                tamanho: (Globais.tamanhoFonteChat - 4),
               )
             : tipoMensagem == 'imagem'
             ? Text('\uD83D\uDCF7')
@@ -468,29 +489,31 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
   //
   //
   //
-  SizedBox qtdMensagensNaoLidas(String quantidade) {
-    return SizedBox(
-      width: 35,
-      child: Center(
-        child: quantidade == '0'
-            ? null
-            : CircleAvatar(
-                radius: 10,
-                backgroundColor: Colors.green,
-                child: TextoSimples(texto: quantidade, tamanho: 12, cor: Colors.white),
+  Widget qtdMensagensNaoLidas(String quantidade) {
+    return Center(
+      child: quantidade == '0'
+          ? null
+          : CircleAvatar(
+              radius: 10,
+              backgroundColor: Colors.green,
+              child: TextoSimples(
+                texto: quantidade,
+                tamanho: (Globais.tamanhoFonteChat - 4),
+                cor: Colors.white, //
               ),
-      ),
+            ),
     );
   }
 
   //
   //
   //
-  SizedBox dataUltimaMensagem(String data) {
-    return SizedBox(
-      width: 35,
-      child: Center(
-        child: TextoSimples(texto: data, tamanho: 10, cor: Colors.green),
+  Widget dataUltimaMensagem(String data) {
+    return Center(
+      child: TextoSimples(
+        texto: data,
+        tamanho: (Globais.tamanhoFonteChat - 5),
+        cor: Colors.green, //
       ),
     );
   }

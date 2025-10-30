@@ -65,12 +65,12 @@ class Globais {
   // configuracao tela chat direto
   //
   static Color corBackgroundTela = Color(0xFFF3F3F3);
-  static Color corBackgroundMensagemEnviada = Color(0xFF36F111);
+  static Color corBackgroundMensagemEnviada = Color.fromARGB(255, 165, 241, 150);
   static Color corLetraMensagemEnviada = Colors.black;
-  static double tamanhoFonteMensagemEnviada = 12.0;
-  static Color corBackgroundMensagemRecebida = Colors.white;
+  static Color corBackgroundMensagemRecebida = const Color.fromARGB(255, 243, 242, 242);
   static Color corLetraMensagemRecebida = Colors.black;
-  static double tamanhoFonteMensagemRecebida = 12.0;
+  static double tamanhoFonteChat = 14.0;
+  static double tamanhoFonteChatTemp = 14.0;
   //
   //========================================================================
   //

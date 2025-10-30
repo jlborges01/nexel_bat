@@ -78,72 +78,6 @@ class ControllerChatDireto extends GetxController {
     super.onClose();
   }
 
-  //
-  //
-  //
-  Future<void> buscarConfiguracaoTelaChatDireto() async {
-    //
-    try {
-      if (Globais.chatSelecionadoCodRecord == '') {
-        return;
-      }
-      //
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "nomeTela": 'chatDireto',
-      };
-
-      String url = '/nexel/usuario/configuracaotela';
-
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
-
-      //
-      // valida a resposta da API
-      if (respostaServidor == 'erro') return;
-
-      if (respostaServidor == 'falha') {
-        Globais.corBackgroundTela = Colors.white;
-
-        Globais.corBackgroundMensagemEnviada = Colors.white;
-        Globais.corLetraMensagemEnviada = Colors.black;
-        Globais.tamanhoFonteMensagemEnviada = 12.0;
-
-        Globais.corBackgroundMensagemRecebida = Colors.white;
-        Globais.corLetraMensagemRecebida = Colors.black;
-        Globais.tamanhoFonteMensagemRecebida = 12.0;
-      } else {
-        //
-        // API respondeu com sucesso
-        // agora é mapear os dados do usuario que foi selecionado
-        Map<String, dynamic> config = jsonDecode(respostaServidor);
-
-        Globais.corBackgroundTela = Color(int.parse(config['corBackgroundTela'], radix: 16));
-        Globais.corBackgroundMensagemEnviada = Color(
-          int.parse(config['corBackgroundMensagemEnviada'], radix: 16),
-        );
-        Globais.corLetraMensagemEnviada = Color(
-          int.parse(config['corLetraMensagemEnviada'], radix: 16),
-        );
-        Globais.tamanhoFonteMensagemEnviada = double.parse(config['tamanhoFonteMensagemEnviada']);
-        Globais.corBackgroundMensagemRecebida = Color(
-          int.parse(config['corBackgroundMensagemRecebida'], radix: 16),
-        );
-        Globais.corLetraMensagemRecebida = Color(
-          int.parse(config['corLetraMensagemRecebida'], radix: 16),
-        );
-        Globais.tamanhoFonteMensagemRecebida = double.parse(config['tamanhoFonteMensagemRecebida']);
-
-        update();
-      }
-
-      //
-      //
-    } catch (e) {
-      print('erro buscarConfiguracaoTelaChatDireto: [$e]');
-    }
-  }
 
   //
   //
@@ -156,9 +90,8 @@ class ControllerChatDireto extends GetxController {
         //
 
         if (Globais.chatSelecionadoCodRecord != '') {
-
           //
-          if( codRecordAnterior != Globais.chatSelecionadoCodRecord){
+          if (codRecordAnterior != Globais.chatSelecionadoCodRecord) {
             codRecordAnterior = Globais.chatSelecionadoCodRecord!;
             listaMensagensChat.clear();
             ultimoCodRecordMensagemUsuario = '';
