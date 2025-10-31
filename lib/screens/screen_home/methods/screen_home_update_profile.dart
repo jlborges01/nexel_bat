@@ -2,11 +2,11 @@
 //
 //
 //
-import 'dart:convert';
 import 'dart:io';
 import 'package:nexel/comunicacao_api/api_post.dart';
 import 'package:nexel/main.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nexel/screens/screen_home/methods/screen_home_reduzir_imagem_profile.dart';
 
 //
 //
@@ -28,8 +28,8 @@ Future<void> updateProfilePicture() async {
     //
     // json que será enviado para a API
 
-    List<int> imageBytes = await file.readAsBytes();
-    String imagemBase64 = base64Encode(imageBytes);
+    //List<int> imageBytes = await file.readAsBytes();
+    String imagemBase64 = await reduzirImagemEConverterBase64(file);
 
     var bodySend = {
       "nomeDevice": usuario.nomeDevice,

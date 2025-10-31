@@ -115,7 +115,7 @@ Widget mensagemTipoImagem(BuildContext context, String codRecord) {
       onLongPress: () async {
         final response = await http.get(
           Uri.parse(
-            'http://${usuario.ipServidor}:5000/nexel/usuario/arquivomensagem?cod_record_mensagem=$codRecord',
+            'http://${usuario.ipServidor}:5000/nexel/usuario/arquivomensagemthumbnail?cod_record_mensagem=$codRecord',
           ),
         );
 
