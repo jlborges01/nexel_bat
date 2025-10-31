@@ -22,7 +22,7 @@ class ScreenConsultaChamado extends StatelessWidget {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: appBar(),
-      body: SingleChildScrollView(
+      body: Expanded(
         child: detalheChamadoSelecionado(),
       ),
     );

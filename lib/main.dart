@@ -114,7 +114,7 @@ void main() async {
       fallbackLocale: Locale(languageCode, countryCode),
       //
       debugShowCheckedModeBanner: false,
-      initialRoute: '/',
+      initialRoute: '/teste',
       //
       getPages: [
         GetPage(name: '/', page: () => ScreenSplash()),
