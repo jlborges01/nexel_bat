@@ -4,6 +4,7 @@
 // ignore_for_file: use_build_context_synchronously
 
 import 'package:flutter/material.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:nexel/screens/screen_configurar_servidor/methods/screen_servidor_methods.dart';
 
@@ -47,86 +48,17 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Globais.corBackgroundScaffold,
       body: Center(
-        child: SingleChildScrollView(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 400),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(left: 20.0, right: 20.0),
-                  child: AnimatedSwitcher(
-                    duration: const Duration(milliseconds: 300),
-                    child: Column(
-                      key: const ValueKey('manual'),
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        //
-                        //BandeiraIdiomas(),
-
-                        //
-                        Image.asset('lib/assets/logo_nexel.png', height: 80),
-
-                        //
-                        SizedBox(height: 10),
-
-                        //
-                        Center(
-                          child: TextoSimples(
-                            texto: 'Server configuration',
-                            tamanho: 20,
-                            bold: true,
-                          ),
-                        ),
-
-                        //
-                        SizedBox(height: 20),
-
-                        //
-                        Text(
-                          'Enter the server IP',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(fontSize: 16),
-                        ),
-
-                        //
-                        SizedBox(height: 20),
-
-                        //
-                        EntradaDadosSimples(
-                          controllerServidor: controllerEnderecoServidor,
-                          textoHint: 'ex.: 10.112.123.101',
-                          corPreenchimento: Colors.white,
-                          iconeSufixo: Icon(Icons.add_business_sharp),
-                        ),
-
-                        //
-                        SizedBox(height: 20),
-
-                        //
-                        ElevatedButton.icon(
-                          onPressed: () {
-                            salvarConfiguracao(context, controllerEnderecoServidor.text.trim());
-                          },
-                          icon: const Icon(Icons.save),
-                          label: Text('Save configuration'),
-                          style: ButtonStyle(
-                            shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                            ),
-                            backgroundColor: WidgetStateProperty.all(const Color(0xFF0062C3)),
-                            foregroundColor: WidgetStateProperty.all(
-                              const Color.fromARGB(255, 255, 255, 255),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
+        child: Card(
+          elevation: 5,
+          color: Colors.white,
+          child: Padding(
+            padding: EdgeInsets.only(left: 20.0, right:  20.0, top: 0.0, bottom: 10.0),
+            child: SizedBox(
+              width: 300,
+              height: 350,
+              child: listaCamposConfiguracao(), //
             ),
           ),
         ),
@@ -135,4 +67,63 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
   }
 
   //
+  //
+  //
+  Widget listaCamposConfiguracao() {
+    return ListView(
+      children: [
+        //
+        //BandeiraIdiomas(),
+
+        //
+        Image.asset('lib/assets/logo_nexel.png', height: 80),
+
+        //
+        SizedBox(height: 10),
+
+        //
+        Center(child: TextoSimples(texto: 'Server configuration', tamanho: 20, bold: true)),
+
+        //
+        SizedBox(height: 20),
+
+        //
+        Text(
+          'Enter the server IP',
+          textAlign: TextAlign.center,
+          style: const TextStyle(fontSize: 16),
+        ),
+
+        //
+        SizedBox(height: 20),
+
+        //
+        EntradaDadosSimples(
+          controllerServidor: controllerEnderecoServidor,
+          textoHint: 'ex.: 10.112.123.101',
+          corPreenchimento: Colors.white,
+          iconeSufixo: Icon(Icons.add_business_sharp),
+        ),
+
+        //
+        SizedBox(height: 20),
+
+        //
+        ElevatedButton.icon(
+          onPressed: () {
+            salvarConfiguracao(context, controllerEnderecoServidor.text.trim());
+          },
+          icon: const Icon(Icons.save),
+          label: Text('Save configuration'),
+          style: ButtonStyle(
+            shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+            ),
+            backgroundColor: WidgetStateProperty.all(const Color(0xFF0062C3)),
+            foregroundColor: WidgetStateProperty.all(const Color.fromARGB(255, 255, 255, 255)),
+          ),
+        ),
+      ],
+    );
+  }
 }

@@ -56,6 +56,7 @@ class Globais {
   //static String idiomaGravadoB = '';
   //
   static Color corAppBar = Color(0xFF0062C3);
+  static Color corBackgroundScaffold = const Color.fromARGB(255, 232, 231, 231);
   //
   static String parametroCodRecordUser = '';
   static String parametroNomeUsuario = '';

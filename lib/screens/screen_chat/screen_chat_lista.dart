@@ -77,7 +77,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
     return GetBuilder<ControllerChat>(
       init: ControllerChat(),
       builder: (ctl) => Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Globais.corBackgroundScaffold,
         appBar: appBar(),
         body: ctl.gerandoListaChats.value
             ? mensagemAguardeGerandoLista()
@@ -123,20 +123,19 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
         // lista de chats
         Stack(
           children: [
-            Container(
-              color: Colors.white,
+            SizedBox(
               height: double.infinity,
               width: 400,
               child: Padding(
-                  padding: EdgeInsets.only(top: 15.0),
-                  child: listaChat(), //
-                ), //
+                padding: EdgeInsets.only(top: 15.0, left: 10.0, right: 10.0),
+                child: listaChat(), //
+              ), //
             ),
             iconeAdicionarNovoChat(),
           ],
         ),
         // separacao
-        Container(color: Colors.grey, width: 5),
+        Container(color: Colors.grey, width: 1),
         // area chat direto
         Expanded(child: chatDireto()),
       ],
@@ -149,60 +148,63 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
   Widget chatDireto() {
     double maxWidthMensagem = MediaQuery.of(context).size.width < 400 ? 250 : 500;
 
-    return Column(
-      mainAxisSize: MainAxisSize.max,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        //
-        cabecalhoChatDireto(),
-        //
-        Divider(height: 1, color: Colors.grey),
-        //
-        GetBuilder(
-          init: ControllerChatDireto(),
-          builder: (ControllerChatDireto ctl) => Expanded(
-            child: ctl.gerandoListaChatDireto
-                ? mensagemAguardeGerandoLista()
-                : ctl.erroLeitura
-                ? mensagemErroLeitura()
-                : Scrollbar(
-                    controller: ctl.scrollController,
-                    interactive: true,
-                    thumbVisibility: true,
-                    // força exibição da barra
-                    trackVisibility: true,
-                    // mostra o trilho se quiser
-                    thickness: 6,
-                    // espessura da barra
-                    radius: Radius.circular(8),
-                    // borda arredondada
-                    child: ListView.builder(
-                      itemCount: ctl.listaMensagensChat.length,
+    return Container(
+      color: Colors.white,
+      child: Column(
+        mainAxisSize: MainAxisSize.max,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          //
+          cabecalhoChatDireto(),
+          //
+          Divider(height: 1, color: Colors.grey),
+          //
+          GetBuilder(
+            init: ControllerChatDireto(),
+            builder: (ControllerChatDireto ctl) => Expanded(
+              child: ctl.gerandoListaChatDireto
+                  ? mensagemAguardeGerandoLista()
+                  : ctl.erroLeitura
+                  ? mensagemErroLeitura()
+                  : Scrollbar(
                       controller: ctl.scrollController,
-                      shrinkWrap: true,
-                      itemBuilder: (context, index) {
-                        //
-                        var chat = ctl.listaMensagensChat[index];
-                        //
-                        return chat.indTipoMensagem == 'data'
-                            ? mostrarData(chat.dttRecord)
-                            : chat.codRecordRemetente != usuario.codRecord
-                            ? mensagemRecebida(context, chat, maxWidthMensagem)
-                            : mensagemEnviada(context, chat, maxWidthMensagem);
-                      },
+                      interactive: true,
+                      thumbVisibility: true,
+                      // força exibição da barra
+                      trackVisibility: true,
+                      // mostra o trilho se quiser
+                      thickness: 6,
+                      // espessura da barra
+                      radius: Radius.circular(8),
+                      // borda arredondada
+                      child: ListView.builder(
+                        itemCount: ctl.listaMensagensChat.length,
+                        controller: ctl.scrollController,
+                        shrinkWrap: true,
+                        itemBuilder: (context, index) {
+                          //
+                          var chat = ctl.listaMensagensChat[index];
+                          //
+                          return chat.indTipoMensagem == 'data'
+                              ? mostrarData(chat.dttRecord)
+                              : chat.codRecordRemetente != usuario.codRecord
+                              ? mensagemRecebida(context, chat, maxWidthMensagem)
+                              : mensagemEnviada(context, chat, maxWidthMensagem);
+                        },
+                      ),
                     ),
-                  ),
+            ),
           ),
-        ),
-        //
-        Globais.chatSelecionadoCodRecord != ''
-            ? BarraInferiorDigitarMensagem()
-            : Container(color: Colors.transparent),
+          //
+          Globais.chatSelecionadoCodRecord != ''
+              ? BarraInferiorDigitarMensagem()
+              : Container(color: Colors.transparent),
 
-        //
-        Container(height: 50, color: const Color.fromARGB(255, 227, 226, 226)),
-        //
-      ],
+          //
+          Container(height: 50, color: const Color.fromARGB(255, 227, 226, 226)),
+          //
+        ],
+      ),
     );
   }
 
@@ -253,15 +255,13 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
             );
           }
 
-          return Padding(
-            padding: EdgeInsets.only(left: 8.0, right: 8.0, top: 4.0, bottom: 4.0),
-            child: Container(
-              decoration: BoxDecoration(
-                color: selecionado
-                    ? const Color.fromARGB(255, 204, 203, 203) //
-                    : Colors.transparent,
-                borderRadius: BorderRadius.circular(10), // bordas arredondadas
-              ),
+          return Card(
+            elevation: 2,
+            color: selecionado
+                ? const Color.fromARGB(255, 204, 203, 203) //
+                : Colors.white,
+            child: Padding(
+              padding: EdgeInsets.only(left: 8.0, right: 8.0, top: 4.0, bottom: 4.0),
               child: ListTile(
                 onLongPress: () {
                   if (chat.indGrupo == '1') {
@@ -329,7 +329,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                       children: [
                         //
                         nomeExibicao(
-                          chat.nomeExibicao //
+                          chat.nomeExibicao, //
                         ),
                         //
                         dataUltimaMensagem(chat.dttRecord),
@@ -338,13 +338,10 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                     Row(
                       children: [
                         //
-                        textoUltimaMensagemRecebida(
-                          chat.indTipoMensagem,
-                          textoUltimaMensagem
-                        ),
+                        textoUltimaMensagemRecebida(chat.indTipoMensagem, textoUltimaMensagem),
                         //
                         qtdMensagensNaoLidas(
-                          chat.qtdMensagensNaoLidas //
+                          chat.qtdMensagensNaoLidas, //
                         ),
                       ],
                     ),
@@ -380,9 +377,9 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
   //
   AppBar appBar() {
     return AppBar(
-      backgroundColor: Globais.corAppBar,
-      title: TextoSimples(texto: 't_025'.tr, tamanho: 18, cor: Colors.white),
-      iconTheme: IconThemeData(color: Colors.white),
+      backgroundColor: Colors.white,
+      title: TextoSimples(texto: 't_025'.tr, tamanho: 18, cor: Globais.corAppBar),
+      iconTheme: IconThemeData(color: Globais.corAppBar),
       actions: [
         PopupMenuButton<String>(
           icon: const Icon(Icons.add),
@@ -409,13 +406,12 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
             configurarTamanhoFonteChat(context);
           },
           icon: const Icon(Icons.settings),
-          color: Colors.white,
+          color: Globais.corAppBar,
         ),
       ],
     );
   }
 
-  
   //
   //
   //
@@ -467,10 +463,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
   //
   //
   //
-  Widget textoUltimaMensagemRecebida(
-    String tipoMensagem,
-    String textoMensagem
-  ) {
+  Widget textoUltimaMensagemRecebida(String tipoMensagem, String textoMensagem) {
     return Expanded(
       child: Container(
         child: tipoMensagem == 'texto'

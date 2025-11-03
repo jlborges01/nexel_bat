@@ -85,7 +85,7 @@ class _ScreenLoginState extends State<ScreenLogin> {
         canPop: false,
         child: Scaffold(
           appBar: appBarCustom(),
-          backgroundColor: Colors.white,
+          backgroundColor:  Colors.white,
           body: Row(
             children: [
               SizedBox(
@@ -106,35 +106,41 @@ class _ScreenLoginState extends State<ScreenLogin> {
       return PopScope(
         canPop: false,
         child: Scaffold(
-          appBar: appBarCustom(),
-          backgroundColor: Colors.white,
-          body: SingleChildScrollView(
-            padding: EdgeInsets.only(left: 20.0, right: 20.0, top: 30.0),
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 400),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-
-                  children: [
-                    //
-                    // Row com as bandeiras de idiomas
-                    Row(mainAxisAlignment: MainAxisAlignment.end, children: [BandeiraIdiomas()]),
-
-                    // espaçamento
-                    SizedBox(height: 50),
-
-                    //
-                    logoTitulo(),
-
-                    //
-                    SizedBox(height: 32),
-                    //
-                    // input user
-                    entradaDados(),
-                    //
-                  ],
+          backgroundColor: Globais.corBackgroundScaffold,
+          body: Center(
+            child: Card(
+              elevation: 5,
+              color: Colors.white,
+              child: Padding(
+                padding: const EdgeInsets.all(20.0),
+                child: SizedBox(
+                  width: 350,
+                  height: 500,
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                            
+                      children: [
+                        //
+                        // Row com as bandeiras de idiomas
+                        Row(mainAxisAlignment: MainAxisAlignment.end, children: [BandeiraIdiomas()]),
+                            
+                        // espaçamento
+                        SizedBox(height: 50),
+                            
+                        //
+                        logoTitulo(),
+                            
+                        //
+                        SizedBox(height: 32),
+                        //
+                        // input user
+                        entradaDados(),
+                        //
+                      ],
+                    ),
+                  ),
                 ),
               ),
             ),

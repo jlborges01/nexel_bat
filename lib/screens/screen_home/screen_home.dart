@@ -8,6 +8,7 @@ import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:get/get.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/preferences/preferences_salvar_usuario.dart';
+import 'package:nexel/screens/screen_chamado/screen_lista_chamado.dart';
 import 'package:nexel/screens/screen_home/methods/screen_home_logout.dart';
 import 'package:nexel/screens/screen_home/methods/screen_home_update_profile.dart';
 import 'package:nexel/servico_background/servicos_tela_sinal_aberta.dart';
@@ -108,12 +109,12 @@ class _ScreenHomeState extends State<ScreenHome> {
   @override
   Widget build(BuildContext context) {
     //
-    SystemChrome.setSystemUIOverlayStyle(
-      SystemUiOverlayStyle(
-        statusBarColor: Colors.transparent, // Mantém a barra transparente
-        statusBarIconBrightness: Brightness.light, // Ícones claros (brancos)
-      ),
-    );
+    //SystemChrome.setSystemUIOverlayStyle(
+    //  SystemUiOverlayStyle(
+    //    statusBarColor: Colors.transparent, // Mantém a barra transparente
+    //    statusBarIconBrightness: Brightness.light, // Ícones claros (brancos)
+    //  ),
+    //);
 
     //
     largura = MediaQuery.of(context).size.width;
@@ -138,10 +139,12 @@ class _ScreenHomeState extends State<ScreenHome> {
       });
     }
 
+      deviceHorizontal = largura > 880 && alturaTela > 500;
+
     return PopScope(
       canPop: false,
       child: Scaffold(
-        backgroundColor: Colors.white,
+        backgroundColor: Globais.corBackgroundScaffold,
         drawer: _buildDrawer(),
         body: Column(
           children: [
@@ -181,9 +184,19 @@ class _ScreenHomeState extends State<ScreenHome> {
     olaNomeUsuario = '$olaNomeUsuario ${usuario.nomeUsuario}';
     //
     return Container(
-      color: Globais.corAppBar,
       height: 140,
       width: double.infinity,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.2), // cor e opacidade da sombra
+            offset: const Offset(0, 4), // deslocamento: 0 no eixo X, 4 no eixo Y (sombra pra baixo)
+            blurRadius: 3, // suaviza a sombra
+            spreadRadius: 0, // controla o quanto a sombra se espalha
+          ),
+        ],
+      ),
       child: Padding(
         padding: EdgeInsets.only(left: 10.0, right: 10.0, top: 25.0),
         child: Column(
@@ -210,21 +223,21 @@ class _ScreenHomeState extends State<ScreenHome> {
                 Expanded(child: SizedBox(width: 12)),
                 IconButton(
                   icon: Icon(Icons.call),
-                  color: Colors.white,
+                  color: Globais.corAppBar,
                   onPressed: () {
                     Get.toNamed('/aberturachamado');
                   },
                 ),
                 IconButton(
                   icon: Icon(Icons.notifications),
-                  color: Colors.white,
+                  color: Globais.corAppBar,
                   onPressed: () {
                     Get.toNamed('/listanotificacao');
                   },
                 ),
                 IconButton(
                   icon: const Icon(Icons.message),
-                  color: Colors.white,
+                  color: Globais.corAppBar,
                   onPressed: () => Get.toNamed('/listachat'),
                 ),
                 SizedBox(width: 10),
@@ -234,14 +247,13 @@ class _ScreenHomeState extends State<ScreenHome> {
               ],
             ),
             Row(
-              children: [TextoSimples(texto: olaNomeUsuario, tamanho: 15, cor: Colors.white)],
+              children: [TextoSimples(texto: olaNomeUsuario, tamanho: 15, cor: Globais.corAppBar)],
             ),
           ],
         ),
       ),
     );
   }
-
 
   //
   //
@@ -252,11 +264,21 @@ class _ScreenHomeState extends State<ScreenHome> {
     olaNomeUsuario = '$olaNomeUsuario ${usuario.nomeUsuario}';
     //
     return Container(
-      color: Globais.corAppBar,
       height: 80,
       width: double.infinity,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.2), // cor e opacidade da sombra
+            offset: const Offset(0, 4), // deslocamento: 0 no eixo X, 4 no eixo Y (sombra pra baixo)
+            blurRadius: 3, // suaviza a sombra
+            spreadRadius: 0, // controla o quanto a sombra se espalha
+          ),
+        ],
+      ),
       child: Padding(
-        padding: EdgeInsets.only(left: 60.0, right: 10.0, top: 25.0),
+        padding: EdgeInsets.only(left: 60.0, right: 50.0, top: 25.0),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -280,25 +302,25 @@ class _ScreenHomeState extends State<ScreenHome> {
                   },
                 ),
                 SizedBox(width: 12),
-                TextoSimples(texto: olaNomeUsuario, tamanho: 15, cor: Colors.white),
+                TextoSimples(texto: olaNomeUsuario, tamanho: 15, cor: Globais.corAppBar),
                 Expanded(child: SizedBox(width: 12)),
                 IconButton(
                   icon: Icon(Icons.call),
-                  color: Colors.white,
+                  color: Globais.corAppBar,
                   onPressed: () {
                     Get.toNamed('/aberturachamado');
                   },
                 ),
                 IconButton(
                   icon: Icon(Icons.notifications),
-                  color: Colors.white,
+                  color: Globais.corAppBar,
                   onPressed: () {
                     Get.toNamed('/listanotificacao');
                   },
                 ),
                 IconButton(
                   icon: const Icon(Icons.message),
-                  color: Colors.white,
+                  color: Globais.corAppBar,
                   onPressed: () => Get.toNamed('/listachat'),
                 ),
                 SizedBox(width: 10),
@@ -307,15 +329,12 @@ class _ScreenHomeState extends State<ScreenHome> {
                 //
               ],
             ),
-            Row(
-              children: [],
-            ),
+            Row(children: []),
           ],
         ),
       ),
     );
   }
-
 
   //
   //
@@ -323,7 +342,10 @@ class _ScreenHomeState extends State<ScreenHome> {
   Widget gridMenu() {
     return Expanded(
       child: Padding(
-        padding: EdgeInsets.only(left: deviceHorizontal ? 60.0 : 10.0, right: deviceHorizontal ? 60.0 : 10.0),
+        padding: EdgeInsets.only(
+          left: deviceHorizontal ? 60.0 : 10.0,
+          right: deviceHorizontal ? 60.0 : 10.0,
+        ),
         child: ResponsiveGridList(
           minItemWidth: containerSizeMinwidth,
           children: List.generate(Globais.menuOptions.length, (index) => index + 1).map((i) {

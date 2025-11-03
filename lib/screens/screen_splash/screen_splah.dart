@@ -3,6 +3,7 @@
 //
 //
 import 'package:flutter/material.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:nexel/screens/screen_splash/methods/screen_splash_valida_preferencias.dart';
 
@@ -26,7 +27,7 @@ class _ScreenSplashState extends State<ScreenSplash> {
   Widget build(BuildContext context) {
     return Scaffold(
       //
-      backgroundColor: Colors.white,
+      backgroundColor: Globais.corBackgroundScaffold,
       //
       body: Center(
         child: SingleChildScrollView(
