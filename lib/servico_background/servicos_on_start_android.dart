@@ -143,7 +143,6 @@ void onStart(ServiceInstance service) async {
 
     //print('timer tick: ${DateTime.now()} - telaAberta [$telaAberta]  codRecord [$codRecordUser]');
 
-
     //
     if (codRecordUser != '') {
       //
@@ -155,9 +154,11 @@ void onStart(ServiceInstance service) async {
 
         //
       } else {
-        if (notificacaoNova == 'erro') {
+        if (notificacaoNova == 'autenticacao_token') {
           print('não vai fazer nada porque a API não retornou coisa boa');
           service.invoke('token');
+        } else if (notificacaoNova == 'erro') {
+          print('não vai fazer nada porque a API não retornou coisa boa');
         } else {
           print('nenhuma notificacao');
         }

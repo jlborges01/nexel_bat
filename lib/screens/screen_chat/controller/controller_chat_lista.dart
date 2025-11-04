@@ -61,7 +61,8 @@ class ControllerChat extends GetxController {
   }
 
   void reiniciarLeituraListaNovasMensagens() {
-    monitoraListaNovasMensagens();
+    //monitoraListaNovasMensagens();
+    procurarNovasMensagensLista.value = true;
   }
 
   //
@@ -170,6 +171,8 @@ class ControllerChat extends GetxController {
       //
       // aguarda a resposta da API
       String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
+
+      print('resposta get lista chat [$hashCode] - [$respostaServidor]');
 
       if (respostaServidor == 'autenticacao_token') {
         procurarNovasMensagensLista.value = false;

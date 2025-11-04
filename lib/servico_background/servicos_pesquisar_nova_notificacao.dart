@@ -28,9 +28,14 @@ Future<String> pesquisarMensagemNovaChat() async {
 
     //
     // resposta com erro
-    if (respostaServidor == 'erro' || respostaServidor == 'autenticacao_token') {
+    if (respostaServidor == 'erro' ) {
       return 'erro';
     }
+
+    if (respostaServidor == 'autenticacao_token') {
+      return 'autenticacao_token';
+    }
+
 
     return respostaServidor;
   } catch (e) {

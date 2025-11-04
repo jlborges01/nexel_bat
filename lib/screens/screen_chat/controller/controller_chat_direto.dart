@@ -163,6 +163,8 @@ class ControllerChatDireto extends GetxController {
     // aguarda a resposta da API
     String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
 
+    print('resposta do Get chat [$hashCode] - [$respostaServidor]');
+
     if (respostaServidor == 'autenticacao_token') {
       Get.offNamed('/semcomunicacao');
     }

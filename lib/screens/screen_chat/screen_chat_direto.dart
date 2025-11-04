@@ -8,6 +8,8 @@ import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:get/get.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/screens/screen_chat/controller/controller_chat_direto.dart';
+import 'package:nexel/screens/screen_chat/widget_comuns/widget_area_mensagens.dart';
+import 'package:nexel/screens/screen_chat/widget_comuns/widget_barra_inferior_digitar_mensagem.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_barra_inferior_mensagem.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_mensagem_enviada.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_mensagem_recebida.dart';
@@ -70,73 +72,24 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
     //
     double maxWidthMensagem = MediaQuery.of(context).size.width < 400 ? 250 : 500;
     //
-    return GetBuilder<ControllerChatDireto>(
-      init: ControllerChatDireto(),
-      builder: (ctl) {
-        //
-        return Scaffold(
-          //
-          backgroundColor: Globais.corBackgroundTela,
-          //
-          appBar: appBar(),
-          //
-          body: SafeArea(
-            top: true,
-            child: SizedBox(
-              width: double.infinity,
-              height: double.infinity,
-              child: Padding(
-                padding: const EdgeInsets.only(top: 10.0),
-                child: Column(
-                  mainAxisSize: MainAxisSize.max,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    // area do chat
-                    Expanded(
-                      child: ctl.gerandoListaChatDireto
-                          ? mensagemAguardeGerandoLista()
-                          : ctl.erroLeitura
-                          ? mensagemErroLeitura()
-                          : Scrollbar(
-                              controller: ctl.scrollController,
-                              interactive: true,
-                              thumbVisibility: true,
-                              // força exibição da barra
-                              trackVisibility: true,
-                              // mostra o trilho se quiser
-                              thickness: 6,
-                              // espessura da barra
-                              radius: Radius.circular(8),
-                              // borda arredondada
-                              child: ListView.builder(
-                                itemCount: ctl.listaMensagensChat.length,
-                                controller: ctl.scrollController,
-                                shrinkWrap: true,
-                                itemBuilder: (context, index) {
-                                  //
-                                  var chat = ctl.listaMensagensChat[index];
-                                  //
-                                  return chat.indTipoMensagem == 'data'
-                                      ? mostrarData(chat.dttRecord)
-                                      : chat.codRecordRemetente != usuario.codRecord
-                                      ? mensagemRecebida(context, chat, maxWidthMensagem)
-                                      : mensagemEnviada(context, chat, maxWidthMensagem);
-                                },
-                              ),
-                            ),
-                    ),
-                    //
-                    // barra onde digita a mensagem nova
-                    BarraInferiorDigitarMensagem(),
-                    //
-                    //
-                  ],
-                ),
-              ),
-            ),
-          ),
-        );
-      },
+    return Scaffold(
+      //
+      backgroundColor: Colors.white,
+      //
+      //appBar: appBar(),
+      //
+      body: Column(
+        children: [
+          // appBar
+          appBarPersonalizado(),
+          Divider(height: 1, color: Globais.corBackgroundScaffold),
+          // area de mensagens
+          areaMensagens(context),
+          // area onde digita as mensagens
+          barraInferiorDigitarMensagemNew(context),
+          SizedBox(height: 50,),
+        ],
+      ),
     );
   }
 
@@ -154,12 +107,50 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
           TextoSimples(texto: '${Globais.chatSelecionadoNome}', tamanho: 16, cor: Colors.white),
         ],
       ),
-      actions: [
-        
-      ],
+      actions: [],
     );
   }
 
-
-
+  //
+  //
+  //
+  Widget appBarPersonalizado() {
+    return Container(
+      height: 75,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.2), // cor e opacidade da sombra
+            offset: const Offset(0, 4), // deslocamento: 0 no eixo X, 4 no eixo Y (sombra pra baixo)
+            blurRadius: 3, // suaviza a sombra
+            spreadRadius: 0, // controla o quanto a sombra se espalha
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: EdgeInsets.only(top: 35.0),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            IconButton(
+              onPressed: () {
+                Get.back();
+              },
+              icon: const Icon(Icons.arrow_back),
+              color: Globais.corAppBar,
+            ),
+            SizedBox(width: 20),
+            buildAvatarChat(Globais.chatSelecionadoIndGrupo, Globais.chatSelecionadoProfile),
+            SizedBox(width: 5),
+            TextoSimples(
+              texto: '${Globais.chatSelecionadoNome}',
+              tamanho: 16,
+              cor: Globais.corAppBar,
+            ),
+          ],
+        ),
+      ), //
+    );
+  }
 }
