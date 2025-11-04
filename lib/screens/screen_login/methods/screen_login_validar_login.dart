@@ -55,7 +55,7 @@ void validarLogin(BuildContext context, String userController, String passwordCo
   await buscaListaMenuUsuario();
 
   //
-  Get.back();
+  //Get.back();
 
   //
   // verifica se o usuário está cadastrado em mais de uma fábrica

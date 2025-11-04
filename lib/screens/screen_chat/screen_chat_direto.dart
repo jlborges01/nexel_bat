@@ -6,13 +6,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:get/get.dart';
-import 'package:nexel/main.dart';
 import 'package:nexel/screens/screen_chat/controller/controller_chat_direto.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_area_mensagens.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_barra_inferior_digitar_mensagem.dart';
-import 'package:nexel/screens/screen_chat/widget_comuns/widget_barra_inferior_mensagem.dart';
-import 'package:nexel/screens/screen_chat/widget_comuns/widget_mensagem_enviada.dart';
-import 'package:nexel/screens/screen_chat/widget_comuns/widget_mensagem_recebida.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
@@ -70,7 +66,7 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
   @override
   Widget build(BuildContext context) {
     //
-    double maxWidthMensagem = MediaQuery.of(context).size.width < 400 ? 250 : 500;
+    //double maxWidthMensagem = MediaQuery.of(context).size.width < 400 ? 250 : 500;
     //
     return Scaffold(
       //
