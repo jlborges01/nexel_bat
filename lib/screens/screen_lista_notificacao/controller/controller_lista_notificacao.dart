@@ -31,6 +31,7 @@ class ControllerListaNotificacao extends GetxController {
   bool carregando = true;
   Mensagem mensagemDetalhe = Mensagem();
   bool erroLeitura = false;
+  Notificacao notificacaoSelecionada = Notificacao();
 
   //
   //
@@ -38,6 +39,7 @@ class ControllerListaNotificacao extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    print('iniciou o controller lista notificacao');
     buscaListaNotificacao();
   }
 

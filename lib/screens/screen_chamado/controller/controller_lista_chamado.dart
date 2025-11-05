@@ -44,6 +44,7 @@ class ControllerListaChamado extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    print('iniciou o controller lista chamado [$hashCode]');
     carregarListaChamados();
   }
 
@@ -53,6 +54,7 @@ class ControllerListaChamado extends GetxController {
   @override
   void onClose() {
     print('close');
+    print('fechou o controller lista chamado [$hashCode]');
     super.onClose();
   }
 

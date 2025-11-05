@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_comuns_chamado.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
 //
@@ -20,10 +21,14 @@ class ScreenConsultaChamado extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: appBar(),
-      body: Expanded(
-        child: detalheChamadoSelecionado(),
+      backgroundColor: Globais.corBackgroundScaffold,
+      body: Column(
+        children: [
+          appBarPersonalizado(context),
+          Expanded(
+            child: detalheChamadoSelecionado(),
+          ),
+        ],
       ),
     );
   }
@@ -32,11 +37,39 @@ class ScreenConsultaChamado extends StatelessWidget {
   //
   //
   //
-  AppBar appBar() {
-    return AppBar(
-      title: TextoSimples(texto: 't_126'.tr, tamanho: 17, cor: Colors.white),
-      backgroundColor: const Color(0xFF0062C3),
-      iconTheme: IconThemeData(color: Colors.white),
+  Widget appBarPersonalizado(BuildContext context) {
+    return Container(
+      height: 75,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.2), // cor e opacidade da sombra
+            offset: const Offset(0, 4), // deslocamento: 0 no eixo X, 4 no eixo Y (sombra pra baixo)
+            blurRadius: 3, // suaviza a sombra
+            spreadRadius: 0, // controla o quanto a sombra se espalha
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: EdgeInsets.only(top: 35.0),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(width: 15),
+            IconButton(
+              onPressed: () {
+                Get.back();
+              },
+              icon: const Icon(Icons.arrow_back),
+              color: Globais.corAppBar,
+            ),
+            SizedBox(width: 5),
+            TextoSimples(texto: 't_126'.tr, tamanho: 18, cor: Globais.corAppBar),
+            Expanded(child: SizedBox(width: 1)),
+          ],
+        ),
+      ), //
     );
   }
 

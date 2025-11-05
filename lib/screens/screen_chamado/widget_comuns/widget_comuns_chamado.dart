@@ -5,7 +5,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/main.dart';
-import 'package:nexel/screens/screen_chamado/controller/controller_consulta_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
@@ -15,7 +14,7 @@ import 'package:nexel/widget_comum/widget_comun.dart';
 //
 Widget detalheChamadoSelecionado() {
   return Padding(
-    padding: EdgeInsets.only(left: 20.0, top: 10.0, right: 20.0),
+    padding: EdgeInsets.only(left: 20.0, top: 5.0, right: 20.0),
     child: ListView(
       //mainAxisSize: MainAxisSize.max,
       //crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -75,49 +74,44 @@ Widget detalheChamadoSelecionado() {
 
         SizedBox(
           height: 150,
-          child: GetBuilder<ControllerConsultaChamado>(
-            init: ControllerConsultaChamado(),
-            builder: (ctl) => ctl.gerandoLista
-                ? mensagemAguardeGerandoLista()
-                : ListView.separated(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: ctl.listaArquivosAnexados.length,
-                    separatorBuilder: (_, _) => SizedBox(width: 10),
-                    itemBuilder: (context, index) {
-                      String urlImagem =
-                          'http://${usuario.ipServidor}:5000/nexel/usuario/arquivomensagemthumbnail?cod_record_mensagem=${ctl.listaArquivosAnexados[index]}';
-                      return SizedBox(
-                        height: 150,
-                        width: 150,
-                        child: GestureDetector(
-                          onTap: () {
-                            mostrarImagemEmDestaque(
-                              context,
-                              'http://${usuario.ipServidor}:5000/nexel/usuario/arquivomensagem?cod_record_mensagem=${ctl.listaArquivosAnexados[index]}',
-                            );
-                          },
-                          child: Card(
-                            elevation: 3,
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(12),
-                              child: CachedNetworkImage(
-                                imageUrl: urlImagem,
-                                placeholder: (context, url) => Center(
-                                  child: SizedBox(
-                                    height: 30,
-                                    width: 30,
-                                    child: CircularProgressIndicator(strokeWidth: 2),
-                                  ),
-                                ),
-                                errorWidget: (context, url, error) => Icon(Icons.error),
-                                fit: BoxFit.cover,
-                              ),
-                            ),
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: Globais.listaArquivosAnexados.length,
+            separatorBuilder: (_, _) => SizedBox(width: 10),
+            itemBuilder: (context, index) {
+              String urlImagem =
+                  'http://${usuario.ipServidor}:5000/nexel/usuario/arquivomensagemthumbnail?cod_record_mensagem=${Globais.listaArquivosAnexados[index]}';
+              return SizedBox(
+                height: 150,
+                width: 150,
+                child: GestureDetector(
+                  onTap: () {
+                    mostrarImagemEmDestaque(
+                      context,
+                      'http://${usuario.ipServidor}:5000/nexel/usuario/arquivomensagem?cod_record_mensagem=${Globais.listaArquivosAnexados[index]}',
+                    );
+                  },
+                  child: Card(
+                    elevation: 3,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: CachedNetworkImage(
+                        imageUrl: urlImagem,
+                        placeholder: (context, url) => Center(
+                          child: SizedBox(
+                            height: 30,
+                            width: 30,
+                            child: CircularProgressIndicator(strokeWidth: 2),
                           ),
                         ),
-                      );
-                    },
+                        errorWidget: (context, url, error) => Icon(Icons.error),
+                        fit: BoxFit.cover,
+                      ),
+                    ),
                   ),
+                ),
+              );
+            },
           ),
         ),
       ],

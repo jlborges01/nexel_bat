@@ -39,23 +39,52 @@ class ScreenListaNotificacao extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 240, 240, 240),
       //appBar: appBar(context),
-      body: Column(
+      body: GetBuilder<ControllerListaNotificacao>(
+        init: ControllerListaNotificacao(),
+        builder: (ctl) => Column(
+          children: [
+            appBarPersonalizado(context),
+            largura >= 880
+                ? listaNotificacaoDispositivoTablet() //
+                : listaNotificacaoDispositivoVertical(),
+          ],
+        ),
+      ),
+    );
+  }
+
+  //
+  //
+  //
+  Widget listaNotificacaoDispositivoTablet() {
+    //
+    return Expanded(
+      child: Row(
+        mainAxisSize: MainAxisSize.max,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          appBarPersonalizado(context),
+          // lista de chamados
+          SizedBox(
+            width: 400,
+            child: Padding(
+              padding: EdgeInsets.only(left: 10.0, right: 10.0),
+              child: listaChamados(),
+            ),
+          ), //
+          // separação
+          Container(color: Colors.grey, width: 1), //
+          // detalhe
           Expanded(
-            child: Row(
-              children: [
-                //
-                SizedBox(width: 400, child: Padding(
-                  padding: EdgeInsets.only(left: 10.0, right: 10.0),
-                  child: listaChamados(),
-                )), //
-                Container(color: Colors.grey, width: 5), //
-                Expanded(child: Container(color: Colors.green)),
-              ], //
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 700),
+                child: listaDetalheChamadoSelecionado(),
+              ),
             ),
           ),
-          //largura >= 880 ? listaChamadoDispositivoTablet() : listaChamadoDispositivoVertical(),
+
+          // detalhe do chamado selecionado
+          //Container(child: listaDetalheChamadoSelecionado()),
         ],
       ),
     );
@@ -64,32 +93,7 @@ class ScreenListaNotificacao extends StatelessWidget {
   //
   //
   //
-  Widget listaChamadoDispositivoTablet() {
-    //
-    return Row(
-      mainAxisSize: MainAxisSize.max,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // lista de chamados
-        SizedBox(
-          width: 400,
-          height: double.infinity,
-          child: Container(color: Colors.green), //listaChamados(), //
-        ),
-
-        // separacao
-        Container(color: Colors.grey, width: 1),
-
-        // detalhe do chamado selecionado
-        Container(child: listaDetalheChamadoSelecionado()),
-      ],
-    );
-  }
-
-  //
-  //
-  //
-  Widget listaChamadoDispositivoVertical() {
+  Widget listaNotificacaoDispositivoVertical() {
     return Expanded(child: listaChamados());
   }
 
@@ -98,7 +102,6 @@ class ScreenListaNotificacao extends StatelessWidget {
   //
   Widget listaChamados() {
     return GetBuilder<ControllerListaNotificacao>(
-      init: ControllerListaNotificacao(),
       builder: (ctl) => ctl.carregando
           ? mensagemAguardeGerandoLista()
           : ctl.erroLeitura
@@ -139,7 +142,8 @@ class ScreenListaNotificacao extends StatelessWidget {
     //
     return GestureDetector(
       onTap: () async {
-        Globais.notificacaoSelecionada = chat;
+        Get.find<ControllerListaNotificacao>().notificacaoSelecionada = chat;
+        Get.find<ControllerListaNotificacao>().update();
         if (largura < 880) openDialogDetalheNotificacao(context);
       },
       child: SizedBox(
@@ -213,7 +217,8 @@ class ScreenListaNotificacao extends StatelessWidget {
     //
     return GestureDetector(
       onTap: () async {
-        Globais.notificacaoSelecionada = chat;
+        Get.find<ControllerListaNotificacao>().notificacaoSelecionada = chat;
+        Get.find<ControllerListaNotificacao>().update();
         if (largura < 880) openDialogDetalheNotificacao(context);
       },
       child: Card(
@@ -284,7 +289,8 @@ class ScreenListaNotificacao extends StatelessWidget {
     //
     return GestureDetector(
       onTap: () async {
-        Globais.notificacaoSelecionada = chat;
+        Get.find<ControllerListaNotificacao>().notificacaoSelecionada = chat;
+        Get.find<ControllerListaNotificacao>().update();
         if (largura < 880) openDialogDetalheNotificacao(context);
       },
       child: Card(
@@ -420,44 +426,294 @@ class ScreenListaNotificacao extends StatelessWidget {
   //
   //
   //
-  AppBar appBar(BuildContext context) {
-    return AppBar(
-      backgroundColor: Globais.corAppBar,
-      title: TextoSimples(texto: 't_106'.tr, tamanho: 18, cor: Colors.white),
-      iconTheme: IconThemeData(color: Colors.white),
-      actions: [
-        IconButton(
-          onPressed: () {
-            Get.find<ControllerListaNotificacao>().buscaListaNotificacao();
-          },
-          icon: Icon(Icons.refresh),
-          color: Colors.white,
+  Widget _buildAvatar(String tipoMensagem) {
+    //
+    if (tipoMensagem == 'texto' || tipoMensagem == 'imagem') {
+      //
+      return Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(shape: BoxShape.circle),
+        child: CircleAvatar(
+          backgroundColor: Colors.white,
+          child: Icon(Icons.message, color: corMensagem, size: 25),
         ),
-        IconButton(
-          onPressed: () {
-            AwesomeDialog(
-              context: context,
-              dialogType: DialogType.question,
-              width: 500,
-              headerAnimationLoop: false,
-              animType: AnimType.rightSlide,
-              showCloseIcon: true,
-              closeIcon: const Icon(Icons.close_fullscreen_outlined),
-              title: '',
-              desc: 't_107'.tr,
-              onDismissCallback: (type) {},
-              btnCancelOnPress: () {},
-              btnOkOnPress: () {
-                Get.find<ControllerListaNotificacao>().excluirTodasNotificacao();
-              },
-              btnCancelText: 't_009'.tr,
-              btnOkText: 't_008'.tr,
-            ).show();
-          },
-          icon: const Icon(Icons.delete),
-          color: Colors.white,
+      );
+      //
+    }
+
+    //
+    if (tipoMensagem == 'chamado') {
+      //
+      return Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(shape: BoxShape.circle),
+        child: CircleAvatar(
+          backgroundColor: Colors.white,
+          child: Icon(Icons.call, color: corChamado, size: 25),
         ),
+      );
+      //
+    }
+
+    //
+    if (tipoMensagem == 'performance') {
+      //
+      return Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(shape: BoxShape.circle),
+        child: CircleAvatar(
+          backgroundColor: Colors.white,
+          child: Icon(Icons.bar_chart, color: corPerformance, size: 30),
+        ),
+      );
+      //
+    }
+
+    return const CircleAvatar(child: Icon(Icons.person));
+  }
+
+  //
+  //
+  //
+  Widget buildAvatarNotificacao(Uint8List profilePicture) {
+    //
+    return Container(
+      height: 40,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: Color.fromRGBO(240, 240, 240, 1), // Cor da borda
+          width: 1, // Largura da borda
+        ),
+      ),
+      child: profilePicture.isNotEmpty
+          ? CircleAvatar(backgroundImage: MemoryImage(profilePicture))
+          : Icon(Icons.message, color: corMensagem, size: 25),
+    );
+  }
+
+  //
+  //
+  //
+  void openDialogDetalheNotificacao(BuildContext context) {
+    //
+    showDialog(
+      context: context,
+      builder: (context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          backgroundColor: Colors.white,
+          child: listaDetalheChamadoSelecionado(),
+        );
+      },
+    );
+    //
+  }
+
+  //
+  //
+  //
+  Widget listaDetalheChamadoSelecionado() {
+    //
+    return SingleChildScrollView(
+      child: GetBuilder(
+        builder: (ControllerListaNotificacao ctl) {
+          //
+          Notificacao chat = ctl.notificacaoSelecionada;
+          // quando o tipo for 'texto' ou 'imagem')
+          Color corTipo =
+              corMensagem; // (chat.tipoNotificacao == 'texto' || chat.tipoNotificacao == 'imagem')
+          if (chat.tipoNotificacao == 'chamado') corTipo = corChamado;
+          if (chat.tipoNotificacao == 'performance') corTipo = corPerformance;
+
+          return ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Container(
+              color: Colors.white,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: double.infinity,
+                    color: corTipo,
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: TextoSimples(
+                        texto: 't_109'.tr,
+                        tamanho: 14, //
+                        bold: false,
+                        cor: Colors.white,
+                      ),
+                    ),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.only(
+                      left: 8.0, //
+                      right: 8.0,
+                      top: 10.0,
+                      bottom: 8.0,
+                    ),
+                    child: Row(
+                      children: [
+                        chat.tipoNotificacao == 'performance'
+                            ? _buildAvatar(chat.tipoNotificacao)
+                            //: _buildAvatar(chat.tipoNotificacao),
+                            : buildAvatarNotificacao(chat.profilePicture),
+                        SizedBox(width: 10),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            TextoSimples(
+                              texto: chat.remetente,
+                              tamanho: 17,
+                              bold: true, //
+                            ),
+                            TextoSimples(
+                              texto: chat.dataHoraNotificacao,
+                              tamanho: 12,
+                              bold: false, //
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: chat.tipoNotificacao == 'texto'
+                          ? detalheTipoTexto(chat.mensagem)
+                          : chat.tipoNotificacao == 'imagem'
+                          ? detalheTipoImagem(chat.codRecordMensagem)
+                          : chat.tipoNotificacao == 'chamado'
+                          ? detalheTipoChamado(chat)
+                          : detalheTipoPerformance(chat.mensagem),
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  largura < 880 ? Divider(height: 2) : SizedBox(width: 0),
+                  largura < 880
+                      ? Center(
+                          child: ElevatedButton(
+                            onPressed: () => Get.back(),
+                            style: ButtonStyle(
+                              shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                                RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+                              ),
+                              backgroundColor: WidgetStateProperty.all(corTipo),
+                              foregroundColor: WidgetStateProperty.all(
+                                const Color.fromARGB(255, 255, 255, 255),
+                              ),
+                            ),
+                            child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
+                          ),
+                        )
+                      : SizedBox(width: 0),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  //
+  //
+  //
+  //
+  Widget detalheTipoChamado(Notificacao chat) {
+    return Column(
+      children: [
+        Row(
+          children: [
+            SizedBox(width: 100, child: TextoSimples(texto: 't_065'.tr, tamanho: 12)),
+            TextoSimples(texto: chat.departamento, tamanho: 14, bold: true),
+          ],
+        ),
+        Row(
+          children: [
+            SizedBox(width: 100, child: TextoSimples(texto: 't_066'.tr, tamanho: 12)),
+            TextoSimples(texto: chat.workcenter, tamanho: 14, bold: true),
+          ],
+        ),
+        Row(
+          children: [
+            SizedBox(width: 100, child: TextoSimples(texto: 't_067'.tr, tamanho: 12)),
+            TextoSimples(texto: chat.equipamento, tamanho: 14, bold: true),
+          ],
+        ),
+        Row(
+          children: [
+            SizedBox(width: 100, child: TextoSimples(texto: 't_068'.tr, tamanho: 12)),
+            TextoSimples(texto: chat.motivo, tamanho: 14, bold: true),
+          ],
+        ),
+        SizedBox(height: 20),
       ],
+    );
+  }
+
+  //
+  //
+  //
+  //
+  Widget detalheTipoPerformance(String mensagem) {
+    return Column(
+      children: [
+        Row(children: [TextoSimples(texto: mensagem, tamanho: 14, bold: true)]),
+        SizedBox(height: 20),
+      ],
+    );
+  }
+
+  //
+  //
+  //
+  Widget detalheTipoTexto(String mensagem) {
+    return Card(
+      elevation: 0,
+      color: Colors.white,
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: TextoSimples(texto: mensagem, tamanho: 15, bold: false),
+      ),
+    );
+  }
+
+  //
+  //
+  //
+  Widget detalheTipoImagem(String codRecordMensagem) {
+    return SizedBox(
+      height: 170,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: Center(
+          child: SizedBox(
+            width: 200,
+            height: 200,
+            child: CachedNetworkImage(
+              imageUrl:
+                  'http://${usuario.ipServidor}:5000/nexel/usuario/arquivomensagemthumbnail?cod_record_mensagem=$codRecordMensagem',
+              placeholder: (context, url) => Center(
+                child: SizedBox(
+                  height: 30,
+                  width: 30,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                ),
+              ),
+              errorWidget: (context, url, error) => Icon(Icons.error),
+              fit: BoxFit.fill,
+            ),
+          ),
+        ),
+      ),
     );
   }
 
@@ -535,267 +791,4 @@ class ScreenListaNotificacao extends StatelessWidget {
   //
   //
   //
-  Widget _buildAvatar(String tipoMensagem) {
-    //
-    if (tipoMensagem == 'texto' || tipoMensagem == 'imagem') {
-      //
-      return Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(shape: BoxShape.circle),
-        child: CircleAvatar(
-          backgroundColor: Colors.white,
-          child: Icon(Icons.message, color: corMensagem, size: 25),
-        ),
-      );
-      //
-    }
-
-    //
-    if (tipoMensagem == 'chamado') {
-      //
-      return Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(shape: BoxShape.circle),
-        child: CircleAvatar(
-          backgroundColor: Colors.white,
-          child: Icon(Icons.call, color: corChamado, size: 25),
-        ),
-      );
-      //
-    }
-
-    //
-    if (tipoMensagem == 'performance') {
-      //
-      return Container(
-        width: 40,
-        height: 40,
-        decoration: BoxDecoration(shape: BoxShape.circle),
-        child: CircleAvatar(
-          backgroundColor: Colors.white,
-          child: Icon(Icons.bar_chart, color: corPerformance, size: 30),
-        ),
-      );
-      //
-    }
-
-    return const CircleAvatar(child: Icon(Icons.person));
-  }
-
-  //
-  //
-  //
-  Widget buildAvatarNotificacao(Uint8List profilePicture) {
-    //
-    return Container(
-      height: 40,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(
-          color: Color.fromRGBO(240, 240, 240, 1), // Cor da borda
-          width: 1, // Largura da borda
-        ),
-      ),
-      child: CircleAvatar(backgroundImage: MemoryImage(profilePicture)),
-    );
-  }
-
-  //
-  //
-  //
-  void openDialogDetalheNotificacao(BuildContext context) {
-    //
-    showDialog(
-      context: context,
-      builder: (context) {
-        return Dialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-          backgroundColor: Colors.white,
-          child: listaDetalheChamadoSelecionado(),
-        );
-      },
-    );
-    //
-  }
-
-  //
-  //
-  //
-  Widget listaDetalheChamadoSelecionado() {
-    //
-    Color corTipo =
-        (Globais.notificacaoSelecionada.tipoNotificacao == 'texto' ||
-            Globais.notificacaoSelecionada.tipoNotificacao == 'imagem')
-        ? corMensagem
-        : Globais.notificacaoSelecionada.tipoNotificacao == 'chamado'
-        ? corChamado
-        : corPerformance;
-    //
-
-    return SingleChildScrollView(
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(10),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              width: double.infinity,
-              color: corTipo,
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: TextoSimples(texto: 't_109'.tr, tamanho: 14, bold: false, cor: Colors.white),
-              ),
-            ),
-            Padding(
-              padding: EdgeInsets.only(left: 8.0, right: 8.0, top: 10.0, bottom: 8.0),
-              child: Row(
-                children: [
-                  Globais.notificacaoSelecionada.tipoNotificacao == 'performance'
-                      ? _buildAvatar(Globais.notificacaoSelecionada.tipoNotificacao)
-                      : buildAvatarNotificacao(Globais.notificacaoSelecionada.profilePicture),
-                  SizedBox(width: 10),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      TextoSimples(
-                        texto: Globais.notificacaoSelecionada.remetente,
-                        tamanho: 17,
-                        bold: true,
-                      ),
-                      TextoSimples(
-                        texto: Globais.notificacaoSelecionada.dataHoraNotificacao,
-                        tamanho: 12,
-                        bold: false,
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: SizedBox(
-                width: double.infinity,
-                child: Globais.notificacaoSelecionada.tipoNotificacao == 'texto'
-                    ? detalheTipoTexto(Globais.notificacaoSelecionada.mensagem)
-                    : Globais.notificacaoSelecionada.tipoNotificacao == 'imagem'
-                    ? detalheTipoImagem(Globais.notificacaoSelecionada.codRecordMensagem)
-                    : Globais.notificacaoSelecionada.tipoNotificacao == 'chamado'
-                    ? detalheTipoChamado(Globais.notificacaoSelecionada)
-                    : detalheTipoPerformance(Globais.notificacaoSelecionada.mensagem),
-              ),
-            ),
-            SizedBox(height: 20),
-            Divider(height: 2),
-            Center(
-              child: ElevatedButton(
-                onPressed: () => Get.back(),
-                style: ButtonStyle(
-                  shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                    RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                  ),
-                  backgroundColor: WidgetStateProperty.all(corTipo),
-                  foregroundColor: WidgetStateProperty.all(
-                    const Color.fromARGB(255, 255, 255, 255),
-                  ),
-                ),
-                child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  //
-  //
-  //
-  //
-  Widget detalheTipoChamado(Notificacao chat) {
-    return Column(
-      children: [
-        Row(
-          children: [
-            SizedBox(width: 70, child: TextoSimples(texto: 't_065'.tr, tamanho: 12)),
-            TextoSimples(texto: chat.departamento, tamanho: 14, bold: true),
-          ],
-        ),
-        Row(
-          children: [
-            SizedBox(width: 70, child: TextoSimples(texto: 't_066'.tr, tamanho: 12)),
-            TextoSimples(texto: chat.workcenter, tamanho: 14, bold: true),
-          ],
-        ),
-        Row(
-          children: [
-            SizedBox(width: 70, child: TextoSimples(texto: 't_067'.tr, tamanho: 12)),
-            TextoSimples(texto: chat.equipamento, tamanho: 14, bold: true),
-          ],
-        ),
-        Row(
-          children: [
-            SizedBox(width: 70, child: TextoSimples(texto: 't_068'.tr, tamanho: 12)),
-            TextoSimples(texto: chat.motivo, tamanho: 14, bold: true),
-          ],
-        ),
-        SizedBox(height: 20),
-      ],
-    );
-  }
-
-  //
-  //
-  //
-  //
-  Widget detalheTipoPerformance(String mensagem) {
-    return Column(
-      children: [
-        Row(children: [TextoSimples(texto: mensagem, tamanho: 14, bold: true)]),
-        SizedBox(height: 20),
-      ],
-    );
-  }
-
-  //
-  //
-  //
-  Widget detalheTipoTexto(String mensagem) {
-    return Card(
-      elevation: 2,
-      child: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: TextoSimples(texto: mensagem, tamanho: 15, bold: false),
-      ),
-    );
-  }
-
-  //
-  //
-  //
-  Widget detalheTipoImagem(String codRecordMensagem) {
-    return SizedBox(
-      height: 250,
-      width: double.infinity,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(10),
-        child: CachedNetworkImage(
-          imageUrl:
-              'http://${usuario.ipServidor}:5000/nexel/usuario/arquivomensagem?cod_record_mensagem=$codRecordMensagem',
-          placeholder: (context, url) => Center(
-            child: SizedBox(
-              height: 30,
-              width: 30,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            ),
-          ),
-          errorWidget: (context, url, error) => Icon(Icons.error),
-          fit: BoxFit.cover,
-        ),
-      ),
-    );
-  }
 }

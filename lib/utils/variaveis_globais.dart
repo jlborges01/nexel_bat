@@ -10,7 +10,6 @@ import 'package:nexel/models/model_fabrica.dart';
 import 'package:nexel/models/model_idiomas.dart';
 import 'package:nexel/models/model_mensagem_chat.dart';
 import 'package:nexel/models/model_mensagem.dart';
-import 'package:nexel/models/model_notificacao.dart';
 
 //
 //
@@ -85,8 +84,9 @@ class Globais {
   //
   //========================================================================
   static EstruturaChamado chamadoSelecionadoParaConsulta = EstruturaChamado();
+  static List<String> listaArquivosAnexados = [];
   //
-  static Notificacao notificacaoSelecionada = Notificacao();
+  //static Notificacao notificacaoSelecionada = Notificacao();
   //
   static List<Map> linguagens = [
     {

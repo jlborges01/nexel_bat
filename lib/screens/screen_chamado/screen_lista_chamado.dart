@@ -5,10 +5,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/models/model_chamado.dart';
-import 'package:nexel/screens/screen_chamado/controller/controller_consulta_chamado.dart';
 import 'package:nexel/screens/screen_chamado/controller/controller_lista_chamado.dart';
+import 'package:nexel/screens/screen_chamado/controller/method_buscar_lista_arquivos_anexados_chamado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_comuns_chamado.dart';
+import 'package:nexel/screens/screen_chamado/widget_comuns/widget_dialog_filtro_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
+import 'package:nexel/widget_comum/awesome_warning.dart';
+import 'package:nexel/widget_comum/dialog_aguarde.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
 //
@@ -37,16 +40,23 @@ class ScreenListaChamado extends StatelessWidget {
       init: ControllerListaChamado(),
       //
       builder: (ctl) => Scaffold(
-        backgroundColor: Colors.white,
-        appBar: appBar(context),
-        body: ctl.carregandoLista
-            ? mensagemAguardeGerandoLista()
-            : ctl.erroLeitura
-            ? mensagemErroLeitura()
-            // dependendo do tamanho da tela chama um metodo diferente
-            : larguraTela <= 880
-            ? telaCelular()
-            : telaTablet(),
+        backgroundColor: Globais.corBackgroundScaffold,
+        //appBar: appBar(context),
+        body: Column(
+          children: [
+            //
+            appBarPersonalizado(context),
+            //
+            ctl.carregandoLista
+                ? Expanded(child: mensagemAguardeGerandoLista())
+                : ctl.erroLeitura
+                ? Expanded(child: mensagemErroLeitura())
+                // dependendo do tamanho da tela chama um metodo diferente
+                : larguraTela <= 880
+                ? Expanded(child: listaChamadoDispositivoVertical())
+                : Expanded(child: listaChamadoDispositivoTablet()),
+          ],
+        ),
       ),
     );
     //
@@ -55,22 +65,21 @@ class ScreenListaChamado extends StatelessWidget {
   //
   //
   //
-  Widget telaCelular() {
+  Widget listaChamadoDispositivoVertical() {
     return listaChamados();
   }
 
   //
   //
   //
-  Widget telaTablet() {
+  Widget listaChamadoDispositivoTablet() {
     //
     return Row(
       mainAxisSize: MainAxisSize.max,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // lista de chamados
-        Container(
-          color: Colors.white,
+        SizedBox(
           height: double.infinity,
           width: 500,
           child: Padding(
@@ -79,7 +88,7 @@ class ScreenListaChamado extends StatelessWidget {
           ), //
         ),
         // separacao
-        Container(color: Colors.grey, width: 5),
+        Container(color: Colors.grey, width: 1),
         // detalhe dos chamados
         Expanded(
           child: Column(
@@ -88,9 +97,12 @@ class ScreenListaChamado extends StatelessWidget {
               barraSuperiorComandos(),
 
               //
-              Divider(height: 1,color: const Color.fromARGB(255, 202, 201, 201),),
+              Divider(height: 1, color: const Color.fromARGB(255, 202, 201, 201)),
               //
-              Expanded(child: detalheChamadoSelecionado()),
+              Expanded(child: Container(
+                color: Colors.white,
+                  child: detalheChamadoSelecionado())),
+              //Expanded(child: Container(color: Colors.amber,))
               //
             ],
           ),
@@ -200,17 +212,22 @@ class ScreenListaChamado extends StatelessWidget {
                 maxWidth: 400, // largura máxima
               ),
               child: GestureDetector(
-                onTap: () {
+                onTap: () async {
                   if (larguraTela >= 880) {
+
+                    mostrarDialogAguardePersonalizado(context, 'Wait', 'trying to connect to server');
+
                     ctl.indiceSelecionado = index;
                     Globais.chamadoSelecionadoParaConsulta = chamado;
-                    Get.find<ControllerConsultaChamado>().buscarListaArquivosAnexadosChamado();
+                    await buscarListaArquivosAnexadosChamado();
                     ctl.update();
                   }
                 },
                 child: Card(
                   elevation: 3,
-                  color: selecionado ? const Color.fromARGB(255, 204, 203, 203) : Colors.white,
+                  color: selecionado && larguraTela >= 880
+                      ? const Color.fromARGB(255, 204, 203, 203)
+                      : Colors.white,
                   child: IntrinsicHeight(
                     child: Padding(
                       padding: EdgeInsets.only(right: 10.0),
@@ -224,7 +241,7 @@ class ScreenListaChamado extends StatelessWidget {
                           dadosDoChamado(chamado),
                           //
                           larguraTela <= 880
-                              ? iconeAcaoChamado(chamado.indStatus, chamado)
+                              ? iconeAcaoChamado(context,chamado.indStatus, chamado)
                               : SizedBox(),
                           //
                         ],
@@ -314,14 +331,17 @@ class ScreenListaChamado extends StatelessWidget {
   //
   //
   //
-  Widget iconeAcaoChamado(String status, EstruturaChamado chamado) {
+  Widget iconeAcaoChamado(BuildContext context, String status, EstruturaChamado chamado) {
     return Column(
       children: [
         SizedBox(
           height: 30,
           child: IconButton(
-            onPressed: () {
+            onPressed: () async {
+              mostrarDialogAguardePersonalizado(context, 'Wait', 'trying to connect to server');
               Globais.chamadoSelecionadoParaConsulta = chamado;
+              await buscarListaArquivosAnexadosChamado();
+              Get.back();
               Get.toNamed('/consultachamado');
             },
             icon: Icon(Icons.visibility, size: 25),
@@ -443,289 +463,50 @@ class ScreenListaChamado extends StatelessWidget {
   //
   //
   //
-  AppBar appBar(BuildContext context) {
-    return AppBar(
-      title: TextoSimples(texto: 't_117'.tr, tamanho: 17, cor: Colors.white),
-      backgroundColor: const Color(0xFF0062C3),
-      iconTheme: IconThemeData(color: Colors.white),
-      actions: [
-        IconButton(
-          onPressed: () {
-            Get.find<ControllerListaChamado>().carregarListaChamados();
-          },
-          icon: Icon(Icons.refresh, size: 25, color: Colors.white),
-        ),
-        IconButton(
-          onPressed: () => abrirDialogFiltroStatus(context),
-          icon: Icon(Icons.filter_alt, size: 25, color: Colors.white),
-        ),
-      ],
-    );
-  }
-
-  //
-  //
-  //
-  Future<void> abrirDialogFiltroStatus(BuildContext context) {
-    return showDialog(
-      context: context,
-      builder: (context) {
-        return Dialog(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-          backgroundColor: Colors.white,
-          child: SingleChildScrollView(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(10),
-              child: GetBuilder<ControllerListaChamado>(
-                builder: (ctl) => Column(
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      color: Globais.corAppBar,
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: TextoSimples(
-                          texto: 't_118'.tr,
-                          tamanho: 14,
-                          bold: false,
-                          cor: Colors.white,
-                        ),
-                      ),
-                    ),
-
-                    SizedBox(height: 20),
-
-                    Row(
-                      children: [
-                        SizedBox(width: 10),
-                        SizedBox(width: 20, height: 20),
-                        Checkbox(
-                          value: ctl.statusTodos,
-                          onChanged: (valor) {
-                            ctl.statusTodos = valor ?? false;
-                            ctl.atualizarTodosStatus();
-                          },
-                        ),
-                      ],
-                    ),
-
-                    Row(
-                      children: [
-                        SizedBox(width: 10),
-                        Container(
-                          color: const Color.fromARGB(255, 10, 104, 1),
-                          width: 20,
-                          height: 20,
-                        ),
-                        Checkbox(
-                          value: ctl.statusCreated,
-                          onChanged: (valor) {
-                            ctl.statusCreated = valor ?? false;
-                            ctl.update();
-                          },
-                        ),
-                        SizedBox(width: 20),
-                        GestureDetector(
-                          onTap: () {
-                            ctl.statusCreated = !ctl.statusCreated;
-                            ctl.update();
-                          },
-                          child: TextoSimples(texto: 't_119'.tr, tamanho: 13),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        SizedBox(width: 10),
-                        Container(
-                          color: const Color.fromARGB(255, 61, 150, 233),
-                          width: 20,
-                          height: 20,
-                        ),
-                        Checkbox(
-                          value: ctl.statusAccepted,
-                          onChanged: (valor) {
-                            ctl.statusAccepted = valor ?? false;
-                            ctl.update();
-                          },
-                        ),
-                        SizedBox(width: 20),
-                        GestureDetector(
-                          onTap: () {
-                            ctl.statusAccepted = !ctl.statusAccepted;
-                            ctl.update();
-                          },
-                          child: TextoSimples(texto: 't_120'.tr, tamanho: 13),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        SizedBox(width: 10),
-                        Container(
-                          color: const Color.fromARGB(255, 28, 245, 9),
-                          width: 20,
-                          height: 20,
-                        ),
-                        Checkbox(
-                          value: ctl.statusWorking,
-                          onChanged: (valor) {
-                            ctl.statusWorking = valor ?? false;
-                            ctl.update();
-                          },
-                        ),
-                        SizedBox(width: 20),
-                        GestureDetector(
-                          onTap: () {
-                            ctl.statusWorking = !ctl.statusWorking;
-                            ctl.update();
-                          },
-                          child: TextoSimples(texto: 't_121'.tr, tamanho: 13),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        SizedBox(width: 10),
-                        Container(
-                          color: const Color.fromARGB(255, 8, 11, 230),
-                          width: 20,
-                          height: 20,
-                        ),
-                        Checkbox(
-                          value: ctl.statusResolved,
-                          onChanged: (valor) {
-                            ctl.statusResolved = valor ?? false;
-                            ctl.update();
-                          },
-                        ),
-                        SizedBox(width: 20),
-                        GestureDetector(
-                          onTap: () {
-                            ctl.statusResolved = !ctl.statusResolved;
-                            ctl.update();
-                          },
-                          child: TextoSimples(texto: 't_122'.tr, tamanho: 13),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        SizedBox(width: 10),
-                        Container(
-                          color: const Color.fromARGB(255, 240, 96, 13),
-                          width: 20,
-                          height: 20,
-                        ),
-                        Checkbox(
-                          value: ctl.statusNotAsnwered,
-                          onChanged: (valor) {
-                            ctl.statusNotAsnwered = valor ?? false;
-                            ctl.update();
-                          },
-                        ),
-                        SizedBox(width: 20),
-                        GestureDetector(
-                          onTap: () {
-                            ctl.statusNotAsnwered = !ctl.statusNotAsnwered;
-                            ctl.update();
-                          },
-                          child: TextoSimples(texto: 't_123'.tr, tamanho: 13),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        SizedBox(width: 10),
-                        Container(
-                          color: const Color.fromARGB(255, 189, 189, 189),
-                          width: 20,
-                          height: 20,
-                        ),
-                        Checkbox(
-                          value: ctl.statusCanceled,
-                          onChanged: (valor) {
-                            ctl.statusCanceled = valor ?? false;
-                            ctl.update();
-                          },
-                        ),
-                        SizedBox(width: 20),
-                        GestureDetector(
-                          onTap: () {
-                            ctl.statusCanceled = !ctl.statusCanceled;
-                            ctl.update();
-                          },
-                          child: TextoSimples(texto: 't_124'.tr, tamanho: 13),
-                        ),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        SizedBox(width: 10),
-                        Container(
-                          color: const Color.fromARGB(255, 189, 189, 189),
-                          width: 20,
-                          height: 20,
-                        ),
-                        Checkbox(
-                          value: ctl.statusCanceledUser,
-                          onChanged: (valor) {
-                            ctl.statusCanceledUser = valor ?? false;
-                            ctl.update();
-                          },
-                        ),
-                        SizedBox(width: 20),
-                        GestureDetector(
-                          onTap: () {
-                            ctl.statusCanceledUser = !ctl.statusCanceledUser;
-                            ctl.update();
-                          },
-                          child: TextoSimples(texto: 't_125'.tr, tamanho: 13),
-                        ),
-                      ],
-                    ),
-                    Divider(height: 2),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        ElevatedButton(
-                          onPressed: () => Get.back(),
-                          style: ButtonStyle(
-                            shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                            ),
-                            backgroundColor: WidgetStateProperty.all(Globais.corAppBar),
-                            foregroundColor: WidgetStateProperty.all(
-                              const Color.fromARGB(255, 255, 255, 255),
-                            ),
-                          ),
-                          child: Text('t_009'.tr, style: TextStyle(fontSize: 16)),
-                        ),
-                        ElevatedButton(
-                          onPressed: () async {
-                            await Get.find<ControllerListaChamado>().aplicarFiltroListaChamados();
-                            Get.back();
-                          },
-                          style: ButtonStyle(
-                            shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                            ),
-                            backgroundColor: WidgetStateProperty.all(Globais.corAppBar),
-                            foregroundColor: WidgetStateProperty.all(
-                              const Color.fromARGB(255, 255, 255, 255),
-                            ),
-                          ),
-                          child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
+  Widget appBarPersonalizado(BuildContext context) {
+    return Container(
+      height: 75,
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.2), // cor e opacidade da sombra
+            offset: const Offset(0, 4), // deslocamento: 0 no eixo X, 4 no eixo Y (sombra pra baixo)
+            blurRadius: 3, // suaviza a sombra
+            spreadRadius: 0, // controla o quanto a sombra se espalha
           ),
-        );
-      },
+        ],
+      ),
+      child: Padding(
+        padding: EdgeInsets.only(top: 35.0),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(width: 15),
+            IconButton(
+              onPressed: () {
+                Get.back();
+              },
+              icon: const Icon(Icons.arrow_back),
+              color: Globais.corAppBar,
+            ),
+            SizedBox(width: 5),
+            TextoSimples(texto: 't_117'.tr, tamanho: 18, cor: Globais.corAppBar),
+            Expanded(child: SizedBox(width: 1)),
+            IconButton(
+              onPressed: () {
+                Get.find<ControllerListaChamado>().carregarListaChamados();
+              },
+              icon: Icon(Icons.refresh, size: 25, color: Globais.corAppBar),
+            ),
+            IconButton(
+              onPressed: () => abrirDialogFiltroStatus(context),
+              icon: Icon(Icons.filter_alt, size: 25, color: Globais.corAppBar),
+            ),
+            SizedBox(width: 15),
+          ],
+        ),
+      ), //
     );
   }
 
