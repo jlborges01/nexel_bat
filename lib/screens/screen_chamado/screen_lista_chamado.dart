@@ -10,7 +10,6 @@ import 'package:nexel/screens/screen_chamado/controller/method_buscar_lista_arqu
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_comuns_chamado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_dialog_filtro_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/widget_comum/awesome_warning.dart';
 import 'package:nexel/widget_comum/dialog_aguarde.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
@@ -214,12 +213,11 @@ class ScreenListaChamado extends StatelessWidget {
               child: GestureDetector(
                 onTap: () async {
                   if (larguraTela >= 880) {
-
-                    mostrarDialogAguardePersonalizado(context, 'Wait', 'trying to connect to server');
-
+                    mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_053'.tr);
                     ctl.indiceSelecionado = index;
                     Globais.chamadoSelecionadoParaConsulta = chamado;
                     await buscarListaArquivosAnexadosChamado();
+                    Get.back();
                     ctl.update();
                   }
                 },
@@ -338,7 +336,7 @@ class ScreenListaChamado extends StatelessWidget {
           height: 30,
           child: IconButton(
             onPressed: () async {
-              mostrarDialogAguardePersonalizado(context, 'Wait', 'trying to connect to server');
+              mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_053'.tr);
               Globais.chamadoSelecionadoParaConsulta = chamado;
               await buscarListaArquivosAnexadosChamado();
               Get.back();

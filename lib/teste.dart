@@ -57,7 +57,7 @@ class _TesteState extends State<Teste> {
                 order by id_record desc 
                 limit 1
                 ''';
-                var resultado = await SqliteCrud.selectSqlite(sql, []);
+                var resultado = await SqliteCrud.selectSqlite(sql: sql, parametros: []);
                 print('resultado = $resultado');
               },
               child: Text('listar y'), //

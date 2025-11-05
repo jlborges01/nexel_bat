@@ -333,97 +333,100 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
             );
           }
 
-          return Card(
-            elevation: 2,
-            color: selecionado
-                ? const Color.fromARGB(255, 204, 203, 203) //
-                : Colors.white,
-            child: Padding(
-              padding: EdgeInsets.only(left: 8.0, right: 8.0, top: 4.0, bottom: 4.0),
-              child: ListTile(
-                onLongPress: () {
-                  if (chat.indGrupo == '1') {
-                    print('VAI ABRIR O GRUPO PARA EDICAO');
-                    //_abrirEdicaoGrupo(chat);
-                  }
+          return SizedBox            (
+            height: 90,
+            child: Card(
+              elevation: 2,
+              color: selecionado
+                  ? const Color.fromARGB(255, 204, 203, 203) //
+                  : Colors.white,
+              child: Padding(
+                padding: EdgeInsets.only(left: 8.0, right: 8.0, top: 4.0, bottom: 4.0),
+                child: ListTile(
+                  onLongPress: () {
+                    if (chat.indGrupo == '1') {
+                      print('VAI ABRIR O GRUPO PARA EDICAO');
+                      //_abrirEdicaoGrupo(chat);
+                    }
 
-                  if (chat.indGrupo == '0') {
-                    AwesomeDialog(
-                      context: context,
-                      dialogType: DialogType.question,
-                      width: 500,
-                      headerAnimationLoop: false,
-                      animType: AnimType.rightSlide,
-                      showCloseIcon: true,
-                      closeIcon: const Icon(Icons.close_fullscreen_outlined),
-                      title: '',
-                      desc: 't_058'.tr,
-                      onDismissCallback: (type) {},
-                      btnCancelOnPress: () {
-                        print('cancelar');
-                      },
-                      btnOkOnPress: () {
-                        ctl.deletarChatSelecionado(chat.codRecordChat);
-                      },
-                      btnCancelText: 't_009'.tr,
-                      btnOkText: 't_008'.tr,
-                    ).show();
-                  }
-                },
-                onTap: () {
-                  //
-                  if (larguraTela >= 880) {
-                    ctl.indiceSelecionado = index;
-                    ctl.update();
-                  }
-
-                  ctl.chatSelecionadoProfile.value = chat.profilePicture;
-                  ctl.chatSelecionadoNome.value = chat.nomeExibicao;
-                  ctl.chatSelecionadoIndGrupo.value = chat.indGrupo;
-
-                  Globais.chatSelecionadoCodRecord = chat.codRecordChat;
-                  Globais.chatSelecionadoNome = chat.nomeExibicao;
-                  Globais.chatSelecionadoIndGrupo = chat.indGrupo;
-                  Globais.chatSelecionadoProfile = chat.profilePicture;
-                  //
-                  if (larguraTela <= 880) {
+                    if (chat.indGrupo == '0') {
+                      AwesomeDialog(
+                        context: context,
+                        dialogType: DialogType.question,
+                        width: 500,
+                        headerAnimationLoop: false,
+                        animType: AnimType.rightSlide,
+                        showCloseIcon: true,
+                        closeIcon: const Icon(Icons.close_fullscreen_outlined),
+                        title: '',
+                        desc: 't_058'.tr,
+                        onDismissCallback: (type) {},
+                        btnCancelOnPress: () {
+                          print('cancelar');
+                        },
+                        btnOkOnPress: () {
+                          ctl.deletarChatSelecionado(chat.codRecordChat);
+                        },
+                        btnCancelText: 't_009'.tr,
+                        btnOkText: 't_008'.tr,
+                      ).show();
+                    }
+                  },
+                  onTap: () {
                     //
-                    ctl.pararLeituraListaNovasMensagens();
+                    if (larguraTela >= 880) {
+                      ctl.indiceSelecionado = index;
+                      ctl.update();
+                    }
 
+                    ctl.chatSelecionadoProfile.value = chat.profilePicture;
+                    ctl.chatSelecionadoNome.value = chat.nomeExibicao;
+                    ctl.chatSelecionadoIndGrupo.value = chat.indGrupo;
+
+                    Globais.chatSelecionadoCodRecord = chat.codRecordChat;
+                    Globais.chatSelecionadoNome = chat.nomeExibicao;
+                    Globais.chatSelecionadoIndGrupo = chat.indGrupo;
+                    Globais.chatSelecionadoProfile = chat.profilePicture;
+                    //
+                    if (larguraTela <= 880) {
+                      //
+                      ctl.pararLeituraListaNovasMensagens();
+
+                      //
+                      //
+                      Get.toNamed('/chat')?.then((valor) {
+                        ctl.reiniciarLeituraListaNovasMensagens();
+                      });
+                    }
                     //
                     //
-                    Get.toNamed('/chat')?.then((valor) {
-                      ctl.reiniciarLeituraListaNovasMensagens();
-                    });
-                  }
-                  //
-                  //
-                },
-                leading: _buildAvatar(chat),
-                title: Column(
-                  mainAxisSize: MainAxisSize.max,
-                  children: [
-                    Row(
-                      children: [
-                        //
-                        nomeExibicao(
-                          chat.nomeExibicao, //
-                        ),
-                        //
-                        dataUltimaMensagem(chat.dttRecord),
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        //
-                        textoUltimaMensagemRecebida(chat.indTipoMensagem, textoUltimaMensagem),
-                        //
-                        qtdMensagensNaoLidas(
-                          chat.qtdMensagensNaoLidas, //
-                        ),
-                      ],
-                    ),
-                  ],
+                  },
+                  leading: _buildAvatar(chat),
+                  title: Column(
+                    mainAxisSize: MainAxisSize.max,
+                    children: [
+                      Row(
+                        children: [
+                          //
+                          nomeExibicao(
+                            chat.nomeExibicao, //
+                          ),
+                          //
+                          dataUltimaMensagem(chat.dttRecord),
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          //
+                          textoUltimaMensagemRecebida(chat.indTipoMensagem, textoUltimaMensagem),
+                          //
+                          qtdMensagensNaoLidas(
+                            chat.qtdMensagensNaoLidas, //
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),

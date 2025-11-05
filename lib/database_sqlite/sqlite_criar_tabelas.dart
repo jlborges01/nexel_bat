@@ -11,7 +11,6 @@ Future<void> criarTabelasSqlite() async {
           val_valor TEXT
         )
       ''';
-
     await SqliteCrud.criarTabelaSqlite(sql);
     //
     //
@@ -31,8 +30,12 @@ Future<void> criarTabelasSqlite() async {
           ind_active TEXT
         )
       ''';
-
     await SqliteCrud.criarTabelaSqlite(sql);
+
+    //
+    //
+
+
   } catch (e) {
     print('erro ao criarTabelasSqlite: $e');
   }

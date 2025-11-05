@@ -60,6 +60,9 @@ class ControllerChat extends GetxController {
     procurarNovasMensagensLista.value = false;
   }
 
+  //
+  //
+  //
   void reiniciarLeituraListaNovasMensagens() {
     //monitoraListaNovasMensagens();
     procurarNovasMensagensLista.value = true;
@@ -236,7 +239,7 @@ class ControllerChat extends GetxController {
       parametros.add(usuario.codRecord);
       parametros.add('chat_font_size');
 
-      var tamanho = await SqliteCrud.selectSqlite(sql, parametros);
+      var tamanho = await SqliteCrud.selectSqlite(sql: sql,parametros: parametros);
 
       if (tamanho.isEmpty) {
         sql = '''

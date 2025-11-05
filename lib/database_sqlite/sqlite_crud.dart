@@ -32,10 +32,10 @@ class SqliteCrud {
   //
   //
   //
-  static Future<dynamic> selectSqlite(
-    String sql,
-    List<dynamic> parametros, //
-  ) async {
+  static Future<dynamic> selectSqlite({
+    required String sql,
+    required List<dynamic> parametros, //
+  }) async {
     //
     try {
       //
