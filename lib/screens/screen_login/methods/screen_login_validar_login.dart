@@ -51,11 +51,13 @@ void validarLogin(BuildContext context, String userController, String passwordCo
   //
   await gravarPreferenceToken(usuario.token ?? '', userController);
 
+  //Get.toNamed('/teste');
+
   //
   await buscaListaMenuUsuario();
 
   //
-  //Get.back();
+  Get.back();
 
   //
   // verifica se o usuário está cadastrado em mais de uma fábrica

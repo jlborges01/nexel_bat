@@ -4,6 +4,7 @@
 //
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -12,8 +13,6 @@ import 'package:nexel/comunicacao_api/api_post.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_mensagem_chat.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
-//import 'package:nexel/preferences/preferences_config_chat_direto.dart';
-import 'package:nexel/utils/variaveis_globais.dart';
 
 //
 //
@@ -47,6 +46,10 @@ class ControllerChatDireto extends GetxController {
   bool habilitarSalvarConfiguracao = false;
   bool erroLeitura = false;
   bool gerandoListaChatDireto = false;
+  String chatSelecionadoCodRecord = '';
+  String chatSelecionadoNome = '';
+  String chatSelecionadoIndGrupo = '';
+  Uint8List chatSelecionadoProfile = Uint8List(0);
 
   //
   //
@@ -58,10 +61,10 @@ class ControllerChatDireto extends GetxController {
     //
     //buscarPreferenceConfigChatDireto();
     //
-    if (Globais.chatSelecionadoCodRecord != '') {
+    //if (Globais.chatSelecionadoCodRecord != '') {
       gerandoListaChatDireto = true;
       erroLeitura = false;
-    }
+    //}
 
     primeiraAtualizacao = true;
     ultimoCodRecordMensagemUsuario = '';
@@ -89,10 +92,10 @@ class ControllerChatDireto extends GetxController {
       try {
         //
 
-        if (Globais.chatSelecionadoCodRecord != '') {
+        if (chatSelecionadoCodRecord != '') {
           //
-          if (codRecordAnterior != Globais.chatSelecionadoCodRecord) {
-            codRecordAnterior = Globais.chatSelecionadoCodRecord!;
+          if (codRecordAnterior != chatSelecionadoCodRecord) {
+            codRecordAnterior = chatSelecionadoCodRecord;
             listaMensagensChat.clear();
             ultimoCodRecordMensagemUsuario = '';
             dataAnterior = '';
@@ -151,7 +154,7 @@ class ControllerChatDireto extends GetxController {
       "nomeDevice": usuario.nomeDevice,
       "ipDevice": usuario.ipDevice,
       "codRecordUser": usuario.codRecord,
-      "codRecordChat": Globais.chatSelecionadoCodRecord,
+      "codRecordChat": chatSelecionadoCodRecord,
       "codRecordMensagem": ultimoCodRecordMensagemUsuario,
     };
 
@@ -239,7 +242,7 @@ class ControllerChatDireto extends GetxController {
         "nomeDevice": usuario.nomeDevice,
         "ipDevice": usuario.ipDevice,
         "codRecordUser": usuario.codRecord,
-        "codRecordChat": Globais.chatSelecionadoCodRecord,
+        "codRecordChat": chatSelecionadoCodRecord,
         "imagemBase64": imagemBase64,
         "tipo": "arquivo", // controle no back-end
       };
@@ -271,7 +274,7 @@ class ControllerChatDireto extends GetxController {
         "nomeDevice": usuario.nomeDevice,
         "ipDevice": usuario.ipDevice,
         "codRecordUser": usuario.codRecord,
-        "codRecordChat": Globais.chatSelecionadoCodRecord,
+        "codRecordChat": chatSelecionadoCodRecord,
         "textoMensagem": textoMensagemCriptografado.base64.toString(),
       };
 

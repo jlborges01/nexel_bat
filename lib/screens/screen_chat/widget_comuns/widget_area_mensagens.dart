@@ -8,7 +8,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/main.dart';
-import 'package:nexel/screens/screen_chat/controller/controller_chat_direto.dart';
+import 'package:nexel/screens/screen_chat/controller/controller_chat_lista.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_mensagem_comum.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_mensagem_enviada.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_mensagem_recebida.dart';
@@ -28,13 +28,10 @@ Widget areaMensagens(BuildContext context) {
     child: Container(
       color: Colors.white,
       child: GetBuilder(
-        init: ControllerChatDireto(),
         builder:
-            (ControllerChatDireto ctl) => //
+            (ControllerChat ctl) => //
         ctl.gerandoListaChatDireto
             ? mensagemAguardeGerandoLista()
-            : ctl.erroLeitura
-            ? mensagemErroLeitura()
             : Scrollbar(
           controller: ctl.scrollController,
           interactive: true,

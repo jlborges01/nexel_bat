@@ -6,7 +6,6 @@ import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/api_get.dart';
 import 'package:nexel/comunicacao_api/api_post.dart';
-import 'package:nexel/database_sqlite/sqlite_crud.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_mensagem.dart';
 import 'package:nexel/models/model_notificacao.dart';

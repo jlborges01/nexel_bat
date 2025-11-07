@@ -56,7 +56,7 @@ class Globais {
   //static String idiomaGravadoB = '';
   //
   static Color corAppBar = Color(0xFF0062C3);
-  static Color corBackgroundScaffold = const Color.fromARGB(255, 232, 231, 231);
+  static Color corBackgroundScaffold =  Color(0xFFF5F5F5); //const Color.fromARGB(255, 232, 231, 231);
   //
   static String parametroCodRecordUser = '';
   static String parametroNomeUsuario = '';
@@ -77,16 +77,16 @@ class Globais {
   //
   // parametros para a tela chat direto
   //
-  static String? chatSelecionadoNome = '';
-  static String? chatSelecionadoIndGrupo = '';
-  static Uint8List? chatSelecionadoProfile = Uint8List(0);
-  static String? chatSelecionadoCodRecord = '';
+  //static String? chatSelecionadoNome = '';
+  //static String? chatSelecionadoIndGrupo = '';
+  //static Uint8List? chatSelecionadoProfile = Uint8List(0);
+  //static String? chatSelecionadoCodRecord = '';
   //
   //========================================================================
   static EstruturaChamado chamadoSelecionadoParaConsulta = EstruturaChamado();
   static List<String> listaArquivosAnexados = [];
   //
-  //static Notificacao notificacaoSelecionada = Notificacao();
+  static String codRecordUltimaMensagemLida = 'start';
   //
   static List<Map> linguagens = [
     {

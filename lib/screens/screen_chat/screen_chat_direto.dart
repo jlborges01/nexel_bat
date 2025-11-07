@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_chat/controller/controller_chat_direto.dart';
+import 'package:nexel/screens/screen_chat/controller/controller_chat_lista.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_area_mensagens.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_barra_inferior_digitar_mensagem.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
@@ -44,9 +45,9 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
   @override
   void initState() {
     super.initState();
-    FlutterBackgroundService().invoke('chatAberto', {
-      'codRecordChat': Globais.chatSelecionadoCodRecord,
-    });
+    //FlutterBackgroundService().invoke('chatAberto', {
+    //  'codRecordChat': Globais.chatSelecionadoCodRecord,
+    //});
   }
 
   //
@@ -89,23 +90,7 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
     );
   }
 
-  //
-  //
-  //
-  AppBar appBar() {
-    return AppBar(
-      backgroundColor: Globais.corAppBar,
-      automaticallyImplyLeading: false,
-      title: Row(
-        children: [
-          buildAvatarChat(Globais.chatSelecionadoIndGrupo, Globais.chatSelecionadoProfile),
-          SizedBox(width: 5),
-          TextoSimples(texto: '${Globais.chatSelecionadoNome}', tamanho: 16, cor: Colors.white),
-        ],
-      ),
-      actions: [],
-    );
-  }
+
 
   //
   //
@@ -126,25 +111,27 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
       ),
       child: Padding(
         padding: EdgeInsets.only(top: 35.0),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            IconButton(
-              onPressed: () {
-                Get.back();
-              },
-              icon: const Icon(Icons.arrow_back),
-              color: Globais.corAppBar,
-            ),
-            SizedBox(width: 20),
-            buildAvatarChat(Globais.chatSelecionadoIndGrupo, Globais.chatSelecionadoProfile),
-            SizedBox(width: 5),
-            TextoSimples(
-              texto: '${Globais.chatSelecionadoNome}',
-              tamanho: 16,
-              cor: Globais.corAppBar,
-            ),
-          ],
+        child: GetBuilder(
+          builder: (ControllerChat ctl) => Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              IconButton(
+                onPressed: () {
+                  Get.back();
+                },
+                icon: const Icon(Icons.arrow_back),
+                color: Globais.corAppBar,
+              ),
+              SizedBox(width: 20),
+              buildAvatarChat(ctl.chatSelecionadoIndGrupo, ctl.chatSelecionadoProfile),
+              SizedBox(width: 5),
+              TextoSimples(
+                texto: ctl.chatSelecionadoNome,
+                tamanho: 16,
+                cor: Globais.corAppBar,
+              ),
+            ],
+          ),
         ),
       ), //
     );

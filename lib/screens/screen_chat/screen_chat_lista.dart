@@ -30,7 +30,7 @@ var alturaTela = 0.0;
 
 //
 //
-//
+//---------------------------------------------
 class ScreenListChat extends StatefulWidget {
   const ScreenListChat({super.key});
 
@@ -40,22 +40,18 @@ class ScreenListChat extends StatefulWidget {
 
 //
 //
-//
+//---------------------------------------------
 class _ChatListScreenStateBAT extends State<ScreenListChat> {
   //
-  //
-  //
-  //final bool _carregando = true;
   final TextEditingController _searchController = TextEditingController();
-
   //
-  //
-  //
+  //---------------------------------------------
   @override
   void initState() {
     super.initState();
   }
 
+  //---------------------------------------------
   @override
   void dispose() {
     //Get.delete<ControllerChat>();
@@ -64,7 +60,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
 
   //
   //
-  //
+  //---------------------------------------------
   @override
   Widget build(BuildContext context) {
     //
@@ -79,16 +75,16 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
     return GetBuilder<ControllerChat>(
       init: ControllerChat(),
       builder: (ctl) => Scaffold(
-        backgroundColor: Globais.corBackgroundScaffold,
+        backgroundColor:  Globais.corBackgroundScaffold,
         //appBar: appBar(),
         body: Column(
           children: [
             appBarPersonalizado(),
             larguraTela <= 880
                 //  quando for celular
-                ? listaChatDispositivoVertical(ctl.gerandoListaChats.value, ctl.erroLeitura.value)
+                ? listaChatDispositivoVertical(ctl.gerandoListaChats, ctl.erroLeitura)
                 // quando for tablet
-                : listaChatDispositivoTablet(ctl.gerandoListaChats.value, ctl.erroLeitura.value),
+                : listaChatDispositivoTablet(ctl.gerandoListaChats, ctl.erroLeitura),
           ],
         ),
       ),
@@ -97,7 +93,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
 
   //
   //
-  //
+  //---------------------------------------------
   Widget listaChatDispositivoVertical(bool gerandoLista, bool erroLeitura) {
     return Expanded(
       child: ConstrainedBox(
@@ -131,8 +127,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
 
   //
   //
-  //
-  //
+  //---------------------------------------------
   Widget listaChatDispositivoTablet(bool gerandoLista, bool erroLeitura) {
     return Expanded(
       child: Row(
@@ -172,7 +167,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
 
   //
   //
-  //
+  //---------------------------------------------
   Widget areaChatHorizontal() {
     return Expanded(
       child: SizedBox(
@@ -192,9 +187,11 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
 
               //
               // onde digita as mensagens
-              Globais.chatSelecionadoCodRecord != ''
-                  ? barraInferiorDigitarMensagemNew(context)
-                  : Container(color: Colors.transparent, height: 50),
+              barraInferiorDigitarMensagemNew(context),
+
+              //Globais.chatSelecionadoCodRecord != ''
+              //    ? barraInferiorDigitarMensagemNew(context)
+              //    : Container(color: Colors.transparent, height: 50),
 
               // barra inferior
               Container(height: 50, color: Globais.corBackgroundScaffold),
@@ -205,11 +202,9 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
     );
   }
 
-
-
   //
   //
-  //
+  //---------------------------------------------
   Widget chatDireto() {
     double maxWidthMensagem = MediaQuery.of(context).size.width < 400 ? 250 : 500;
 
@@ -270,9 +265,10 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                 ),
               ),
               //
-              Globais.chatSelecionadoCodRecord != ''
-                  ? BarraInferiorDigitarMensagem()
-                  : Container(color: Colors.transparent),
+              BarraInferiorDigitarMensagem(),
+              //Globais.chatSelecionadoCodRecord != ''
+              //    ? BarraInferiorDigitarMensagem()
+              //    : Container(color: Colors.transparent),
 
               //
               Container(height: 50, color: Globais.corBackgroundScaffold),
@@ -286,29 +282,28 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
 
   //
   //
-  //
-  //
-  //
-  //
+  //---------------------------------------------
   Widget cabecalhoChatDireto() {
     return Container(
       width: double.infinity,
       height: 60,
       color: const Color.fromARGB(255, 227, 226, 226),
-      child: Row(
-        mainAxisSize: MainAxisSize.max,
-        children: [
-          buildAvatarChat(Globais.chatSelecionadoIndGrupo, Globais.chatSelecionadoProfile),
-          SizedBox(width: 5),
-          TextoSimples(texto: '${Globais.chatSelecionadoNome}', tamanho: 16, cor: Colors.black),
-        ],
+      child: GetBuilder(
+        builder: (ControllerChat ctl) => Row(
+          mainAxisSize: MainAxisSize.max,
+          children: [
+            buildAvatarChat(ctl.chatSelecionadoIndGrupo, ctl.chatSelecionadoProfile),
+            SizedBox(width: 5),
+            TextoSimples(texto: ctl.chatSelecionadoNome, tamanho: 16, cor: Colors.black),
+          ],
+        ),
       ), //
     );
   }
 
   //
   //
-  //
+  //---------------------------------------------
   Widget listaChat() {
     //
     return GetBuilder(
@@ -379,14 +374,12 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                       ctl.update();
                     }
 
-                    ctl.chatSelecionadoProfile.value = chat.profilePicture;
-                    ctl.chatSelecionadoNome.value = chat.nomeExibicao;
-                    ctl.chatSelecionadoIndGrupo.value = chat.indGrupo;
+                    ctl.chatSelecionadoCodRecord = chat.codRecordChat;
+                    ctl.chatSelecionadoProfile = chat.profilePicture;
+                    ctl.chatSelecionadoNome = chat.nomeExibicao;
+                    ctl.chatSelecionadoIndGrupo = chat.indGrupo;
+                    ctl.chatSelecionadoProfile = chat.profilePicture;
 
-                    Globais.chatSelecionadoCodRecord = chat.codRecordChat;
-                    Globais.chatSelecionadoNome = chat.nomeExibicao;
-                    Globais.chatSelecionadoIndGrupo = chat.indGrupo;
-                    Globais.chatSelecionadoProfile = chat.profilePicture;
                     //
                     if (larguraTela <= 880) {
                       //
@@ -438,7 +431,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
 
   //
   //
-  //
+  //---------------------------------------------
   Widget iconeAdicionarNovoChat() {
     return Positioned(
       bottom: 70,
@@ -455,47 +448,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
 
   //
   //
-  //
-  AppBar appBar() {
-    return AppBar(
-      backgroundColor: Colors.white,
-      title: TextoSimples(texto: 't_025'.tr, tamanho: 18, cor: Globais.corAppBar),
-      iconTheme: IconThemeData(color: Globais.corAppBar),
-      actions: [
-        PopupMenuButton<String>(
-          icon: const Icon(Icons.add),
-          onSelected: (value) {
-            if (value == 'nova_conversa') {
-              //iniciarNovaConversa();
-            } else if (value == 'criar_grupo') {
-              //criarGrupo();
-            }
-          },
-          itemBuilder: (context) => [
-            PopupMenuItem(
-              child: InkWell(
-                onTap: () {
-                  Get.toNamed('/addchat');
-                },
-                child: Text('t_059'.tr),
-              ),
-            ),
-          ],
-        ),
-        IconButton(
-          onPressed: () {
-            configurarTamanhoFonteChat(context);
-          },
-          icon: const Icon(Icons.settings),
-          color: Globais.corAppBar,
-        ),
-      ],
-    );
-  }
-
-  //
-  //
-  //
+  //---------------------------------------------
   Widget appBarPersonalizado() {
     return Container(
       height: 75,
@@ -560,7 +513,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
 
   //
   //
-  //
+  //---------------------------------------------
   Padding barraPesquisa() {
     return Padding(
       padding: const EdgeInsets.only(left: 10.0, right: 10.0),
@@ -595,7 +548,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
 
   //
   //
-  //
+  //---------------------------------------------
   Expanded nomeExibicao(String nome) {
     return Expanded(
       child: TextoSimples(
@@ -608,7 +561,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
 
   //
   //
-  //
+  //---------------------------------------------
   Widget textoUltimaMensagemRecebida(String tipoMensagem, String textoMensagem) {
     return Expanded(
       child: Container(
@@ -627,7 +580,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
 
   //
   //
-  //
+  //---------------------------------------------
   Widget qtdMensagensNaoLidas(String quantidade) {
     return Center(
       child: quantidade == '0'
@@ -646,7 +599,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
 
   //
   //
-  //
+  //---------------------------------------------
   Widget dataUltimaMensagem(String data) {
     return Center(
       child: TextoSimples(
@@ -659,7 +612,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
 
   //
   //
-  //
+  //---------------------------------------------
   Widget _buildAvatar(Mensagem chat) {
     //
     if (chat.indGrupo == '1') {
