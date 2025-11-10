@@ -3,6 +3,7 @@
 //
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
+import 'package:nexel/comunicacao_api/post/post_deletar_chat_selecionado.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_mensagem.dart';
 import 'package:nexel/screens/screen_chat/controller/controller_chat_direto.dart';
@@ -359,8 +360,8 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                         btnCancelOnPress: () {
                           print('cancelar');
                         },
-                        btnOkOnPress: () {
-                          ctl.deletarChatSelecionado(chat.codRecordChat);
+                        btnOkOnPress: () async {
+                          await deletarChatSelecionado(chat.codRecordChat);
                         },
                         btnCancelText: 't_009'.tr,
                         btnOkText: 't_008'.tr,

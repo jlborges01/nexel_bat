@@ -7,6 +7,7 @@
 import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/api_get.dart';
+import 'package:nexel/comunicacao_api/get/get_buscar_lista_text_translation.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 
@@ -20,26 +21,8 @@ Future<void> buscarListaTextTranslation() async {
     //
     Globais.listaTextTranslation.clear();
 
-    //
-    // json que será enviado para a API
-    var bodySend = {
-      "nomeDevice": usuario.nomeDevice, //
-      "ipDevice": usuario.ipDevice,
-      "valIdioma": '',
-    };
-
-    //
-    // monta a url
-    String url = '/nexel/texttranslations';
-
-    //
     // aguarda a resposta da API
-    String respostaServidor = await chamarApiGet(
-      bodySend, //
-      url,
-      usuario.token ?? '',
-      false,
-    );
+    String respostaServidor = await getBuscarListaTextTranslation();
 
     //
     // resposta com erro

@@ -16,7 +16,11 @@ Future<String> pesquisarMensagemNovaChat() async {
   try {
     //
     // json que será enviado para a API
-    var bodySend = {"nomeDevice": nomeDevice, "ipDevice": ipDevice, "codRecordUser": codRecordUser};
+    var bodySend = {
+      "nomeDevice": nomeDevice,
+      "ipDevice": ipDevice,
+      "codRecordUser": codRecordUser, //
+    };
 
     //
     // monta a url
@@ -28,7 +32,7 @@ Future<String> pesquisarMensagemNovaChat() async {
 
     //
     // resposta com erro
-    if (respostaServidor == 'erro' ) {
+    if (respostaServidor == 'erro') {
       return 'erro';
     }
 
@@ -36,8 +40,8 @@ Future<String> pesquisarMensagemNovaChat() async {
       return 'autenticacao_token';
     }
 
-
     return respostaServidor;
+    //
   } catch (e) {
     print('erro ao pesquisar mensagem nova [$e]');
   }

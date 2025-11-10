@@ -10,6 +10,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:nexel/comunicacao_api/api_get.dart';
 import 'package:nexel/comunicacao_api/api_post.dart';
+import 'package:nexel/comunicacao_api/get/get_lista_mensagem_chat_usuario.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_mensagem_chat.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
@@ -148,25 +149,9 @@ class ControllerChatDireto extends GetxController {
   //
   //
   Future<void> pesquisarMensagemNovas() async {
-    //
-    // json que será enviado para a API
-    var bodySend = {
-      "nomeDevice": usuario.nomeDevice,
-      "ipDevice": usuario.ipDevice,
-      "codRecordUser": usuario.codRecord,
-      "codRecordChat": chatSelecionadoCodRecord,
-      "codRecordMensagem": ultimoCodRecordMensagemUsuario,
-    };
 
-    //
-    // monta a url
-    String url = '/nexel/usuario/listamensagenschatusuario';
-
-    //
     // aguarda a resposta da API
-    String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
-
-    print('resposta do Get chat [$hashCode] - [$respostaServidor]');
+    String respostaServidor = await getListaChamadoChatUsuario(chatSelecionadoCodRecord: chatSelecionadoCodRecord, ultimoCodRecordMensagemUsuario: ultimoCodRecordMensagemUsuario);
 
     if (respostaServidor == 'autenticacao_token') {
       Get.offNamed('/semcomunicacao');
@@ -230,73 +215,7 @@ class ControllerChatDireto extends GetxController {
     //
   }
 
-  //
-  //
-  //
-  void enviarImagem(File imagem) async {
-    try {
-      final bytes = await imagem.readAsBytes();
-      final imagemBase64 = base64Encode(bytes);
 
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "codRecordChat": chatSelecionadoCodRecord,
-        "imagemBase64": imagemBase64,
-        "tipo": "arquivo", // controle no back-end
-      };
-
-      String url = '/nexel/usuario/addmensagemimagem';
-
-      await chamarApiPost(bodySend, url, usuario.token ?? '', false);
-
-      //
-      update();
-      //
-    } catch (e) {
-      print('Erro ao enviar imagem: $e');
-    }
-  }
-
-  //
-  //
-  //
-  //
-  void enviarMensagemTexto(String mensagemTexto) async {
-    try {
-      //
-      // criptografar mensagem
-      final textoMensagemCriptografado = encrypter.encrypt(mensagemTexto, iv: iv);
-      //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "codRecordChat": chatSelecionadoCodRecord,
-        "textoMensagem": textoMensagemCriptografado.base64.toString(),
-      };
-
-      //
-      // monta a url
-      String url = '/nexel/usuario/addmensagemtexto';
-
-      //
-      // aguarda a resposta da API
-      await chamarApiPost(bodySend, url, usuario.token ?? '', false);
-
-      mensagemTextoController.text = '';
-
-      //flagRolarAteFinal = true;
-
-      //rolarParaFinal();
-
-      update();
-    } catch (e) {
-      print('erro enviar mensagem: $e');
-    }
-  }
 
   //
   //

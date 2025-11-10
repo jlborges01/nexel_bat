@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/api_get.dart';
+import 'package:nexel/comunicacao_api/get/get_lista_grupo_usuarios_chamado.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_grupos_solucionadores.dart';
 
@@ -61,24 +62,9 @@ class ControllerChamadoGrupo extends GetxController {
       //
       listaGruposChamado.clear();
 
-      //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "codRecordFabrica": usuario.codRecordFabrica,
-      };
-
-      //
-      // monta a url
-      String url = '/nexel/grupos/listacompletachamado';
-
-      //
       // aguarda a resposta da API
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
+      String respostaServidor = await getListaGrupoUsuariosChamado();
 
-      //
       // resposta com erro
       if (respostaServidor == 'erro' || respostaServidor == '[]') {
         carregando = false;

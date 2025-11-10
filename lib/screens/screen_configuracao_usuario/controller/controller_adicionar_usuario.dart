@@ -10,6 +10,7 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/api_post.dart';
+import 'package:nexel/comunicacao_api/post/post_criar_novo_usuario.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
 
@@ -64,28 +65,18 @@ class ControllerAdicionarUsuario extends GetxController {
         return;
         //
       }
-
-      final senhaCriptograda = sha256.convert(utf8.encode(senhaController.text.trim())).toString();
-
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "login": loginController.text.trim(),
-        "nome": nomeController.text.trim(),
-        "email": emailController.text.trim(),
-        "password": senhaCriptograda,
-        "active": usuarioAtivoCadastrar ? '1' : '0',
-      };
-
       //
-      // monta a url
-      String url = '/nexel/usuario/criarnovo';
-
+      final senhaCriptografada = sha256
+          .convert(utf8.encode(senhaController.text.trim()))
+          .toString();
       //
-      // aguarda a resposta da API
-      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
-
+      String respostaServidor = await postCriarNovoUsuario(
+        loginController: loginController.text.trim(),
+        nomeController: nomeController.text.trim(),
+        emailController: emailController.text.trim(),
+        senhaCriptografada: senhaCriptografada,
+        usuarioAtivoCadastrar: usuarioAtivoCadastrar ? '1' : '0',
+      );
       //
       // valida a resposta da API
       if (respostaServidor == 'erro') {
@@ -94,7 +85,6 @@ class ControllerAdicionarUsuario extends GetxController {
         return;
         //
       }
-
       //
       // valida a resposta da API
       if (respostaServidor == 'usuário já existe') {
@@ -103,7 +93,7 @@ class ControllerAdicionarUsuario extends GetxController {
         return;
         //
       }
-
+      //
       Get.back();
       //
     } catch (e) {

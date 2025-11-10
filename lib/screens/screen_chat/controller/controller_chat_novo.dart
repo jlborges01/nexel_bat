@@ -7,6 +7,8 @@ import 'dart:typed_data';
 
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/api_get.dart';
+import 'package:nexel/comunicacao_api/get/get_busca_record_chat_usuario.dart';
+import 'package:nexel/comunicacao_api/get/get_lista_completa_usuarios_chat.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_usuario.dart';
 
@@ -46,20 +48,8 @@ class ControllerChatNovo extends GetxController {
       listaUsuarioCompletaFiltrada.clear();
 
       //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-      };
-
-      //
-      // monta a url
-      String url = '/nexel/usuario/listacompleta';
-
-      //
       // aguarda a resposta da API
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
+      String respostaServidor = await getListaCompletaUsuariosChat();
 
       //
       // resposta com erro
@@ -101,28 +91,11 @@ class ControllerChatNovo extends GetxController {
   void buscarCodRecordChat(String codRecordUser, String profile, String nomeExibicao) async {
     try {
       //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "codRecordUserChat": codRecordUser,
-      };
-
-      //
-      // monta a url
-      String url = '/nexel/usuario/codrecordchatusuario';
-
-      //
       // aguarda a resposta da API
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
+      String respostaServidor = await getCodRecordChatUsuario(codRecordUser: codRecordUser);
 
       if (respostaServidor == 'erro' || respostaServidor == '') {
         return;
-      }
-
-      if (respostaServidor == 'autenticacao_token') {
-        Get.toNamed('/semcomunicacao');
       }
 
       chatSelecionadoProfile = base64Decode(profile);

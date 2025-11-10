@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/models/model_chamado.dart';
 import 'package:nexel/screens/screen_chamado/controller/controller_lista_chamado.dart';
-import 'package:nexel/screens/screen_chamado/controller/method_buscar_lista_arquivos_anexados_chamado.dart';
+import 'package:nexel/comunicacao_api/get/get_buscar_lista_arquivos_anexados_chamado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_comuns_chamado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_dialog_filtro_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';

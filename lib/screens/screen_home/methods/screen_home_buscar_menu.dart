@@ -5,6 +5,7 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:nexel/comunicacao_api/api_get.dart';
+import 'package:nexel/comunicacao_api/get/get_lista_menu_usuario.dart';
 import 'package:nexel/main.dart';
 import 'package:get/get.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
@@ -16,32 +17,10 @@ import 'package:nexel/utils/variaveis_globais.dart';
 Future<void> buscaListaMenuUsuario() async {
   //
   try {
-    //
-    // json que será enviado para a API
-    var bodySend = {
-      "nomeDevice": usuario.nomeDevice,
-      "ipDevice": usuario.ipDevice,
-      "codRecordUser": usuario.codRecord,
-    };
 
-    //
-    // monta a url
-    String url = '/nexel/usuario/menu';
-
-    //
     // aguarda a resposta da API
-    String respostaServidor = await chamarApiGet(
-      bodySend,
-      url,
-      usuario.token ?? '',
-      false, //
-    );
+    String respostaServidor = await getListaMenuUsuario();
 
-    if (respostaServidor == 'autenticacao_token') {
-      Get.offNamed('/semcomunicacao');
-    }
-
-    //
     // resposta com erro
     if (respostaServidor == 'erro' || respostaServidor == '[]') {
       return;

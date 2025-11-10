@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:nexel/comunicacao_api/api_get.dart';
 import 'package:nexel/comunicacao_api/api_post.dart';
+import 'package:nexel/comunicacao_api/get/get_pesquisar_mensagem_lista_chat.dart';
 import 'package:nexel/database_sqlite/sqlite_crud.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_mensagem.dart';
@@ -53,7 +54,7 @@ class ControllerChat extends GetxController {
   //
   bool loopAtualizarMensagemChat = false;
   String codRecordChatAnterior = '';
-  DateTime dataHoraUltimaMensagemChat = DateTime(2025,1,1);
+  DateTime dataHoraUltimaMensagemChat = DateTime(2025, 1, 1);
 
   //
   //
@@ -65,7 +66,7 @@ class ControllerChat extends GetxController {
     //
     print('[ControllerChat] onInit hash=$hashCode');
     //
-    buscarParametroTamanhoFonteChat();
+    buscarParametroTamanhoFonteChatSqlite();
     //
     chatSelecionadoCodRecord = '';
     //
@@ -77,7 +78,7 @@ class ControllerChat extends GetxController {
     loopBuscarDadosServidorAtualizarSqlite();
     //
     if (Globais.codRecordUltimaMensagemLida == 'start') {
-      buscarCodigoUltimaMensagemLida();
+      buscarCodigoUltimaMensagemLidaSqlite();
     }
   }
 
@@ -91,11 +92,10 @@ class ControllerChat extends GetxController {
     super.onClose();
   }
 
-
   //
   //
   //-----------------------------------------
-  void buscarCodigoUltimaMensagemLida() async {
+  void buscarCodigoUltimaMensagemLidaSqlite() async {
     //
     try {
       //
@@ -119,7 +119,6 @@ class ControllerChat extends GetxController {
     }
     //
   }
-
 
   //
   //
@@ -152,10 +151,10 @@ class ControllerChat extends GetxController {
 
         //
         // busca mensagens de acordo com o chat selecionado
-        if( chatSelecionadoCodRecord != ''){
-          if( codRecordChatAnterior != chatSelecionadoCodRecord ){
+        if (chatSelecionadoCodRecord != '') {
+          if (codRecordChatAnterior != chatSelecionadoCodRecord) {
             codRecordChatAnterior = chatSelecionadoCodRecord;
-            dataHoraUltimaMensagemChat = DateTime(2025,1,1);
+            dataHoraUltimaMensagemChat = DateTime(2025, 1, 1);
             listaMensagensChat.clear();
           }
           buscaMensagemChatSqlite();
@@ -173,7 +172,6 @@ class ControllerChat extends GetxController {
     //
   }
 
-
   //
   //
   //------------------------------------------
@@ -188,7 +186,6 @@ class ControllerChat extends GetxController {
     }
     //
   }
-
 
   //
   //
@@ -340,75 +337,7 @@ class ControllerChat extends GetxController {
   //
   //
   //------------------------------------------
-  Future<String> pesquisarMensagemListaChat() async {
-    try {
-      //erroLeitura.value = false;
-      //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-      };
-
-      //
-      // monta a url
-      String url = '/nexel/usuario/listamensagens';
-
-      //
-      // aguarda a resposta da API
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
-
-      if (respostaServidor == 'autenticacao_token') {
-        procurarNovasMensagensLista = false;
-        Get.offNamed('/semcomunicacao');
-      }
-      //
-      // resposta com erro
-      if (respostaServidor == 'erro') {
-        print('erro ao buscar novas notificaçoes');
-        //erroLeitura.value = true;
-        update();
-      }
-
-      return respostaServidor;
-    } catch (e) {
-      print('erro ao pesquisar mensagem nova [$e]');
-    }
-    //
-    return '';
-  } //
-
-  //
-  //
-  //------------------------------------------
-  void deletarChatSelecionado(String codRecordChat) async {
-    try {
-      // vai verificar se o servidor responde
-      var bodySend = {
-        "device": usuario.nomeDevice,
-        "ipAddress": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "codRecordChat": codRecordChat,
-      };
-
-      // monta a url
-      String url = '/nexel/usuario/deletarchat';
-
-      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token.toString(), false);
-
-      if (respostaServidor == 'autenticacao_token') {
-        Get.offNamed('/semcomunicacao');
-      }
-    } catch (e) {
-      print('erro: [$e');
-    }
-  }
-
-  //
-  //
-  //------------------------------------------
-  Future<void> buscarParametroTamanhoFonteChat() async {
+  Future<void> buscarParametroTamanhoFonteChatSqlite() async {
     try {
       String sql = '''
                     select val_valor 
@@ -451,43 +380,6 @@ class ControllerChat extends GetxController {
     }
   }
 
-  //
-  //
-  //------------------------------------------
-  void enviarMensagemTexto(String mensagemTexto) async {
-    try {
-      //
-      // criptografar mensagem
-      final textoMensagemCriptografado = encrypter.encrypt(mensagemTexto, iv: iv);
-      //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "codRecordChat": chatSelecionadoCodRecord,
-        "textoMensagem": textoMensagemCriptografado.base64.toString(),
-      };
-
-      //
-      // monta a url
-      String url = '/nexel/usuario/addmensagemtexto';
-
-      //
-      // aguarda a resposta da API
-      await chamarApiPost(bodySend, url, usuario.token ?? '', false);
-
-      mensagemTextoController.text = '';
-
-      //flagRolarAteFinal = true;
-
-      //rolarParaFinal();
-
-      update();
-    } catch (e) {
-      print('erro enviar mensagem: $e');
-    }
-  }
 
   //
   //

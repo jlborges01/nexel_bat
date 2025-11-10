@@ -7,7 +7,7 @@ import 'dart:async';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
-import 'package:nexel/servico_background/servicos_pesquisar_nova_notificacao.dart';
+import 'package:nexel/comunicacao_api/get/get_servicos_pesquisar_nova_notificacao.dart';
 import 'servicos_enviar_notificacao.dart';
 
 //

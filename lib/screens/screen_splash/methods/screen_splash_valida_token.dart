@@ -3,6 +3,7 @@
 //
 //
 import 'package:nexel/comunicacao_api/api_post.dart';
+import 'package:nexel/comunicacao_api/post/post_validar_token.dart';
 import 'package:nexel/main.dart';
 
 //
@@ -16,21 +17,8 @@ Future<bool> validarTokenAtivo() async {
     return false;
   }
 
-  //
-  // json que será enviado para a API
-  var bodySend = {
-    "nomeDevice": usuario.nomeDevice,
-    "ipDevice": usuario.ipDevice,
-    "codRecordUser": usuario.codRecord,
-  };
-
-  //
-  // monta a url
-  String url = '/nexel/servidor/testeautenticacao';
-
-  //
   // aguarda a resposta da API
-  String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
+  String respostaServidor = await postValidarToken();
 
   //
   // resposta com erro

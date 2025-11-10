@@ -4,7 +4,7 @@
 import 'package:nexel/comunicacao_api/api_post.dart';
 import 'package:nexel/main.dart';
 
-Future<String> chamarApiTesteServidor(String ipDigitado) async {
+Future<String> postApiTesteServidor(String ipDigitado) async {
   try {
     // vai verificar se o servidor responde
     var bodySend = {"device": usuario.nomeDevice, "ipAddress": usuario.ipDevice};

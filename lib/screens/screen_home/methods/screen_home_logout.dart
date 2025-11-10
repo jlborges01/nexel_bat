@@ -8,7 +8,7 @@ void logout() async {
   //
   limparPreferences();
 
-  Get.toNamed('/login');
+  Get.offNamed('/login');
 
   //
 }

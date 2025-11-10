@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nexel/comunicacao_api/post/post_enviar_mensagem_texto_chat.dart';
 import 'package:nexel/screens/screen_chat/controller/controller_chat_direto.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_selecionar_imagem_galeria.dart';
 
@@ -81,7 +82,14 @@ class _BarraInferiorDigitarMensagemState extends State<BarraInferiorDigitarMensa
                 ),
                 IconButton(
                   icon: Icon(Icons.send_outlined, color: Colors.green),
-                  onPressed: () => ctl.enviarMensagemTexto(ctl.mensagemTextoController.text.trim()),
+                  onPressed: () {
+                    enviarMensagemTextoChat(
+                      chatSelecionadoCodRecord: ctl.chatSelecionadoCodRecord,
+                      mensagemTexto: ctl.mensagemTextoController.text.trim(),
+                    );
+                    ctl.mensagemTextoController.text = '';
+                    ctl.update();
+                  },
                 ),
               ],
             ),

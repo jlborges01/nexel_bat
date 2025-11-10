@@ -4,7 +4,7 @@
 //
 //
 //
-import 'package:nexel/comunicacao_api/api_teste_servidor.dart';
+import 'package:nexel/comunicacao_api/post/post_teste_servidor.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/preferences/preferences_salvar_valor.dart';
 import 'package:nexel/servico_text_translation/atualiza_globais_idioma.dart';
@@ -34,7 +34,7 @@ void salvarConfiguracao(BuildContext context, String ipDigitado) async {
   mostrarDialogAguardePersonalizado(context, 'Wait', 'trying to connect to server');
 
   // chama a API para testar se o servidor existe ou não
-  String respostaServidor = await chamarApiTesteServidor(ipDigitado);
+  String respostaServidor = await postApiTesteServidor(ipDigitado);
 
   //
   if (respostaServidor == 'erro') {

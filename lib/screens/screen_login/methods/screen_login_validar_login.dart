@@ -6,22 +6,18 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nexel/comunicacao_api/post/post_login.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/preferences/preferences_salvar_token.dart';
 import 'package:nexel/screens/screen_home/methods/screen_home_buscar_menu.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
 import 'package:nexel/widget_comum/dialog_aguarde.dart';
-import 'package:nexel/screens/screen_login/methods/screen_login_api_login.dart';
-import 'package:nexel/screens/screen_login/methods/screen_login_buscar_lista_fabricas.dart';
+import 'package:nexel/comunicacao_api/get/get_buscar_lista_fabricas.dart';
 
 //
 //
 //
-//
-//
-//
-//
-
+//------------------------------------
 void validarLogin(BuildContext context, String userController, String passwordController) async {
   //
   //

@@ -4,6 +4,7 @@
 //
 import 'dart:convert';
 import 'package:nexel/comunicacao_api/api_get.dart';
+import 'package:nexel/comunicacao_api/get/get_buscar_lista_idiomas.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_idiomas.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
@@ -18,25 +19,8 @@ Future<void> buscarListaIdiomas() async {
     //
     Globais.listaIdiomas.clear();
 
-    //
-    // json que será enviado para a API
-    var bodySend = {
-      "nomeDevice": usuario.nomeDevice, //
-      "ipDevice": usuario.ipDevice,
-    };
-
-    //
-    // monta a url
-    String url = '/nexel/languages';
-
-    //
     // aguarda a resposta da API
-    String respostaServidor = await chamarApiGet(
-      bodySend, //
-      url,
-      usuario.token ?? '',
-      false,
-    );
+    String respostaServidor = await getBuscarListaIdiomas();
 
     //
     // resposta com erro

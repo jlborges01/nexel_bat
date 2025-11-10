@@ -9,6 +9,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/api_get.dart';
 import 'package:nexel/comunicacao_api/api_post.dart';
+import 'package:nexel/comunicacao_api/get/get_lista_estrutura.dart';
+import 'package:nexel/comunicacao_api/post/post_adicionar_chamado.dart';
+import 'package:nexel/comunicacao_api/post/post_enviar_imagem_chamado.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_estrutura_chamado.dart';
 import 'package:nexel/models/model_imagem_selecionada.dart';
@@ -62,27 +65,9 @@ class ControllerAberturaChamado extends GetxController {
   //
   void carregarListaEstrutura() async {
     try {
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "codRecordFabrica": usuario.codRecordFabrica,
-      };
+      String respostaServidor = await getListaEstrutura();
 
-      //
-      // monta a url
-      String url = '/nexel/chamado/listaestrutura';
-
-      //
-      // aguarda a resposta da API
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
-
-      //
-      // valida a resposta da API
-      if (respostaServidor == 'erro') {
-        print('erro [$respostaServidor]');
-      }
+      if (respostaServidor == 'erro') return;
 
       print('respostaServidor: $respostaServidor');
 
@@ -180,28 +165,14 @@ class ControllerAberturaChamado extends GetxController {
       update();
 
       //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "codRecordFabrica": usuario.codRecordFabrica,
-        "codRecordDepartamento": codRecordDepartamentoSelecionado,
-        "codRecordWorkcenter": codRecordWorkcenterSelecionado,
-        "codRecordEquipamento": codRecordEquipamentoSelecionado,
-        "codRecordMotivo": codRecordMotivoSelecionado,
-        "desComentario": comentarioController.text,
-        "codRecordUsuario": Globais.codRecordUserChamado,
-        "codRecordGrupoSolucionador": Globais.codRecordGrupoChamado,
-      };
-
-      //
-      // monta a url
-      String url = '/nexel/chamado/addchamado';
-
-      //
       // aguarda a resposta da API
-      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
+      String respostaServidor = await postAdicionarChamado(
+        codRecordDepartamentoSelecionado: codRecordDepartamentoSelecionado,
+        codRecordWorkcenterSelecionado: codRecordWorkcenterSelecionado,
+        codRecordEquipamentoSelecionado: codRecordEquipamentoSelecionado,
+        codRecordMotivoSelecionado: codRecordMotivoSelecionado,
+        comentarioController: comentarioController.text,
+      );
 
       //
       // valida a resposta da API
@@ -247,67 +218,8 @@ class ControllerAberturaChamado extends GetxController {
     //
   }
 
-  //
-  //
-  //
-  void enviarImagem(Uint8List imagem) async {
-    try {
-      final imagemBase64 = base64Encode(imagem);
 
-      print('envindo arquivo');
 
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "codRecordChamado": Globais.codRecordChamadoCriado,
-        "imagemBase64": imagemBase64,
-      };
-
-      String url = '/nexel/chamado/addarquivo';
-
-      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
-
-      print('resposta addarquivo [$respostaServidor]');
-    } catch (e) {
-      print('Erro ao enviar imagem: $e');
-    }
-  }
-
-  //
-  //
-  //
-  //
-  void cancelarChamado() async {
-    try {
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "codRecordChamado": Globais.codRecordChamadoCriado,
-        "desComentario": '',
-        "desMotivo": 'cancelado',
-      };
-
-      //
-      // monta a url
-      String url = '/nexel/chamado/cancelarchamado';
-
-      //
-      // aguarda a resposta da API
-      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
-
-      //
-      // valida a resposta da API
-      if (respostaServidor == 'erro' || respostaServidor == 'falha') {
-        return;
-      }
-    } catch (e) {
-      print('erro: [$e]');
-    }
-    //
-  }
 
   //
   //
@@ -374,10 +286,6 @@ class ControllerAberturaChamado extends GetxController {
 
       String equipamentoAnterior = '';
 
-      print('==================================');
-
-      print('codRecordWorkcenterSelecionado: $codRecordWorkcenterSelecionado');
-
       for (int x = 0; x < listaEstrutura.length; x++) {
         if (listaEstrutura[x].codRecordWorkcenter == codRecordWorkcenterSelecionado) {
           //
@@ -395,8 +303,6 @@ class ControllerAberturaChamado extends GetxController {
           }
         }
       }
-
-      print('==================================');
 
       //
       update();
@@ -422,11 +328,6 @@ class ControllerAberturaChamado extends GetxController {
       listaMotivo.clear();
 
       update();
-      //codRecordMotivoSelecionado = null;
-
-      print('==================================');
-
-      print('codRecordEquipamentoSelecionado: $codRecordEquipamentoSelecionado');
 
       for (int x = 0; x < listaEstrutura.length; x++) {
         //
@@ -447,8 +348,6 @@ class ControllerAberturaChamado extends GetxController {
           }
         }
       }
-
-      print('==================================');
 
       update();
       //

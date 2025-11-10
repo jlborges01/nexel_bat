@@ -6,6 +6,10 @@ import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/api_get.dart';
 import 'package:nexel/comunicacao_api/api_post.dart';
+import 'package:nexel/comunicacao_api/get/get_busca_detalhe_mensagem.dart';
+import 'package:nexel/comunicacao_api/get/get_buscar_lista_notificacao.dart';
+import 'package:nexel/comunicacao_api/post/post_excluir_notificacao.dart';
+import 'package:nexel/comunicacao_api/post/post_excluir_todas_notificacao.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_mensagem.dart';
 import 'package:nexel/models/model_notificacao.dart';
@@ -14,7 +18,7 @@ import 'package:encrypt/encrypt.dart' as encrypt;
 //
 //
 //
-//
+//------------------------------------------
 final key = encrypt.Key.fromUtf8('1234512345123451'); // 16 bytes
 final iv = encrypt.IV.fromUtf8('5432154321543215'); // 16 bytes
 final encrypter = encrypt.Encrypter(encrypt.AES(key));
@@ -22,7 +26,7 @@ final encrypter = encrypt.Encrypter(encrypt.AES(key));
 //
 //
 //
-//
+//------------------------------------------
 class ControllerListaNotificacao extends GetxController {
   //
   static ControllerListaNotificacao get to => Get.find();
@@ -35,7 +39,7 @@ class ControllerListaNotificacao extends GetxController {
 
   //
   //
-  //
+  //------------------------------------------
   @override
   void onInit() {
     super.onInit();
@@ -45,7 +49,7 @@ class ControllerListaNotificacao extends GetxController {
 
   //
   //
-  //
+  //------------------------------------------
   @override
   void onClose() {
     print('[ControllerListaNotificacao] onClose hash=$hashCode');
@@ -54,7 +58,7 @@ class ControllerListaNotificacao extends GetxController {
 
   //
   //
-  //
+  //------------------------------------------
   Future<void> buscaListaNotificacao() async {
     try {
       //
@@ -64,24 +68,9 @@ class ControllerListaNotificacao extends GetxController {
       update();
 
       listaNotificacao = [];
-
       //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-      };
+      String respostaServidor = await getBuscarListaNotificacao();
 
-      //
-      // monta a url
-      String url = '/nexel/usuario/listanotificacao';
-
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
-
-      if (respostaServidor == 'autenticacao_token') {
-        Get.toNamed('/semcomunicacao');
-      }
       //
       // resposta com erro
       if (respostaServidor == 'erro') {
@@ -163,29 +152,13 @@ class ControllerListaNotificacao extends GetxController {
   //
   //
   //
-  //
+  //------------------------------------------
   void excluirNotificacao(String codRecordNotificacao) async {
     try {
       erroLeitura = false;
       //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "codRecordNotificacao": codRecordNotificacao,
-      };
+      String respostaServidor = await postExcluirNotificacao(codRecordNotificacao: codRecordNotificacao);
 
-      //
-      // monta a url
-      String url = '/nexel/usuario/excluirnotificacao';
-
-      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
-
-      if (respostaServidor == 'autenticacao_token') {
-        Get.toNamed('/semcomunicacao');
-      }
-      //
       // resposta com erro
       if (respostaServidor == 'erro') {
         erroLeitura = true;
@@ -205,27 +178,13 @@ class ControllerListaNotificacao extends GetxController {
 
   //
   //
-  //
+  //------------------------------------------
   void excluirTodasNotificacao() async {
+    //
     try {
       //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-      };
+      String respostaServidor = await postExcluirTodasNotificacao();
 
-      //
-      // monta a url
-      String url = '/nexel/usuario/excluirtodasnotificacao';
-
-      String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
-
-      if (respostaServidor == 'autenticacao_token') {
-        Get.toNamed('/semcomunicacao');
-      }
-      //
       // resposta com erro
       if (respostaServidor == 'erro') {
         print('erro ao buscar novas notificaçoes');
@@ -241,28 +200,13 @@ class ControllerListaNotificacao extends GetxController {
 
   //
   //
-  //
+  //------------------------------------------
   Future<void> buscarDetalheMensagem(String codRecordMensagem) async {
     try {
       //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "codRecordMensagem": codRecordMensagem,
-      };
 
-      //
-      // monta a url
-      String url = '/nexel/usuario/detalhemensagem';
+      String respostaServidor = await getBuscaDetalheMensagem(codRecordMensagem: codRecordMensagem);
 
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
-
-      if (respostaServidor == 'autenticacao_token') {
-        Get.toNamed('/semcomunicacao');
-      }
-      //
       // resposta com erro
       if (respostaServidor == 'erro') {
         print('erro ao buscar detalhe da mensagem');
@@ -280,8 +224,6 @@ class ControllerListaNotificacao extends GetxController {
         encrypt.Encrypted.fromBase64(jsonMensagem[0]['val_mensagem_texto']),
         iv: iv,
       );
-
-      print('detalhe da mensagem: $jsonMensagem');
       //
       update();
       //

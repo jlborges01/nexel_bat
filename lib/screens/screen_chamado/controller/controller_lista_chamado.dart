@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/api_get.dart';
+import 'package:nexel/comunicacao_api/get/get_lista_completa_chamado.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_chamado.dart';
 
@@ -72,24 +73,8 @@ class ControllerListaChamado extends GetxController {
       listaChamadosTemp.clear();
       listaChamados.clear();
 
-      //
-      // json que será enviado para a API
-      var bodySend = {
-        "nomeDevice": usuario.nomeDevice,
-        "ipDevice": usuario.ipDevice,
-        "codRecordUser": usuario.codRecord,
-        "codRecordFabrica": usuario.codRecordFabrica,
-      };
+      String respostaServidor = await getListaCompletaChamado();
 
-      //
-      // monta a url
-      String url = '/nexel/chamado/listacompleta';
-
-      //
-      // aguarda a resposta da API
-      String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
-
-      //
       // resposta com erro
       if (respostaServidor == 'erro' || respostaServidor == '[]') {
         carregandoLista = false;

@@ -4,6 +4,8 @@
 //
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nexel/comunicacao_api/post/post_chamado_cancelado_pelo_usuario.dart';
+import 'package:nexel/comunicacao_api/post/post_chamado_nao_aceito.dart';
 import 'package:nexel/screens/screen_chamado/controller/controller_chamado_aguardando.dart';
 import 'dart:math' as math;
 import 'package:nexel/widget_comum/widget_comun.dart';
@@ -149,7 +151,7 @@ class _ScreenChamadoAguardandoState extends State<ScreenChamadoAguardando>
         if (tempoAguardandoAtendimento <= 0) {
           dialogChamadoNaoAceito();
         } else {
-          Get.find<ControllerChamadoAguardando>().chamadoCanceladoPeloUsuario();
+          chamadoCanceladoPeloUsuario();
           Get.back();
         }
       },
@@ -268,7 +270,13 @@ class _ScreenChamadoAguardandoState extends State<ScreenChamadoAguardando>
     //
     return ElevatedButton(
       //
-      onPressed: () => Get.find<ControllerChamadoAguardando>().chamadoNaoAceito(),
+      onPressed: () {
+        chamadoNaoAceito(
+          comentarioController: Get.find<ControllerChamadoAguardando>().comentarioController.text,
+        );
+
+        Get.offNamed('/home');
+      },
       //
       style: ButtonStyle(
         shape: WidgetStateProperty.all<RoundedRectangleBorder>(

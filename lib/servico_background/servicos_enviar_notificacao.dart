@@ -4,7 +4,7 @@
 //
 
 import 'dart:convert';
-import 'package:nexel/servico_background/servicos_confirmar_notificacao.dart';
+import 'package:nexel/comunicacao_api/post/post_servicos_confirmar_notificacao.dart';
 import 'package:nexel/servico_background/servicos_notificar_dispositivo.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
