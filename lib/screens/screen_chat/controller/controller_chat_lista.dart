@@ -7,12 +7,15 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:nexel/comunicacao_api/get/get_pesquisar_mensagem_lista_chat.dart';
-import 'package:nexel/database_sqlite/sqlite_crud.dart';
-import 'package:nexel/main.dart';
+import 'package:nexel/database_sqlite/sqlite_buscar_codigo_ultima_mensagem_lida.dart';
+import 'package:nexel/database_sqlite/sqlite_buscar_lista_chat.dart';
+import 'package:nexel/database_sqlite/sqlite_buscar_lista_mensagens.dart';
+import 'package:nexel/database_sqlite/sqlite_buscar_tamanho_font_chat.dart';
 import 'package:nexel/models/model_mensagem.dart';
 import 'package:collection/collection.dart';
 import 'package:nexel/models/model_mensagem_chat.dart';
+import 'package:nexel/screens/screen_chat/method/chat_atualizar_lista_chat_sqlite_dados_servidor.dart';
+import 'package:nexel/screens/screen_chat/method/chat_atualizar_lista_mensagem_sqlite_dados_servidor.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
@@ -75,9 +78,6 @@ class ControllerChat extends GetxController {
     //
     loopBuscarDadosServidorAtualizarSqlite();
     //
-    if (Globais.codRecordUltimaMensagemLida == 'start') {
-      buscarCodigoUltimaMensagemLidaSqlite();
-    }
   }
 
   //
@@ -93,56 +93,18 @@ class ControllerChat extends GetxController {
   //
   //
   //
-  //-----------------------------------------
-  void buscarCodigoUltimaMensagemLidaSqlite() async {
-    //
-    try {
-      //
-      String sql = '''
-        select cod_record_mensagem 
-        from tb_chat
-        where cod_record_user = ?
-        order by dtt_record desc 
-        limit 1
-      ''';
-      List<dynamic> parametros = [usuario.codRecord];
-      List<dynamic> resposta = await SqliteCrud.selectSqlite(sql: sql, parametros: parametros);
-      if (resposta.isNotEmpty) {
-        Globais.codRecordUltimaMensagemLida = resposta[0]['cod_record_mensagem'];
-      } else {
-        Globais.codRecordUltimaMensagemLida = '';
-      }
-      //
-    } catch (e) {
-      print('erro buscarCodigoUltimaMensagemLida: $e');
-    }
-    //
-  }
-
-  //
-  //
-  //
   //------------------------------------------
   void buscaListaChatSqlite() async {
     //
     try {
       //
-      String sql = '''select *
-                      from tb_chat_list
-                      where cod_record_user = ?
-                      order by dtt_record desc  
-                   ''';
-
-      List<dynamic> parametros = [usuario.codRecord];
-
       while (procurarNovasMensagensLista) {
         //
         // busca dados na tabela tb_chat_list
-        List<dynamic> listaChat = await SqliteCrud.selectSqlite(
-          sql: sql,
-          parametros: parametros, //
-        );
+        List<dynamic> listaChat = await buscarListaChatSqlite();
 
+        // quando encontrar valor...
+        // atualiza a lista de chat
         if (listaChat.isNotEmpty) {
           atualizarChatListaMensagens(listaChat);
         }
@@ -180,7 +142,50 @@ class ControllerChat extends GetxController {
     //
     try {
       //
-      print('buscando mensagem chat');
+      List<dynamic> jsonMensagens = await buscaListaMensagemSqlite(
+        chatSelecionadoCodRecord: chatSelecionadoCodRecord,
+        dataHoraUltimaMensagem: dataHoraUltimaMensagemChat.toIso8601String(),
+      );
+      //
+      if (jsonMensagens.isEmpty) return;
+      //
+      String dataAnterior = '';
+
+      for (int x = 0; x < jsonMensagens.length; x++) {
+        //
+        MensagemChat msg = MensagemChat();
+        msg.codRecord = jsonMensagens[x]['cod_record'];
+        msg.codRecordChat = jsonMensagens[x]['cod_record_chat'];
+        msg.indTipoMensagem = jsonMensagens[x]['ind_tipo_mensagem'];
+        msg.valMensagemTexto = jsonMensagens[x]['val_mensagem_texto'];
+        if (msg.indTipoMensagem == 'texto') {
+          msg.valMensagemTexto = encrypter.decrypt(
+            encrypt.Encrypted.fromBase64(jsonMensagens[x]['val_mensagem_texto']),
+            iv: iv,
+          );
+        }
+
+        String dataAtual = DateFormat(
+          'dd/MM/yyyy',
+        ).format(DateTime.parse(jsonMensagens[x]['dtt_record']));
+
+        if (dataAnterior != dataAtual) {
+          MensagemChat msgData = MensagemChat();
+          msgData.indTipoMensagem = 'data';
+          msgData.dttRecord = dataAtual;
+          dataAnterior = dataAtual;
+          listaMensagensChat.add(msgData);
+        }
+
+        msg.dttRecord = DateFormat('HH:mm').format(DateTime.parse(jsonMensagens[x]['dtt_record']));
+        msg.codRecordRemetente = jsonMensagens[x]['cod_record_remetente'];
+
+        dataHoraUltimaMensagemChat = DateTime.parse(jsonMensagens[x]['dtt_record']);
+
+        listaMensagensChat.add(msg);
+        //
+      }
+
       //
     } catch (e) {
       print('erro buscaListaMensagemChat: $e');
@@ -238,68 +243,28 @@ class ControllerChat extends GetxController {
   void loopBuscarDadosServidorAtualizarSqlite() async {
     //
     while (procurarNovasMensagensLista) {
-      //
-      await buscarChatListServidorAtualizarSqlite();
+
+      if (chatSelecionadoCodRecord == '') {
+        if (listaMensagensChat.isNotEmpty){
+          listaMensagensChat.clear();
+          update();
+        }
+      }
 
       //
-      if (chatSelecionadoCodRecord != '') {
-        //buscaMensagemChatServidorAtualizaSqlite();
-        print('busca dados do servidor para gravar no sqlite ');
-      } else {
-        listaMensagensChat.clear();
+      // atualiza a lista de chat´s
+      await buscarChatListServidorAtualizarSqlite();
+
+      print('codUltima [${Globais.codRecordUltimaMensagemLida}]');
+      // atualiza a lista de mensagens de acordo com o último codRecordMensagem
+      if (Globais.codRecordUltimaMensagemLida == 'start') {
+        buscarCodigoUltimaMensagemLidaSqlite();
+      }else{
+        await buscarMensagemChatServidorAtualizarSqlite();
       }
       //
       await Future.delayed(Duration(seconds: 2));
       //
-    }
-    //
-  }
-
-  //
-  //
-  //
-  //------------------------------------------
-  Future<void> buscarChatListServidorAtualizarSqlite() async {
-    //
-    try {
-      //
-      //
-      String sql = '''select cod_record_chat                        
-                      from tb_chat_list
-                      where cod_record_user = ?
-                   ''';
-
-      List<dynamic> parametros = [usuario.codRecord];
-
-      var listaCodRecordSqlite = await SqliteCrud.selectSqlite(
-        sql: sql,
-        parametros: parametros, //
-      );
-
-      String listaCodRecordApi = await pesquisarMensagemListaChat();
-
-      if (listaCodRecordApi != 'erro') {
-        List<dynamic> jsonApi = jsonDecode(listaCodRecordApi);
-
-        // 3. Extrair os IDs de cada lista
-        final idsLocal = listaCodRecordSqlite.map((item) => item['cod_record_chat']).toSet();
-        final idsApi = jsonApi.map((item) => item['cod_record_chat']).toSet();
-        final idsParaRemover = idsLocal.difference(idsApi);
-
-        if (idsParaRemover.isNotEmpty) {
-          await SqliteCrud.excluirChatList(idsParaRemover);
-        }
-
-        if (jsonApi.isNotEmpty) {
-          await SqliteCrud.insertChatList(chatList: jsonApi);
-        }
-      }
-
-      print('atualizou chat list buscando no servidor...');
-
-      //
-    } catch (e) {
-      print('erro sincronismoSqliteBancoServidor: $e');
     }
     //
   }
@@ -337,54 +302,6 @@ class ControllerChat extends GetxController {
     //monitoraListaNovasMensagens();
     procurarNovasMensagensLista = true;
   }
-
-  //
-  //
-  //
-  //------------------------------------------
-  Future<void> buscarParametroTamanhoFonteChatSqlite() async {
-    try {
-      String sql = '''
-                    select val_valor 
-                    from tb_parameter 
-                    where cod_record_user = ? 
-                    and val_parameter = ?
-                  ''';
-
-      List<dynamic> parametros = [];
-      parametros.add(usuario.codRecord);
-      parametros.add('chat_font_size');
-
-      var tamanho = await SqliteCrud.selectSqlite(sql: sql, parametros: parametros);
-
-      if (tamanho.isEmpty) {
-        sql = '''
-            insert into tb_parameter 
-            (
-              cod_record_user , 
-              val_parameter , 
-              val_valor 
-            )
-            values( ? , ? , ? )
-        ''';
-        parametros = [];
-        parametros.add(usuario.codRecord);
-        parametros.add('chat_font_size');
-        parametros.add(Globais.tamanhoFonteChat);
-
-        await SqliteCrud.insertSqlite('tb_parameter', sql, parametros);
-        //
-      } else {
-        Globais.tamanhoFonteChat = double.parse(tamanho[0]['val_valor']);
-        Globais.tamanhoFonteChatTemp = Globais.tamanhoFonteChat;
-      }
-
-      //
-    } catch (exception) {
-      print(exception.toString());
-    }
-  }
-
 
   //
   //

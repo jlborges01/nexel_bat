@@ -2,6 +2,7 @@
 //
 //
 import 'package:nexel/main.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:sqflite/sqflite.dart';
 import 'sqlite_connection_factory.dart';
 
@@ -280,6 +281,65 @@ class SqliteCrud {
       //
     } on DatabaseException catch (e) {
       print('DatabaseException ao inserir dados na tb_chat_list: ${e.toString()}');
+    } catch (exception) {
+      print('erro generico: ${exception.toString()}');
+    }
+
+    return retorno;
+  }
+
+  //
+  //
+  //
+  static Future<String> insertListaMensagem({required List<dynamic> listaMensagem}) async {
+    //
+    String retorno = 'erro';
+
+    try {
+      //
+      var conn = await SqLiteConnectionFactory().openConnection();
+      //
+      final batch = conn.batch();
+      //
+      String sql = '';
+      //
+
+      for (int x = 0; x < listaMensagem.length; x++) {
+        sql = '''
+          insert into tb_chat
+          ( cod_record_user 
+           , cod_record_mensagem 
+           , cod_record_chat
+           , cod_record_remetente
+           , val_mensagem_texto
+           , ind_tipo_mensagem 
+           , dtt_record 
+           , cod_record_mensagem_resposta 
+           , cod_record_chat_mensagem_status 
+           )
+          values( ? , ? , ? , ? , ? , ? , ? , ? , ? )
+         ''';
+        List<dynamic> parametros = [];
+        parametros.add(usuario.codRecord);
+        parametros.add(listaMensagem[x]['cod_record_mensagem']);
+        parametros.add(listaMensagem[x]['cod_record_chat']);
+        parametros.add(listaMensagem[x]['cod_record_remetente']);
+        parametros.add(listaMensagem[x]['val_mensagem_texto']);
+        parametros.add(listaMensagem[x]['ind_tipo_mensagem']);
+        parametros.add(listaMensagem[x]['dtt_record']);
+        parametros.add(listaMensagem[x]['cod_record_mensagem_resposta']);
+        parametros.add(listaMensagem[x]['cod_record_chat_mensagem_status']);
+        //
+        batch.execute(sql, parametros);
+
+        Globais.codRecordUltimaMensagemLida = listaMensagem[x]['cod_record_mensagem'];
+      }
+      await batch.commit(noResult: true);
+      //
+      return 'sucesso';
+      //
+    } on DatabaseException catch (e) {
+      print('DatabaseException ao inserir dados na tb_chat: ${e.toString()}');
     } catch (exception) {
       print('erro generico: ${exception.toString()}');
     }
