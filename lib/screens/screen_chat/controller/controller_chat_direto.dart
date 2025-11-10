@@ -3,15 +3,11 @@
 //
 //
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:nexel/comunicacao_api/api_get.dart';
-import 'package:nexel/comunicacao_api/api_post.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_mensagem_chat_usuario.dart';
-import 'package:nexel/main.dart';
 import 'package:nexel/models/model_mensagem_chat.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 

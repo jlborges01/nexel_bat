@@ -4,10 +4,7 @@
 //
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:nexel/comunicacao_api/api_get.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_menu_usuario.dart';
-import 'package:nexel/main.dart';
-import 'package:get/get.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 
 //

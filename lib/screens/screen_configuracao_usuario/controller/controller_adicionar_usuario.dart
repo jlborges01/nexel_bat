@@ -9,9 +9,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/comunicacao_api/api_post.dart';
 import 'package:nexel/comunicacao_api/post/post_criar_novo_usuario.dart';
-import 'package:nexel/main.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
 
 //

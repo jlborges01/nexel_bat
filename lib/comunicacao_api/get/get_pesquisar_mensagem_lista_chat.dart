@@ -39,6 +39,4 @@ Future<String> pesquisarMensagemListaChat() async {
     print('erro ao pesquisar mensagem nova [$e]');
     return 'erro';
   }
-  //
-  return '';
 } //

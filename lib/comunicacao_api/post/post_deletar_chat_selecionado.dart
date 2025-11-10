@@ -25,7 +25,7 @@ Future<void> deletarChatSelecionado(String codRecordChat) async {
     // monta a url
     String url = '/nexel/usuario/deletarchat';
 
-    String respostaServidor = await chamarApiPost(bodySend, url, usuario.token.toString(), false);
+    await chamarApiPost(bodySend, url, usuario.token.toString(), false);
 
   } catch (e) {
     print('erro: [$e');

@@ -3,7 +3,6 @@
 //
 //
 import 'package:get/get.dart';
-import 'package:nexel/comunicacao_api/api_post.dart';
 import 'package:nexel/comunicacao_api/post/post_atualiza_fabrica_selecionada.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/utils/variaveis_globais.dart';

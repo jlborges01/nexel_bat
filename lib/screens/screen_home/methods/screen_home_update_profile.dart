@@ -3,7 +3,6 @@
 //
 //
 import 'dart:io';
-import 'package:nexel/comunicacao_api/api_post.dart';
 import 'package:nexel/comunicacao_api/post/post_atualizar_imagem_profile.dart';
 import 'package:nexel/main.dart';
 import 'package:image_picker/image_picker.dart';

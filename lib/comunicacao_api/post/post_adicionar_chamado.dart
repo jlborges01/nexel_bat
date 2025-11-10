@@ -45,7 +45,7 @@ Future<String> postAdicionarChamado({
     // aguarda a resposta da API
     String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
-    return retorno;
+    return respostaServidor;
 
   } catch (e) {
     print('erro getListaEstrutura: $e');

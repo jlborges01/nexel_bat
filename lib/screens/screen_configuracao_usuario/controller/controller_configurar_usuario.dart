@@ -3,13 +3,9 @@
 //
 //
 import 'dart:convert';
-
 import 'package:get/get.dart';
-import 'package:nexel/comunicacao_api/api_get.dart';
-import 'package:nexel/comunicacao_api/api_post.dart';
 import 'package:nexel/comunicacao_api/get/get_busca_lista_parametros.dart';
 import 'package:nexel/comunicacao_api/get/get_busca_status_usuario.dart';
-import 'package:nexel/main.dart';
 import 'package:nexel/models/model_parametros.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 

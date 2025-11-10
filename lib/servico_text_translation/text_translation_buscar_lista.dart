@@ -6,9 +6,7 @@
 
 import 'dart:convert';
 import 'package:get/get.dart';
-import 'package:nexel/comunicacao_api/api_get.dart';
 import 'package:nexel/comunicacao_api/get/get_buscar_lista_text_translation.dart';
-import 'package:nexel/main.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 
 //

@@ -6,9 +6,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/comunicacao_api/api_get.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_grupo_usuarios_chamado.dart';
-import 'package:nexel/main.dart';
 import 'package:nexel/models/model_grupos_solucionadores.dart';
 
 //

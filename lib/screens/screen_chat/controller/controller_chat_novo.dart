@@ -4,9 +4,7 @@
 //
 import 'dart:convert';
 import 'dart:typed_data';
-
 import 'package:get/get.dart';
-import 'package:nexel/comunicacao_api/api_get.dart';
 import 'package:nexel/comunicacao_api/get/get_busca_record_chat_usuario.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_completa_usuarios_chat.dart';
 import 'package:nexel/main.dart';

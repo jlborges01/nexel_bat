@@ -7,8 +7,6 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:nexel/comunicacao_api/api_get.dart';
-import 'package:nexel/comunicacao_api/api_post.dart';
 import 'package:nexel/comunicacao_api/get/get_pesquisar_mensagem_lista_chat.dart';
 import 'package:nexel/database_sqlite/sqlite_crud.dart';
 import 'package:nexel/main.dart';
@@ -94,6 +92,7 @@ class ControllerChat extends GetxController {
 
   //
   //
+  //
   //-----------------------------------------
   void buscarCodigoUltimaMensagemLidaSqlite() async {
     //
@@ -120,6 +119,7 @@ class ControllerChat extends GetxController {
     //
   }
 
+  //
   //
   //
   //------------------------------------------
@@ -174,6 +174,7 @@ class ControllerChat extends GetxController {
 
   //
   //
+  //
   //------------------------------------------
   void buscaMensagemChatSqlite() async {
     //
@@ -187,6 +188,7 @@ class ControllerChat extends GetxController {
     //
   }
 
+  //
   //
   //
   //------------------------------------------
@@ -231,6 +233,7 @@ class ControllerChat extends GetxController {
 
   //
   //
+  //
   //------------------------------------------
   void loopBuscarDadosServidorAtualizarSqlite() async {
     //
@@ -252,6 +255,7 @@ class ControllerChat extends GetxController {
     //
   }
 
+  //
   //
   //
   //------------------------------------------
@@ -334,6 +338,7 @@ class ControllerChat extends GetxController {
     procurarNovasMensagensLista = true;
   }
 
+  //
   //
   //
   //------------------------------------------

@@ -4,9 +4,6 @@
 //
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/comunicacao_api/api_post.dart';
-import 'package:nexel/main.dart';
-import 'package:nexel/utils/variaveis_globais.dart';
 
 //
 //
