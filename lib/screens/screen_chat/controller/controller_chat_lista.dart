@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:nexel/comunicacao_api/post/post_update_mensagem_lida.dart';
 import 'package:nexel/database_sqlite/sqlite_buscar_codigo_ultima_mensagem_lida.dart';
 import 'package:nexel/database_sqlite/sqlite_buscar_lista_chat.dart';
 import 'package:nexel/database_sqlite/sqlite_buscar_lista_mensagens.dart';
@@ -16,6 +17,7 @@ import 'package:collection/collection.dart';
 import 'package:nexel/models/model_mensagem_chat.dart';
 import 'package:nexel/screens/screen_chat/method/chat_atualizar_lista_chat_sqlite_dados_servidor.dart';
 import 'package:nexel/screens/screen_chat/method/chat_atualizar_lista_mensagem_sqlite_dados_servidor.dart';
+import 'package:nexel/screens/screen_chat/method/chat_buscar_data_hora_mensagem_mais_nova.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
@@ -57,6 +59,10 @@ class ControllerChat extends GetxController {
   String codRecordChatAnterior = '';
   DateTime dataHoraUltimaMensagemChat = DateTime(2025, 1, 1);
 
+  bool primeiraAtualizacao = true;
+  int intervaloAtualizacaoListas = 1;
+  String dataAnterior = '';
+
   //
   //
   //
@@ -73,8 +79,9 @@ class ControllerChat extends GetxController {
     //
     primeiraPesquisaListaChats = true;
     procurarNovasMensagensLista = true;
+    primeiraAtualizacao = true;
     //
-    buscaListaChatSqlite();
+    loopAtualizarListasDadosVindosSqlite();
     //
     loopBuscarDadosServidorAtualizarSqlite();
     //
@@ -94,7 +101,7 @@ class ControllerChat extends GetxController {
   //
   //
   //------------------------------------------
-  void buscaListaChatSqlite() async {
+  void loopAtualizarListasDadosVindosSqlite() async {
     //
     try {
       //
@@ -106,10 +113,8 @@ class ControllerChat extends GetxController {
         // quando encontrar valor...
         // atualiza a lista de chat
         if (listaChat.isNotEmpty) {
-          atualizarChatListaMensagens(listaChat);
+          atualizarListaChat(listaChat);
         }
-
-        gerandoListaChats = false;
 
         //
         // busca mensagens de acordo com o chat selecionado
@@ -118,15 +123,13 @@ class ControllerChat extends GetxController {
             codRecordChatAnterior = chatSelecionadoCodRecord;
             dataHoraUltimaMensagemChat = DateTime(2025, 1, 1);
             listaMensagensChat.clear();
+            primeiraAtualizacao = true;
+            dataAnterior = '';
           }
-          buscaMensagemChatSqlite();
+          buscaListaMensagensSqlite();
         }
 
-        update();
-
-        print('atualizou chat list buscando no sqlite...');
-
-        await Future.delayed(Duration(seconds: 2));
+        await Future.delayed(Duration(seconds: intervaloAtualizacaoListas));
       }
     } catch (e) {
       print('erro buscaListaChat: $e');
@@ -138,23 +141,24 @@ class ControllerChat extends GetxController {
   //
   //
   //------------------------------------------
-  void buscaMensagemChatSqlite() async {
+  void buscaListaMensagensSqlite() async {
     //
     try {
       //
       List<dynamic> jsonMensagens = await buscaListaMensagemSqlite(
         chatSelecionadoCodRecord: chatSelecionadoCodRecord,
-        dataHoraUltimaMensagem: dataHoraUltimaMensagemChat.toIso8601String(),
+        dataHoraUltimaMensagem: DateFormat(
+          'yyyy-MM-dd HH:mm:ss',
+        ).format(dataHoraUltimaMensagemChat),
       );
+
       //
       if (jsonMensagens.isEmpty) return;
       //
-      String dataAnterior = '';
-
       for (int x = 0; x < jsonMensagens.length; x++) {
         //
         MensagemChat msg = MensagemChat();
-        msg.codRecord = jsonMensagens[x]['cod_record'];
+        msg.codRecord = jsonMensagens[x]['cod_record_mensagem'];
         msg.codRecordChat = jsonMensagens[x]['cod_record_chat'];
         msg.indTipoMensagem = jsonMensagens[x]['ind_tipo_mensagem'];
         msg.valMensagemTexto = jsonMensagens[x]['val_mensagem_texto'];
@@ -186,6 +190,11 @@ class ControllerChat extends GetxController {
         //
       }
 
+      rolarParaFinal();
+
+      update(['listaMensagens']);
+
+      //
       //
     } catch (e) {
       print('erro buscaListaMensagemChat: $e');
@@ -197,15 +206,17 @@ class ControllerChat extends GetxController {
   //
   //
   //------------------------------------------
-  void atualizarChatListaMensagens(List<dynamic> listaChat) async {
+  void atualizarListaChat(List<dynamic> listaChat) async {
     //
     List<Mensagem> listaTemporaria = [];
 
+    //
     for (int x = 0; x < listaChat.length; x++) {
+      //
       String dataMensagem = buscarDataHoraMensagemMaisNova(
         dataHoraRegistro: listaChat[x]['dtt_record'],
       );
-
+      //
       Mensagem novaMensagem = Mensagem();
       novaMensagem.codRecordChat = listaChat[x]['cod_record_chat'] ?? '';
       novaMensagem.indGrupo = listaChat[x]['ind_grupo'] ?? '';
@@ -217,13 +228,22 @@ class ControllerChat extends GetxController {
       novaMensagem.qtdMensagensNaoLidas = listaChat[x]['qtd_mensagens_nao_lidas'] ?? '0';
       //
       listaTemporaria.add(novaMensagem);
+      //
     }
 
+    //
     if (primeiraPesquisaListaChats || (listaTemporaria.length != chatListaMensagens.length)) {
+      //
       primeiraPesquisaListaChats = false;
       chatListaMensagens = listaTemporaria;
+      gerandoListaChats = false;
+      update(['listaChat']);
+      update(['areaListaChat']);
+      //
     } else {
+      //
       for (int x = 0; x < listaTemporaria.length; x++) {
+        //
         final comparaMensagem = const DeepCollectionEquality().equals(
           chatListaMensagens[x].toJson(),
           listaTemporaria[x].toJson(),
@@ -231,6 +251,8 @@ class ControllerChat extends GetxController {
 
         if (!comparaMensagem) {
           chatListaMensagens[x] = listaTemporaria[x];
+          update(['listaChat']);
+          update(['areaListaChat']);
         }
       }
     }
@@ -243,47 +265,30 @@ class ControllerChat extends GetxController {
   void loopBuscarDadosServidorAtualizarSqlite() async {
     //
     while (procurarNovasMensagensLista) {
-
+      //
       if (chatSelecionadoCodRecord == '') {
-        if (listaMensagensChat.isNotEmpty){
+        if (listaMensagensChat.isNotEmpty) {
           listaMensagensChat.clear();
-          update();
+          //update();
         }
       }
 
       //
       // atualiza a lista de chat´s
-      await buscarChatListServidorAtualizarSqlite();
+      await buscarChatListServidorAtualizarSqlite(chatSelecionadoCodRecord: chatSelecionadoCodRecord);
 
-      print('codUltima [${Globais.codRecordUltimaMensagemLida}]');
       // atualiza a lista de mensagens de acordo com o último codRecordMensagem
       if (Globais.codRecordUltimaMensagemLida == 'start') {
         buscarCodigoUltimaMensagemLidaSqlite();
-      }else{
+      } else {
         await buscarMensagemChatServidorAtualizarSqlite();
       }
+
       //
       await Future.delayed(Duration(seconds: 2));
       //
     }
     //
-  }
-
-  //
-  //
-  //
-  //------------------------------------------
-  String buscarDataHoraMensagemMaisNova({required String dataHoraRegistro}) {
-    DateTime dttRecord = DateTime.parse(dataHoraRegistro);
-
-    String dataAtual = DateFormat('yyyy-MM-dd').format(DateTime.now());
-    String dataRecord = DateFormat('yyyy-MM-dd').format(dttRecord);
-    String dataMensagemMaisRecente = DateFormat('HH:mm').format(dttRecord);
-
-    if (dataAtual != dataRecord) {
-      dataMensagemMaisRecente = DateFormat('dd/MM').format(dttRecord);
-    }
-    return dataMensagemMaisRecente;
   }
 
   //
@@ -304,6 +309,37 @@ class ControllerChat extends GetxController {
   }
 
   //
+  //
+  //--------------------------------------------------------
+  void rolarParaFinal() {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (scrollController.hasClients) {
+        if (primeiraAtualizacao == true) {
+          primeiraAtualizacao = false;
+          scrollController.jumpTo(scrollController.position.maxScrollExtent * 3);
+        } else {
+          scrollController.jumpTo(scrollController.position.maxScrollExtent);
+        }
+      }
+    });
+  }
+
+  //
+  //
+  //--------------------------------------------------------
+  void updateMensagemLida() {
+    try {
+      //
+      if (chatSelecionadoCodRecord == '') return;
+
+      postUpdateMensagemLida(codRecordChat: chatSelecionadoCodRecord);
+      //
+    } catch (e) {
+      print('erro updateMensagemLida: $e');
+    }
+    //
+  }
+
   //
   //
 }

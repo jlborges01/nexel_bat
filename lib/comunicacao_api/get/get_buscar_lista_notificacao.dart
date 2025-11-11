@@ -26,7 +26,9 @@ Future<String> getBuscarListaNotificacao() async {
     // monta a url
     String url = '/nexel/usuario/listanotificacao';
 
-    String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
+    String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', true);
+
+    print('resposta notif = [$respostaServidor]');
 
     return respostaServidor;
     //

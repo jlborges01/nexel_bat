@@ -55,7 +55,6 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
   //
   @override
   void dispose() {
-    Get.delete<ControllerChatDireto>();
     //
     FlutterBackgroundService().invoke('chatAberto', {'codRecordChat': ''});
     super.dispose();
@@ -71,9 +70,7 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
     //
     return Scaffold(
       //
-      backgroundColor: Colors.white,
-      //
-      //appBar: appBar(),
+      backgroundColor: Globais.corBackgroundScaffold,
       //
       body: Column(
         children: [
@@ -99,7 +96,7 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
     return Container(
       height: 75,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Globais.corAppBar,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.2), // cor e opacidade da sombra
@@ -120,7 +117,7 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
                   Get.back();
                 },
                 icon: const Icon(Icons.arrow_back),
-                color: Globais.corAppBar,
+                color: Colors.white,
               ),
               SizedBox(width: 20),
               buildAvatarChat(ctl.chatSelecionadoIndGrupo, ctl.chatSelecionadoProfile),
@@ -128,7 +125,7 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
               TextoSimples(
                 texto: ctl.chatSelecionadoNome,
                 tamanho: 16,
-                cor: Globais.corAppBar,
+                cor: Colors.white,
               ),
             ],
           ),

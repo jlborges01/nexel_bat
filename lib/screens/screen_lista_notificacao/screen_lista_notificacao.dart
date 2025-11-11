@@ -16,7 +16,7 @@ import 'package:nexel/widget_comum/widget_comun.dart';
 //
 //
 //
-//
+//-----------------------------------------------------------------
 class ScreenListaNotificacao extends StatelessWidget {
   ScreenListaNotificacao({super.key});
 
@@ -46,7 +46,9 @@ class ScreenListaNotificacao extends StatelessWidget {
             appBarPersonalizado(context),
             largura >= 880
                 ? listaNotificacaoDispositivoTablet() //
+                //
                 : listaNotificacaoDispositivoVertical(),
+            //
           ],
         ),
       ),
@@ -68,7 +70,7 @@ class ScreenListaNotificacao extends StatelessWidget {
             width: 400,
             child: Padding(
               padding: EdgeInsets.only(left: 10.0, right: 10.0),
-              child: listaChamados(),
+              child: listaNotificacao(),
             ),
           ), //
           // separação
@@ -94,14 +96,15 @@ class ScreenListaNotificacao extends StatelessWidget {
   //
   //
   Widget listaNotificacaoDispositivoVertical() {
-    return Expanded(child: listaChamados());
+    return Expanded(child: listaNotificacao());
   }
 
   //
   //
   //
-  Widget listaChamados() {
+  Widget listaNotificacao() {
     return GetBuilder<ControllerListaNotificacao>(
+      id: 'listaNotificacoes',
       builder: (ctl) => ctl.carregando
           ? mensagemAguardeGerandoLista()
           : ctl.erroLeitura
@@ -143,7 +146,7 @@ class ScreenListaNotificacao extends StatelessWidget {
     return GestureDetector(
       onTap: () async {
         Get.find<ControllerListaNotificacao>().notificacaoSelecionada = chat;
-        Get.find<ControllerListaNotificacao>().update();
+        Get.find<ControllerListaNotificacao>().update(['listaDetalheChamadoSelecionado']);
         if (largura < 880) openDialogDetalheNotificacao(context);
       },
       child: SizedBox(
@@ -218,7 +221,7 @@ class ScreenListaNotificacao extends StatelessWidget {
     return GestureDetector(
       onTap: () async {
         Get.find<ControllerListaNotificacao>().notificacaoSelecionada = chat;
-        Get.find<ControllerListaNotificacao>().update();
+        Get.find<ControllerListaNotificacao>().update(['listaDetalheChamadoSelecionado']);
         if (largura < 880) openDialogDetalheNotificacao(context);
       },
       child: Card(
@@ -290,7 +293,7 @@ class ScreenListaNotificacao extends StatelessWidget {
     return GestureDetector(
       onTap: () async {
         Get.find<ControllerListaNotificacao>().notificacaoSelecionada = chat;
-        Get.find<ControllerListaNotificacao>().update();
+        Get.find<ControllerListaNotificacao>().update(['listaDetalheChamadoSelecionado']);
         if (largura < 880) openDialogDetalheNotificacao(context);
       },
       child: Card(
@@ -519,8 +522,9 @@ class ScreenListaNotificacao extends StatelessWidget {
   Widget listaDetalheChamadoSelecionado() {
     //
     return SingleChildScrollView(
-      child: GetBuilder(
-        builder: (ControllerListaNotificacao ctl) {
+      child: GetBuilder<ControllerListaNotificacao>(
+        id: 'listaDetalheChamadoSelecionado',
+        builder: (ctl) {
           //
           Notificacao chat = ctl.notificacaoSelecionada;
           // quando o tipo for 'texto' ou 'imagem')
@@ -724,7 +728,7 @@ class ScreenListaNotificacao extends StatelessWidget {
     return Container(
       height: 75,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Globais.corAppBar,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.2), // cor e opacidade da sombra
@@ -745,17 +749,21 @@ class ScreenListaNotificacao extends StatelessWidget {
                 Get.back();
               },
               icon: const Icon(Icons.arrow_back),
-              color: Globais.corAppBar,
+              color: Colors.white,
             ),
             SizedBox(width: 5),
-            TextoSimples(texto: 't_106'.tr, tamanho: 18, cor: Globais.corAppBar),
+            TextoSimples(
+              texto: 't_106'.tr,
+              tamanho: 18,
+              cor: Colors.white, //
+            ),
             Expanded(child: SizedBox(width: 1)),
             IconButton(
               onPressed: () {
                 Get.find<ControllerListaNotificacao>().buscaListaNotificacao();
               },
               icon: Icon(Icons.refresh),
-              color: Globais.corAppBar,
+              color: Colors.white,
             ),
             IconButton(
               onPressed: () {
@@ -779,7 +787,7 @@ class ScreenListaNotificacao extends StatelessWidget {
                 ).show();
               },
               icon: const Icon(Icons.delete),
-              color: Globais.corAppBar,
+              color: Colors.white,
             ),
             SizedBox(width: 15),
           ],

@@ -8,7 +8,9 @@ import 'package:nexel/main.dart';
 //
 //
 //------------------------------------------
-Future<String> pesquisarMensagemListaChat() async {
+Future<String> pesquisarMensagemListaChat({
+  required String chatSelecionadoCodRecord, //
+}) async {
   //
   try {
     //
@@ -17,6 +19,7 @@ Future<String> pesquisarMensagemListaChat() async {
       "nomeDevice": usuario.nomeDevice,
       "ipDevice": usuario.ipDevice,
       "codRecordUser": usuario.codRecord,
+      "codRecordChat" : chatSelecionadoCodRecord,
     };
 
     //

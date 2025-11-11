@@ -1,3 +1,4 @@
+/*
 //
 //
 //
@@ -76,7 +77,10 @@ class _BarraInferiorDigitarMensagemState extends State<BarraInferiorDigitarMensa
                   child: IconButton(
                     icon: Icon(Icons.attach_file, color: Colors.white),
                     onPressed: () {
-                      selecionarImagemGaleria(context);
+                      selecionarImagemGaleria(
+                        context: context,
+                        chatSelecionadoCodRecord: ctl.chatSelecionadoCodRecord,
+                      );
                     },
                   ),
                 ),
@@ -221,3 +225,4 @@ class BottomSheetConfirmarImagem extends StatelessWidget {
     );
   }
 }
+*/

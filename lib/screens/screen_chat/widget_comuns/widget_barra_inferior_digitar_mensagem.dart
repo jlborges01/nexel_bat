@@ -59,13 +59,18 @@ Widget barraInferiorDigitarMensagemNew(BuildContext context) {
             child: IconButton(
               icon: Icon(Icons.attach_file, color: Colors.white, size: 30),
               onPressed: () {
-                selecionarImagemGaleria(context);
+                // enviar imagem
+                selecionarImagemGaleria(
+                  context: context,
+                  chatSelecionadoCodRecord: ctl.chatSelecionadoCodRecord,
+                );
               },
             ),
           ),
           IconButton(
             icon: Icon(Icons.send_outlined, color: Colors.white, size: 30),
             onPressed: () async {
+              // enviar texto
               await enviarMensagemTextoChat(
                 chatSelecionadoCodRecord: ctl.chatSelecionadoCodRecord,
                 mensagemTexto: ctl.mensagemTextoController.text.trim(),
@@ -99,13 +104,13 @@ void abrirDialogSelecionarImoji(BuildContext context) {
               children: [
                 EmojiPicker(
                   onEmojiSelected: (category, emoji) {
-                    Get.find<ControllerChatDireto>().mensagemTextoController.text += emoji.emoji;
-                    Get.find<ControllerChatDireto>()
+                    Get.find<ControllerChat>().mensagemTextoController.text += emoji.emoji;
+                    Get.find<ControllerChat>()
                         .mensagemTextoController
                         .selection = TextSelection.fromPosition(
                       TextPosition(
                         offset:
-                            Get.find<ControllerChatDireto>().mensagemTextoController.text.length,
+                            Get.find<ControllerChat>().mensagemTextoController.text.length,
                       ),
                     );
                   },

@@ -108,13 +108,13 @@ class _ScreenHomeState extends State<ScreenHome> {
   //
   @override
   Widget build(BuildContext context) {
-    //
-    //SystemChrome.setSystemUIOverlayStyle(
-    //  SystemUiOverlayStyle(
-    //    statusBarColor: Colors.transparent, // Mantém a barra transparente
-    //    statusBarIconBrightness: Brightness.light, // Ícones claros (brancos)
-    //  ),
-    //);
+
+    SystemChrome.setSystemUIOverlayStyle(
+      SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent, // Mantém a barra transparente
+        statusBarIconBrightness: Brightness.light, // Ícones claros (brancos)
+      ),
+    );
 
     //
     largura = MediaQuery.of(context).size.width;
@@ -187,7 +187,7 @@ class _ScreenHomeState extends State<ScreenHome> {
       height: 140,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Globais.corAppBar,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.2), // cor e opacidade da sombra
@@ -223,21 +223,21 @@ class _ScreenHomeState extends State<ScreenHome> {
                 Expanded(child: SizedBox(width: 12)),
                 IconButton(
                   icon: Icon(Icons.call),
-                  color: Globais.corAppBar,
+                  color: Colors.white,
                   onPressed: () {
                     Get.toNamed('/aberturachamado');
                   },
                 ),
                 IconButton(
                   icon: Icon(Icons.notifications),
-                  color: Globais.corAppBar,
+                  color: Colors.white,
                   onPressed: () {
                     Get.toNamed('/listanotificacao');
                   },
                 ),
                 IconButton(
                   icon: const Icon(Icons.message),
-                  color: Globais.corAppBar,
+                  color: Colors.white,
                   onPressed: () => Get.toNamed('/listachat'),
                 ),
                 SizedBox(width: 10),
@@ -247,7 +247,7 @@ class _ScreenHomeState extends State<ScreenHome> {
               ],
             ),
             Row(
-              children: [TextoSimples(texto: olaNomeUsuario, tamanho: 15, cor: Globais.corAppBar)],
+              children: [TextoSimples(texto: olaNomeUsuario, tamanho: 15, cor: Colors.white)],
             ),
           ],
         ),
@@ -267,7 +267,7 @@ class _ScreenHomeState extends State<ScreenHome> {
       height: 80,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Globais.corAppBar,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.2), // cor e opacidade da sombra
@@ -306,21 +306,21 @@ class _ScreenHomeState extends State<ScreenHome> {
                 Expanded(child: SizedBox(width: 12)),
                 IconButton(
                   icon: Icon(Icons.call),
-                  color: Globais.corAppBar,
+                  color: Colors.white,
                   onPressed: () {
                     Get.toNamed('/aberturachamado');
                   },
                 ),
                 IconButton(
                   icon: Icon(Icons.notifications),
-                  color: Globais.corAppBar,
+                  color: Colors.white,
                   onPressed: () {
                     Get.toNamed('/listanotificacao');
                   },
                 ),
                 IconButton(
                   icon: const Icon(Icons.message),
-                  color: Globais.corAppBar,
+                  color: Colors.white,
                   onPressed: () => Get.toNamed('/listachat'),
                 ),
                 SizedBox(width: 10),

@@ -4,6 +4,7 @@
 //------------------------------------------
 import 'dart:convert';
 import 'package:nexel/comunicacao_api/get/get_pesquisar_mensagem_lista_chat.dart';
+import 'package:nexel/comunicacao_api/post/post_update_mensagem_lida.dart';
 import 'package:nexel/database_sqlite/sqlite_crud.dart';
 import 'package:nexel/main.dart';
 
@@ -11,7 +12,7 @@ import 'package:nexel/main.dart';
 //
 //
 //------------------------------------------
-Future<void> buscarChatListServidorAtualizarSqlite() async {
+Future<void> buscarChatListServidorAtualizarSqlite({required String chatSelecionadoCodRecord}) async {
   //
   try {
     //
@@ -28,7 +29,7 @@ Future<void> buscarChatListServidorAtualizarSqlite() async {
       parametros: parametros, //
     );
 
-    String listaCodRecordApi = await pesquisarMensagemListaChat();
+    String listaCodRecordApi = await pesquisarMensagemListaChat(chatSelecionadoCodRecord: chatSelecionadoCodRecord);
 
     if (listaCodRecordApi == 'erro') return;
 
@@ -44,7 +45,9 @@ Future<void> buscarChatListServidorAtualizarSqlite() async {
     }
 
     if (jsonApi.isNotEmpty) {
+
       await SqliteCrud.insertChatList(chatList: jsonApi);
+
     }
 
     //

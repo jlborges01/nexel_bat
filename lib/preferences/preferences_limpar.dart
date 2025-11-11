@@ -23,7 +23,7 @@ void limparPreferences() async {
 
   usuario.token = '';
   usuario.codRecord = '';
-  usuario.userLogin = '';
+  //usuario.userLogin = '';
   usuario.email = '';
   usuario.nomeUsuario = '';
   usuario.codRecordFabrica = '';

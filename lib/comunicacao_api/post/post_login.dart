@@ -26,6 +26,9 @@ Future<bool> chamarApiLoginUsuario(String userController, String passwordControl
       "password": senhaCriptograda,
     };
 
+
+    print('senha cript = [$senhaCriptograda]');
+
     //
     // monta a url
     String url = '/nexel/usuario/login';

@@ -319,20 +319,21 @@ class SqliteCrud {
            )
           values( ? , ? , ? , ? , ? , ? , ? , ? , ? )
          ''';
+
         List<dynamic> parametros = [];
         parametros.add(usuario.codRecord);
-        parametros.add(listaMensagem[x]['cod_record_mensagem']);
-        parametros.add(listaMensagem[x]['cod_record_chat']);
-        parametros.add(listaMensagem[x]['cod_record_remetente']);
-        parametros.add(listaMensagem[x]['val_mensagem_texto']);
-        parametros.add(listaMensagem[x]['ind_tipo_mensagem']);
-        parametros.add(listaMensagem[x]['dtt_record']);
-        parametros.add(listaMensagem[x]['cod_record_mensagem_resposta']);
-        parametros.add(listaMensagem[x]['cod_record_chat_mensagem_status']);
+        parametros.add(listaMensagem[x]['cod_record'] ?? '');
+        parametros.add(listaMensagem[x]['cod_record_chat'] ?? '');
+        parametros.add(listaMensagem[x]['cod_record_remetente'] ?? '');
+        parametros.add(listaMensagem[x]['val_mensagem_texto'] ?? '');
+        parametros.add(listaMensagem[x]['ind_tipo_mensagem'] ?? '');
+        parametros.add(listaMensagem[x]['dtt_record'] ?? '');
+        parametros.add(listaMensagem[x]['cod_record_mensagem_resposta'] ?? '');
+        parametros.add(''); //parametros.add(listaMensagem[x]['cod_record_chat_mensagem_status'] ?? '');
         //
         batch.execute(sql, parametros);
 
-        Globais.codRecordUltimaMensagemLida = listaMensagem[x]['cod_record_mensagem'];
+        Globais.codRecordUltimaMensagemLida = listaMensagem[x]['cod_record'];
       }
       await batch.commit(noResult: true);
       //

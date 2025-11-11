@@ -62,7 +62,7 @@ class ControllerListaNotificacao extends GetxController {
       carregando = true;
       erroLeitura = false;
       //
-      update();
+      update(['listaNotificacao']);
 
       listaNotificacao = [];
       //
@@ -77,7 +77,7 @@ class ControllerListaNotificacao extends GetxController {
         //
         erroLeitura = true;
         //
-        update();
+        update(['listaNotificacao']);
         //
         return;
       }
@@ -136,13 +136,13 @@ class ControllerListaNotificacao extends GetxController {
       carregando = false;
 
       //
-      update();
+      update(['listaNotificacao']);
       //
     } catch (e) {
       print('erro em buscaListaNotificacao: $e');
       //
       carregando = false;
-      update();
+      update(['listaNotificacao']);
     }
   }
 
@@ -159,14 +159,15 @@ class ControllerListaNotificacao extends GetxController {
       // resposta com erro
       if (respostaServidor == 'erro') {
         erroLeitura = true;
-        update();
+        update(['listaNotificacao']);
         return;
       }
 
       listaNotificacao.removeWhere((notif) => notif.codRecordNotificacao == codRecordNotificacao);
 
       //buscaListaNotificacao();
-      update();
+      update(['listaNotificacao']);
+
       //
     } catch (e) {
       print('erro em excluirNotificacao: $e');

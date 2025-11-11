@@ -1,6 +1,3 @@
-
-
-
 //
 //
 //
@@ -14,7 +11,6 @@ import 'package:nexel/screens/screen_chat/widget_comuns/widget_mensagem_enviada.
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_mensagem_recebida.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
-
 //
 //
 //
@@ -27,38 +23,25 @@ Widget areaMensagens(BuildContext context) {
   return Expanded(
     child: Container(
       color: Colors.white,
-      child: GetBuilder(
-        builder:
-            (ControllerChat ctl) => //
-        ctl.gerandoListaChatDireto
+      child: GetBuilder<ControllerChat>(
+        id: 'listaMensagens',
+        builder: (ctl) => ctl.gerandoListaChatDireto
             ? mensagemAguardeGerandoLista()
-            : Scrollbar(
-          controller: ctl.scrollController,
-          interactive: true,
-          thumbVisibility: true,
-          // força exibição da barra
-          trackVisibility: true,
-          // mostra o trilho se quiser
-          thickness: 6,
-          // espessura da barra
-          radius: Radius.circular(8),
-          // borda arredondada
-          child: ListView.builder(
-            itemCount: ctl.listaMensagensChat.length,
-            controller: ctl.scrollController,
-            shrinkWrap: true,
-            itemBuilder: (context, index) {
-              //
-              var chat = ctl.listaMensagensChat[index];
-              //
-              return chat.indTipoMensagem == 'data'
-                  ? mostrarData(chat.dttRecord)
-                  : chat.codRecordRemetente != usuario.codRecord
-                  ? mensagemRecebida(context, chat, maxWidthMensagem)
-                  : mensagemEnviada(context, chat, maxWidthMensagem);
-            },
-          ),
-        ),
+            : ListView.builder(
+              itemCount: ctl.listaMensagensChat.length,
+              controller: ctl.scrollController,
+              shrinkWrap: true,
+              itemBuilder: (context, index) {
+                //
+                var chat = ctl.listaMensagensChat[index];
+                //
+                return chat.indTipoMensagem == 'data'
+                    ? mostrarData(chat.dttRecord)
+                    : chat.codRecordRemetente != usuario.codRecord
+                    ? mensagemRecebida(context, chat, maxWidthMensagem)
+                    : mensagemEnviada(context, chat, maxWidthMensagem);
+              },
+            ),
       ),
     ),
   );

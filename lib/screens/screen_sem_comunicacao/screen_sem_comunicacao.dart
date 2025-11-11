@@ -51,6 +51,7 @@ class _ScreenSemComunicacaoState extends State<ScreenSemComunicacao> {
       body: Center(
         child: Card(
           elevation: 5,
+          color: Colors.white,
           child: SizedBox(
             width: 350 ,
             height: 280,

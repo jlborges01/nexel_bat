@@ -31,7 +31,7 @@ Future<String> chamarApiPost(
       dio.options.headers['Authorization'] = 'Bearer $token';
     }
 
-    String ipServidor = usuario.ipServidor ?? '10.116.133.245';
+    String ipServidor = usuario.ipServidor ?? '10.42.34.186';
 
     url = 'http://$ipServidor:5000$url';
 
@@ -63,6 +63,7 @@ Future<String> chamarApiPost(
       Get.offNamed('/semcomunicacao');
       return "autenticacao_token";
     }
+    print('erro: $e');
   }
 
   return 'erro';
