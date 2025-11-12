@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_completa_chamado.dart';
 import 'package:nexel/models/model_chamado.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
 
 //
 //
@@ -44,6 +45,8 @@ class ControllerListaChamado extends GetxController {
   void onInit() {
     super.onInit();
     print('iniciou o controller lista chamado [$hashCode]');
+    Globais.chamadoSelecionadoParaConsulta = EstruturaChamado();
+    Globais.listaArquivosAnexados = [];
     carregarListaChamados();
   }
 
@@ -66,7 +69,7 @@ class ControllerListaChamado extends GetxController {
       //
       carregandoLista = true;
 
-      update();
+      update(['listaChamados']);
 
       listaChamadosTemp.clear();
       listaChamados.clear();
@@ -77,7 +80,7 @@ class ControllerListaChamado extends GetxController {
       if (respostaServidor == 'erro' || respostaServidor == '[]') {
         carregandoLista = false;
         erroLeitura = true;
-        update();
+        update(['listaChamados']);
         return;
       }
 
@@ -127,7 +130,7 @@ class ControllerListaChamado extends GetxController {
 
       erroLeitura = false;
 
-      update();
+      update(['listaChamados']);
 
       //
     } catch (e) {
@@ -171,7 +174,7 @@ class ControllerListaChamado extends GetxController {
 
       erroLeitura = false;
 
-      update();
+      update(['listaChamados']);
       //
       //
     } catch (e) {
@@ -188,6 +191,6 @@ class ControllerListaChamado extends GetxController {
     statusWorking = statusTodos;
     statusResolved = statusTodos;
 
-    update();
+    update(['listaFiltros']);
   }
 }

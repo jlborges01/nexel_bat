@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:nexel/comunicacao_api/post/post_enviar_mensagem_texto_chat.dart';
 import 'package:nexel/comunicacao_api/post/post_update_mensagem_lida.dart';
 import 'package:nexel/database_sqlite/sqlite_buscar_codigo_ultima_mensagem_lida.dart';
 import 'package:nexel/database_sqlite/sqlite_buscar_lista_chat.dart';
@@ -275,7 +276,9 @@ class ControllerChat extends GetxController {
 
       //
       // atualiza a lista de chat´s
-      await buscarChatListServidorAtualizarSqlite(chatSelecionadoCodRecord: chatSelecionadoCodRecord);
+      await buscarChatListServidorAtualizarSqlite(
+        chatSelecionadoCodRecord: chatSelecionadoCodRecord,
+      );
 
       // atualiza a lista de mensagens de acordo com o último codRecordMensagem
       if (Globais.codRecordUltimaMensagemLida == 'start') {
@@ -338,6 +341,34 @@ class ControllerChat extends GetxController {
       print('erro updateMensagemLida: $e');
     }
     //
+  }
+
+  //
+  //
+  //---------------------------------------
+  Future<String> enviarMensagemChat() async {
+    try {
+      if (mensagemTextoController.text.trim() == '' || chatSelecionadoCodRecord == '') return '';
+
+      String resposta = await postEnviarMensagemTextoChat(
+        chatSelecionadoCodRecord: chatSelecionadoCodRecord,
+        mensagemTexto: mensagemTextoController.text.trim(),
+      );
+
+      print('resposta [$resposta]');
+
+      if (resposta == 'erro') {
+        print('vai retornar erro');
+        return 'erro';
+      }
+
+      mensagemTextoController.text = '';
+
+      return 'sucesso';
+    } catch (e) {
+      print('erro enviarMensagemChat: $e');
+      return 'erro';
+    }
   }
 
   //

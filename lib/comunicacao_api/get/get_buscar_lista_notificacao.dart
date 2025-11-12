@@ -29,7 +29,6 @@ Future<String> getBuscarListaNotificacao() async {
     String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', true);
 
     print('resposta notif = [$respostaServidor]');
-
     return respostaServidor;
     //
   } catch (e) {

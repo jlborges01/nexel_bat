@@ -65,16 +65,17 @@ class ScreenListaNotificacao extends StatelessWidget {
         mainAxisSize: MainAxisSize.max,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          //
           // lista de chamados
-          SizedBox(
+          Container(
             width: 400,
-            child: Padding(
-              padding: EdgeInsets.only(left: 10.0, right: 10.0),
-              child: listaNotificacao(),
-            ),
+            padding: EdgeInsets.only(left: 10.0, right: 10.0),
+            child: listaNotificacao(),
           ), //
+          //
           // separação
           Container(color: Colors.grey, width: 1), //
+          //
           // detalhe
           Expanded(
             child: Center(
@@ -109,31 +110,29 @@ class ScreenListaNotificacao extends StatelessWidget {
           ? mensagemAguardeGerandoLista()
           : ctl.erroLeitura
           ? mensagemErroLeitura()
-          : Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 600),
-                child: ListView.separated(
-                  itemCount: ctl.listaNotificacao.length,
-                  separatorBuilder: (context, index) => SizedBox(height: 10),
-                  shrinkWrap: true, // ← diz para ocupar só o espaço necessário
-                  //physics: NeverScrollableScrollPhysics(),
-                  itemBuilder: (context, index) {
-                    //
-                    final chat = ctl.listaNotificacao[index];
+          : ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 600),
+            child: ListView.separated(
+              itemCount: ctl.listaNotificacao.length,
+              separatorBuilder: (context, index) => SizedBox(height: 10),
+              shrinkWrap: true, // ← diz para ocupar só o espaço necessário
+              //physics: NeverScrollableScrollPhysics(),
+              itemBuilder: (context, index) {
+                //
+                final chat = ctl.listaNotificacao[index];
 
-                    if (chat.tipoNotificacao == 'texto' || chat.tipoNotificacao == 'imagem') {
-                      return notificacaoMensagem(context, chat);
-                    } else if (chat.tipoNotificacao == 'chamado') {
-                      return notificacaoChamado(context, chat);
-                    } else if (chat.tipoNotificacao == 'performance') {
-                      return notificacaoPerformance(context, chat);
-                    } else {
-                      return SizedBox.shrink();
-                    }
-                  },
-                ),
-              ),
+                if (chat.tipoNotificacao == 'texto' || chat.tipoNotificacao == 'imagem') {
+                  return notificacaoMensagem(context, chat);
+                } else if (chat.tipoNotificacao == 'chamado') {
+                  return notificacaoChamado(context, chat);
+                } else if (chat.tipoNotificacao == 'performance') {
+                  return notificacaoPerformance(context, chat);
+                } else {
+                  return SizedBox.shrink();
+                }
+              },
             ),
+          ),
     );
   }
 
@@ -528,8 +527,9 @@ class ScreenListaNotificacao extends StatelessWidget {
           //
           Notificacao chat = ctl.notificacaoSelecionada;
           // quando o tipo for 'texto' ou 'imagem')
-          Color corTipo =
-              corMensagem; // (chat.tipoNotificacao == 'texto' || chat.tipoNotificacao == 'imagem')
+
+          Color corTipo = Colors.grey;
+          if (chat.tipoNotificacao == 'texto' || chat.tipoNotificacao == 'imagem' ) corTipo = corMensagem;
           if (chat.tipoNotificacao == 'chamado') corTipo = corChamado;
           if (chat.tipoNotificacao == 'performance') corTipo = corPerformance;
 
@@ -563,7 +563,8 @@ class ScreenListaNotificacao extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        chat.tipoNotificacao == 'performance'
+
+                        chat.tipoNotificacao == 'performance' || chat.tipoNotificacao == ''
                             ? _buildAvatar(chat.tipoNotificacao)
                             //: _buildAvatar(chat.tipoNotificacao),
                             : buildAvatarNotificacao(chat.profilePicture),

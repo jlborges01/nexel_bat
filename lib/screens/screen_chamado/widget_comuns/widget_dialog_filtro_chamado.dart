@@ -23,6 +23,7 @@ Future<void> abrirDialogFiltroStatus(BuildContext context) {
             child: ClipRRect(
               borderRadius: BorderRadius.circular(10),
               child: GetBuilder<ControllerListaChamado>(
+                id: 'listaFiltros',
                 builder: (ctl) => Column(
                   children: [
 
@@ -69,14 +70,14 @@ Future<void> abrirDialogFiltroStatus(BuildContext context) {
                           value: ctl.statusCreated,
                           onChanged: (valor) {
                             ctl.statusCreated = valor ?? false;
-                            ctl.update();
+                            ctl.update(['listaFiltros']);
                           },
                         ),
                         SizedBox(width: 20),
                         GestureDetector(
                           onTap: () {
                             ctl.statusCreated = !ctl.statusCreated;
-                            ctl.update();
+                            ctl.update(['listaFiltros']);
                           },
                           child: TextoSimples(texto: 't_119'.tr, tamanho: 13),
                         ),
@@ -94,14 +95,14 @@ Future<void> abrirDialogFiltroStatus(BuildContext context) {
                           value: ctl.statusAccepted,
                           onChanged: (valor) {
                             ctl.statusAccepted = valor ?? false;
-                            ctl.update();
+                            ctl.update(['listaFiltros']);
                           },
                         ),
                         SizedBox(width: 20),
                         GestureDetector(
                           onTap: () {
                             ctl.statusAccepted = !ctl.statusAccepted;
-                            ctl.update();
+                            ctl.update(['listaFiltros']);
                           },
                           child: TextoSimples(texto: 't_120'.tr, tamanho: 13),
                         ),
@@ -119,14 +120,14 @@ Future<void> abrirDialogFiltroStatus(BuildContext context) {
                           value: ctl.statusWorking,
                           onChanged: (valor) {
                             ctl.statusWorking = valor ?? false;
-                            ctl.update();
+                            ctl.update(['listaFiltros']);
                           },
                         ),
                         SizedBox(width: 20),
                         GestureDetector(
                           onTap: () {
                             ctl.statusWorking = !ctl.statusWorking;
-                            ctl.update();
+                            ctl.update(['listaFiltros']);
                           },
                           child: TextoSimples(texto: 't_121'.tr, tamanho: 13),
                         ),
@@ -144,14 +145,14 @@ Future<void> abrirDialogFiltroStatus(BuildContext context) {
                           value: ctl.statusResolved,
                           onChanged: (valor) {
                             ctl.statusResolved = valor ?? false;
-                            ctl.update();
+                            ctl.update(['listaFiltros']);
                           },
                         ),
                         SizedBox(width: 20),
                         GestureDetector(
                           onTap: () {
                             ctl.statusResolved = !ctl.statusResolved;
-                            ctl.update();
+                            ctl.update(['listaFiltros']);
                           },
                           child: TextoSimples(texto: 't_122'.tr, tamanho: 13),
                         ),
@@ -169,14 +170,14 @@ Future<void> abrirDialogFiltroStatus(BuildContext context) {
                           value: ctl.statusNotAsnwered,
                           onChanged: (valor) {
                             ctl.statusNotAsnwered = valor ?? false;
-                            ctl.update();
+                            ctl.update(['listaFiltros']);
                           },
                         ),
                         SizedBox(width: 20),
                         GestureDetector(
                           onTap: () {
                             ctl.statusNotAsnwered = !ctl.statusNotAsnwered;
-                            ctl.update();
+                            ctl.update(['listaFiltros']);
                           },
                           child: TextoSimples(texto: 't_123'.tr, tamanho: 13),
                         ),
@@ -194,14 +195,14 @@ Future<void> abrirDialogFiltroStatus(BuildContext context) {
                           value: ctl.statusCanceled,
                           onChanged: (valor) {
                             ctl.statusCanceled = valor ?? false;
-                            ctl.update();
+                            ctl.update(['listaFiltros']);
                           },
                         ),
                         SizedBox(width: 20),
                         GestureDetector(
                           onTap: () {
                             ctl.statusCanceled = !ctl.statusCanceled;
-                            ctl.update();
+                            ctl.update(['listaFiltros']);
                           },
                           child: TextoSimples(texto: 't_124'.tr, tamanho: 13),
                         ),
@@ -219,14 +220,14 @@ Future<void> abrirDialogFiltroStatus(BuildContext context) {
                           value: ctl.statusCanceledUser,
                           onChanged: (valor) {
                             ctl.statusCanceledUser = valor ?? false;
-                            ctl.update();
+                            ctl.update(['listaFiltros']);
                           },
                         ),
                         SizedBox(width: 20),
                         GestureDetector(
                           onTap: () {
                             ctl.statusCanceledUser = !ctl.statusCanceledUser;
-                            ctl.update();
+                            ctl.update(['listaFiltros']);
                           },
                           child: TextoSimples(texto: 't_125'.tr, tamanho: 13),
                         ),

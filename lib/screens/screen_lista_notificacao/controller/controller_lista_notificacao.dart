@@ -77,7 +77,7 @@ class ControllerListaNotificacao extends GetxController {
         //
         erroLeitura = true;
         //
-        update(['listaNotificacao']);
+        update(['listaNotificacoes']);
         //
         return;
       }
@@ -136,13 +136,13 @@ class ControllerListaNotificacao extends GetxController {
       carregando = false;
 
       //
-      update(['listaNotificacao']);
+      update(['listaNotificacoes']);
       //
     } catch (e) {
       print('erro em buscaListaNotificacao: $e');
       //
       carregando = false;
-      update(['listaNotificacao']);
+      update(['listaNotificacoes']);
     }
   }
 

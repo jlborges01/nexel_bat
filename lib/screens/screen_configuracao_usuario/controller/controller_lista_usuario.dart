@@ -48,7 +48,7 @@ class ControllerListaUsuario extends GetxController {
     gerandoLista = true;
     erroLeitura = false;
 
-    update();
+    update(['listaUsuarios']);
 
     //
     listaUsuarioCompleta.clear();
@@ -61,7 +61,7 @@ class ControllerListaUsuario extends GetxController {
     if (respostaServidor == 'erro' || respostaServidor == '[]') {
       erroLeitura = true;
       gerandoLista = false;
-      update();
+      update(['listaUsuarios']);
       return;
     }
 
@@ -84,7 +84,7 @@ class ControllerListaUsuario extends GetxController {
     gerandoLista = false;
     erroLeitura = false;
     //
-    update();
+    update(['listaUsuarios']);
     //
     //
   }

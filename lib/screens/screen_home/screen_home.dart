@@ -19,7 +19,7 @@ import 'package:responsive_grid_list/responsive_grid_list.dart';
 
 //
 //
-//
+//------------------------------------------
 double largura = 0.0;
 double containerSizelargura = 200;
 double containerSizeAltura = 120;
@@ -31,7 +31,7 @@ bool deviceHorizontal = false;
 
 //
 //
-//
+//------------------------------------------
 class ScreenHome extends StatefulWidget {
   const ScreenHome({super.key});
 
@@ -41,7 +41,7 @@ class ScreenHome extends StatefulWidget {
 
 //
 //
-//
+//------------------------------------------
 class _ScreenHomeState extends State<ScreenHome> {
   //
   //
@@ -52,7 +52,7 @@ class _ScreenHomeState extends State<ScreenHome> {
 
   //
   //
-  //
+  //---------------------------------------
   @override
   void initState() {
     super.initState();
@@ -68,7 +68,7 @@ class _ScreenHomeState extends State<ScreenHome> {
 
   //
   //
-  //
+  //---------------------------------------
   void inicializarVariaveis() async {
     //
     profilePicture = base64Decode(usuario.profile.toString());
@@ -90,7 +90,7 @@ class _ScreenHomeState extends State<ScreenHome> {
 
   //
   //
-  //
+  //---------------------------------------
   void atualizaCodRecordServicoBackground() async {
     //
     FlutterBackgroundService().invoke('usuario', {
@@ -105,10 +105,9 @@ class _ScreenHomeState extends State<ScreenHome> {
 
   //
   //
-  //
+  //---------------------------------------
   @override
   Widget build(BuildContext context) {
-
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
         statusBarColor: Colors.transparent, // Mantém a barra transparente
@@ -139,7 +138,7 @@ class _ScreenHomeState extends State<ScreenHome> {
       });
     }
 
-      deviceHorizontal = largura > 880 && alturaTela > 500;
+    deviceHorizontal = largura > 880 && alturaTela > 500;
 
     return PopScope(
       canPop: false,
@@ -161,7 +160,7 @@ class _ScreenHomeState extends State<ScreenHome> {
 
   //
   //
-  //
+  //---------------------------------------
   Expanded circular() {
     return Expanded(
       child: Column(
@@ -177,7 +176,7 @@ class _ScreenHomeState extends State<ScreenHome> {
 
   //
   //
-  //
+  //---------------------------------------
   Widget cabecalhoHomeVertical() {
     //
     String olaNomeUsuario = 't_094'.tr;
@@ -186,6 +185,7 @@ class _ScreenHomeState extends State<ScreenHome> {
     return Container(
       height: 140,
       width: double.infinity,
+      padding: EdgeInsets.only(left: 20.0, right: 20.0),
       decoration: BoxDecoration(
         color: Globais.corAppBar,
         boxShadow: [
@@ -247,7 +247,13 @@ class _ScreenHomeState extends State<ScreenHome> {
               ],
             ),
             Row(
-              children: [TextoSimples(texto: olaNomeUsuario, tamanho: 15, cor: Colors.white)],
+              children: [
+                TextoSimples(
+                  texto: olaNomeUsuario,
+                  tamanho: 15,
+                  cor: Colors.white, //
+                ),
+              ],
             ),
           ],
         ),
@@ -257,15 +263,16 @@ class _ScreenHomeState extends State<ScreenHome> {
 
   //
   //
-  //
+  //---------------------------------------
   Widget cabecalhoHomeHorizontal() {
     //
     String olaNomeUsuario = 't_094'.tr;
     olaNomeUsuario = '$olaNomeUsuario ${usuario.nomeUsuario}';
     //
     return Container(
-      height: 80,
+      height: 120,
       width: double.infinity,
+      padding: EdgeInsets.only(left: 20.0, right: 20.0),
       decoration: BoxDecoration(
         color: Globais.corAppBar,
         boxShadow: [
@@ -329,7 +336,9 @@ class _ScreenHomeState extends State<ScreenHome> {
                 //
               ],
             ),
-            Row(children: []),
+            Row(
+              children: [TextoSimples(texto: olaNomeUsuario, tamanho: 15, cor: Colors.white)],
+            ),
           ],
         ),
       ),
@@ -338,7 +347,7 @@ class _ScreenHomeState extends State<ScreenHome> {
 
   //
   //
-  //
+  //---------------------------------------
   Widget gridMenu() {
     return Expanded(
       child: Padding(
@@ -392,7 +401,7 @@ class _ScreenHomeState extends State<ScreenHome> {
 
   //
   //
-  //
+  //---------------------------------------
   Widget _buildDrawer() {
     return Drawer(
       child: Column(
@@ -452,4 +461,7 @@ class _ScreenHomeState extends State<ScreenHome> {
       ),
     );
   }
+
+  //
+  //
 }

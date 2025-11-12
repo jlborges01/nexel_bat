@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 import 'package:nexel/models/model_chamado.dart';
 import 'package:nexel/screens/screen_chamado/controller/controller_lista_chamado.dart';
 import 'package:nexel/comunicacao_api/get/get_buscar_lista_arquivos_anexados_chamado.dart';
-import 'package:nexel/screens/screen_chamado/widget_comuns/widget_comuns_chamado.dart';
+import 'package:nexel/screens/screen_chamado/widget_comuns/widget_detalhe_chamado_selecionado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_dialog_filtro_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/dialog_aguarde.dart';
@@ -46,12 +46,7 @@ class ScreenListaChamado extends StatelessWidget {
             //
             appBarPersonalizado(context),
             //
-            ctl.carregandoLista
-                ? Expanded(child: mensagemAguardeGerandoLista())
-                : ctl.erroLeitura
-                ? Expanded(child: mensagemErroLeitura())
-                // dependendo do tamanho da tela chama um metodo diferente
-                : larguraTela <= 880
+            larguraTela <= 880
                 ? Expanded(child: listaChamadoDispositivoVertical())
                 : Expanded(child: listaChamadoDispositivoTablet()),
           ],
@@ -78,13 +73,11 @@ class ScreenListaChamado extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // lista de chamados
-        SizedBox(
+        Container(
           height: double.infinity,
           width: 500,
-          child: Padding(
-            padding: EdgeInsets.only(top: 15.0),
-            child: listaChamados(), //
-          ), //
+          padding: EdgeInsets.only(top: 15.0),
+          child: listaChamados(), //
         ),
         // separacao
         Container(color: Colors.grey, width: 1),
@@ -98,9 +91,13 @@ class ScreenListaChamado extends StatelessWidget {
               //
               Divider(height: 1, color: const Color.fromARGB(255, 202, 201, 201)),
               //
-              Expanded(child: Container(
-                color: Colors.white,
-                  child: detalheChamadoSelecionado())),
+              Expanded(
+                child: Container(
+                  color: Colors.white,
+                  padding: EdgeInsets.only(left: 20.0, top: 5.0, right: 20.0),
+                  child: detalheChamadoSelecionado(), //
+                ),
+              ),
               //Expanded(child: Container(color: Colors.amber,))
               //
             ],
@@ -197,61 +194,64 @@ class ScreenListaChamado extends StatelessWidget {
   //
   Widget listaChamados() {
     return GetBuilder<ControllerListaChamado>(
-      builder: (ctl) => ListView.separated(
-        itemCount: ctl.listaChamados.length,
-        separatorBuilder: (context, index) => SizedBox(height: 10),
-        shrinkWrap: true,
-        itemBuilder: (context, index) {
-          final chamado = ctl.listaChamados[index];
-          var selecionado = ctl.indiceSelecionado == index;
-          return Padding(
-            padding: EdgeInsets.only(left: 10.0, right: 10.0),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: 400, // largura máxima
-              ),
-              child: GestureDetector(
-                onTap: () async {
-                  if (larguraTela >= 880) {
-                    mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_053'.tr);
-                    ctl.indiceSelecionado = index;
-                    Globais.chamadoSelecionadoParaConsulta = chamado;
-                    await buscarListaArquivosAnexadosChamado();
-                    Get.back();
-                    ctl.update();
-                  }
-                },
-                child: Card(
-                  elevation: 3,
-                  color: selecionado && larguraTela >= 880
-                      ? const Color.fromARGB(255, 204, 203, 203)
-                      : Colors.white,
-                  child: IntrinsicHeight(
-                    child: Padding(
-                      padding: EdgeInsets.only(right: 10.0),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.max,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          //
-                          barraLateralColorida(chamado.indStatus),
-                          //
-                          dadosDoChamado(chamado),
-                          //
-                          larguraTela <= 880
-                              ? iconeAcaoChamado(context,chamado.indStatus, chamado)
-                              : SizedBox(),
-                          //
-                        ],
+      id: 'listaChamados',
+      builder: (ctl) => ctl.carregandoLista
+          ? mensagemAguardeGerandoLista()
+          : ListView.separated(
+              itemCount: ctl.listaChamados.length,
+              separatorBuilder: (context, index) => SizedBox(height: 10),
+              shrinkWrap: true,
+              itemBuilder: (context, index) {
+                final chamado = ctl.listaChamados[index];
+                var selecionado = ctl.indiceSelecionado == index;
+                return Padding(
+                  padding: EdgeInsets.only(left: 10.0, right: 10.0),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: 400, // largura máxima
+                    ),
+                    child: GestureDetector(
+                      onTap: () async {
+                        if (larguraTela >= 880) {
+                          mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_053'.tr);
+                          ctl.indiceSelecionado = index;
+                          Globais.chamadoSelecionadoParaConsulta = chamado;
+                          await buscarListaArquivosAnexadosChamado();
+                          Get.back();
+                          ctl.update();
+                        }
+                      },
+                      child: Card(
+                        elevation: 3,
+                        color: selecionado && larguraTela >= 880
+                            ? const Color.fromARGB(255, 204, 203, 203)
+                            : Colors.white,
+                        child: IntrinsicHeight(
+                          child: Padding(
+                            padding: EdgeInsets.only(right: 10.0),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.max,
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                //
+                                barraLateralColorida(chamado.indStatus),
+                                //
+                                dadosDoChamado(chamado),
+                                //
+                                larguraTela <= 880
+                                    ? iconeAcaoChamado(context, chamado.indStatus, chamado)
+                                    : SizedBox(),
+                                //
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ),
+                );
+              },
             ),
-          );
-        },
-      ),
     );
   }
 
@@ -465,7 +465,7 @@ class ScreenListaChamado extends StatelessWidget {
     return Container(
       height: 75,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Globais.corAppBar,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.2), // cor e opacidade da sombra
@@ -486,20 +486,32 @@ class ScreenListaChamado extends StatelessWidget {
                 Get.back();
               },
               icon: const Icon(Icons.arrow_back),
-              color: Globais.corAppBar,
+              color: Colors.white,
             ),
             SizedBox(width: 5),
-            TextoSimples(texto: 't_117'.tr, tamanho: 18, cor: Globais.corAppBar),
+            TextoSimples(
+              texto: 't_117'.tr,
+              tamanho: 18,
+              cor: Colors.white, //
+            ),
             Expanded(child: SizedBox(width: 1)),
             IconButton(
               onPressed: () {
                 Get.find<ControllerListaChamado>().carregarListaChamados();
               },
-              icon: Icon(Icons.refresh, size: 25, color: Globais.corAppBar),
+              icon: Icon(
+                Icons.refresh,
+                size: 25,
+                color: Colors.white, //
+              ),
             ),
             IconButton(
               onPressed: () => abrirDialogFiltroStatus(context),
-              icon: Icon(Icons.filter_alt, size: 25, color: Globais.corAppBar),
+              icon: Icon(
+                Icons.filter_alt,
+                size: 25,
+                color: Colors.white, //
+              ),
             ),
             SizedBox(width: 15),
           ],

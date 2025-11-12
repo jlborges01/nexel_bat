@@ -4,20 +4,20 @@
 //
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/screens/screen_chamado/widget_comuns/widget_comuns_chamado.dart';
+import 'package:nexel/screens/screen_chamado/widget_comuns/widget_detalhe_chamado_selecionado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
 //
 //
 //
-//
+//------------------------------------------------
 class ScreenConsultaChamado extends StatelessWidget {
   const ScreenConsultaChamado({super.key});
 
   //
   //
-  //
+  //--------------------------------------------
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -26,7 +26,10 @@ class ScreenConsultaChamado extends StatelessWidget {
         children: [
           appBarPersonalizado(context),
           Expanded(
-            child: detalheChamadoSelecionado(),
+            child: Padding(
+              padding: const EdgeInsets.only(left: 20.0, right: 20.0),
+              child: detalheChamadoSelecionado(),
+            ),
           ),
         ],
       ),
@@ -36,12 +39,12 @@ class ScreenConsultaChamado extends StatelessWidget {
 
   //
   //
-  //
+  //--------------------------------------------------------
   Widget appBarPersonalizado(BuildContext context) {
     return Container(
       height: 75,
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Globais.corAppBar,
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.2), // cor e opacidade da sombra
@@ -62,10 +65,10 @@ class ScreenConsultaChamado extends StatelessWidget {
                 Get.back();
               },
               icon: const Icon(Icons.arrow_back),
-              color: Globais.corAppBar,
+              color: Colors.white,
             ),
             SizedBox(width: 5),
-            TextoSimples(texto: 't_126'.tr, tamanho: 18, cor: Globais.corAppBar),
+            TextoSimples(texto: 't_126'.tr, tamanho: 18, cor: Colors.white),
             Expanded(child: SizedBox(width: 1)),
           ],
         ),

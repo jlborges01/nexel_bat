@@ -18,7 +18,7 @@ final encrypter = encrypt.Encrypter(encrypt.AES(key));
 //
 //
 //----------------------------------------------------------------
-Future<void> enviarMensagemTextoChat({
+Future<String> postEnviarMensagemTextoChat({
   required String chatSelecionadoCodRecord,
   required String mensagemTexto, //
 }) async {
@@ -43,12 +43,14 @@ Future<void> enviarMensagemTextoChat({
 
     //
     // aguarda a resposta da API
-    await chamarApiPost(bodySend, url, usuario.token ?? '', false);
+    String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
     //mensagemTextoController.text = '';
+    return respostaServidor;
 
     //update();
   } catch (e) {
     print('erro enviar mensagem: $e');
+    return 'erro';
   }
 }
