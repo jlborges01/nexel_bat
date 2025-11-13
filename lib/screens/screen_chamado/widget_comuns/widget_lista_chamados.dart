@@ -1,0 +1,83 @@
+
+
+
+
+
+//
+//
+//-------------------------------------
+import 'package:flutter/material.dart';
+import 'package:nexel/comunicacao_api/get/get_buscar_lista_arquivos_anexados_chamado.dart';
+import 'package:nexel/screens/screen_chamado/controller/controller_lista_chamado.dart';
+import 'package:nexel/screens/screen_chamado/widget_comuns/widget_barra_lateral_colorida.dart';
+import 'package:nexel/screens/screen_chamado/widget_comuns/widget_icones_acao_chamado.dart';
+import 'package:nexel/screens/screen_chamado/widget_comuns/widget_lista_dados_chamado.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
+import 'package:nexel/widget_comum/dialog_aguarde.dart';
+import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:get/get.dart';
+
+
+//
+//
+//-------------------------------------
+Widget listaChamados() {
+  return GetBuilder<ControllerListaChamado>(
+    id: 'listaChamados',
+    builder: (ctl) => ctl.carregandoLista
+        ? mensagemAguardeGerandoLista()
+        : ListView.separated(
+      itemCount: ctl.listaChamados.length,
+      separatorBuilder: (context, index) => SizedBox(height: 10),
+      shrinkWrap: true,
+      itemBuilder: (context, index) {
+        final chamado = ctl.listaChamados[index];
+        var selecionado = ctl.indiceSelecionado == index;
+        return LayoutBuilder(
+          builder: (context , constraint) => Padding(
+            padding: EdgeInsets.only(left: constraint.maxWidth * 0.05, right: constraint.maxWidth * 0.05),
+            child: GestureDetector(
+              onTap: () async {
+                if (MediaQuery.of(context).size.width >= 880) {
+                  mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_053'.tr);
+                  ctl.indiceSelecionado = index;
+                  Globais.chamadoSelecionadoParaConsulta = chamado;
+                  await buscarListaArquivosAnexadosChamado();
+                  Get.back();
+                  ctl.update();
+                }
+              },
+              child: Card(
+                elevation: 3,
+                color: selecionado && MediaQuery.of(context).size.width >= 880
+                    ? const Color.fromARGB(255, 204, 203, 203)
+                    : Colors.white,
+                child: IntrinsicHeight(
+                  child: Padding(
+                    padding: EdgeInsets.only(right: 10.0),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.max,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        //
+                        barraLateralColorida(chamado.indStatus),
+                        //
+                        dadosDoChamado(chamado),
+                        //
+                        MediaQuery.of(context).size.width <= 880
+                            ? iconeAcaoChamado(context, chamado.indStatus, chamado)
+                            : SizedBox(),
+                        //
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    ),
+  );
+}
+

@@ -7,7 +7,6 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:nexel/comunicacao_api/post/post_enviar_imagem_chat.dart';
 import 'package:nexel/screens/screen_chat/controller/controller_chat_lista.dart';
-import 'package:nexel/screens/screen_chat/widget_comuns/remover_xxx_widget_barra_inferior_mensagem.dart';
 
 //
 //

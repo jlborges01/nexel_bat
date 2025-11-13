@@ -3,9 +3,6 @@
 //
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/comunicacao_api/post/post_alterar_status_usuario.dart';
-import 'package:nexel/comunicacao_api/post/post_atualizar_parametros_usuario.dart';
-import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_configurar_usuario.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_parametros_usuario.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
@@ -37,14 +34,10 @@ class _ScreenParametrosUsuarioState extends State<ScreenParametrosUsuario> {
       ),
       body: Padding(
         padding: const EdgeInsets.only(left: 16.0, right: 16.0),
-        child: parametrosUsuario(),
+        child: parametrosUsuario(context),
       ),
     );
   }
-
-
-
-
 
   //
 }

@@ -4,7 +4,6 @@
 //------------------------------------------
 import 'dart:convert';
 import 'package:nexel/comunicacao_api/get/get_pesquisar_mensagem_lista_chat.dart';
-import 'package:nexel/comunicacao_api/post/post_update_mensagem_lida.dart';
 import 'package:nexel/database_sqlite/sqlite_crud.dart';
 import 'package:nexel/main.dart';
 

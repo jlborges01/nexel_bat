@@ -3,8 +3,9 @@
 //
 //
 import 'dart:convert';
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-import 'package:nexel/comunicacao_api/get/get_lista_completa_usuarios_chat.dart';
+import 'package:nexel/comunicacao_api/get/get_lista_completa_cadastro_usuarios.dart';
 import 'package:nexel/models/model_usuario.dart';
 
 //
@@ -21,12 +22,27 @@ class ControllerListaUsuario extends GetxController {
   bool gerandoLista = true;
   bool erroLeitura = false;
 
+  String usuarioSelecionadoCodRecord = '';
+  TextEditingController usuarioSelecionadoLogin = TextEditingController();
+  TextEditingController usuarioSelecionadoNome =  TextEditingController();
+  TextEditingController usuarioSelecionadoEmail =  TextEditingController();
+  bool usuarioSelecionadoAtivo = false;
+  int indexUsuarioSelecionado = -1;
+
   //
   //
   //
   @override
   void onInit() {
     super.onInit();
+
+    usuarioSelecionadoCodRecord = '';
+    usuarioSelecionadoLogin.text = '';
+    usuarioSelecionadoNome.text = '';
+    usuarioSelecionadoEmail.text = '';
+    usuarioSelecionadoAtivo = false;
+    indexUsuarioSelecionado = -1;
+
     buscaListaCompletaUsuarios();
   }
 
@@ -54,14 +70,14 @@ class ControllerListaUsuario extends GetxController {
     listaUsuarioCompleta.clear();
 
     // aguarda a resposta da API
-    String respostaServidor = await getListaCompletaUsuariosChat();
+    String respostaServidor = await getListaCompletaCadastroUsuarios();
 
     //
     // resposta com erro
     if (respostaServidor == 'erro' || respostaServidor == '[]') {
       erroLeitura = true;
       gerandoLista = false;
-      update(['listaUsuarios']);
+      //update(['listaUsuarios']);
       return;
     }
 
@@ -75,7 +91,7 @@ class ControllerListaUsuario extends GetxController {
       user.nomeUsuario = jsonUsuarios[x]['nome_usuario'];
       user.email = jsonUsuarios[x]['email'];
       user.indActive = jsonUsuarios[x]['ind_active'];
-      user.profile = jsonUsuarios[x]['profile'];
+      //user.profile = jsonUsuarios[x]['profile'];
 
       listaUsuarioCompleta.add(user);
     }
@@ -91,5 +107,17 @@ class ControllerListaUsuario extends GetxController {
 
   //
   //
-  //
+  //--------------------------------------
+  void salvarAlteracaoCabecalho(){
+
+    listaUsuarioCompleta[indexUsuarioSelecionado].userLogin = usuarioSelecionadoLogin.text;
+    listaUsuarioCompleta[indexUsuarioSelecionado].nomeUsuario = usuarioSelecionadoNome.text;
+    listaUsuarioCompleta[indexUsuarioSelecionado].email = usuarioSelecionadoEmail.text;
+    listaUsuarioCompleta[indexUsuarioSelecionado].indActive = usuarioSelecionadoAtivo ? '1' : '0';
+
+    update(['listaUsuarios']);
+
+  }
+
+
 }

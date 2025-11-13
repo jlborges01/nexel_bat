@@ -1,47 +1,40 @@
-
-
-
-
+//
+//
+//
+//-----------------------------------------------------
 import 'package:flutter/material.dart';
-import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_dados_usuario.dart';
-import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_parametros_fabrica.dart';
-import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_parametros_gerais.dart';
-import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_parametros_menu.dart';
-import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_parametros_solucionadores.dart';
+import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_cabecalho_usuario_selecionado.dart';
 
-Widget parametrosUsuario(){
+//
+//
+//
+//-----------------------------------------------------
+Widget parametrosUsuario(BuildContext context) {
   return Center(
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 400),
-      child: Column(
-        children: [
-          //
-          // dados do usuario
-          dadosUsuario(),
-          //
-          SizedBox(height: 20),
-          //
-          Expanded(
-            child: ListView(
-              children: [
-                //
-                // parametros fabrica
-                parametrosFabrica(),
-                //
-                // parametros menu
-                parametrosMenu(),
-                //
-                //
-                parametrosGerais(),
-                //
-                //
-                parametrosSolucionadores(),
-                //
-              ],
-            ),
+    child: ListView(
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: Colors.black12),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black26,
+                spreadRadius: 2,
+                blurRadius: 5,
+                offset: Offset(2, 3),
+              ),
+            ],
           ),
-        ],
-      ),
+
+          margin: EdgeInsets.only(top: 30.0, left: 50.0, right: 50.0),
+          padding: EdgeInsets.only(left: 10.0, right: 10.0, bottom: 10.0),
+          //color: Colors.white,
+          child: cabecalhoUsuarioSelecionado(context),
+        ),
+        //
+      ],
     ),
   );
 }

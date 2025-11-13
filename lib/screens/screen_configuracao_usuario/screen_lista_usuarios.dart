@@ -1,15 +1,14 @@
 //
 //
 //
-import 'dart:convert';
-import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_parametros_usuario.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_lista_usuarios.dart';
+
 
 //
 //
@@ -60,7 +59,7 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario> w
   //
   //------------------------------------------
   Widget listaUsuariosDispositivoVertical() {
-    return Container(color: Colors.amber);
+    return Expanded(child: listaUsuarios());
   }
 
   //
@@ -84,82 +83,13 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario> w
           Container(width: 2, color: Colors.grey),
           // area para alterar dados do usuario
           Expanded(
-            child: Container(
-              color: Colors.white,
-              padding: EdgeInsets.only(top: 20.0),
-              child: parametrosUsuario(), //
-            ),
+            child:  parametrosUsuario(context),
           ),
         ],
       ),
     );
   }
 
-  //
-  //
-  //
-  //--------------------------------------
-  Widget listaUsuarios() {
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 400),
-      child: GetBuilder<ControllerListaUsuario>(
-        init: ControllerListaUsuario(),
-        id: 'listaUsuarios',
-        builder: (ctl) => Column(
-          children: [
-            ctl.gerandoLista
-                ? circular()
-                : ctl.erroLeitura
-                ? mensagemErroLeitura()
-                : Expanded(
-                    child: ListView.separated(
-                      separatorBuilder: (context, index) => SizedBox(height: 10),
-                      shrinkWrap: true,
-                      //physics: NeverScrollableScrollPhysics(),
-                      itemCount: ctl.listaUsuarioCompleta.length,
-                      itemBuilder: (context, index) {
-                        final user = ctl.listaUsuarioCompleta[index];
-                        return Center(
-                          child: Card(
-                            elevation: 3,
-                            color: Colors.white,
-                            child: ListTile(
-                              onTap: () {
-                                //
-                                Globais.parametroCodRecordUser = user.codRecord.toString();
-                                Globais.parametroNomeUsuario = user.nomeUsuario.toString();
-                                Globais.parametroEmailUsuario = user.email.toString();
-                                //
-                                Get.toNamed('/configurarusuario')?.then((_) {
-                                  if (Globais.alterouStatusUsuario) {
-                                    ctl.buscaListaCompletaUsuarios();
-                                  }
-                                });
-                              },
-                              leading: _buildAvatar(user),
-                              title: TextoSimples(
-                                texto:
-                                    '${user.userLogin.toString()} - ${user.nomeUsuario.toString()}',
-                                tamanho: 16,
-                                bold: true,
-                                cor: user.indActive == '1' ? Colors.black : Colors.grey,
-                              ),
-                              subtitle: TextoSimples(
-                                texto: user.email.toString(),
-                                tamanho: 12,
-                                cor: user.indActive == '1' ? Colors.black : Colors.grey,
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-          ],
-        ),
-      ),
-    );
-  }
 
   //
   //
@@ -193,25 +123,7 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario> w
     );
   }
 
-  //
-  //
-  //
-  Expanded circular() {
-    return Expanded(
-      child: Column(
-        children: [
-          //
-          SizedBox(height: 60),
-          //
-          Center(child: CircularProgressIndicator()),
-          //
-          SizedBox(height: 15),
-          //
-          TextoSimples(texto: 't_045'.tr, tamanho: 16),
-        ],
-      ),
-    );
-  }
+
 
   //
   //
@@ -272,30 +184,4 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario> w
     );
   }
 
-  //
-  //
-  //
-  Widget _buildAvatar(Usuario user) {
-    //
-    if (user.profile.toString().isNotEmpty) {
-      Uint8List profilePicture = base64Decode(user.profile.toString());
-      //
-      return Container(
-        height: 40,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: Color.fromRGBO(240, 240, 240, 1), // Cor da borda
-            width: 1, // Largura da borda
-          ),
-        ),
-        child: CircleAvatar(backgroundImage: MemoryImage(profilePicture)),
-      );
-      //
-    } else {
-      //
-      return const CircleAvatar(child: Icon(Icons.person));
-      //
-    }
-  }
 }

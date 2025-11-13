@@ -30,7 +30,7 @@ void enviarImagemChat({
 
     String url = '/nexel/usuario/addmensagemimagem';
 
-    String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
+    await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
     //
   } catch (e) {

@@ -6,7 +6,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:get/get.dart';
-import 'package:nexel/screens/screen_chat/controller/controller_chat_direto.dart';
 import 'package:nexel/screens/screen_chat/controller/controller_chat_lista.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_area_mensagens.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_barra_inferior_digitar_mensagem.dart';
