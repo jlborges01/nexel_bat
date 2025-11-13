@@ -4,13 +4,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/post/post_atualizar_parametros_usuario.dart';
-import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_configurar_usuario.dart';
+import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
 
 //
 //
 //
 Widget parametrosSolucionadores() {
-  return GetBuilder<ControllerConfigurarUsuario>(
+  return GetBuilder<ControllerListaUsuario>(
     builder: (ctl) => ExpansionTile(
       title: Text('t_077'.tr),
       leading: Icon(Icons.group, color: Colors.black87),
@@ -27,7 +27,7 @@ Widget parametrosSolucionadores() {
                     onChanged: (bool? novoValor) async {
                       solucionador.valValor = novoValor ?? false;
                       await atualizarParametrosUsuario(
-                        codRecordUser: ctl.codRecordUser,
+                        codRecordUser: ctl.usuarioSelecionadoCodRecord,
                         codRecordParametro: solucionador.codRecordParametro,
                         indSelecao: solucionador.valValor,
                       );

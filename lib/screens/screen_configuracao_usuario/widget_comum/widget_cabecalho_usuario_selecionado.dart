@@ -111,7 +111,9 @@ Widget cabecalhoUsuarioSelecionado(BuildContext context) {
             ),
           ),
         ),
-        SizedBox(height: 20),
+        SizedBox(height: 10),
+        Divider(height: 1,),
+        SizedBox(height: 10),
         GestureDetector(
           onTap: () {
             if (ctl.indexUsuarioSelecionado != -1) {

@@ -7,14 +7,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/post/post_atualizar_parametros_usuario.dart';
-import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_configurar_usuario.dart';
+import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
 
 
 //
 //
 //
 Widget parametrosMenu() {
-  return GetBuilder<ControllerConfigurarUsuario>(
+  return GetBuilder<ControllerListaUsuario>(
     builder: (ctl) => ExpansionTile(
       title: Text('t_048'.tr),
       leading: Icon(Icons.menu),
@@ -31,7 +31,7 @@ Widget parametrosMenu() {
                     onChanged: (bool? novoValor) async {
                       fabrica.valValor = novoValor ?? false;
                       await atualizarParametrosUsuario(
-                        codRecordUser: ctl.codRecordUser,
+                        codRecordUser: ctl.usuarioSelecionadoCodRecord,
                         codRecordParametro: fabrica.codRecordParametro,
                         indSelecao: fabrica.valValor,
                       );

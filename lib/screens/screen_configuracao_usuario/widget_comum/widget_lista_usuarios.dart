@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
+import 'package:nexel/widget_comum/dialog_aguarde.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 import 'widget_circular.dart';
 
@@ -39,31 +40,32 @@ Widget listaUsuarios() {
                         elevation: 3,
                         color: Colors.white,
                         child: ListTile(
-                          onTap: () {
+                          onTap: () async {
                             //
+
+                            //
+                            mostrarDialogAguardePersonalizado(context, 't_030'.tr, 'carregando dados do usuário');
+
                             ctl.usuarioSelecionadoCodRecord = user.codRecord.toString();
                             ctl.usuarioSelecionadoLogin.text = user.userLogin.toString();
                             ctl.usuarioSelecionadoNome.text = user.nomeUsuario.toString();
                             ctl.usuarioSelecionadoEmail.text = user.email.toString();
                             ctl.usuarioSelecionadoAtivo = user.indActive.toString() == '1';
 
+                            await ctl.buscaListaParametros();
+
                             ctl.update(['cabecalhoUsuarioSelecionado']);
 
                             Globais.alterouStatusUsuario = false;
                             ctl.indexUsuarioSelecionado = index;
 
+                            // ignore: use_build_context_synchronously
                             if (MediaQuery.of(context).size.width < 880) {
                               Get.toNamed('/configurarusuario');
                             }
-                            //Globais.parametroCodRecordUser = user.codRecord.toString();
-                            //Globais.parametroNomeUsuario = user.nomeUsuario.toString();
-                            //Globais.parametroEmailUsuario = user.email.toString();
-                            //
-                            //Get.toNamed('/configurarusuario')?.then((_) {
-                            //  if (Globais.alterouStatusUsuario) {
-                            //    ctl.buscaListaCompletaUsuarios();
-                            //  }
-                            //});
+
+                            Get.back();
+
                           },
                           leading: CircleAvatar(child: Icon(Icons.person)),
                           title: TextoSimples(

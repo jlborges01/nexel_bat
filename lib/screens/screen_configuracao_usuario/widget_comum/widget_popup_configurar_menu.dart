@@ -1,17 +1,19 @@
 //
 //
-//
-//---------------------------------------------------
+//----------------------------------------------------------
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
+import 'package:nexel/widget_comum/awesome_warning.dart';
+import 'package:nexel/widget_comum/dialog_aguarde.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
 //
 //
-//
-//---------------------------------------------------
+//----------------------------------------------------------
 void popupConfigurarMenu(BuildContext context) {
+  //
   showDialog(
     context: context,
     barrierDismissible: false,
@@ -20,68 +22,84 @@ void popupConfigurarMenu(BuildContext context) {
       insetPadding: EdgeInsets.all(5),
       child: Container(
         width:
-            MediaQuery.of(context).size.width *
-            (MediaQuery.of(context).size.width < 400 ? 0.9 : 0.6),
+        MediaQuery.of(context).size.width *
+            (MediaQuery.of(context).size.width < 400 ? 0.9 : 0.5),
         height: 400,
         margin: EdgeInsets.all(20),
         child: StatefulBuilder(
           builder: (context, setState) {
-            return Column(
-              children: [
-                TextoSimples(texto: 'configurar menu', tamanho: 14, bold: true),
-                Divider(height: 1),
-                SizedBox(height: 20),
-                Expanded(
-                  child: ListView.builder(
-                    itemCount: 3,
-                    shrinkWrap: true,
-                    itemBuilder: (context, index) {
-                      return Row(
-                        children: [
-                          SizedBox(width: 80, child: TextoSimples(texto: 'check', tamanho: 10)),
-                          Expanded(
-                            child: TextoSimples(texto: 'nome menu', tamanho: 16), //
-                          ),
-                        ],
-                      );
-                    },
+            return GetBuilder<ControllerListaUsuario>(
+              id: 'parametroMenu',
+              builder: (ctl) => Column(
+                children: [
+                  TextoSimples(texto: 'configurar Menu', tamanho: 14, bold: true),
+                  Divider(height: 1),
+                  SizedBox(height: 20),
+                  Expanded(
+                    child: ListView.builder(
+                      itemCount: ctl.listaParametrosMenu.length,
+                      shrinkWrap: true,
+                      itemBuilder: (context, index) {
+                        final menu = ctl.listaParametrosMenu[index];
+                        return Row(
+                          children: [
+                            SizedBox(width: 80, child: Checkbox(value: menu.valValor, onChanged: (valorNovo){
+                              menu.valValor = valorNovo!;
+                              ctl.update(['parametroMenu']);
+                            })),
+                            Expanded(
+                              child: TextoSimples(texto: menu.desParametro, tamanho: 16), //
+                            ),
+                          ],
+                        );
+                      },
+                    ),
                   ),
-                ),
-                Divider(height: 1),
-                SizedBox(height: 10),
-                Row(
-                  mainAxisSize: MainAxisSize.max,
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [
-                    ElevatedButton(
-                      onPressed: () {
-                        Get.back();
-                      },
-                      style: ButtonStyle(
-                        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                          RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+                  Divider(height: 1),
+                  SizedBox(height: 10),
+                  Row(
+                    mainAxisSize: MainAxisSize.max,
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      ElevatedButton(
+                        onPressed: () {
+                          Get.back();
+                        },
+                        style: ButtonStyle(
+                          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                            RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+                          ),
+                          backgroundColor: MaterialStateProperty.all(Globais.corAppBar),
+                          foregroundColor: MaterialStateProperty.all(Colors.white),
                         ),
-                        backgroundColor: MaterialStateProperty.all(Globais.corAppBar),
-                        foregroundColor: MaterialStateProperty.all(Colors.white),
+                        child: Text('t_009'.tr, style: TextStyle(fontSize: 16)),
                       ),
-                      child: Text('t_009'.tr, style: TextStyle(fontSize: 16)),
-                    ),
-                    ElevatedButton(
-                      onPressed: () {
-                        Get.back();
-                      },
-                      style: ButtonStyle(
-                        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                          RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+                      ElevatedButton(
+                        onPressed: () async {
+
+                          //
+                          mostrarDialogAguardePersonalizado(context, 't_030'.tr, 'salvando menu');
+
+                          await ctl.atualizarParametroMenu();
+
+                          // ignore: use_build_context_synchronously
+                          await awesomeWarning(context, 'parâmetros Menu salvos com sucesso');
+
+                          Get.back();
+                        },
+                        style: ButtonStyle(
+                          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
+                            RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+                          ),
+                          backgroundColor: MaterialStateProperty.all(Globais.corAppBar),
+                          foregroundColor: MaterialStateProperty.all(Colors.white),
                         ),
-                        backgroundColor: MaterialStateProperty.all(Globais.corAppBar),
-                        foregroundColor: MaterialStateProperty.all(Colors.white),
+                        child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
                       ),
-                      child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             );
           },
         ),

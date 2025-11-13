@@ -3,15 +3,21 @@
 //
 //
 import 'dart:convert';
+import 'package:crypto/crypto.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:nexel/comunicacao_api/get/get_busca_lista_parametros.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_completa_cadastro_usuarios.dart';
+import 'package:nexel/comunicacao_api/post/post_atualizar_parametros_usuario.dart';
+import 'package:nexel/comunicacao_api/post/post_criar_novo_usuario.dart';
+import 'package:nexel/models/model_parametros.dart';
 import 'package:nexel/models/model_usuario.dart';
+import 'package:nexel/widget_comum/awesome_warning.dart';
 
 //
 //
 //
-//
+//-----------------------------------------------------------------
 class ControllerListaUsuario extends GetxController {
   //
   static ControllerListaUsuario get to => Get.find();
@@ -24,14 +30,30 @@ class ControllerListaUsuario extends GetxController {
 
   String usuarioSelecionadoCodRecord = '';
   TextEditingController usuarioSelecionadoLogin = TextEditingController();
-  TextEditingController usuarioSelecionadoNome =  TextEditingController();
-  TextEditingController usuarioSelecionadoEmail =  TextEditingController();
+  TextEditingController usuarioSelecionadoNome = TextEditingController();
+  TextEditingController usuarioSelecionadoEmail = TextEditingController();
   bool usuarioSelecionadoAtivo = false;
   int indexUsuarioSelecionado = -1;
 
   //
   //
+  List<ParametrosModel> listaParametros = [];
+  List<ParametrosModel> listaParametrosFabrica = [];
+  List<ParametrosModel> listaParametrosMenu = [];
+  List<ParametrosModel> listaParametrosSolucionadores = [];
+
   //
+  //
+  //
+  //
+  final TextEditingController loginController = TextEditingController();
+  final TextEditingController nomeController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController senhaController = TextEditingController();
+  bool usuarioAtivoCadastrar = false;
+
+  //
+  //--------------------------------------
   @override
   void onInit() {
     super.onInit();
@@ -43,16 +65,23 @@ class ControllerListaUsuario extends GetxController {
     usuarioSelecionadoAtivo = false;
     indexUsuarioSelecionado = -1;
 
-    buscaListaCompletaUsuarios();
+    atualizarListaUsuarios();
   }
 
   //
   //
-  //
+  //----------------------------------------
   @override
   void onClose() {
     print('onClose()');
     super.onClose();
+  }
+
+  //
+  //
+  //----------------------------------------
+  void atualizarListaUsuarios() async {
+    await buscaListaCompletaUsuarios();
   }
 
   //
@@ -108,16 +137,179 @@ class ControllerListaUsuario extends GetxController {
   //
   //
   //--------------------------------------
-  void salvarAlteracaoCabecalho(){
-
+  void salvarAlteracaoCabecalho() {
     listaUsuarioCompleta[indexUsuarioSelecionado].userLogin = usuarioSelecionadoLogin.text;
     listaUsuarioCompleta[indexUsuarioSelecionado].nomeUsuario = usuarioSelecionadoNome.text;
     listaUsuarioCompleta[indexUsuarioSelecionado].email = usuarioSelecionadoEmail.text;
     listaUsuarioCompleta[indexUsuarioSelecionado].indActive = usuarioSelecionadoAtivo ? '1' : '0';
 
     update(['listaUsuarios']);
-
   }
 
 
+  //
+  //
+  //
+  //-------------------------------------------------
+  Future<void> buscaListaParametros() async {
+    try {
+      //
+      listaParametros.clear();
+      listaParametrosFabrica.clear();
+      listaParametrosMenu.clear();
+      listaParametrosSolucionadores.clear();
+
+      // aguarda a resposta da API
+      String respostaServidor = await getBuscaListaParametros(
+        codRecordUser: usuarioSelecionadoCodRecord,
+      );
+
+      if (respostaServidor == 'erro' || respostaServidor == '[]') {
+        return;
+      }
+
+      //
+      List<dynamic> jsonParametros = json.decode(respostaServidor);
+
+      for (int x = 0; x < jsonParametros.length; x++) {
+        //
+        ParametrosModel parametro = ParametrosModel();
+        parametro.codRecordParametro = jsonParametros[x]['cod_record_parametro'];
+        parametro.valGrupo = jsonParametros[x]['val_grupo'];
+        parametro.desParametro = jsonParametros[x]['des_parametro'];
+        parametro.valValor = jsonParametros[x]['val_valor'] == '1' ? true : false;
+        parametro.valValorOriginal = jsonParametros[x]['val_valor'] == '1' ? true : false;
+        listaParametros.add(parametro);
+
+        if (jsonParametros[x]['val_grupo'] == 'fabrica') {
+          ParametrosModel fabrica = ParametrosModel();
+          fabrica.codRecordParametro = jsonParametros[x]['cod_record_parametro'];
+          fabrica.desParametro = jsonParametros[x]['des_parametro'];
+          fabrica.valValor = jsonParametros[x]['val_valor'] == '1' ? true : false;
+          fabrica.valValorOriginal = jsonParametros[x]['val_valor'] == '1' ? true : false;
+          listaParametrosFabrica.add(fabrica);
+        }
+
+        if (jsonParametros[x]['val_grupo'] == 'menu') {
+          ParametrosModel menu = ParametrosModel();
+          menu.codRecordParametro = jsonParametros[x]['cod_record_parametro'];
+          menu.desParametro = jsonParametros[x]['des_parametro'];
+          menu.valValor = jsonParametros[x]['val_valor'] == '1' ? true : false;
+          menu.valValorOriginal = jsonParametros[x]['val_valor'] == '1' ? true : false;
+          listaParametrosMenu.add(menu);
+        }
+
+        if (jsonParametros[x]['val_grupo'] == 'solucionadores') {
+          ParametrosModel solucionador = ParametrosModel();
+          solucionador.codRecordParametro = jsonParametros[x]['cod_record_parametro'];
+          solucionador.desParametro = jsonParametros[x]['des_parametro'];
+          solucionador.valValor = jsonParametros[x]['val_valor'] == '1' ? true : false;
+          solucionador.valValorOriginal = jsonParametros[x]['val_valor'] == '1' ? true : false;
+          listaParametrosSolucionadores.add(solucionador);
+        }
+
+        //
+      }
+      //
+      update();
+      //
+
+      //
+    } catch (e) {
+      print('erro buscaListaParametros, erro: $e');
+    }
+  }
+
+  //
+  //
+  //-----------------------------------------------------------
+  void cadastrarUsuario(BuildContext context) async {
+    //
+    try {
+      if (loginController.text.trim().isEmpty ||
+          nomeController.text.trim().isEmpty ||
+          emailController.text.trim().isEmpty ||
+          senhaController.text.trim().isEmpty) {
+        //
+        await awesomeWarning(context, 't_012'.tr);
+        return;
+        //
+      }
+      //
+      final senhaCriptografada = sha256
+          .convert(utf8.encode(senhaController.text.trim()))
+          .toString();
+      //
+      String respostaServidor = await postCriarNovoUsuario(
+        loginController: loginController.text.trim(),
+        nomeController: nomeController.text.trim(),
+        emailController: emailController.text.trim(),
+        senhaCriptografada: senhaCriptografada,
+        usuarioAtivoCadastrar: usuarioAtivoCadastrar ? '1' : '0',
+      );
+      //
+      // valida a resposta da API
+      if (respostaServidor == 'erro') {
+        //
+        // ignore: use_build_context_synchronously
+        await awesomeWarning(context, 't_015'.tr);
+        return;
+        //
+      }
+      //
+      // valida a resposta da API
+      if (respostaServidor == 'usuário já existe') {
+        //
+        // ignore: use_build_context_synchronously
+        await awesomeWarning(context, 't_062'.tr);
+        return;
+        //
+      }
+      //
+      Get.back();
+      //
+    } catch (e) {
+      print('erro cadastro usuario [$e]');
+    }
+  }
+
+  //
+  //
+  //-----------------------------------------------
+  Future<void> atualizarParametroFabrica() async {
+    try {
+      for (int x = 0; x < listaParametrosFabrica.length; x++) {
+        if (listaParametrosFabrica[x].valValor != listaParametrosFabrica[x].valValorOriginal) {
+          listaParametrosFabrica[x].valValorOriginal = listaParametrosFabrica[x].valValor;
+          await atualizarParametrosUsuario(
+            codRecordUser: usuarioSelecionadoCodRecord,
+            codRecordParametro: listaParametrosFabrica[x].codRecordParametro,
+            indSelecao: listaParametrosFabrica[x].valValor,
+          );
+        }
+      }
+    } catch (e) {
+      print('erro atualizarParametroFabrica: $e');
+    }
+  }
+
+  //
+  //
+  //-----------------------------------------------
+  Future<void> atualizarParametroMenu() async {
+    try {
+      for (int x = 0; x < listaParametrosMenu.length; x++) {
+        if (listaParametrosMenu[x].valValor != listaParametrosMenu[x].valValorOriginal) {
+          listaParametrosMenu[x].valValorOriginal = listaParametrosMenu[x].valValor;
+          await atualizarParametrosUsuario(
+            codRecordUser: usuarioSelecionadoCodRecord,
+            codRecordParametro: listaParametrosMenu[x].codRecordParametro,
+            indSelecao: listaParametrosMenu[x].valValor,
+          );
+        }
+      }
+    } catch (e) {
+      print('erro atualizarParametroMenu: $e');
+    }
+  }
 }

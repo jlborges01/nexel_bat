@@ -3,7 +3,7 @@
 //
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_adicionar_usuario.dart';
+import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
@@ -23,8 +23,7 @@ class _ScreenAdicionarUsuarioState extends State<ScreenAdicionarUsuario> {
   //
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<ControllerAdicionarUsuario>(
-      init: ControllerAdicionarUsuario(),
+    return GetBuilder<ControllerListaUsuario>(
       builder: (ctl) => Scaffold(
         backgroundColor: Colors.white,
         appBar: appBar(),
