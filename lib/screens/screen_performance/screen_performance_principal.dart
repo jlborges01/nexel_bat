@@ -4,168 +4,138 @@
 //
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
+import 'package:nexel/screens/screen_performance/widget_comuns/widget_grafico_mtbf_smd.dart';
+import 'package:nexel/screens/screen_performance/widget_comuns/widget_grafico_oee_smd.dart';
+import 'package:nexel/screens/screen_performance/widget_comuns/widget_rodape_mtbf_smd.dart';
+import 'package:nexel/screens/screen_performance/widget_comuns/widget_rodape_oee_smd.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
-import 'package:syncfusion_flutter_gauges/gauges.dart';
 
+//
+//
+//
+//---------------------------------------------------------------------------------
 class ScreenPerformancePrincipal extends StatelessWidget {
   const ScreenPerformancePrincipal({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: Globais.corBackgroundScaffold,
       appBar: appBar(),
-      body: ListView(
-        children: [
-          SizedBox(height: 20),
-          Center(child: TextoSimples(texto: 'OEE SMD', tamanho: 28, bold: true)),
-          SizedBox(
-            height: 200,
-            child: SfRadialGauge(
-              axes: <RadialAxis>[
-                RadialAxis(
-                  minimum: 0,
-                  maximum: 110,
-                  ranges: <GaugeRange>[
-                    GaugeRange(
-                      startValue: 0,
-                      endValue: 50,
-                      color: Colors.red,
-                      startWidth: 10,
-                      endWidth: 10,
-                    ),
-                    GaugeRange(
-                      startValue: 50,
-                      endValue: 70,
-                      color: Colors.orange,
-                      startWidth: 10,
-                      endWidth: 10,
-                    ),
-                    GaugeRange(
-                      startValue: 70,
-                      endValue: 150,
-                      color: Colors.green,
-                      startWidth: 10,
-                      endWidth: 10,
-                    ),
-                  ],
-                  pointers: <GaugePointer>[
-                    NeedlePointer(
-                      value: 72.1, // posicao do ponteiro
-                      enableAnimation: true, // torna o ponteiro animado
-                      animationDuration: 2000, // tempo de animação
-                    ),
-                  ],
-                  annotations: <GaugeAnnotation>[
-                    GaugeAnnotation(
-                      widget: Column(
-                        children: [
-                          Text('73.1', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
-                          TextoSimples(texto: '%', tamanho: 14),
-                        ],
-                      ),
-                      angle: 90,
-                      positionFactor: 1.4,
-                    ),
-                  ],
+      body: MediaQuery.of(context).size.width < 880
+          ? layoutTelaVertical(context) //
+          : layoutTelaHorizontal(),
+    );
+  }
+
+  //
+  //
+  //
+  Widget layoutTelaHorizontal() {
+    return Column(
+      children: [
+        Expanded(
+          flex: 8,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              Expanded(
+                flex: 4,
+                child: Container(
+                  margin: EdgeInsets.all(50.0),
+                  padding: EdgeInsets.all(20.0),
+                  decoration: boxDecorationBordaSombra(),
+                  child: Column(
+                    children: [
+                      //
+                      TextoSimples(texto: 'OEE SMD', tamanho: 28, bold: true),
+                      //
+                      Expanded(child: graficoOeeSMD()),
+                      //
+                      rodapeOeeSMD(),
+                    ],
+                  ),
                 ),
-              ],
-            ),
-          ),
-          Padding(
-            padding: EdgeInsets.only(left: 20.0, right: 20.0),
-            child: Row(
-              children: [
-                TextoSimples(texto: 'vol. produzido:', tamanho: 14),
-                SizedBox(width: 10),
-                TextoSimples(texto: '1.152', tamanho: 20, bold: true),
-                SizedBox(width: 10),
-                Expanded(child: TextoSimples(texto: 'mil', tamanho: 14)),
-                TextoSimples(texto: 'target:', tamanho: 14),
-                SizedBox(width: 20),
-                TextoSimples(texto: '73.1', tamanho: 20, bold: true),
-              ],
-            ),
-          ),
-          Divider(height: 2),
-          SizedBox(height: 20),
-          Center(child: TextoSimples(texto: 'MTBF SMD', tamanho: 28, bold: true)),
-          SizedBox(
-            height: 200,
-            child: SfRadialGauge(
-              axes: <RadialAxis>[
-                RadialAxis(
-                  minimum: 0,
-                  maximum: 110,
-                  ranges: <GaugeRange>[
-                    GaugeRange(
-                      startValue: 0,
-                      endValue: 50,
-                      color: Colors.red,
-                      startWidth: 10,
-                      endWidth: 10,
-                    ),
-                    GaugeRange(
-                      startValue: 50,
-                      endValue: 70,
-                      color: Colors.orange,
-                      startWidth: 10,
-                      endWidth: 10,
-                    ),
-                    GaugeRange(
-                      startValue: 70,
-                      endValue: 150,
-                      color: Colors.green,
-                      startWidth: 10,
-                      endWidth: 10,
-                    ),
-                  ],
-                  pointers: <GaugePointer>[
-                    NeedlePointer(
-                      value: 55.2, // posicao do ponteiro
-                      enableAnimation: true, // torna o ponteiro animado
-                      animationDuration: 1500, // tempo de animação
-                    ),
-                  ],
-                  annotations: <GaugeAnnotation>[
-                    GaugeAnnotation(
-                      widget: Column(
-                        children: [
-                          Text('55.2', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
-                          TextoSimples(texto: 'min.', tamanho: 14),
-                        ],
-                      ),
-                      angle: 90,
-                      positionFactor: 1.4,
-                    ),
-                  ],
+              ),
+              Expanded(
+                flex: 4,
+                child: Container(
+                  margin: EdgeInsets.all(50.0),
+                  padding: EdgeInsets.all(20.0),
+                  decoration: boxDecorationBordaSombra(),
+                  child: Column(
+                    children: [
+                      //
+                      TextoSimples(texto: 'MTBF SMD', tamanho: 28, bold: true),
+                      //
+                      Expanded(child: graficoMtbfSmd()),
+                      //
+                      rodapeMtbfSMD(),
+                    ],
+                  ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-          Padding(
-            padding: EdgeInsets.only(right: 20.0),
-            child: Row(
+        ),
+        //
+        const Spacer(flex: 1),
+//
+      ],
+    );
+  }
+
+  //
+  //
+  //
+  Widget layoutTelaVertical(BuildContext context) {
+    final alturaBox = MediaQuery.of(context).size.height * 0.30;
+    return Column(
+      children: [
+        //
+        //
+        Expanded(
+          flex: 4,
+          child: Container(
+            margin: EdgeInsets.all(20),
+            padding: EdgeInsets.all(20.0),
+            decoration: boxDecorationBordaSombra(),
+            child: Column(
               children: [
-                Expanded(child: Text('')),
-                TextoSimples(texto: 'target:', tamanho: 14),
-                SizedBox(width: 20),
-                TextoSimples(texto: '70.8', tamanho: 20, bold: true),
+                //
+                TextoSimples(texto: 'OEE SMD', tamanho: 28, bold: true),
+                //
+                Expanded(child: graficoOeeSMD()),
+                //
+                rodapeOeeSMD(),
               ],
             ),
           ),
-          Divider(height: 2),
-          Padding(
-            padding: const EdgeInsets.all(10.0),
-            child: TextoSimples(texto: 'scheduleTime: 320 minutos', tamanho: 14),
+        ),
+        Expanded(
+          flex: 4,
+          child: Container(
+            margin: EdgeInsets.all(20),
+            padding: EdgeInsets.all(20.0),
+            decoration: boxDecorationBordaSombra(),
+            child: Column(
+              children: [
+                //
+                TextoSimples(texto: 'MTBF SMD', tamanho: 28, bold: true),
+                //
+                Expanded(child: graficoMtbfSmd()),
+                //
+                rodapeMtbfSMD(),
+              ],
+            ),
           ),
-          Padding(
-            padding: EdgeInsets.only(left: 10.0),
-            child: TextoSimples(texto: 'data atualização: 10/15/2025 07:38', tamanho: 14),
-          ),
-        ],
-      ),
+        ),
+      //
+        const Spacer(flex: 1),
+        //
+      ],
     );
   }
 

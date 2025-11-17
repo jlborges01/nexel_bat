@@ -12,6 +12,7 @@ import 'package:nexel/servico_background/servicos_recebe_falha_token.dart';
 import 'package:nexel/servico_background/servicos_tela_sinal_aberta.dart';
 import 'package:nexel/servico_text_translation/mostrar_bandeira_idioma_selecionado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
+import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
 //
@@ -108,39 +109,34 @@ class _ScreenLoginState extends State<ScreenLogin> {
         child: Scaffold(
           backgroundColor: Globais.corBackgroundScaffold,
           body: Center(
-            child: Card(
-              elevation: 5,
-              color: Colors.white,
-              child: Padding(
-                padding: const EdgeInsets.all(20.0),
-                child: SizedBox(
-                  width: 350,
-                  height: 500,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                            
-                      children: [
-                        //
-                        // Row com as bandeiras de idiomas
-                        Row(mainAxisAlignment: MainAxisAlignment.end, children: [BandeiraIdiomas()]),
-                            
-                        // espaçamento
-                        SizedBox(height: 50),
-                            
-                        //
-                        logoTitulo(),
-                            
-                        //
-                        SizedBox(height: 32),
-                        //
-                        // input user
-                        entradaDados(),
-                        //
-                      ],
-                    ),
-                  ),
+            child: Container(
+              decoration: boxDecorationBordaSombra(),
+              padding: const EdgeInsets.all(20.0),
+              width: 350,
+              height: 550,
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+
+                  children: [
+                    //
+                    // Row com as bandeiras de idiomas
+                    Row(mainAxisAlignment: MainAxisAlignment.end, children: [BandeiraIdiomas()]),
+
+                    // espaçamento
+                    SizedBox(height: 50),
+
+                    //
+                    logoTitulo(),
+
+                    //
+                    SizedBox(height: 32),
+                    //
+                    // input user
+                    entradaDados(),
+                    //
+                  ],
                 ),
               ),
             ),

@@ -5,6 +5,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
+import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:nexel/screens/screen_configurar_servidor/methods/screen_servidor_methods.dart';
 
@@ -50,17 +51,12 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
     return Scaffold(
       backgroundColor: Globais.corBackgroundScaffold,
       body: Center(
-        child: Card(
-          elevation: 5,
-          color: Colors.white,
-          child: Padding(
-            padding: EdgeInsets.only(left: 20.0, right:  20.0, top: 0.0, bottom: 10.0),
-            child: SizedBox(
-              width: 300,
-              height: 350,
-              child: listaCamposConfiguracao(), //
-            ),
-          ),
+        child: Container(
+          decoration: boxDecorationBordaSombra(),
+          padding: EdgeInsets.only(left: 20.0, right:  20.0, top: 0.0, bottom: 10.0),
+          width: 300,
+          height: 400,
+          child: listaCamposConfiguracao(),
         ),
       ),
     );

@@ -91,38 +91,6 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario> w
   }
 
 
-  //
-  //
-  //
-  AppBar appBar() {
-    return AppBar(
-      backgroundColor: Globais.corAppBar,
-      title: TextoSimples(
-        texto: 't_044'.tr,
-        tamanho: 18,
-        cor: Colors.white, //
-      ),
-      iconTheme: IconThemeData(color: Colors.white),
-      actions: [
-        IconButton(
-          onPressed: () async {
-            await Get.find<ControllerListaUsuario>().buscaListaCompletaUsuarios();
-          },
-          icon: Icon(Icons.refresh),
-          color: Colors.white,
-        ),
-        IconButton(
-          icon: const Icon(Icons.add),
-          onPressed: () {
-            Get.toNamed('/addusuario')?.then((_) async {
-              await Get.find<ControllerListaUsuario>().buscaListaCompletaUsuarios();
-            });
-          },
-        ),
-      ],
-    );
-  }
-
 
 
   //
