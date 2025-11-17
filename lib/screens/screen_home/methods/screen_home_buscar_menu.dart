@@ -11,6 +11,9 @@ import 'package:nexel/utils/variaveis_globais.dart';
 //
 //
 //
+//
+//
+//
 Future<void> buscaListaMenuUsuario() async {
   //
   try {

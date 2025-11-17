@@ -32,6 +32,7 @@ class ControllerListaUsuario extends GetxController {
   TextEditingController usuarioSelecionadoLogin = TextEditingController();
   TextEditingController usuarioSelecionadoNome = TextEditingController();
   TextEditingController usuarioSelecionadoEmail = TextEditingController();
+  TextEditingController controllerSenhaNova = TextEditingController();
   bool usuarioSelecionadoAtivo = false;
   int indexUsuarioSelecionado = -1;
 
@@ -64,6 +65,7 @@ class ControllerListaUsuario extends GetxController {
     usuarioSelecionadoEmail.text = '';
     usuarioSelecionadoAtivo = false;
     indexUsuarioSelecionado = -1;
+    controllerSenhaNova.text = '';
 
     atualizarListaUsuarios();
   }

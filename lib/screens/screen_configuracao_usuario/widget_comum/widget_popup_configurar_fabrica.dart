@@ -32,7 +32,7 @@ void popupConfigurarFabrica(BuildContext context) {
               id: 'parametroFabrica',
               builder: (ctl) => Column(
                 children: [
-                  TextoSimples(texto: 'configurar fábrica', tamanho: 14, bold: true),
+                  TextoSimples(texto: 't_135'.tr, tamanho: 14, bold: true),
                   Divider(height: 1),
                   SizedBox(height: 20),
                   Expanded(
@@ -78,12 +78,12 @@ void popupConfigurarFabrica(BuildContext context) {
                         onPressed: () async {
 
                           //
-                          mostrarDialogAguardePersonalizado(context, 't_030'.tr, 'salvando fábricas');
+                          mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_133'.tr);
 
                           await ctl.atualizarParametroFabrica();
 
                           // ignore: use_build_context_synchronously
-                          await awesomeWarning(context, 'parâmetros fábrica salvos com sucesso');
+                          await awesomeWarning(context, 't_134'.tr);
 
                           Get.back();
                         },

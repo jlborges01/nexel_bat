@@ -32,7 +32,7 @@ void popupConfigurarMenu(BuildContext context) {
               id: 'parametroMenu',
               builder: (ctl) => Column(
                 children: [
-                  TextoSimples(texto: 'configurar Menu', tamanho: 14, bold: true),
+                  TextoSimples(texto: 't_136'.tr, tamanho: 14, bold: true),
                   Divider(height: 1),
                   SizedBox(height: 20),
                   Expanded(
@@ -78,12 +78,12 @@ void popupConfigurarMenu(BuildContext context) {
                         onPressed: () async {
 
                           //
-                          mostrarDialogAguardePersonalizado(context, 't_030'.tr, 'salvando menu');
+                          mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_131'.tr);
 
                           await ctl.atualizarParametroMenu();
 
                           // ignore: use_build_context_synchronously
-                          await awesomeWarning(context, 'parâmetros Menu salvos com sucesso');
+                          await awesomeWarning(context, 't_132'.tr);
 
                           Get.back();
                         },

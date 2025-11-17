@@ -4,11 +4,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
+import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_popup_alterar_senha.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_popup_configurar_fabrica.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_popup_configurar_menu.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
-
 
 //
 //
@@ -85,7 +85,17 @@ Widget cabecalhoUsuarioSelecionado(BuildContext context) {
           child: Row(
             children: [
               SizedBox(width: 80, child: TextoSimples(texto: 't_002'.tr, tamanho: 12)),
-              SizedBox(child: Icon(Icons.edit)),
+              SizedBox(
+                child: GestureDetector(
+                  onTap: () {
+                    if (ctl.indexUsuarioSelecionado != -1) {
+                      ctl.controllerSenhaNova.text = '';
+                      popupConfigurarSenha(context);
+                    }
+                  },
+                  child: Icon(Icons.edit),
+                ),
+              ),
             ],
           ),
         ),
@@ -112,7 +122,7 @@ Widget cabecalhoUsuarioSelecionado(BuildContext context) {
           ),
         ),
         SizedBox(height: 10),
-        Divider(height: 1,),
+        Divider(height: 1),
         SizedBox(height: 10),
         GestureDetector(
           onTap: () {

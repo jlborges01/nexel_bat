@@ -1,0 +1,83 @@
+//
+//
+//
+//---------------------------------------
+import 'package:flutter/material.dart';
+import 'package:nexel/main.dart';
+import 'package:nexel/screens/screen_home/controller/controller_home.dart';
+import 'package:nexel/screens/screen_home/widget_comum/widget_popup_alterar_senha_usuario_atual.dart';
+import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:get/get.dart';
+
+//
+//
+//
+//---------------------------------------
+Widget buildDrawer(BuildContext context) {
+  return Drawer(
+    child: GetBuilder<ControllerHome>(
+      id: 'drawer',
+      builder: (ctl) => Column(
+        children: [
+          UserAccountsDrawerHeader(
+            accountName: Text(usuario.nomeUsuario ?? ''),
+            accountEmail: Text(''),
+            currentAccountPicture: GestureDetector(
+              onTap: () async {
+                await ctl.updateProfilePicture();
+                //profilePicture = base64Decode(usuario.profile.toString());
+              }, //_updateProfilePicture,
+              child: CircleAvatar(
+                backgroundImage: ctl.profilePicture != null
+                    ? MemoryImage(ctl.profilePicture!)
+                    : AssetImage('lib/assets/user_default.png') as ImageProvider,
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.only(left: 20.0),
+            child: Row(
+              children: [
+                TextoSimples(texto: '${usuario.codFabrica}', tamanho: 14),
+                SizedBox(width: 6),
+                TextoSimples(texto: '-', tamanho: 14),
+                SizedBox(width: 6),
+                TextoSimples(texto: '${usuario.desFabrica}', tamanho: 14),
+              ],
+            ),
+          ),
+          Divider(thickness: 1),
+          Expanded(
+            child: ListView(
+              children: [
+                ListTile(
+                  leading: Icon(Icons.lock),
+                  title: Text("t_035".tr),
+                  onTap: () {
+                    popupAtualizarSenhaUsuarioAtual(context);
+                  }, //
+                ),
+                ListTile(
+                  leading: Icon(Icons.exit_to_app),
+                  title: Text("Logout"),
+                  onTap: () {
+                    Get.back();
+                    ctl.logout();
+                  },
+                ),
+              ],
+            ),
+          ),
+          Divider(height: 1),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Text(
+              'Versão: ${ctl.versaoAtual}',
+              style: TextStyle(fontSize: 12, color: Colors.grey),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
