@@ -28,7 +28,7 @@ void popupConfigurarFabrica(BuildContext context) {
         margin: EdgeInsets.all(20),
         child: StatefulBuilder(
           builder: (context, setState) {
-            return GetBuilder<ControllerListaUsuario>(
+            return GetBuilder<ControllerCadastroUsuario>(
               id: 'parametroFabrica',
               builder: (ctl) => Column(
                 children: [

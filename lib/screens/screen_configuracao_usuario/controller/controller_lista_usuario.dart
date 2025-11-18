@@ -18,9 +18,9 @@ import 'package:nexel/widget_comum/awesome_warning.dart';
 //
 //
 //-----------------------------------------------------------------
-class ControllerListaUsuario extends GetxController {
+class ControllerCadastroUsuario extends GetxController {
   //
-  static ControllerListaUsuario get to => Get.find();
+  static ControllerCadastroUsuario get to => Get.find();
 
   //
   //

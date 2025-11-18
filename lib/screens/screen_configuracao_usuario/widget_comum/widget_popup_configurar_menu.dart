@@ -28,7 +28,7 @@ void popupConfigurarMenu(BuildContext context) {
         margin: EdgeInsets.all(20),
         child: StatefulBuilder(
           builder: (context, setState) {
-            return GetBuilder<ControllerListaUsuario>(
+            return GetBuilder<ControllerCadastroUsuario>(
               id: 'parametroMenu',
               builder: (ctl) => Column(
                 children: [

@@ -10,7 +10,7 @@ import 'package:nexel/utils/variaveis_globais.dart';
 //
 //
 //-----------------------------------------------------
-void enviarImagem(Uint8List imagem) async {
+void postEnviarImagem(Uint8List imagem) async {
   try {
     final imagemBase64 = base64Encode(imagem);
 

@@ -15,7 +15,7 @@ import 'package:nexel/widget_comum/widget_comun.dart';
 //----------------------------------------------------------
 Widget cabecalhoUsuarioSelecionado(BuildContext context) {
   //
-  return GetBuilder<ControllerListaUsuario>(
+  return GetBuilder<ControllerCadastroUsuario>(
     id: 'cabecalhoUsuarioSelecionado',
     builder: (ctl) => Column(
       mainAxisSize: MainAxisSize.min,
@@ -125,8 +125,11 @@ Widget cabecalhoUsuarioSelecionado(BuildContext context) {
         Divider(height: 1),
         SizedBox(height: 10),
         GestureDetector(
-          onTap: () {
+          onTap: () async {
             if (ctl.indexUsuarioSelecionado != -1) {
+
+              await ctl.buscaListaParametros();
+
               popupConfigurarFabrica(context);
             }
           },

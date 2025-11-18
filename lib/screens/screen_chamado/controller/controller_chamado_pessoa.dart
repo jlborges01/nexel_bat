@@ -1,3 +1,5 @@
+
+/*
 //
 //
 //
@@ -81,7 +83,7 @@ class ControllerChamadoPessoa extends GetxController {
         user.nomeUsuario = jsonUsuarios[x]['nome_usuario'];
         user.email = jsonUsuarios[x]['email'];
         user.indActive = jsonUsuarios[x]['ind_active'];
-        user.profile = jsonUsuarios[x]['profile'];
+        //user.profile = jsonUsuarios[x]['profile'];
 
         if (user.codRecord != usuario.codRecord) {
           listaUsuariosChamado.add(user);
@@ -144,3 +146,4 @@ class ControllerChamadoPessoa extends GetxController {
     //
   }
 }
+*/

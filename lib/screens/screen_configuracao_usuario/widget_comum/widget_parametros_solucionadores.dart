@@ -10,7 +10,7 @@ import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_
 //
 //
 Widget parametrosSolucionadores() {
-  return GetBuilder<ControllerListaUsuario>(
+  return GetBuilder<ControllerCadastroUsuario>(
     builder: (ctl) => ExpansionTile(
       title: Text('t_077'.tr),
       leading: Icon(Icons.group, color: Colors.black87),

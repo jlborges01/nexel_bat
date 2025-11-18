@@ -91,7 +91,7 @@ class ScreenPerformancePrincipal extends StatelessWidget {
   //
   //
   Widget layoutTelaVertical(BuildContext context) {
-    final alturaBox = MediaQuery.of(context).size.height * 0.30;
+    //final alturaBox = MediaQuery.of(context).size.height * 0.30;
     return Column(
       children: [
         //

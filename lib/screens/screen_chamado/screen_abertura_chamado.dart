@@ -2,121 +2,115 @@
 //
 //
 // ignore_for_file: deprecated_member_use
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/models/model_imagem_selecionada.dart';
-import 'package:nexel/screens/screen_chamado/controller/controller_abertura_chamado.dart';
+import 'package:nexel/screens/screen_chamado/controller/controller_chamado.dart';
+import 'package:nexel/screens/screen_chamado/method/method_selecionar_imagens_abertura_chamado.dart';
+import 'package:nexel/screens/screen_chamado/widget_comuns/widget_popup_lista_pessoas_atender_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
+import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
+double tamanhoFonte = 14.0;
+
 //
 //
-//
-class ScreenAberturaChamado extends StatefulWidget {
+//------------------------------------------------------------
+class ScreenAberturaChamado extends StatelessWidget {
   const ScreenAberturaChamado({super.key});
 
-  @override
-  State<ScreenAberturaChamado> createState() => _ScreenAberturaChamadoState();
-}
-
-//
-//
-//
-class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
-  //
-  double tamanhoFonte = 14.0;
   //
   //
-  @override
-  void initState() {
-    super.initState();
-    Globais.codRecordGrupoChamado = '';
-    Globais.codRecordUserChamado = '';
-    //carregarListaEstrutura();
-  }
-
-  //
-  //
-  //
+  //------------------------------------------------------------
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Globais.corBackgroundScaffold,
+      //appBar: appBar(),
       //
-      backgroundColor: Colors.white,
-      //
-      appBar: appBar(),
-      //
-      body: GetBuilder<ControllerAberturaChamado>(
-        init: ControllerAberturaChamado(),
-        builder: (ctl) => Padding(
-          padding: const EdgeInsets.only(top: 20.0, left: 15.0, right: 15.0),
-          child: Center(
-            child: ctl.aguardeGravandoChamado
-                ? aguardeGravandoChamado()
-                : ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 400),
-                    child: ListView(
-                      children: [
-                        //
-                        dropDownDepartamento(),
+      body: Column(
+        children: [
+          appBarPersonalizado(context),
+          GetBuilder<ControllerChamado>(
+            id: 'aberturaChamado',
+            init: ControllerChamado(),
+            builder: (ctl) => Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: MediaQuery.of(context).size.width < 880
+                      ? MediaQuery.of(context).size.width * 0.9
+                      : MediaQuery.of(context).size.width * 0.5,
+                  margin: const EdgeInsets.only(top: 50.0, left: 25.0, right: 25.0),
+                  padding: const EdgeInsets.all(25.0),
+                  decoration: boxDecorationBordaSombra(),
+                  child: ctl.aguardeCarregandoEstrutura
+                      ? aguardeCarregandoEstrutura()
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            //
+                            dropDownDepartamento(),
 
-                        //
-                        SizedBox(height: 10),
+                            //
+                            SizedBox(height: 10),
 
-                        //
-                        dropDownWorkcenter(),
+                            //
+                            dropDownWorkcenter(),
 
-                        //
-                        SizedBox(height: 10),
+                            //
+                            SizedBox(height: 10),
 
-                        //
-                        dropDownEquipamento(),
+                            //
+                            dropDownEquipamento(),
 
-                        //
-                        SizedBox(height: 10),
+                            //
+                            SizedBox(height: 10),
 
-                        //
-                        dropDownMotivo(),
+                            //
+                            dropDownMotivo(),
 
-                        //
-                        SizedBox(height: 10),
+                            //
+                            SizedBox(height: 10),
 
-                        //
-                        comentarioAdicional(),
+                            //
+                            comentarioAdicional(),
 
-                        //
-                        SizedBox(height: 10),
+                            //
+                            SizedBox(height: 10),
 
-                        //
-                        atendidoPor(),
+                            //
+                            atendidoPor(context),
 
-                        //
-                        SizedBox(height: 10),
+                            //
+                            SizedBox(height: 10),
 
-                        //
-                        botaoAdicionarImagem(),
+                            //
+                            botaoAbrirChamado(context),
 
-                        // lista de imagens do chamado
-                        if (ctl.imagensSelecionadas.isNotEmpty) listaImagensChamado(),
+                            //
+                            SizedBox(height: 10),
 
-                        //
-                        SizedBox(height: 10),
+                            //
+                            botaoAdicionarImagem(),
 
-                        //
-                        botaoAbrirChamado(),
-                      ],
-                    ),
-                  ),
+                            // lista de imagens do chamado
+                            if (ctl.imagensSelecionadas.isNotEmpty) listaImagensChamado(),
+                          ],
+                        ),
+                ),
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
 
   //
   //
-  //
+  //----------------------------------------------
   Widget aguardeGravandoChamado() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -131,9 +125,26 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
 
   //
   //
+  //----------------------------------------------
+  Widget aguardeCarregandoEstrutura() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        CircularProgressIndicator(),
+        SizedBox(height: 30),
+        TextoSimples(texto: 't_138'.tr, tamanho: 20),
+      ],
+    );
+  }
+
   //
+  //
+  //----------------------------------------------
   Widget listaImagensChamado() {
-    return GetBuilder<ControllerAberturaChamado>(
+    return GetBuilder<ControllerChamado>(
+      id: 'listaImagensChamado',
       builder: (ctl) => SizedBox(
         height: 100,
         child: ListView.separated(
@@ -161,7 +172,7 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
                     child: InkWell(
                       onTap: () {
                         ctl.imagensSelecionadas.removeAt(index);
-                        ctl.update();
+                        ctl.update(['listaImagensChamado']);
                       },
                       child: Icon(Icons.delete, color: Colors.white, size: 18),
                     ),
@@ -177,13 +188,13 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
 
   //
   //
-  //
+  //----------------------------------------------
   SizedBox dropDownDepartamento() {
     return SizedBox(
       width: double.infinity,
-      child: GetBuilder<ControllerAberturaChamado>(
+      child: GetBuilder<ControllerChamado>(
+        id: 'dropDownDepartamento',
         builder: (ctl) => Container(
-          width: 300,
           height: 40,
           decoration: BoxDecoration(
             border: Border.all(color: Colors.grey, width: 1),
@@ -196,6 +207,7 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
             items: ctl.listaDepartamento,
             onChanged: (String? newValue) {
               ctl.codRecordDepartamentoSelecionado = newValue;
+              ctl.update(['dropDownDepartamento']);
               ctl.atualizarListaWorkcenter();
             },
             style: TextStyle(
@@ -203,7 +215,8 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
               fontSize: tamanhoFonte,
               fontFamily: 'Roboto-Light',
             ),
-            hint: TextoSimples(texto: 't_065'.tr, tamanho: tamanhoFonte), // Optional hint text
+            hint: TextoSimples(texto: 't_065'.tr, tamanho: tamanhoFonte),
+            // Optional hint text
             underline: SizedBox(),
           ),
         ),
@@ -213,11 +226,12 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
 
   //
   //
-  //
+  //----------------------------------------------
   SizedBox dropDownWorkcenter() {
     return SizedBox(
       width: double.infinity,
-      child: GetBuilder<ControllerAberturaChamado>(
+      child: GetBuilder<ControllerChamado>(
+        id: 'dropDownWorkcenter',
         builder: (ctl) => Container(
           width: 300,
           height: 40,
@@ -232,6 +246,7 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
             items: ctl.listaWorkcenter,
             onChanged: (String? newValue) {
               ctl.codRecordWorkcenterSelecionado = newValue;
+              ctl.update(['dropDownWorkcenter']);
               ctl.atualizarListaEquipamento();
             },
             style: TextStyle(
@@ -239,7 +254,8 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
               fontSize: tamanhoFonte,
               fontFamily: 'Roboto-Light',
             ),
-            hint: TextoSimples(texto: 't_066'.tr, tamanho: tamanhoFonte), // Optional hint text
+            hint: TextoSimples(texto: 't_066'.tr, tamanho: tamanhoFonte),
+            // Optional hint text
             underline: SizedBox(),
           ),
         ),
@@ -249,11 +265,12 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
 
   //
   //
-  //
+  //----------------------------------------------
   SizedBox dropDownEquipamento() {
     return SizedBox(
       width: double.infinity,
-      child: GetBuilder<ControllerAberturaChamado>(
+      child: GetBuilder<ControllerChamado>(
+        id: 'dropDownEquipamento',
         builder: (ctl) => Container(
           width: 300,
           height: 40,
@@ -269,6 +286,7 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
             onChanged: (String? newValue) {
               ctl.codRecordEquipamentoSelecionado = newValue;
               ctl.codRecordMotivoSelecionado = null;
+              ctl.update(['dropDownEquipamento']);
               ctl.atualizarListaMotivo();
             },
             style: TextStyle(
@@ -276,7 +294,8 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
               fontSize: tamanhoFonte,
               fontFamily: 'Roboto-Light',
             ),
-            hint: TextoSimples(texto: 't_067'.tr, tamanho: tamanhoFonte), // Optional hint text
+            hint: TextoSimples(texto: 't_067'.tr, tamanho: tamanhoFonte),
+            // Optional hint text
             underline: SizedBox(),
           ),
         ),
@@ -286,11 +305,12 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
 
   //
   //
-  //
+  //----------------------------------------------
   SizedBox dropDownMotivo() {
     return SizedBox(
       width: double.infinity,
-      child: GetBuilder<ControllerAberturaChamado>(
+      child: GetBuilder<ControllerChamado>(
+        id: 'dropDownMotivo',
         builder: (ctl) => Container(
           width: 300,
           height: 40,
@@ -305,6 +325,7 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
             items: ctl.listaMotivo,
             onChanged: (String? newValue) {
               ctl.codRecordMotivoSelecionado = newValue;
+              ctl.update(['dropDownMotivo']);
               ctl.update();
             },
             style: TextStyle(
@@ -312,7 +333,8 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
               fontSize: tamanhoFonte,
               fontFamily: 'Roboto-Light',
             ),
-            hint: TextoSimples(texto: 't_068'.tr, tamanho: tamanhoFonte), // Optional hint text
+            hint: TextoSimples(texto: 't_068'.tr, tamanho: tamanhoFonte),
+            // Optional hint text
             underline: SizedBox(),
           ),
         ),
@@ -322,9 +344,10 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
 
   //
   //
-  //
+  //----------------------------------------------
   Widget comentarioAdicional() {
-    return GetBuilder<ControllerAberturaChamado>(
+    return GetBuilder<ControllerChamado>(
+      id: 'comentarioAdicional',
       builder: (ctl) => TextField(
         controller: ctl.comentarioController,
         keyboardType: TextInputType.multiline,
@@ -341,19 +364,23 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
 
   //
   //
-  //
-  Row atendidoPor() {
+  //----------------------------------------------
+  Row atendidoPor(BuildContext context) {
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
         //
         TextoSimples(texto: 't_075'.tr, tamanho: 13),
         //
-        iconeAssociarChamadoUsuario(),
+        SizedBox(width: 20),
         //
-        iconeAssociarChamadoGrupo(),
+        iconeAssociarChamadoUsuario(context),
         //
-        SizedBox(width: 15),
+        SizedBox(width: 20),
+        //
+        GetBuilder<ControllerChamado>(
+          id: 'nomeUsuarioChamado',
+          builder: (ctl) => TextoSimples(texto: ctl.nomeUsuarioChamado, tamanho: 14),
+        ),
         //
       ],
     );
@@ -361,17 +388,14 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
 
   //
   //
-  //
-  GestureDetector iconeAssociarChamadoUsuario() {
+  //----------------------------------------------
+  GestureDetector iconeAssociarChamadoUsuario(BuildContext context) {
     return GestureDetector(
       onTap: () {
         //
-        Get.toNamed('/chamadopessoa')?.then((_) {
-          setState(() {
-            Globais.codRecordUserChamado;
-            Globais.codRecordGrupoChamado;
-          });
-        });
+        Get.find<ControllerChamado>().buscarListaUsuarios();
+        popupListaPessoasAtenderChamado(context);
+        //
       },
       child: Container(
         height: 40,
@@ -395,17 +419,15 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
 
   //
   //
-  //
+  //----------------------------------------------
   GestureDetector iconeAssociarChamadoGrupo() {
     return GestureDetector(
       onTap: () {
         //
         //
         Get.toNamed('/chamadogrupo')?.then((_) {
-          setState(() {
-            Globais.codRecordUserChamado;
-            Globais.codRecordGrupoChamado;
-          });
+          Globais.codRecordUserChamado;
+          Globais.codRecordGrupoChamado;
         });
       },
       child: Container(
@@ -430,10 +452,10 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
 
   //
   //
-  //
+  //----------------------------------------------
   Widget botaoAdicionarImagem() {
     return ElevatedButton.icon(
-      onPressed: _selecionarImagens,
+      onPressed: selecionarImagens,
       icon: Icon(Icons.add_a_photo),
       label: Text('t_073'.tr),
     );
@@ -441,29 +463,11 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
 
   //
   //
-  //
-  Future<void> _selecionarImagens() async {
-    final result = await FilePicker.platform.pickFiles(
-      type: FileType.image,
-      allowMultiple: true,
-      withData: true, // Necessário para Web
-    );
-
-    if (result != null) {
-      Get.find<ControllerAberturaChamado>().imagensSelecionadas.addAll(
-        result.files.map((file) => ImagemSelecionada(bytes: file.bytes!, nomeArquivo: file.name)),
-      );
-      Get.find<ControllerAberturaChamado>().update();
-    }
-  }
-
-  //
-  //
-  //
-  Widget botaoAbrirChamado() {
+  //----------------------------------------------
+  Widget botaoAbrirChamado(BuildContext context) {
     return ElevatedButton(
       onPressed: () {
-        Get.find<ControllerAberturaChamado>().gravarAberturaChamado(context);
+        Get.find<ControllerChamado>().gravarAberturaChamado(context);
       },
       style: ButtonStyle(
         shape: WidgetStateProperty.all<RoundedRectangleBorder>(
@@ -478,16 +482,63 @@ class _ScreenAberturaChamadoState extends State<ScreenAberturaChamado> {
 
   //
   //
-  //
+  //----------------------------------------------
   AppBar appBar() {
     return AppBar(
+      backgroundColor: Globais.corAppBar,
       title: TextoSimples(texto: 't_063'.tr, tamanho: 16, cor: Colors.white),
-      backgroundColor: const Color(0xFF0062C3),
       iconTheme: IconThemeData(color: Colors.white),
     );
   }
 
   //
   //
+
+
   //
+  //
+  //
+  Widget appBarPersonalizado(BuildContext context) {
+    return Container(
+      height: 75,
+      decoration: BoxDecoration(
+        color: Globais.corAppBar,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.2), // cor e opacidade da sombra
+            offset: const Offset(0, 4), // deslocamento: 0 no eixo X, 4 no eixo Y (sombra pra baixo)
+            blurRadius: 3, // suaviza a sombra
+            spreadRadius: 0, // controla o quanto a sombra se espalha
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: EdgeInsets.only(top: 35.0),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(width: 15),
+            IconButton(
+              onPressed: () {
+                Get.back();
+              },
+              icon: const Icon(Icons.arrow_back),
+              color: Colors.white,
+            ),
+            SizedBox(width: 5),
+            TextoSimples(
+              texto: 't_063'.tr,
+              tamanho: 18,
+              cor: Colors.white, //
+            ),
+          ],
+        ),
+      ), //
+    );
+  }
+
+
+
 }
+
+

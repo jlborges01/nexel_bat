@@ -2,8 +2,7 @@
 //
 //
 //
-//
-
+//-----------------------------------------------------------------------
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/post/post_login.dart';
@@ -19,7 +18,6 @@ import 'package:nexel/comunicacao_api/get/get_buscar_lista_fabricas.dart';
 //
 //------------------------------------
 void validarLogin(BuildContext context, String userController, String passwordController) async {
-  //
   //
   if (userController.isEmpty || passwordController.isEmpty) {
     //
@@ -46,8 +44,6 @@ void validarLogin(BuildContext context, String userController, String passwordCo
 
   //
   await gravarPreferenceToken(usuario.token ?? '', userController);
-
-  //Get.toNamed('/teste');
 
   //
   await buscaListaMenuUsuario();

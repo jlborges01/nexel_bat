@@ -19,8 +19,8 @@ Widget listaUsuarios() {
     builder: (context, constraints) {
       return Container(
         margin: EdgeInsets.only(left: (constraints.maxWidth * 0.05), right: (constraints.maxWidth * 0.05)),
-        child: GetBuilder<ControllerListaUsuario>(
-          init: ControllerListaUsuario(),
+        child: GetBuilder<ControllerCadastroUsuario>(
+          init: ControllerCadastroUsuario(),
           id: 'listaUsuarios',
           builder: (ctl) => Column(
             children: [
@@ -52,7 +52,7 @@ Widget listaUsuarios() {
                             ctl.usuarioSelecionadoEmail.text = user.email.toString();
                             ctl.usuarioSelecionadoAtivo = user.indActive.toString() == '1';
 
-                            await ctl.buscaListaParametros();
+                            //await ctl.buscaListaParametros();
 
                             ctl.update(['cabecalhoUsuarioSelecionado']);
 

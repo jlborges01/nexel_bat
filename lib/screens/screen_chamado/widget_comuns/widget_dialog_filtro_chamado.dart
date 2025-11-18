@@ -1,7 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/screens/screen_chamado/controller/controller_lista_chamado.dart';
+import 'package:nexel/screens/screen_chamado/controller/controller_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 
@@ -22,7 +22,7 @@ Future<void> abrirDialogFiltroStatus(BuildContext context) {
             ),
             child: ClipRRect(
               borderRadius: BorderRadius.circular(10),
-              child: GetBuilder<ControllerListaChamado>(
+              child: GetBuilder<ControllerChamado>(
                 id: 'listaFiltros',
                 builder: (ctl) => Column(
                   children: [
@@ -252,7 +252,7 @@ Future<void> abrirDialogFiltroStatus(BuildContext context) {
                         ),
                         ElevatedButton(
                           onPressed: () async {
-                            await Get.find<ControllerListaChamado>().aplicarFiltroListaChamados();
+                            await Get.find<ControllerChamado>().aplicarFiltroListaChamados();
                             Get.back();
                           },
                           style: ButtonStyle(

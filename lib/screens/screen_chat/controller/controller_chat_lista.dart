@@ -115,6 +115,9 @@ class ControllerChat extends GetxController {
         // atualiza a lista de chat
         if (listaChat.isNotEmpty) {
           atualizarListaChat(listaChat);
+        }else{
+          gerandoListaChats = false;
+          update(['listaChat']);
         }
 
         //
@@ -252,11 +255,15 @@ class ControllerChat extends GetxController {
 
         if (!comparaMensagem) {
           chatListaMensagens[x] = listaTemporaria[x];
+          gerandoListaChats = false;
           update(['listaChat']);
           update(['areaListaChat']);
         }
       }
     }
+
+    gerandoListaChats = false;
+
   }
 
   //

@@ -40,7 +40,7 @@ void popupConfigurarSenha(BuildContext context) {
         margin: EdgeInsets.all(20),
         child: StatefulBuilder(
           builder: (context, setState) {
-            return GetBuilder<ControllerListaUsuario>(
+            return GetBuilder<ControllerCadastroUsuario>(
               id: 'parametroSenha',
               builder: (ctl) => Column(
                 children: [

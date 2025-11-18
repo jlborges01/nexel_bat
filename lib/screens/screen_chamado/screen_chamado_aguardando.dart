@@ -7,6 +7,8 @@ import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/post/post_chamado_cancelado_pelo_usuario.dart';
 import 'package:nexel/comunicacao_api/post/post_chamado_nao_aceito.dart';
 import 'package:nexel/screens/screen_chamado/controller/controller_chamado_aguardando.dart';
+import 'package:nexel/utils/variaveis_globais.dart';
+import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
 import 'dart:math' as math;
 import 'package:nexel/widget_comum/widget_comun.dart';
 
@@ -79,43 +81,40 @@ class _ScreenChamadoAguardandoState extends State<ScreenChamadoAguardando>
     return GetBuilder<ControllerChamadoAguardando>(
       init: ControllerChamadoAguardando(),
       builder: (ctl) => Scaffold(
-        //
-        backgroundColor: Colors.white,
-        //
+        backgroundColor: Globais.corBackgroundScaffold,
         appBar: _appBar(),
-        //
-        body: Padding(
-          padding: const EdgeInsets.only(left: 30.0, right: 30.0),
-          child: Center(
-            child: ListView(
-              shrinkWrap: true,
-              children: [
-                //
-                iconeAnimadoAguardando(),
-
-                //
-                SizedBox(height: 50),
-
-                // texto aguardando
-                Center(child: TextoSimples(texto: 't_081'.tr, tamanho: 18)),
-
-                //
-                SizedBox(height: 25),
-
-                //
-                textoTempoAguardandoChamadoSerAceito(),
-
-                //
-                SizedBox(height: 50),
-
-                // botão cancelar chamado
-                botaoCancelarAjuda(),
-
-                //
-                //
-              ],
+        body: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              margin: EdgeInsets.all(25.0),
+              padding: EdgeInsets.all(25.0),
+              width: MediaQuery.of(context).size.width < 880 ?
+              MediaQuery.of(context).size.width * 0.9
+                  : MediaQuery.of(context).size.width * 0.5,
+              decoration: boxDecorationBordaSombra(),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  //
+                  iconeAnimadoAguardando(),
+                  //
+                  SizedBox(height: 50),
+                  // texto aguardando
+                  Center(child: TextoSimples(texto: 't_081'.tr, tamanho: 18)),
+                  //
+                  SizedBox(height: 25),
+                  //
+                  textoTempoAguardandoChamadoSerAceito(),
+                  //
+                  SizedBox(height: 50),
+                  // botão cancelar chamado
+                  botaoCancelarAjuda(),
+                  //
+                ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );
@@ -187,7 +186,7 @@ class _ScreenChamadoAguardandoState extends State<ScreenChamadoAguardando>
   AppBar _appBar() {
     return AppBar(
       title: TextoSimples(texto: 't_063'.tr, tamanho: 16, cor: Colors.white),
-      backgroundColor: const Color(0xFF0062C3),
+      backgroundColor: Globais.corAppBar,
       iconTheme: IconThemeData(color: Colors.white),
     );
   }

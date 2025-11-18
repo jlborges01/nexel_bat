@@ -112,7 +112,9 @@ class _ScreenLoginState extends State<ScreenLogin> {
             child: Container(
               decoration: boxDecorationBordaSombra(),
               padding: const EdgeInsets.all(20.0),
-              width: 350,
+              width: MediaQuery.of(context).size.width < 880
+              ? MediaQuery.of(context).size.width * 0.8
+              : MediaQuery.of(context).size.width * 0.4,
               height: 550,
               child: SingleChildScrollView(
                 child: Column(

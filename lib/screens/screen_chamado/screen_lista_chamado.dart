@@ -4,7 +4,7 @@
 //
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/screens/screen_chamado/controller/controller_lista_chamado.dart';
+import 'package:nexel/screens/screen_chamado/controller/controller_chamado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_barra_superior_comandos.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_detalhe_chamado_selecionado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_dialog_filtro_chamado.dart';
@@ -33,10 +33,8 @@ class ScreenListaChamado extends StatelessWidget {
 
     print('largura da tela = [$larguraTela]');
     //
-    return GetBuilder<ControllerListaChamado>(
-      //
-      init: ControllerListaChamado(),
-      //
+    return GetBuilder<ControllerChamado>(
+      init: ControllerChamado(),
       builder: (ctl) => Scaffold(
         backgroundColor: Globais.corBackgroundScaffold,
         //appBar: appBar(context),
@@ -147,7 +145,7 @@ class ScreenListaChamado extends StatelessWidget {
             Expanded(child: SizedBox(width: 1)),
             IconButton(
               onPressed: () {
-                Get.find<ControllerListaChamado>().carregarListaChamados();
+                Get.find<ControllerChamado>().carregarListaChamados();
               },
               icon: Icon(
                 Icons.refresh,

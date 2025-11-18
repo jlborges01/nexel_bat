@@ -73,10 +73,9 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario> w
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // lista
-          Container(
+          SizedBox(
             height: double.infinity,
             width: 450,
-            padding: EdgeInsets.only(left: 15.0, right: 15.0),
             child: listaUsuarios(),
           ),
           // separador
@@ -132,7 +131,7 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario> w
             Expanded(child: SizedBox(width: 1)),
             IconButton(
               onPressed: () async {
-                await Get.find<ControllerListaUsuario>().buscaListaCompletaUsuarios();
+                await Get.find<ControllerCadastroUsuario>().buscaListaCompletaUsuarios();
               },
               icon: Icon(Icons.refresh),
               color: Colors.white,
@@ -141,7 +140,7 @@ class _ScreenConfiguracaoUsuarioState extends State<ScreenConfiguracaoUsuario> w
               icon: const Icon(Icons.add, color: Colors.white),
               onPressed: () {
                 Get.toNamed('/addusuario')?.then((_) async {
-                  await Get.find<ControllerListaUsuario>().buscaListaCompletaUsuarios();
+                  await Get.find<ControllerCadastroUsuario>().buscaListaCompletaUsuarios();
                 });
               },
             ),

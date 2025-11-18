@@ -30,7 +30,7 @@ Widget buildDrawer(BuildContext context) {
               child: CircleAvatar(
                 backgroundImage: ctl.profilePicture != null
                     ? MemoryImage(ctl.profilePicture!)
-                    : AssetImage('lib/assets/user_default.png') as ImageProvider,
+                    : AssetImage('') as ImageProvider,
               ),
             ),
           ),

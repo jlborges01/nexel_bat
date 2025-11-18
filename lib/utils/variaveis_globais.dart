@@ -50,6 +50,7 @@ class Globais {
   static bool procurarNovasMensagens = true;
   static bool procurarNovasMensagensLista = true;
   static String codRecordUserChamado = '';
+  static String nomeUserChamado = '';
   static String codRecordGrupoChamado = '';
   static String codRecordChamadoCriado = '';
   //static String idiomaGravadoA = '';

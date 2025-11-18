@@ -14,7 +14,7 @@ import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_
 //
 //
 Widget parametrosMenu() {
-  return GetBuilder<ControllerListaUsuario>(
+  return GetBuilder<ControllerCadastroUsuario>(
     builder: (ctl) => ExpansionTile(
       title: Text('t_048'.tr),
       leading: Icon(Icons.menu),

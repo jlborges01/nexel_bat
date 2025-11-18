@@ -1,14 +1,9 @@
-
-
-
-
-
 //
 //
 //-------------------------------------
 import 'package:flutter/material.dart';
 import 'package:nexel/comunicacao_api/get/get_buscar_lista_arquivos_anexados_chamado.dart';
-import 'package:nexel/screens/screen_chamado/controller/controller_lista_chamado.dart';
+import 'package:nexel/screens/screen_chamado/controller/controller_chamado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_barra_lateral_colorida.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_icones_acao_chamado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_lista_dados_chamado.dart';
@@ -22,7 +17,7 @@ import 'package:get/get.dart';
 //
 //-------------------------------------
 Widget listaChamados() {
-  return GetBuilder<ControllerListaChamado>(
+  return GetBuilder<ControllerChamado>(
     id: 'listaChamados',
     builder: (ctl) => ctl.carregandoLista
         ? mensagemAguardeGerandoLista()
