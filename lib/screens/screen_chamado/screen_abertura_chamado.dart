@@ -96,7 +96,8 @@ class ScreenAberturaChamado extends StatelessWidget {
                             botaoAdicionarImagem(),
 
                             // lista de imagens do chamado
-                            if (ctl.imagensSelecionadas.isNotEmpty) listaImagensChamado(),
+                            listaImagensChamado(),
+                            //
                           ],
                         ),
                 ),

@@ -54,7 +54,7 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
         child: Container(
           decoration: boxDecorationBordaSombra(),
           padding: EdgeInsets.only(left: 20.0, right:  20.0, top: 0.0, bottom: 10.0),
-          width: 300,
+          width: MediaQuery.of(context).size.width < 880 ? ( MediaQuery.of(context).size.width * 0.9 ) : ( MediaQuery.of(context).size.width * 0.4 ),
           height: 400,
           child: listaCamposConfiguracao(),
         ),

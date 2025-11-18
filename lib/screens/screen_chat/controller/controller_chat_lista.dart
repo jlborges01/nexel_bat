@@ -117,7 +117,7 @@ class ControllerChat extends GetxController {
           atualizarListaChat(listaChat);
         }else{
           gerandoListaChats = false;
-          update(['listaChat']);
+          update(['areaListaChat']);
         }
 
         //

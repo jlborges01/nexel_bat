@@ -130,6 +130,7 @@ Widget cabecalhoUsuarioSelecionado(BuildContext context) {
 
               await ctl.buscaListaParametros();
 
+              // ignore: use_build_context_synchronously
               popupConfigurarFabrica(context);
             }
           },

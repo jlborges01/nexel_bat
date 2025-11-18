@@ -23,10 +23,14 @@ class ScreenPerformancePrincipal extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Globais.corBackgroundScaffold,
-      appBar: appBar(),
-      body: MediaQuery.of(context).size.width < 880
+      body: Column(
+        children: [
+          appBarPersonalizado(context),
+          Expanded(child: MediaQuery.of(context).size.width < 880
           ? layoutTelaVertical(context) //
-          : layoutTelaHorizontal(),
+          : layoutTelaHorizontal(),),
+        ],
+      ),
     );
   }
 
@@ -82,7 +86,7 @@ class ScreenPerformancePrincipal extends StatelessWidget {
         ),
         //
         const Spacer(flex: 1),
-//
+        //
       ],
     );
   }
@@ -132,7 +136,7 @@ class ScreenPerformancePrincipal extends StatelessWidget {
             ),
           ),
         ),
-      //
+        //
         const Spacer(flex: 1),
         //
       ],
@@ -153,6 +157,54 @@ class ScreenPerformancePrincipal extends StatelessWidget {
           icon: Icon(Icons.refresh, size: 25, color: Colors.white),
         ),
       ],
+    );
+  }
+
+  //
+  //
+  //
+  Widget appBarPersonalizado(BuildContext context) {
+    return Container(
+      height: 75,
+      decoration: BoxDecoration(
+        color: Globais.corAppBar,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.2), // cor e opacidade da sombra
+            offset: const Offset(0, 4), // deslocamento: 0 no eixo X, 4 no eixo Y (sombra pra baixo)
+            blurRadius: 3, // suaviza a sombra
+            spreadRadius: 0, // controla o quanto a sombra se espalha
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: EdgeInsets.only(top: 35.0),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            SizedBox(width: 15),
+            IconButton(
+              onPressed: () {
+                Get.back();
+              },
+              icon: const Icon(Icons.arrow_back),
+              color: Colors.white,
+            ),
+            SizedBox(width: 5),
+            TextoSimples(
+              texto: 't_112'.tr,
+              tamanho: 18,
+              cor: Colors.white, //
+            ),
+            Expanded(child: SizedBox(width: 5)),
+            IconButton(
+              onPressed: () {},
+              icon: Icon(Icons.refresh, size: 25, color: Colors.white),
+            ),
+            SizedBox(width: 5),
+          ],
+        ),
+      ), //
     );
   }
 }
