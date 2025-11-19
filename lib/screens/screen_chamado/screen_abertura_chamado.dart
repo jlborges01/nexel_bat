@@ -10,6 +10,7 @@ import 'package:nexel/screens/screen_chamado/widget_comuns/widget_popup_lista_pe
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
 
 double tamanhoFonte = 14.0;
 
@@ -466,35 +467,13 @@ class ScreenAberturaChamado extends StatelessWidget {
   //
   //----------------------------------------------
   Widget botaoAbrirChamado(BuildContext context) {
-    return ElevatedButton(
-      onPressed: () {
+    return customElevatedButton(
+      funcao: () {
         Get.find<ControllerChamado>().gravarAberturaChamado(context);
       },
-      style: ButtonStyle(
-        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-        ),
-        backgroundColor: WidgetStateProperty.all(const Color(0xFF0062C3)),
-        foregroundColor: WidgetStateProperty.all(const Color.fromARGB(255, 255, 255, 255)),
-      ),
-      child: Text('t_074'.tr, style: TextStyle(fontSize: 16)),
+      texto: 't_074'.tr,
     );
   }
-
-  //
-  //
-  //----------------------------------------------
-  AppBar appBar() {
-    return AppBar(
-      backgroundColor: Globais.corAppBar,
-      title: TextoSimples(texto: 't_063'.tr, tamanho: 16, cor: Colors.white),
-      iconTheme: IconThemeData(color: Colors.white),
-    );
-  }
-
-  //
-  //
-
 
   //
   //
@@ -537,9 +516,4 @@ class ScreenAberturaChamado extends StatelessWidget {
       ), //
     );
   }
-
-
-
 }
-
-

@@ -13,6 +13,9 @@ void recebeFalhaToken() async {
   try {
       //
       FlutterBackgroundService().on('token').listen((event) {
+
+        print('passou aqui para registrar sem comunicação');
+
         Get.offNamed('/semcomunicacao');
       });
 

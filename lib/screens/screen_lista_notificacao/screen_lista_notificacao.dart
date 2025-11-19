@@ -12,6 +12,7 @@ import 'package:nexel/models/model_notificacao.dart';
 import 'package:nexel/screens/screen_lista_notificacao/controller/controller_lista_notificacao.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
 
 //
 //
@@ -111,28 +112,28 @@ class ScreenListaNotificacao extends StatelessWidget {
           : ctl.erroLeitura
           ? mensagemErroLeitura()
           : ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 600),
-            child: ListView.separated(
-              itemCount: ctl.listaNotificacao.length,
-              separatorBuilder: (context, index) => SizedBox(height: 10),
-              shrinkWrap: true, // ← diz para ocupar só o espaço necessário
-              //physics: NeverScrollableScrollPhysics(),
-              itemBuilder: (context, index) {
-                //
-                final chat = ctl.listaNotificacao[index];
+              constraints: const BoxConstraints(maxWidth: 600),
+              child: ListView.separated(
+                itemCount: ctl.listaNotificacao.length,
+                separatorBuilder: (context, index) => SizedBox(height: 10),
+                shrinkWrap: true, // ← diz para ocupar só o espaço necessário
+                //physics: NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  //
+                  final chat = ctl.listaNotificacao[index];
 
-                if (chat.tipoNotificacao == 'texto' || chat.tipoNotificacao == 'imagem') {
-                  return notificacaoMensagem(context, chat);
-                } else if (chat.tipoNotificacao == 'chamado') {
-                  return notificacaoChamado(context, chat);
-                } else if (chat.tipoNotificacao == 'performance') {
-                  return notificacaoPerformance(context, chat);
-                } else {
-                  return SizedBox.shrink();
-                }
-              },
+                  if (chat.tipoNotificacao == 'texto' || chat.tipoNotificacao == 'imagem') {
+                    return notificacaoMensagem(context, chat);
+                  } else if (chat.tipoNotificacao == 'chamado') {
+                    return notificacaoChamado(context, chat);
+                  } else if (chat.tipoNotificacao == 'performance') {
+                    return notificacaoPerformance(context, chat);
+                  } else {
+                    return SizedBox.shrink();
+                  }
+                },
+              ),
             ),
-          ),
     );
   }
 
@@ -529,7 +530,9 @@ class ScreenListaNotificacao extends StatelessWidget {
           // quando o tipo for 'texto' ou 'imagem')
 
           Color corTipo = Colors.grey;
-          if (chat.tipoNotificacao == 'texto' || chat.tipoNotificacao == 'imagem' ) corTipo = corMensagem;
+          if (chat.tipoNotificacao == 'texto' || chat.tipoNotificacao == 'imagem') {
+            corTipo = corMensagem;
+          }
           if (chat.tipoNotificacao == 'chamado') corTipo = corChamado;
           if (chat.tipoNotificacao == 'performance') corTipo = corPerformance;
 
@@ -563,7 +566,6 @@ class ScreenListaNotificacao extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-
                         chat.tipoNotificacao == 'performance' || chat.tipoNotificacao == ''
                             ? _buildAvatar(chat.tipoNotificacao)
                             //: _buildAvatar(chat.tipoNotificacao),
@@ -604,18 +606,11 @@ class ScreenListaNotificacao extends StatelessWidget {
                   largura < 880 ? Divider(height: 2) : SizedBox(width: 0),
                   largura < 880
                       ? Center(
-                          child: ElevatedButton(
-                            onPressed: () => Get.back(),
-                            style: ButtonStyle(
-                              shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                                RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                              ),
-                              backgroundColor: WidgetStateProperty.all(corTipo),
-                              foregroundColor: WidgetStateProperty.all(
-                                const Color.fromARGB(255, 255, 255, 255),
-                              ),
-                            ),
-                            child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
+                          child: customElevatedButton(
+                            funcao: () {
+                              Get.back();
+                            },
+                            texto: 't_008'.tr,
                           ),
                         )
                       : SizedBox(width: 0),

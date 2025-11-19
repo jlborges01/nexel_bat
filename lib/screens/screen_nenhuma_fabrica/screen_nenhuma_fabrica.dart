@@ -5,6 +5,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
 
 //
 //
@@ -56,24 +57,11 @@ class _ScreenNenhumaFabricaState extends State<ScreenNenhumaFabrica> {
           SizedBox(
             width: MediaQuery.of(context).size.width,
             height: 45,
-            child: ElevatedButton(
-              onPressed: () {
+            child: customElevatedButton(
+              funcao: () {
                 Get.back();
               },
-              style: ButtonStyle(
-                shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                  RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10.0),
-                  ),
-                ),
-                backgroundColor: WidgetStateProperty.all(
-                  const Color(0xFF0062C3),
-                ),
-                foregroundColor: WidgetStateProperty.all(
-                  const Color.fromARGB(255, 255, 255, 255),
-                ),
-              ),
-              child: TextoSimples(texto: 't_020'.tr, tamanho: 16), //
+              texto: 't_020'.tr,
             ),
           ),
         ],

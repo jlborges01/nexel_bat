@@ -113,6 +113,17 @@ Future<void> buscaListaMenuUsuario() async {
           "screen": '/performanceprincipal',
         });
       }
+
+
+      if (menu['des_menu'].toString().toLowerCase() == 'cadastro estrutura') {
+        Globais.menuOptions.add({
+          "title": "t_139",
+          "icon": Icons.factory_outlined,
+          "color": const Color.fromARGB(255, 39, 246, 209),
+          "screen": '/cadastrofabrica',
+        });
+      }
+
     }
   } catch (e) {
     print('erro $e');

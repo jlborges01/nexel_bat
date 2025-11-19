@@ -1,7 +1,3 @@
-
-
-
-
 //
 //
 //
@@ -10,7 +6,7 @@ import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:nexel/screens/screen_chat/controller/controller_chat_lista.dart';
 import 'package:get/get.dart';
-import 'package:nexel/utils/variaveis_globais.dart';
+import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
 
 //
 //
@@ -32,14 +28,12 @@ void abrirDialogSelecionarImoji(BuildContext context) {
                 EmojiPicker(
                   onEmojiSelected: (category, emoji) {
                     Get.find<ControllerChat>().mensagemTextoController.text += emoji.emoji;
-                    Get.find<ControllerChat>()
-                        .mensagemTextoController
-                        .selection = TextSelection.fromPosition(
-                      TextPosition(
-                        offset:
-                        Get.find<ControllerChat>().mensagemTextoController.text.length,
-                      ),
-                    );
+                    Get.find<ControllerChat>().mensagemTextoController.selection =
+                        TextSelection.fromPosition(
+                          TextPosition(
+                            offset: Get.find<ControllerChat>().mensagemTextoController.text.length,
+                          ),
+                        );
                   },
                   config: Config(
                     emojiViewConfig: EmojiViewConfig(emojiSizeMax: 28),
@@ -48,20 +42,11 @@ void abrirDialogSelecionarImoji(BuildContext context) {
                 ),
                 Container(
                   color: Colors.white,
-                  child: ElevatedButton(
-                    onPressed: () {
+                  child: customElevatedButton(
+                    funcao: () {
                       Get.back();
                     },
-                    style: ButtonStyle(
-                      shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                        RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                      ),
-                      backgroundColor: WidgetStateProperty.all(Globais.corAppBar),
-                      foregroundColor: WidgetStateProperty.all(
-                        const Color.fromARGB(255, 255, 255, 255),
-                      ),
-                    ),
-                    child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
+                    texto: 't_008'.tr,
                   ),
                 ),
               ],

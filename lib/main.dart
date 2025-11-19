@@ -7,6 +7,7 @@ import 'package:get/route_manager.dart';
 import 'package:nexel/database_sqlite/sqlite_criar_tabelas.dart';
 import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/preferences/preferences.dart';
+import 'package:nexel/screens/screen_cadastro_estrutura/screen_cadastro_fabrica.dart';
 import 'package:nexel/screens/screen_chamado/screen_abertura_chamado.dart';
 import 'package:nexel/screens/screen_chamado/screen_chamado_aguardando.dart';
 import 'package:nexel/screens/screen_chamado/screen_chamado_grupo.dart';
@@ -38,6 +39,7 @@ import 'package:nexel/servico_text_translation/text_translation_buscar_lista.dar
 import 'package:nexel/teste.dart';
 import 'package:nexel/utils/get_device_name.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
+
 
 //
 //
@@ -114,6 +116,8 @@ void main() async {
       //
       debugShowCheckedModeBanner: false,
       initialRoute: '/',
+      theme: ThemeData.light(),
+      darkTheme: ThemeData.dark(),
       //
       getPages: [
         GetPage(name: '/', page: () => ScreenSplash()),
@@ -140,6 +144,7 @@ void main() async {
         GetPage(name: '/performancelinha', page: () => ScreenPerformanceLinha()),
         GetPage(name: '/performanceworkcenter', page: () => ScreenPerformanceWorkcenter()),
         GetPage(name: '/consultachamado', page: () => ScreenConsultaChamado()),
+        GetPage(name: '/cadastrofabrica', page: () => ScreenCadastroFabrica()),
       ],
       //
     ),

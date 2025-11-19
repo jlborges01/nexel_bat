@@ -8,10 +8,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/post/post_atualizar_senha_usuario_atual.dart';
 import 'package:nexel/screens/screen_home/controller/controller_home.dart';
-import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
+import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
 
 //
 //
@@ -101,23 +101,16 @@ void popupAtualizarSenhaUsuarioAtual(BuildContext context) {
                     mainAxisSize: MainAxisSize.max,
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      ElevatedButton(
-                        onPressed: () async {
+                      //
+                      customElevatedButton(
+                        funcao: () {
                           Get.back();
                         },
-                        style: ButtonStyle(
-                          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                            RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                          ),
-                          backgroundColor: MaterialStateProperty.all(Globais.corAppBar),
-                          foregroundColor: MaterialStateProperty.all(Colors.white),
-                        ),
-                        child: Text('t_009'.tr, style: TextStyle(fontSize: 16)),
+                        texto: 't_009'.tr,
                       ),
-                      ElevatedButton(
-                        onPressed: () async {
-                          print('entrou aqui');
-
+                      //
+                      customElevatedButton(
+                        funcao: () async {
                           if (ctl.controllerSenhaNova.text.isEmpty ||
                               ctl.controllerSenhaAtual.text.isEmpty ||
                               ctl.controllerSenhaConfirmacao.text.isEmpty) {
@@ -157,14 +150,7 @@ void popupAtualizarSenhaUsuarioAtual(BuildContext context) {
                             Get.back();
                           }
                         },
-                        style: ButtonStyle(
-                          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                            RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                          ),
-                          backgroundColor: MaterialStateProperty.all(Globais.corAppBar),
-                          foregroundColor: MaterialStateProperty.all(Colors.white),
-                        ),
-                        child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
+                        texto: 't_008'.tr,
                       ),
                     ],
                   ),

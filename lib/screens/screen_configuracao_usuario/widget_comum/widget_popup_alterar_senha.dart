@@ -7,11 +7,11 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
-import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:nexel/comunicacao_api/post/post_atualizar_senha_usuario.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
+import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
 
 //
 //
@@ -24,7 +24,6 @@ final encrypter = encrypt.Encrypter(encrypt.AES(key));
 //
 //----------------------------------------------------------
 void popupConfigurarSenha(BuildContext context) {
-
   //
   showDialog(
     context: context,
@@ -63,29 +62,21 @@ void popupConfigurarSenha(BuildContext context) {
                     mainAxisSize: MainAxisSize.max,
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      ElevatedButton(
-                        onPressed: () async {
+                      //
+                      customElevatedButton(
+                        funcao: () {
                           Get.back();
                         },
-                        style: ButtonStyle(
-                          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                            RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                          ),
-                          backgroundColor: MaterialStateProperty.all(Globais.corAppBar),
-                          foregroundColor: MaterialStateProperty.all(Colors.white),
-                        ),
-                        child: Text('t_009'.tr, style: TextStyle(fontSize: 16)),
+                        texto: 't_009'.tr,
                       ),
-                      ElevatedButton(
-                        onPressed: () async {
-
-                          print('entrou aqui');
-                          
-                          if( ctl.controllerSenhaNova.text.isEmpty ){
+                      //
+                      customElevatedButton(
+                        funcao: () async {
+                          if (ctl.controllerSenhaNova.text.isEmpty) {
                             await awesomeWarning(context, 't_012'.tr);
                             return;
                           }
-                          
+
                           //
                           final senhaCriptografada = sha256
                               .convert(utf8.encode(ctl.controllerSenhaNova.text.trim()))
@@ -104,16 +95,8 @@ void popupConfigurarSenha(BuildContext context) {
                             // ignore: use_build_context_synchronously
                             await awesomeWarning(context, 't_042'.tr);
                           }
-                          //
                         },
-                        style: ButtonStyle(
-                          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                            RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                          ),
-                          backgroundColor: MaterialStateProperty.all(Globais.corAppBar),
-                          foregroundColor: MaterialStateProperty.all(Colors.white),
-                        ),
-                        child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
+                        texto: 't_008'.tr,
                       ),
                     ],
                   ),

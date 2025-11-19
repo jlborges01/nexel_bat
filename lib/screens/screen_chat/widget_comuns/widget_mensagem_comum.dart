@@ -12,6 +12,7 @@ import 'package:nexel/database_sqlite/sqlite_crud.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:http/http.dart' as http;
@@ -259,7 +260,6 @@ Widget buildAvatarChat(String? indGrupo, Uint8List? chatSelecionadoProfile) {
   }
 }
 
-
 //
 //
 //
@@ -301,33 +301,21 @@ void configurarTamanhoFonteChat(BuildContext context) {
                   mainAxisSize: MainAxisSize.max,
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    ElevatedButton(
-                      onPressed: () {
+                    //
+                    customElevatedButton(
+                      funcao: () {
                         Globais.tamanhoFonteChat = Globais.tamanhoFonteChatTemp;
                         Get.back();
                       },
-                      style: ButtonStyle(
-                        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                          RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                        ),
-                        backgroundColor: MaterialStateProperty.all(Globais.corAppBar),
-                        foregroundColor: MaterialStateProperty.all(Colors.white),
-                      ),
-                      child: Text('t_009'.tr, style: TextStyle(fontSize: 16)),
+                      texto: 't_009'.tr,
                     ),
-                    ElevatedButton(
-                      onPressed: () {
+                    //
+                    customElevatedButton(
+                      funcao: () {
                         atualizarTamanhoFonteChat();
                         Get.back();
                       },
-                      style: ButtonStyle(
-                        shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                          RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                        ),
-                        backgroundColor: MaterialStateProperty.all(Globais.corAppBar),
-                        foregroundColor: MaterialStateProperty.all(Colors.white),
-                      ),
-                      child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
+                      texto: 't_008'.tr,
                     ),
                   ],
                 ),

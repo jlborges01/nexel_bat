@@ -46,7 +46,7 @@ void buscarListaFabricas() async {
     Globais.listaFabricas.clear();
 
     for (var fabrica in jsonFabricas) {
-      Globais.listaFabricas.add(Fabricas(fabrica['cod_record_fabrica'], fabrica['des_fabrica']));
+      Globais.listaFabricas.add(Fabricas(fabrica['cod_record_fabrica'], '' , fabrica['des_fabrica']));
     }
 
     if (Globais.listaFabricas.length > 1) {

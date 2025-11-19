@@ -1,9 +1,9 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_chamado/controller/controller_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
 
 //
 //
@@ -26,7 +26,6 @@ Future<void> abrirDialogFiltroStatus(BuildContext context) {
                 id: 'listaFiltros',
                 builder: (ctl) => Column(
                   children: [
-
                     // titulo
                     Container(
                       width: double.infinity,
@@ -237,34 +236,20 @@ Future<void> abrirDialogFiltroStatus(BuildContext context) {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        ElevatedButton(
-                          onPressed: () => Get.back(),
-                          style: ButtonStyle(
-                            shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                            ),
-                            backgroundColor: WidgetStateProperty.all(Globais.corAppBar),
-                            foregroundColor: WidgetStateProperty.all(
-                              const Color.fromARGB(255, 255, 255, 255),
-                            ),
-                          ),
-                          child: Text('t_009'.tr, style: TextStyle(fontSize: 16)),
+                        //
+                        customElevatedButton(
+                          funcao: () {
+                            Get.back();
+                          },
+                          texto: 't_009'.tr,
                         ),
-                        ElevatedButton(
-                          onPressed: () async {
+                        //
+                        customElevatedButton(
+                          funcao: () async {
                             await Get.find<ControllerChamado>().aplicarFiltroListaChamados();
                             Get.back();
                           },
-                          style: ButtonStyle(
-                            shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                              RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                            ),
-                            backgroundColor: WidgetStateProperty.all(Globais.corAppBar),
-                            foregroundColor: WidgetStateProperty.all(
-                              const Color.fromARGB(255, 255, 255, 255),
-                            ),
-                          ),
-                          child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
+                          texto: 't_008'.tr,
                         ),
                       ],
                     ),

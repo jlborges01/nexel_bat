@@ -155,10 +155,10 @@ void onStart(ServiceInstance service) async {
         //
       } else {
         if (notificacaoNova == 'autenticacao_token') {
-          print('não vai fazer nada porque a API não retornou coisa boa');
+          //print('não vai fazer nada porque a API não retornou coisa boa');
           service.invoke('token');
         } else if (notificacaoNova == 'erro') {
-          print('não vai fazer nada porque a API não retornou coisa boa');
+          //print('não vai fazer nada porque a API não retornou coisa boa');
         }
       }
     }

@@ -1,13 +1,15 @@
 //
 //
 //----------------------------------------------------------
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
-import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
 import 'package:nexel/widget_comum/dialog_aguarde.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
 
 //
 //
@@ -43,10 +45,16 @@ void popupConfigurarFabrica(BuildContext context) {
                         final fabrica = ctl.listaParametrosFabrica[index];
                         return Row(
                           children: [
-                            SizedBox(width: 80, child: Checkbox(value: fabrica.valValor, onChanged: (valorNovo){
-                              fabrica.valValor = valorNovo!;
-                              ctl.update(['parametroFabrica']);
-                            })),
+                            SizedBox(
+                              width: 80,
+                              child: Checkbox(
+                                value: fabrica.valValor,
+                                onChanged: (valorNovo) {
+                                  fabrica.valValor = valorNovo!;
+                                  ctl.update(['parametroFabrica']);
+                                },
+                              ),
+                            ),
                             Expanded(
                               child: TextoSimples(texto: fabrica.desParametro, tamanho: 16), //
                             ),
@@ -61,40 +69,22 @@ void popupConfigurarFabrica(BuildContext context) {
                     mainAxisSize: MainAxisSize.max,
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      ElevatedButton(
-                        onPressed: () {
+                      //
+                      customElevatedButton(
+                        funcao: () {
                           Get.back();
                         },
-                        style: ButtonStyle(
-                          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                            RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                          ),
-                          backgroundColor: MaterialStateProperty.all(Globais.corAppBar),
-                          foregroundColor: MaterialStateProperty.all(Colors.white),
-                        ),
-                        child: Text('t_009'.tr, style: TextStyle(fontSize: 16)),
+                        texto: 't_009'.tr,
                       ),
-                      ElevatedButton(
-                        onPressed: () async {
-
-                          //
+                      //
+                      customElevatedButton(
+                        funcao: () async {
                           mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_133'.tr);
-
                           await ctl.atualizarParametroFabrica();
-
-                          // ignore: use_build_context_synchronously
                           await awesomeWarning(context, 't_134'.tr);
-
                           Get.back();
                         },
-                        style: ButtonStyle(
-                          shape: MaterialStateProperty.all<RoundedRectangleBorder>(
-                            RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                          ),
-                          backgroundColor: MaterialStateProperty.all(Globais.corAppBar),
-                          foregroundColor: MaterialStateProperty.all(Colors.white),
-                        ),
-                        child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
+                        texto: 't_008'.tr,
                       ),
                     ],
                   ),

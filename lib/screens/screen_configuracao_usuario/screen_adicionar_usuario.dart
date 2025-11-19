@@ -7,6 +7,7 @@ import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
 
 //
 //
@@ -45,15 +46,24 @@ class _ScreenAdicionarUsuarioState extends State<ScreenAdicionarUsuario> {
                 child: ListView(
                   children: [
                     //
-                    EntradaDadosSimples(controllerServidor: ctl.loginController, labelText: 't_001'.tr),
+                    EntradaDadosSimples(
+                      controllerServidor: ctl.loginController,
+                      labelText: 't_001'.tr,
+                    ),
                     //
                     SizedBox(height: 20),
                     //
-                    EntradaDadosSimples(controllerServidor: ctl.nomeController, labelText: 't_061'.tr),
+                    EntradaDadosSimples(
+                      controllerServidor: ctl.nomeController,
+                      labelText: 't_061'.tr,
+                    ),
                     //
                     SizedBox(height: 20),
                     //
-                    EntradaDadosSimples(controllerServidor: ctl.emailController, labelText: 't_051'.tr),
+                    EntradaDadosSimples(
+                      controllerServidor: ctl.emailController,
+                      labelText: 't_051'.tr,
+                    ),
                     //
                     SizedBox(height: 20),
                     //
@@ -79,18 +89,11 @@ class _ScreenAdicionarUsuarioState extends State<ScreenAdicionarUsuario> {
                     //
                     SizedBox(height: 20),
                     // Botão Entrar
-                    ElevatedButton(
-                      onPressed: () => ctl.cadastrarUsuario(context),
-                      style: ButtonStyle(
-                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                          RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                        ),
-                        backgroundColor: WidgetStateProperty.all(const Color(0xFF0062C3)),
-                        foregroundColor: WidgetStateProperty.all(
-                          const Color.fromARGB(255, 255, 255, 255),
-                        ),
-                      ),
-                      child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
+                    customElevatedButton(
+                      funcao: () {
+                        ctl.cadastrarUsuario(context);
+                      },
+                      texto: 't_008'.tr,
                     ),
                   ],
                 ),
@@ -101,9 +104,6 @@ class _ScreenAdicionarUsuarioState extends State<ScreenAdicionarUsuario> {
       ),
     );
   }
-
-
-
 
   //
   //
@@ -146,6 +146,7 @@ class _ScreenAdicionarUsuarioState extends State<ScreenAdicionarUsuario> {
       ), //
     );
   }
+
   //
   //
 }

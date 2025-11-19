@@ -1,7 +1,7 @@
 //
 //
 //
-//
+//-------------------------------------------------------
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/post/post_chamado_cancelado_pelo_usuario.dart';
@@ -11,11 +11,12 @@ import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
 import 'dart:math' as math;
 import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
 
 //
 //
 //
-//
+///-------------------------------------------------------
 class ScreenChamadoAguardando extends StatefulWidget {
   const ScreenChamadoAguardando({super.key});
 
@@ -26,7 +27,7 @@ class ScreenChamadoAguardando extends StatefulWidget {
 //
 //
 //
-//
+//-------------------------------------------------------
 class _ScreenChamadoAguardandoState extends State<ScreenChamadoAguardando>
     with SingleTickerProviderStateMixin {
   //
@@ -75,7 +76,7 @@ class _ScreenChamadoAguardandoState extends State<ScreenChamadoAguardando>
   }
 
   //
-  //
+  //-------------------------------------
   @override
   Widget build(BuildContext context) {
     return GetBuilder<ControllerChamadoAguardando>(
@@ -89,8 +90,8 @@ class _ScreenChamadoAguardandoState extends State<ScreenChamadoAguardando>
             Container(
               margin: EdgeInsets.all(25.0),
               padding: EdgeInsets.all(25.0),
-              width: MediaQuery.of(context).size.width < 880 ?
-              MediaQuery.of(context).size.width * 0.9
+              width: MediaQuery.of(context).size.width < 880
+                  ? MediaQuery.of(context).size.width * 0.9
                   : MediaQuery.of(context).size.width * 0.5,
               decoration: boxDecorationBordaSombra(),
               child: Column(
@@ -122,7 +123,7 @@ class _ScreenChamadoAguardandoState extends State<ScreenChamadoAguardando>
 
   //
   //
-  //
+  //-------------------------------------------------------
   Widget textoTempoAguardandoChamadoSerAceito() {
     return Center(
       child: Row(
@@ -143,10 +144,10 @@ class _ScreenChamadoAguardandoState extends State<ScreenChamadoAguardando>
 
   //
   //
-  //
+  //---------------------------------------
   Widget botaoCancelarAjuda() {
-    return ElevatedButton(
-      onPressed: () {
+    return customElevatedButton(
+      funcao: () {
         if (tempoAguardandoAtendimento <= 0) {
           dialogChamadoNaoAceito();
         } else {
@@ -154,20 +155,13 @@ class _ScreenChamadoAguardandoState extends State<ScreenChamadoAguardando>
           Get.back();
         }
       },
-      style: ButtonStyle(
-        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-        ),
-        backgroundColor: WidgetStateProperty.all(const Color(0xFF0062C3)),
-        foregroundColor: WidgetStateProperty.all(const Color.fromARGB(255, 255, 255, 255)),
-      ),
-      child: Text('t_009'.tr, style: TextStyle(fontSize: 16)),
+      texto: 't_009'.tr,
     );
   }
 
   //
   //
-  //
+  //----------------------------------------
   Widget iconeAnimadoAguardando() {
     return AnimatedBuilder(
       animation: _controller,
@@ -267,24 +261,14 @@ class _ScreenChamadoAguardandoState extends State<ScreenChamadoAguardando>
   //
   Widget botaoChamadoNaoAceito() {
     //
-    return ElevatedButton(
-      //
-      onPressed: () {
+    return customElevatedButton(
+      funcao: () {
         chamadoNaoAceito(
           comentarioController: Get.find<ControllerChamadoAguardando>().comentarioController.text,
         );
-
         Get.offNamed('/home');
       },
-      //
-      style: ButtonStyle(
-        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-          RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-        ),
-        backgroundColor: WidgetStateProperty.all(const Color(0xFF0062C3)),
-        foregroundColor: WidgetStateProperty.all(const Color.fromARGB(255, 255, 255, 255)),
-      ),
-      child: Text('t_008'.tr, style: TextStyle(fontSize: 16)),
+      texto: 't_008'.tr,
     );
     //
   }
