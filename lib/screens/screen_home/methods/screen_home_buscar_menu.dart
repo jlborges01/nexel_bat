@@ -37,7 +37,7 @@ Future<void> buscaListaMenuUsuario() async {
         Globais.menuOptions.add({
           "title": "t_085",
           "icon": Icons.table_chart,
-          "color": Colors.blue,
+          "color":  Colors.white,  //Colors.blue,
           "screen": '/tabelas',
         });
       }
@@ -46,7 +46,7 @@ Future<void> buscaListaMenuUsuario() async {
         Globais.menuOptions.add({
           "title": "t_086",
           "icon": Icons.label,
-          "color": Colors.green,
+          "color": Colors.white,  //Colors.green,
           "screen": '/etiquetas',
         });
       }
@@ -55,7 +55,7 @@ Future<void> buscaListaMenuUsuario() async {
         Globais.menuOptions.add({
           "title": "t_087",
           "icon": Icons.credit_card,
-          "color": Colors.orange,
+          "color": Colors.white,  //Colors.orange,
           "screen": '/pmcard',
         });
       }
@@ -64,7 +64,7 @@ Future<void> buscaListaMenuUsuario() async {
         Globais.menuOptions.add({
           "title": "IPS",
           "icon": Icons.list_alt_rounded,
-          "color": Colors.purple,
+          "color": Colors.white,  //Colors.purple,
           "screen": '/ips',
         });
       }
@@ -73,7 +73,7 @@ Future<void> buscaListaMenuUsuario() async {
         Globais.menuOptions.add({
           "title": "t_089",
           "icon": Icons.notifications,
-          "color": Colors.red,
+          "color": Colors.white,  //Colors.red,
           "screen": '/aberturachamado',
         });
       }
@@ -82,7 +82,7 @@ Future<void> buscaListaMenuUsuario() async {
         Globais.menuOptions.add({
           "title": "t_088",
           "icon": Icons.help,
-          "color": Colors.teal,
+          "color": Colors.white,  //Colors.teal,
           "screen": '/listachamado',
         });
       }
@@ -91,7 +91,7 @@ Future<void> buscaListaMenuUsuario() async {
         Globais.menuOptions.add({
           "title": "t_090",
           "icon": Icons.settings,
-          "color": Colors.grey,
+          "color": Colors.white,  //Colors.grey,
           "screen": '/usuarios',
         });
       }
@@ -100,7 +100,7 @@ Future<void> buscaListaMenuUsuario() async {
         Globais.menuOptions.add({
           "title": "t_091",
           "icon": Icons.message_outlined,
-          "color": Colors.indigo,
+          "color": Colors.white,  //Colors.indigo,
           "screen": '/listachat',
         });
       }
@@ -109,7 +109,7 @@ Future<void> buscaListaMenuUsuario() async {
         Globais.menuOptions.add({
           "title": "t_111",
           "icon": Icons.bar_chart,
-          "color": const Color.fromARGB(255, 50, 132, 199),
+          "color": Colors.white,  //const Color.fromARGB(255, 50, 132, 199),
           "screen": '/performanceprincipal',
         });
       }
@@ -119,7 +119,7 @@ Future<void> buscaListaMenuUsuario() async {
         Globais.menuOptions.add({
           "title": "t_139",
           "icon": Icons.factory_outlined,
-          "color": const Color.fromARGB(255, 39, 246, 209),
+          "color": Colors.white,  //const Color.fromARGB(255, 39, 246, 209),
           "screen": '/cadastrofabrica',
         });
       }

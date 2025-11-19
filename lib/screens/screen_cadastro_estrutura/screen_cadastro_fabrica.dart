@@ -5,7 +5,9 @@
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:nexel/screens/screen_cadastro_estrutura/controller/controller_cadastro_estrutura.dart';
+import 'package:nexel/screens/screen_cadastro_estrutura/widget_comuns/widget_aguarde_gerando_lista.dart';
 import 'package:nexel/screens/screen_cadastro_estrutura/widget_comuns/widget_popup_adicionar_fabrica.dart';
+import 'package:nexel/screens/screen_cadastro_estrutura/widget_comuns/widget_popup_alterar_fabrica.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:get/get.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
@@ -51,9 +53,11 @@ class ScreenCadastroFabrica extends StatelessWidget {
                             itemBuilder: (context, index) {
                               var fabrica = ctl.listaFabricas[index];
                               return GestureDetector(
-                                onTap: () {
+                                onTap: () async {
                                   ctl.selecaoCodFabrica = fabrica.codRecord;
-                                  print('duplo cique  [${fabrica.codRecord}]');
+                                  ctl.selecaoDesFabrica = fabrica.descricao;
+                                  await ctl.carregarListaDepartamento();
+                                  Get.toNamed('/cadastrodepartamento');
                                 },
                                 child: SizedBox(
                                   height: 50,
@@ -70,7 +74,9 @@ class ScreenCadastroFabrica extends StatelessWidget {
                                         IconButton(
                                           icon: Icon(Icons.edit),
                                           onPressed: () {
-                                            print('editar');
+                                            ctl.selecaoCodFabrica = fabrica.codRecord;
+                                            ctl.insertDescricaoFabrica.text = fabrica.descricao;
+                                            popupAlterarFabrica(context);
                                           }, //
                                         ),
                                         SizedBox(width: 20),
@@ -129,23 +135,7 @@ class ScreenCadastroFabrica extends StatelessWidget {
     );
   }
 
-  //
-  //
-  //----------------------------------------------
-  Widget aguardeCarregandoEstrutura() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      mainAxisAlignment: MainAxisAlignment.center,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SizedBox(height: 50),
-        CircularProgressIndicator(),
-        SizedBox(height: 30),
-        TextoSimples(texto: 't_138'.tr, tamanho: 20),
-        SizedBox(height: 50),
-      ],
-    );
-  }
+
 
   //
   //
@@ -186,7 +176,7 @@ class ScreenCadastroFabrica extends StatelessWidget {
             Expanded(child: SizedBox(width: 1)),
             IconButton(
               onPressed: () {
-                Get.find<ControllerEstrutura>().carregarListaFabricas();
+                Get.find<ControllerEstrutura>().atualizarListaFabricas();
               },
               icon: Icon(
                 Icons.refresh,

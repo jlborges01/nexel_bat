@@ -1,0 +1,44 @@
+//
+//
+//
+//----------------------------------------
+import 'package:nexel/comunicacao_api/api_post.dart';
+import 'package:nexel/main.dart';
+
+//
+//
+//
+//----------------------------------------
+Future<String> postAlterarFabrica({
+  required String codRecordFabrica,
+  required String descricaoFabrica
+}) async {
+  //
+  String retorno = '';
+
+  try {
+    var bodySend = {
+      "nomeDevice": usuario.nomeDevice,
+      "ipDevice": usuario.ipDevice,
+      "codRecordUser": usuario.codRecord,
+      "codRecordFabrica": codRecordFabrica,
+      "desFabrica": descricaoFabrica
+    };
+
+    //
+    // monta a url
+    String url = '/nexel/cadastros/atualizarfabrica';
+
+    //
+    // aguarda a resposta da API
+    String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', true);
+    //
+    return respostaServidor;
+    //
+  } catch (e) {
+    print('erro postAlterarFabrica: $e');
+    retorno = 'erro';
+  }
+
+  return retorno;
+}

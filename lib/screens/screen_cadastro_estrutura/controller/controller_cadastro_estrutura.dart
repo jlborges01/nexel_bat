@@ -2,8 +2,12 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:nexel/comunicacao_api/get/get_buscar_cadastro_departamento.dart';
 import 'package:nexel/comunicacao_api/get/get_buscar_cadastro_fabricas.dart';
-import 'package:nexel/comunicacao_api/post/post_adicionar_fabrica.dart';
+import 'package:nexel/comunicacao_api/post/post_adicionar_cadastro_departamento.dart';
+import 'package:nexel/comunicacao_api/post/post_adicionar_cadastro_fabrica.dart';
+import 'package:nexel/comunicacao_api/post/post_alterar_cadastro_fabrica.dart';
+import 'package:nexel/comunicacao_api/post/post_excluir_departamento.dart';
 import 'package:nexel/comunicacao_api/post/post_excluir_fabrica.dart';
 import 'package:nexel/models/model_estrutura.dart';
 
@@ -11,17 +15,36 @@ class ControllerEstrutura extends GetxController {
   //
   static ControllerEstrutura get to => Get.find();
 
-  //
-  String selecaoCodDepartamento = '';
-  String selecaoCodWorkcenter = '';
-  String selecaoCodEquipamento = '';
-  String selecaoCodMotivoChamado = '';
-
   // fabrica
   bool carregandoListaFabrica = false;
   String selecaoCodFabrica = '';
+  String selecaoDesFabrica = '';
   List<ModelEtrutura> listaFabricas = [];
   TextEditingController insertDescricaoFabrica = TextEditingController();
+
+  // departamento
+  bool carregandoListaDepartamento = true;
+  String selecaoCodDepartamento = '';
+  List<ModelEtrutura> listaDepartamento = [];
+  TextEditingController insertDescricaoDepartamento = TextEditingController();
+
+  // workcenter
+  bool carregandoListaWorkcenter = true;
+  String selecaoCodWorkcenter = '';
+  List<ModelEtrutura> listaWorkcenter = [];
+  TextEditingController insertDescricaoWorkcenter = TextEditingController();
+
+  // equipamento
+  bool carregandoListaEquipamento = true;
+  String selecaoCodEquipamento = '';
+  List<ModelEtrutura> listaEquipamento = [];
+  TextEditingController insertDescricaoEquipamento = TextEditingController();
+
+  // motivo de chamado
+  bool carregandoListaMotivo = true;
+  String selecaoCodMotivo = '';
+  List<ModelEtrutura> listaMotivo = [];
+  TextEditingController insertDescricaoMotivo = TextEditingController();
 
   //
   //
@@ -30,6 +53,7 @@ class ControllerEstrutura extends GetxController {
   void onInit() {
     super.onInit();
     print('iniciou o controller estrutura [$hashCode]');
+    carregandoListaFabrica = true;
     carregarListaFabricas();
   }
 
@@ -47,13 +71,11 @@ class ControllerEstrutura extends GetxController {
   //------------------------------------------
   Future<void> carregarListaFabricas() async {
     try {
-      carregandoListaFabrica = true;
-
-      update(['listaFabricas']);
-
       listaFabricas.clear();
 
       String respostaServidor = await getBuscarCadastroFabricas();
+
+      print('resposta fabricas [$respostaServidor]');
 
       // resposta com erro
       if (respostaServidor == 'erro' || respostaServidor == '[]') {
@@ -101,6 +123,29 @@ class ControllerEstrutura extends GetxController {
 
   //
   //
+  //---------------------------------------------------
+  Future<String> alterarFabrica() async {
+    try {
+      String resposta = await postAlterarFabrica(
+        codRecordFabrica: selecaoCodFabrica,
+        descricaoFabrica: insertDescricaoFabrica.text,
+      );
+
+      print('resposta alterar [$resposta]');
+
+      if (resposta.contains('erro') || resposta.contains('falha')) {
+        return 'erro';
+      }
+
+      return 'sucesso';
+    } catch (e) {
+      print('erro adicionarFabrica: $e');
+      return 'erro';
+    }
+  }
+
+  //
+  //
   //----------------------------
   Future<String> excluirCadastroFabrica() async {
     try {
@@ -119,6 +164,102 @@ class ControllerEstrutura extends GetxController {
     }
   }
 
+  //
+  //
+  //---------------------------
+  void atualizarListaFabricas() async {
+    carregandoListaFabrica = true;
+    update(['listaFabricas']);
+    carregarListaFabricas();
+  }
+
+  //
+  //
+  //---------------------------
+  void atualizarListaDepartamentos() async {
+    carregandoListaDepartamento = true;
+    update(['listaDepartamentos']);
+    carregarListaDepartamento();
+  }
+
+  //
+  //
+  //---------------------------
+  Future<void> carregarListaDepartamento() async {
+    try {
+      listaDepartamento.clear();
+
+      String respostaServidor = await getBuscarCadastroDepartamento(
+        codRecordFabrica: selecaoCodFabrica,
+      );
+
+      print('resposta departamento [$respostaServidor]');
+
+      // resposta com erro
+      if (respostaServidor == 'erro' || respostaServidor == '[]') {
+        carregandoListaDepartamento = false;
+        update(['listaDepartamentos']);
+        return;
+      }
+
+      List<dynamic> jsonDepartamento = json.decode(respostaServidor);
+
+      for (int x = 0; x < jsonDepartamento.length; x++) {
+        ModelEtrutura departamento = ModelEtrutura();
+        departamento.codRecord = jsonDepartamento[x]['cod_record_departamento'];
+        departamento.descricao = jsonDepartamento[x]['des_departamento'];
+        listaDepartamento.add(departamento);
+      }
+
+      carregandoListaDepartamento = false;
+
+      update(['listaDepartamentos']);
+    } catch (e) {
+      print('erro carregarListaDepartamento: $e');
+    }
+  }
+
+  //
+  //
+  //---------------------------------------------------
+  Future<String> adicionarDepartamento() async {
+    try {
+      String resposta = await postAdicionarDepartamento(
+        codRecordFabrica: selecaoCodFabrica,
+        descricaoDepartamento: insertDescricaoDepartamento.text,
+      );
+
+      if (resposta.contains('falha')) {
+        return 'erro';
+      }
+
+      return 'sucesso';
+    } catch (e) {
+      print('erro adicionarDepartamento: $e');
+      return 'erro';
+    }
+  }
+
+  //
+  //
+  //----------------------------
+  Future<String> excluirCadastroDepartamento() async {
+    try {
+      String resposta = await postExcluirDepartamento(codRecordDepartamento: selecaoCodDepartamento);
+
+      print('resposta $resposta');
+
+      if (resposta.contains('falha')) {
+        return 'erro';
+      }
+
+      return 'sucesso';
+    } catch (e) {
+      print('erro excluirCadastroDepartamento: $e');
+      return 'erro';
+    }
+  }
+  //
   //
   //
 }

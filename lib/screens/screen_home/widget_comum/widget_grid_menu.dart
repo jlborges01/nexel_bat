@@ -1,6 +1,3 @@
-
-
-
 //
 //
 //
@@ -10,9 +7,6 @@ import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:responsive_grid_list/responsive_grid_list.dart';
 import 'package:get/get.dart';
-
-
-
 
 //
 //
@@ -25,36 +19,34 @@ double gridMenuLeftPadding = 10;
 double gridMenuRightPadding = 10;
 bool deviceHorizontal = false;
 
-
 //
 //
 //
 //---------------------------------------
 Widget gridMenu(BuildContext context) {
-
   //
   largura = MediaQuery.of(context).size.width;
 
   bool deviceHorizontal = false;
 
   if (largura > 750) {
-      containerSizelargura = 320;
-      containerSizeAltura = 120;
-      containerSizeMinwidth = 220;
-      gridMenuLeftPadding = 40;
-      gridMenuRightPadding = 40;
-      deviceHorizontal = true;
+    containerSizelargura = 320;
+    containerSizeAltura = 120;
+    containerSizeMinwidth = 220;
+    gridMenuLeftPadding = 40;
+    gridMenuRightPadding = 40;
+    deviceHorizontal = true;
   } else {
-      containerSizelargura = 200;
-      containerSizeAltura = 120;
-      containerSizeMinwidth = 120;
-      gridMenuLeftPadding = 10;
-      gridMenuRightPadding = 10;
-      deviceHorizontal = false;
+    containerSizelargura = 200;
+    containerSizeAltura = 120;
+    containerSizeMinwidth = 120;
+    gridMenuLeftPadding = 10;
+    gridMenuRightPadding = 10;
+    deviceHorizontal = false;
   }
 
-
-  deviceHorizontal = MediaQuery.of(context).size.width > 880 && MediaQuery.of(context).size.height > 500;
+  deviceHorizontal =
+      MediaQuery.of(context).size.width > 880 && MediaQuery.of(context).size.height > 500;
 
   return Expanded(
     child: Padding(
@@ -89,12 +81,16 @@ Widget gridMenu(BuildContext context) {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Globais.menuOptions[i - 1]['icon'], color: Colors.white, size: 40),
+                  Icon(
+                    Globais.menuOptions[i - 1]['icon'],
+                    color: Globais.corAppBar,
+                    size: 40, //
+                  ),
                   SizedBox(height: 10),
                   TextoSimples(
                     texto: '${Globais.menuOptions[i - 1]['title']}'.tr,
                     tamanho: 16,
-                    cor: Colors.white,
+                    cor: Globais.corAppBar,
                   ),
                 ],
               ),

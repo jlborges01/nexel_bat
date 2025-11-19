@@ -67,6 +67,9 @@ class ControllerCadastroUsuario extends GetxController {
     indexUsuarioSelecionado = -1;
     controllerSenhaNova.text = '';
 
+    gerandoLista = true;
+    erroLeitura = false;
+
     atualizarListaUsuarios();
   }
 
@@ -91,12 +94,6 @@ class ControllerCadastroUsuario extends GetxController {
   //
   //
   Future<void> buscaListaCompletaUsuarios() async {
-    //
-    gerandoLista = true;
-    erroLeitura = false;
-
-    update(['listaUsuarios']);
-
     //
     listaUsuarioCompleta.clear();
 
