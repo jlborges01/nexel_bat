@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/get/get_busca_cadastro_workcenter.dart';
-import 'package:nexel/comunicacao_api/get/get_buscar_cadastro_departamento.dart';
-import 'package:nexel/comunicacao_api/get/get_buscar_cadastro_fabricas.dart';
+import 'package:nexel/comunicacao_api/get/get_busca_cadastro_departamento.dart';
+import 'package:nexel/comunicacao_api/get/get_busca_cadastro_fabricas.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_cadastro_departamento.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_cadastro_equipamento.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_cadastro_fabrica.dart';
@@ -16,9 +16,13 @@ import 'package:nexel/comunicacao_api/post/post_excluir_cadastro_fabrica.dart';
 import 'package:nexel/comunicacao_api/post/post_excluir_cadastro_workcenter.dart';
 import 'package:nexel/models/model_estrutura.dart';
 import '../../../comunicacao_api/get/get_busca_cadastro_equipamento.dart';
+import '../../../comunicacao_api/get/get_busca_cadastro_motivo.dart';
+import '../../../comunicacao_api/post/post_adicionar_cadastro_motivo.dart';
 import '../../../comunicacao_api/post/post_adicionar_cadastro_workcenter.dart';
 import '../../../comunicacao_api/post/post_alterar_cadastro_equipamento.dart';
+import '../../../comunicacao_api/post/post_alterar_cadastro_motivo.dart';
 import '../../../comunicacao_api/post/post_excluir_cadastro_equipamento.dart';
+import '../../../comunicacao_api/post/post_excluir_cadastro_motivo.dart';
 
 class ControllerEstrutura extends GetxController {
   //
@@ -87,8 +91,6 @@ class ControllerEstrutura extends GetxController {
 
       String respostaServidor = await getBuscarCadastroFabricas();
 
-      print('resposta fabricas [$respostaServidor]');
-
       // resposta com erro
       if (respostaServidor == 'erro' || respostaServidor == '[]') {
         carregandoListaFabrica = false;
@@ -143,8 +145,6 @@ class ControllerEstrutura extends GetxController {
         descricaoFabrica: insertDescricaoFabrica.text,
       );
 
-      print('resposta alterar [$resposta]');
-
       if (resposta.contains('erro') || resposta.contains('falha')) {
         return 'erro';
       }
@@ -162,8 +162,6 @@ class ControllerEstrutura extends GetxController {
   Future<String> excluirCadastroFabrica() async {
     try {
       String resposta = await postExcluirFabrica(codRecordFabrica: selecaoCodFabrica);
-
-      print('resposta $resposta');
 
       if (resposta.contains('falha')) {
         return 'erro';
@@ -204,8 +202,6 @@ class ControllerEstrutura extends GetxController {
       String respostaServidor = await getBuscarCadastroDepartamento(
         codRecordFabrica: selecaoCodFabrica,
       );
-
-      print('resposta departamento [$respostaServidor]');
 
       // resposta com erro
       if (respostaServidor == 'erro' || respostaServidor == '[]') {
@@ -259,8 +255,6 @@ class ControllerEstrutura extends GetxController {
     try {
       String resposta = await postExcluirDepartamento(codRecordDepartamento: selecaoCodDepartamento);
 
-      print('resposta $resposta');
-
       if (resposta.contains('falha')) {
         return 'erro';
       }
@@ -282,8 +276,6 @@ class ControllerEstrutura extends GetxController {
         codRecordDepartamento: selecaoCodDepartamento,
         descricaoDepartamento: insertDescricaoDepartamento.text,
       );
-
-      print('resposta alterar [$resposta]');
 
       if (resposta.contains('erro') || resposta.contains('falha')) {
         return 'erro';
@@ -307,8 +299,6 @@ class ControllerEstrutura extends GetxController {
       String respostaServidor = await getBuscarCadastroWorkcenter(
         codRecordDepartamento: selecaoCodDepartamento,
       );
-
-      print('resposta workcenter [$respostaServidor]');
 
       // resposta com erro
       if (respostaServidor == 'erro' || respostaServidor == '[]') {
@@ -354,8 +344,6 @@ class ControllerEstrutura extends GetxController {
     try {
       String resposta = await postExcluirWorkcenter(codRecordWorkcenter: selecaoCodWorkcenter);
 
-      print('resposta $resposta');
-
       if (resposta.contains('falha')) {
         return 'erro';
       }
@@ -377,8 +365,6 @@ class ControllerEstrutura extends GetxController {
         codRecordWorkcenter: selecaoCodWorkcenter,
         descricaoWorkcenter: insertDescricaoWorkcenter.text,
       );
-
-      print('resposta alterar [$resposta]');
 
       if (resposta.contains('erro') || resposta.contains('falha')) {
         return 'erro';
@@ -418,6 +404,117 @@ class ControllerEstrutura extends GetxController {
   //
   //
   //---------------------------
+  Future<void> carregarListaMotivo() async {
+    try {
+      listaMotivo.clear();
+
+      String respostaServidor = await getBuscarCadastroMotivo(
+        codRecordEquipamento: selecaoCodEquipamento,
+      );
+
+      print('resposta $respostaServidor');
+      // resposta com erro
+      if (respostaServidor == 'erro' || respostaServidor == '[]') {
+        carregandoListaMotivo = false;
+        update(['listaMotivos']);
+        return;
+      }
+
+      List<dynamic> jsonMotivo = json.decode(respostaServidor);
+
+      for (int x = 0; x < jsonMotivo.length; x++) {
+        ModelEtrutura motivo = ModelEtrutura();
+        motivo.codRecord = jsonMotivo[x]['cod_record_motivo'];
+        motivo.descricao = jsonMotivo[x]['des_motivo'];
+        listaMotivo.add(motivo);
+      }
+
+      carregandoListaMotivo = false;
+
+      update(['listaMotivoa']);
+      //
+    } catch (e) {
+      carregandoListaMotivo = false;
+      update(['listaMotivoa']);
+      print('erro carregarListaMotivo: $e');
+    }
+  }
+
+  //
+  //
+  //---------------------------
+  void atualizarListaMotivo() async {
+    carregandoListaMotivo = true;
+    update(['listaMotivos']);
+    carregarListaMotivo();
+  }
+
+
+  //
+  //
+  //----------------------------
+  Future<String> excluirCadastroMotivo() async {
+    try {
+      String resposta = await postExcluirMotivo(codRecordMotivo: selecaoCodMotivo);
+
+      if (resposta.contains('falha')) {
+        return 'erro';
+      }
+
+      return 'sucesso';
+    } catch (e) {
+      print('erro excluirCadastroMotivo: $e');
+      return 'erro';
+    }
+  }
+
+
+  //
+  //
+  //---------------------------------------------------
+  Future<String> alterarMotivo() async {
+    try {
+      String resposta = await postAlterarMotivo(
+        codRecordMotivo: selecaoCodMotivo,
+        descricaoMotivo: insertDescricaoMotivo.text,
+      );
+
+      if (resposta.contains('erro') || resposta.contains('falha')) {
+        return 'erro';
+      }
+
+      return 'sucesso';
+    } catch (e) {
+      print('erro adicionarcMotivo: $e');
+      return 'erro';
+    }
+  }
+
+  //
+  //
+  //---------------------------------------------------
+  Future<String> adicionarMotivo() async {
+    try {
+      String resposta = await postAdicionarMotivo(
+        codRecordEquipamento: selecaoCodEquipamento,
+        descricaoMotivo: insertDescricaoMotivo.text,
+      );
+
+      if (resposta.contains('falha')) {
+        return 'erro';
+      }
+
+      return 'sucesso';
+    } catch (e) {
+      print('erro adicionarMotivo: $e');
+      return 'erro';
+    }
+  }
+
+
+  //
+  //
+  //---------------------------
   Future<void> carregarListaEquipamento() async {
     try {
       listaEquipamento.clear();
@@ -425,8 +522,6 @@ class ControllerEstrutura extends GetxController {
       String respostaServidor = await getBuscarCadastroEquipamento(
         codRecordWorkcenter: selecaoCodWorkcenter,
       );
-
-      print('resposta Equipamento [$respostaServidor]');
 
       // resposta com erro
       if (respostaServidor == 'erro' || respostaServidor == '[]') {
@@ -472,8 +567,6 @@ class ControllerEstrutura extends GetxController {
     try {
       String resposta = await postExcluirEquipamento(codRecordEquipamento: selecaoCodEquipamento);
 
-      print('resposta $resposta');
-
       if (resposta.contains('falha')) {
         return 'erro';
       }
@@ -495,8 +588,6 @@ class ControllerEstrutura extends GetxController {
         codRecordEquipamento: selecaoCodEquipamento,
         descricaoEquipamento: insertDescricaoEquipamento.text,
       );
-
-      print('resposta alterar [$resposta]');
 
       if (resposta.contains('erro') || resposta.contains('falha')) {
         return 'erro';
@@ -531,7 +622,7 @@ class ControllerEstrutura extends GetxController {
   }
 
 
-  //
+//
   //
   //
 }

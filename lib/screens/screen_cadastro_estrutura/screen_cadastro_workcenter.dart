@@ -67,6 +67,10 @@ class ScreenCadastroWorkcenter extends StatelessWidget {
                           var workcenter = ctl.listaWorkcenter[index];
                           return GestureDetector(
                             onTap: () async {
+                              ctl.selecaoCodWorkcenter = workcenter.codRecord;
+                              ctl.selecaoDesWorkcenter = workcenter.descricao;
+                              await ctl.carregarListaEquipamento();
+                              Get.toNamed('/cadastroequipamento');
                             },
                             child: SizedBox(
                               height: 50,

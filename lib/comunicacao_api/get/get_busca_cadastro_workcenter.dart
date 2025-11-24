@@ -29,7 +29,7 @@ Future<String> getBuscarCadastroWorkcenter({required String codRecordDepartament
 
     //
     // aguarda a resposta da API
-    String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', true);
+    String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
 
     return respostaServidor;
     //

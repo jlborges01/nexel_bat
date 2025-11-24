@@ -65,7 +65,7 @@ Widget gridMenu(BuildContext context) {
               margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(5),
-                color: Globais.menuOptions[i - 1]['color'],
+                color: Colors.white,
                 boxShadow: const [
                   BoxShadow(
                     color: Colors.black26,
@@ -83,14 +83,14 @@ Widget gridMenu(BuildContext context) {
                 children: [
                   Icon(
                     Globais.menuOptions[i - 1]['icon'],
-                    color: Globais.corAppBar,
+                    color: Globais.menuOptions[i - 1]['color'],
                     size: 40, //
                   ),
                   SizedBox(height: 10),
                   TextoSimples(
                     texto: '${Globais.menuOptions[i - 1]['title']}'.tr,
                     tamanho: 16,
-                    cor: Globais.corAppBar,
+                    cor: Colors.black,
                   ),
                 ],
               ),

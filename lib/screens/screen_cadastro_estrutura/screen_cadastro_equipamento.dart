@@ -71,6 +71,10 @@ class ScreenCadastroEquipamento extends StatelessWidget {
                           var equipamento = ctl.listaEquipamento[index];
                           return GestureDetector(
                             onTap: () async {
+                              ctl.selecaoCodEquipamento = equipamento.codRecord;
+                              ctl.selecaoDesEquipamento = equipamento.descricao;
+                              await ctl.carregarListaMotivo();
+                              Get.toNamed('/cadastromotivo');
                             },
                             child: SizedBox(
                               height: 50,

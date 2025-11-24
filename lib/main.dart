@@ -10,6 +10,7 @@ import 'package:nexel/preferences/preferences.dart';
 import 'package:nexel/screens/screen_cadastro_estrutura/screen_cadastro_departamento.dart';
 import 'package:nexel/screens/screen_cadastro_estrutura/screen_cadastro_equipamento.dart';
 import 'package:nexel/screens/screen_cadastro_estrutura/screen_cadastro_fabrica.dart';
+import 'package:nexel/screens/screen_cadastro_estrutura/screen_cadastro_motivo.dart';
 import 'package:nexel/screens/screen_cadastro_estrutura/screen_cadastro_workcenter.dart';
 import 'package:nexel/screens/screen_chamado/screen_abertura_chamado.dart';
 import 'package:nexel/screens/screen_chamado/screen_chamado_aguardando.dart';
@@ -150,7 +151,8 @@ void main() async {
         GetPage(name: '/cadastrofabrica', page: () => ScreenCadastroFabrica()),
         GetPage(name: '/cadastrodepartamento', page: () => ScreenCadastroDepartamento()),
         GetPage(name: '/cadastroworkcenter', page: () => ScreenCadastroWorkcenter()),
-        GetPage(name: '/cadastroequipameto', page: () => ScreenCadastroEquipamento()),
+        GetPage(name: '/cadastroequipamento', page: () => ScreenCadastroEquipamento()),
+        GetPage(name: '/cadastromotivo', page: () => ScreenCadastroMotivo()),
       ],
       //
     ),

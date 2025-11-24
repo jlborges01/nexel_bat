@@ -9,7 +9,7 @@ import 'package:nexel/main.dart';
 //
 //
 //--------------------------------------------------
-Future<String> getBuscarCadastroDepartamento({required String codRecordFabrica }) async {
+Future<String> getBuscarCadastroMotivo({required String codRecordEquipamento }) async {
   //
   String retorno = '';
   //
@@ -20,12 +20,12 @@ Future<String> getBuscarCadastroDepartamento({required String codRecordFabrica }
       "nomeDevice": usuario.nomeDevice,
       "ipDevice": usuario.ipDevice,
       "codRecordUser": usuario.codRecord,
-      "codRecordFabrica": codRecordFabrica,
+      "codRecordEquipamento": codRecordEquipamento,
     };
 
     //
     // monta a url
-    String url = '/nexel/cadastros/listadepartamentos';
+    String url = '/nexel/cadastros/listamotivos';
 
     //
     // aguarda a resposta da API
@@ -34,7 +34,7 @@ Future<String> getBuscarCadastroDepartamento({required String codRecordFabrica }
     return respostaServidor;
     //
   } catch (e) {
-    print('erro getListaDepartamentos: $e');
+    print('erro getListaMotivos: $e');
     retorno = 'erro';
   }
 
