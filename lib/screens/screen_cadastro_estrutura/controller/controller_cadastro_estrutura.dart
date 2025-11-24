@@ -2,14 +2,20 @@ import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
+import 'package:nexel/comunicacao_api/get/get_busca_cadastro_workcenter.dart';
 import 'package:nexel/comunicacao_api/get/get_buscar_cadastro_departamento.dart';
 import 'package:nexel/comunicacao_api/get/get_buscar_cadastro_fabricas.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_cadastro_departamento.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_cadastro_fabrica.dart';
+import 'package:nexel/comunicacao_api/post/post_alterar_cadastro_departamento.dart';
 import 'package:nexel/comunicacao_api/post/post_alterar_cadastro_fabrica.dart';
+import 'package:nexel/comunicacao_api/post/post_alterar_cadastro_workcenter.dart';
 import 'package:nexel/comunicacao_api/post/post_excluir_departamento.dart';
 import 'package:nexel/comunicacao_api/post/post_excluir_fabrica.dart';
+import 'package:nexel/comunicacao_api/post/post_excluir_workcenter.dart';
 import 'package:nexel/models/model_estrutura.dart';
+
+import '../../../comunicacao_api/post/post_adicionar_cadastro_workcenter.dart';
 
 class ControllerEstrutura extends GetxController {
   //
@@ -25,18 +31,21 @@ class ControllerEstrutura extends GetxController {
   // departamento
   bool carregandoListaDepartamento = true;
   String selecaoCodDepartamento = '';
+  String selecaoDesDepartamento = '';
   List<ModelEtrutura> listaDepartamento = [];
   TextEditingController insertDescricaoDepartamento = TextEditingController();
 
   // workcenter
   bool carregandoListaWorkcenter = true;
   String selecaoCodWorkcenter = '';
+  String selecaoDesWorkcenter = '';
   List<ModelEtrutura> listaWorkcenter = [];
   TextEditingController insertDescricaoWorkcenter = TextEditingController();
 
   // equipamento
   bool carregandoListaEquipamento = true;
   String selecaoCodEquipamento = '';
+  String selecaoDesEquipamento = '';
   List<ModelEtrutura> listaEquipamento = [];
   TextEditingController insertDescricaoEquipamento = TextEditingController();
 
@@ -259,6 +268,147 @@ class ControllerEstrutura extends GetxController {
       return 'erro';
     }
   }
+
+
+  //
+  //
+  //---------------------------------------------------
+  Future<String> alterarDepartamento() async {
+    try {
+      String resposta = await postAlterarDepartamento(
+        codRecordDepartamento: selecaoCodDepartamento,
+        descricaoDepartamento: insertDescricaoDepartamento.text,
+      );
+
+      print('resposta alterar [$resposta]');
+
+      if (resposta.contains('erro') || resposta.contains('falha')) {
+        return 'erro';
+      }
+
+      return 'sucesso';
+    } catch (e) {
+      print('erro adicionarDepartamento: $e');
+      return 'erro';
+    }
+  }
+
+
+  //
+  //
+  //---------------------------
+  Future<void> carregarListaWorkcenter() async {
+    try {
+      listaWorkcenter.clear();
+
+      String respostaServidor = await getBuscarCadastroWorkcenter(
+        codRecordDepartamento: selecaoCodDepartamento,
+      );
+
+      print('resposta workcenter [$respostaServidor]');
+
+      // resposta com erro
+      if (respostaServidor == 'erro' || respostaServidor == '[]') {
+        carregandoListaWorkcenter = false;
+        update(['listaWorkcenters']);
+        return;
+      }
+
+      List<dynamic> jsonWorkcenter = json.decode(respostaServidor);
+
+      for (int x = 0; x < jsonWorkcenter.length; x++) {
+        ModelEtrutura workcenter = ModelEtrutura();
+        workcenter.codRecord = jsonWorkcenter[x]['cod_record_workcenter'];
+        workcenter.descricao = jsonWorkcenter[x]['des_workcenter'];
+        listaWorkcenter.add(workcenter);
+      }
+
+      carregandoListaWorkcenter = false;
+
+      update(['listaWorkcenters']);
+      //
+    } catch (e) {
+      carregandoListaWorkcenter = false;
+      update(['listaWorkcenters']);
+      print('erro carregarListaWorkcenter: $e');
+    }
+  }
+
+  //
+  //
+  //---------------------------
+  void atualizarListaWorkcenter() async {
+    carregandoListaWorkcenter = true;
+    update(['listaWorkcenters']);
+    carregarListaWorkcenter();
+  }
+
+
+  //
+  //
+  //----------------------------
+  Future<String> excluirCadastroWorkcenter() async {
+    try {
+      String resposta = await postExcluirWorkcenter(codRecordWorkcenter: selecaoCodWorkcenter);
+
+      print('resposta $resposta');
+
+      if (resposta.contains('falha')) {
+        return 'erro';
+      }
+
+      return 'sucesso';
+    } catch (e) {
+      print('erro excluirCadastroWorkcenter: $e');
+      return 'erro';
+    }
+  }
+
+
+  //
+  //
+  //---------------------------------------------------
+  Future<String> alterarWorkcenter() async {
+    try {
+      String resposta = await postAlterarWorkcenter(
+        codRecordWorkcenter: selecaoCodWorkcenter,
+        descricaoWorkcenter: insertDescricaoWorkcenter.text,
+      );
+
+      print('resposta alterar [$resposta]');
+
+      if (resposta.contains('erro') || resposta.contains('falha')) {
+        return 'erro';
+      }
+
+      return 'sucesso';
+    } catch (e) {
+      print('erro adicionarWorkcenter: $e');
+      return 'erro';
+    }
+  }
+
+  //
+  //
+  //---------------------------------------------------
+  Future<String> adicionarWorkcenter() async {
+    try {
+      String resposta = await postAdicionarWorkcenter(
+        codRecordDepartamento: selecaoCodDepartamento,
+        descricaoWorkcenter: insertDescricaoWorkcenter.text,
+      );
+
+      if (resposta.contains('falha')) {
+        return 'erro';
+      }
+
+      return 'sucesso';
+    } catch (e) {
+      print('erro adicionarWorkcenter: $e');
+      return 'erro';
+    }
+  }
+
   //
   //
   //

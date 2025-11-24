@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:nexel/screens/screen_cadastro_estrutura/controller/controller_cadastro_estrutura.dart';
 import 'package:nexel/screens/screen_cadastro_estrutura/widget_comuns/widget_aguarde_gerando_lista.dart';
 import 'package:nexel/screens/screen_cadastro_estrutura/widget_comuns/widget_popup_adicionar_departamento.dart';
+import 'package:nexel/screens/screen_cadastro_estrutura/widget_comuns/widget_popup_alterar_departamento.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:get/get.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
@@ -30,107 +31,114 @@ class ScreenCadastroDepartamento extends StatelessWidget {
           Expanded(
             child: GetBuilder<ControllerEstrutura>(
               id: 'listaDepartamentos',
-              builder: (ctl) => Column(
-                children: [
-                  Container(
-                    margin: const EdgeInsets.only(top: 25.0, left: 25.0, right: 25.0),
-                    width: MediaQuery.of(context).size.width < 880
-                        ? MediaQuery.of(context).size.width * 0.9
-                        : MediaQuery.of(context).size.width * 0.5,
-                    child: Row(
-                      children: [
-                        TextoSimples(texto: 'fábrica selecionada:', tamanho: 14),
-                        SizedBox(width: 20),
-                        TextoSimples(texto: 'fabrica uberlandia', tamanho: 16, bold: true),
-                      ],
+              builder: (ctl) => SingleChildScrollView(
+                child: Column(
+                  children: [
+                    Container(
+                      margin: const EdgeInsets.only(top: 25.0, left: 25.0, right: 25.0),
+                      width: MediaQuery.of(context).size.width < 880
+                          ? MediaQuery.of(context).size.width * 0.9
+                          : MediaQuery.of(context).size.width * 0.5,
+                      child: Row(
+                        children: [
+                          TextoSimples(texto: ctl.selecaoDesFabrica, tamanho: 16, bold: true),
+                        ],
+                      ),
                     ),
-                  ),
-                  Container(
-                    decoration: boxDecorationBordaSombra(),
-                    margin: const EdgeInsets.all(25.0),
-                    width: MediaQuery.of(context).size.width < 880
-                        ? MediaQuery.of(context).size.width * 0.9
-                        : MediaQuery.of(context).size.width * 0.5,
-                    child: ctl.carregandoListaDepartamento
-                        ? aguardeCarregandoEstrutura()
-                        : ListView.separated(
-                      separatorBuilder: (context, index) {
-                        return Divider(height: 5); // ou SizedBox(height: 20)
-                      },
-                      itemCount: ctl.listaDepartamento.length,
-                      shrinkWrap: true, // ← diz para ocupar só o espaço necessário
-                      //physics: NeverScrollableScrollPhysics(),
-                      itemBuilder: (context, index) {
-                        var departamento = ctl.listaDepartamento[index];
-                        return GestureDetector(
-                          onTap: () async {
-                          },
-                          child: SizedBox(
-                            height: 50,
-                            child: Padding(
-                              padding: const EdgeInsets.only(left: 15.0, right: 15.0),
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: TextoSimples(
-                                      texto: departamento.descricao,
-                                      tamanho: 16,
+                    Container(
+                      decoration: boxDecorationBordaSombra(),
+                      margin: const EdgeInsets.all(25.0),
+                      width: MediaQuery.of(context).size.width < 880
+                          ? MediaQuery.of(context).size.width * 0.9
+                          : MediaQuery.of(context).size.width * 0.5,
+                      child: ctl.carregandoListaDepartamento
+                          ? aguardeCarregandoEstrutura()
+                          : ListView.separated(
+                        separatorBuilder: (context, index) {
+                          return Divider(height: 5); // ou SizedBox(height: 20)
+                        },
+                        itemCount: ctl.listaDepartamento.length,
+                        shrinkWrap: true, // ← diz para ocupar só o espaço necessário
+                        //physics: NeverScrollableScrollPhysics(),
+                        itemBuilder: (context, index) {
+                          var departamento = ctl.listaDepartamento[index];
+                          return GestureDetector(
+                            onTap: () async {
+                              ctl.selecaoCodDepartamento = departamento.codRecord;
+                              ctl.selecaoDesDepartamento = departamento.descricao;
+                              await ctl.carregarListaWorkcenter();
+                              Get.toNamed('/cadastroworkcenter');
+                            },
+                            child: SizedBox(
+                              height: 50,
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: 15.0, right: 15.0),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: TextoSimples(
+                                        texto: departamento.descricao,
+                                        tamanho: 16,
+                                      ),
                                     ),
-                                  ),
-                                  IconButton(
-                                    icon: Icon(Icons.edit),
-                                    onPressed: () {
-                                    }, //
-                                  ),
-                                  SizedBox(width: 20),
-                                  IconButton(
-                                    icon: Icon(Icons.delete),
-                                    onPressed: () {
-                                      AwesomeDialog(
-                                        context: context,
-                                        dialogType: DialogType.question,
-                                        width: 500,
-                                        headerAnimationLoop: false,
-                                        animType: AnimType.rightSlide,
-                                        showCloseIcon: true,
-                                        closeIcon: const Icon(
-                                          Icons.close_fullscreen_outlined,
-                                        ),
-                                        title: '',
-                                        desc: 't_141'.tr,
-                                        onDismissCallback: (type) {},
-                                        btnCancelOnPress: () {},
-                                        btnOkOnPress: () async {
-                                          ctl.selecaoCodDepartamento = departamento.codRecord;
-                                          if (await ctl.excluirCadastroDepartamento() ==
-                                              'sucesso') {
-                                            await awesomeWarning(
-                                              context,
-                                              'sucesso ao excluir departamento',
-                                            );
-                                            ctl.carregarListaDepartamento();
-                                          } else {
-                                            await awesomeWarning(
-                                              context,
-                                              'falha ao tentar excluir departamento',
-                                            );
-                                          }
-                                        },
-                                        btnCancelText: 't_009'.tr,
-                                        btnOkText: 't_008'.tr,
-                                      ).show();
-
-                                    }, //
-                                  ),
-                                ],
+                                    IconButton(
+                                      icon: Icon(Icons.edit),
+                                      onPressed: () {
+                                        ctl.selecaoCodDepartamento = departamento.codRecord;
+                                        ctl.insertDescricaoDepartamento.text = departamento.descricao;
+                                        popupAlterarDepartamento(context);
+                                      }, //
+                                    ),
+                                    SizedBox(width: 20),
+                                    IconButton(
+                                      icon: Icon(Icons.delete),
+                                      onPressed: () {
+                                        AwesomeDialog(
+                                          context: context,
+                                          dialogType: DialogType.question,
+                                          width: 500,
+                                          headerAnimationLoop: false,
+                                          animType: AnimType.rightSlide,
+                                          showCloseIcon: true,
+                                          closeIcon: const Icon(
+                                            Icons.close_fullscreen_outlined,
+                                          ),
+                                          title: '',
+                                          desc: 't_141'.tr,
+                                          onDismissCallback: (type) {},
+                                          btnCancelOnPress: () {},
+                                          btnOkOnPress: () async {
+                                            ctl.selecaoCodDepartamento = departamento.codRecord;
+                                            if (await ctl.excluirCadastroDepartamento() ==
+                                                'sucesso') {
+                                              await awesomeWarning(
+                                                context,
+                                                'sucesso ao excluir departamento',
+                                              );
+                                              ctl.carregarListaDepartamento();
+                                            } else {
+                                              await awesomeWarning(
+                                                context,
+                                                'falha ao tentar excluir departamento',
+                                              );
+                                            }
+                                          },
+                                          btnCancelText: 't_009'.tr,
+                                          btnOkText: 't_008'.tr,
+                                        ).show();
+                
+                                      }, //
+                                    ),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
-                        );
-                      },
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

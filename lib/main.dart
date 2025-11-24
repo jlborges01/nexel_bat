@@ -9,6 +9,7 @@ import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/preferences/preferences.dart';
 import 'package:nexel/screens/screen_cadastro_estrutura/screen_cadastro_departamento.dart';
 import 'package:nexel/screens/screen_cadastro_estrutura/screen_cadastro_fabrica.dart';
+import 'package:nexel/screens/screen_cadastro_estrutura/screen_cadastro_workcenter.dart';
 import 'package:nexel/screens/screen_chamado/screen_abertura_chamado.dart';
 import 'package:nexel/screens/screen_chamado/screen_chamado_aguardando.dart';
 import 'package:nexel/screens/screen_chamado/screen_chamado_grupo.dart';
@@ -147,6 +148,7 @@ void main() async {
         GetPage(name: '/consultachamado', page: () => ScreenConsultaChamado()),
         GetPage(name: '/cadastrofabrica', page: () => ScreenCadastroFabrica()),
         GetPage(name: '/cadastrodepartamento', page: () => ScreenCadastroDepartamento()),
+        GetPage(name: '/cadastroworkcenter', page: () => ScreenCadastroWorkcenter()),
       ],
       //
     ),

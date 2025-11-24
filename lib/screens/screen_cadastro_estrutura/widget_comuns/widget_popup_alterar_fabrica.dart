@@ -47,7 +47,7 @@ void popupAlterarFabrica(BuildContext context) {
           builder: (ctl) => Column(
             children: [
               SizedBox(height: 10),
-              TextoSimples(texto: 't_140'.tr, tamanho: 16),
+              TextoSimples(texto: 't_144'.tr, tamanho: 16),
               SizedBox(height: 20, child: Divider(height: 1)),
               Container(
                 margin: EdgeInsets.all(25.0),
