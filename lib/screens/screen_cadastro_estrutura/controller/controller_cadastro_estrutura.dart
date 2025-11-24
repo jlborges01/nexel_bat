@@ -6,16 +6,19 @@ import 'package:nexel/comunicacao_api/get/get_busca_cadastro_workcenter.dart';
 import 'package:nexel/comunicacao_api/get/get_buscar_cadastro_departamento.dart';
 import 'package:nexel/comunicacao_api/get/get_buscar_cadastro_fabricas.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_cadastro_departamento.dart';
+import 'package:nexel/comunicacao_api/post/post_adicionar_cadastro_equipamento.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_cadastro_fabrica.dart';
 import 'package:nexel/comunicacao_api/post/post_alterar_cadastro_departamento.dart';
 import 'package:nexel/comunicacao_api/post/post_alterar_cadastro_fabrica.dart';
 import 'package:nexel/comunicacao_api/post/post_alterar_cadastro_workcenter.dart';
-import 'package:nexel/comunicacao_api/post/post_excluir_departamento.dart';
-import 'package:nexel/comunicacao_api/post/post_excluir_fabrica.dart';
-import 'package:nexel/comunicacao_api/post/post_excluir_workcenter.dart';
+import 'package:nexel/comunicacao_api/post/post_excluir_cadastro_departamento.dart';
+import 'package:nexel/comunicacao_api/post/post_excluir_cadastro_fabrica.dart';
+import 'package:nexel/comunicacao_api/post/post_excluir_cadastro_workcenter.dart';
 import 'package:nexel/models/model_estrutura.dart';
-
+import '../../../comunicacao_api/get/get_busca_cadastro_equipamento.dart';
 import '../../../comunicacao_api/post/post_adicionar_cadastro_workcenter.dart';
+import '../../../comunicacao_api/post/post_alterar_cadastro_equipamento.dart';
+import '../../../comunicacao_api/post/post_excluir_cadastro_equipamento.dart';
 
 class ControllerEstrutura extends GetxController {
   //
@@ -408,6 +411,125 @@ class ControllerEstrutura extends GetxController {
       return 'erro';
     }
   }
+
+  //====================
+
+
+  //
+  //
+  //---------------------------
+  Future<void> carregarListaEquipamento() async {
+    try {
+      listaEquipamento.clear();
+
+      String respostaServidor = await getBuscarCadastroEquipamento(
+        codRecordWorkcenter: selecaoCodWorkcenter,
+      );
+
+      print('resposta Equipamento [$respostaServidor]');
+
+      // resposta com erro
+      if (respostaServidor == 'erro' || respostaServidor == '[]') {
+        carregandoListaEquipamento = false;
+        update(['listaEquipamentos']);
+        return;
+      }
+
+      List<dynamic> jsonEquipamento = json.decode(respostaServidor);
+
+      for (int x = 0; x < jsonEquipamento.length; x++) {
+        ModelEtrutura equipamento = ModelEtrutura();
+        equipamento.codRecord = jsonEquipamento[x]['cod_record_equipamento'];
+        equipamento.descricao = jsonEquipamento[x]['des_equipamento'];
+        listaEquipamento.add(equipamento);
+      }
+
+      carregandoListaEquipamento = false;
+
+      update(['listaEquipamentos']);
+      //
+    } catch (e) {
+      carregandoListaEquipamento = false;
+      update(['listaEquipamentos']);
+      print('erro carregarListaEquipamento: $e');
+    }
+  }
+
+  //
+  //
+  //---------------------------
+  void atualizarListaEquipamento() async {
+    carregandoListaEquipamento = true;
+    update(['listaEquipamentos']);
+    carregarListaEquipamento();
+  }
+
+
+  //
+  //
+  //----------------------------
+  Future<String> excluirCadastroEquipamento() async {
+    try {
+      String resposta = await postExcluirEquipamento(codRecordEquipamento: selecaoCodEquipamento);
+
+      print('resposta $resposta');
+
+      if (resposta.contains('falha')) {
+        return 'erro';
+      }
+
+      return 'sucesso';
+    } catch (e) {
+      print('erro excluirCadastroEquipamento: $e');
+      return 'erro';
+    }
+  }
+
+
+  //
+  //
+  //---------------------------------------------------
+  Future<String> alterarEquipamento() async {
+    try {
+      String resposta = await postAlterarEquipamento(
+        codRecordEquipamento: selecaoCodEquipamento,
+        descricaoEquipamento: insertDescricaoEquipamento.text,
+      );
+
+      print('resposta alterar [$resposta]');
+
+      if (resposta.contains('erro') || resposta.contains('falha')) {
+        return 'erro';
+      }
+
+      return 'sucesso';
+    } catch (e) {
+      print('erro adicionarEquipamento: $e');
+      return 'erro';
+    }
+  }
+
+  //
+  //
+  //---------------------------------------------------
+  Future<String> adicionarEquipamento() async {
+    try {
+      String resposta = await postAdicionarEquipamento(
+        codRecordWorkcenter: selecaoCodWorkcenter,
+        descricaoEquipamento: insertDescricaoEquipamento.text,
+      );
+
+      if (resposta.contains('falha')) {
+        return 'erro';
+      }
+
+      return 'sucesso';
+    } catch (e) {
+      print('erro adicionarEquipamento: $e');
+      return 'erro';
+    }
+  }
+
 
   //
   //
