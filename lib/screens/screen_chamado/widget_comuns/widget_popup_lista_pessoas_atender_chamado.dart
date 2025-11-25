@@ -5,9 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:nexel/screens/screen_chamado/controller/controller_chamado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_barra_pesquisa_usuario_associar_chamado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_lista_pessoas_associar_chamado.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:get/get.dart';
 import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
+
+import '../../../widget_comum/widget_texto_simples.dart';
 
 //
 //

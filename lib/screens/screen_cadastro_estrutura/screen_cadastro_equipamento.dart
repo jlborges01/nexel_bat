@@ -13,7 +13,8 @@ import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:get/get.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_mensagem_erro_leitura.dart';
+import 'package:nexel/widget_comum/widget_texto_simples.dart';
 
 //
 //
@@ -61,6 +62,8 @@ class ScreenCadastroEquipamento extends StatelessWidget {
                           : MediaQuery.of(context).size.width * 0.5,
                       child: ctl.carregandoListaEquipamento
                           ? aguardeCarregandoEstrutura()
+                          : ctl.erroLeituraEquipamento
+                          ? mensagemErroLeitura()
                           : ListView.separated(
                         separatorBuilder: (context, index) {
                           return Divider(height: 5); // ou SizedBox(height: 20)
@@ -69,75 +72,75 @@ class ScreenCadastroEquipamento extends StatelessWidget {
                         shrinkWrap: true, // ← diz para ocupar só o espaço necessário
                         itemBuilder: (context, index) {
                           var equipamento = ctl.listaEquipamento[index];
-                          return GestureDetector(
-                            onTap: () async {
-                              ctl.selecaoCodEquipamento = equipamento.codRecord;
-                              ctl.selecaoDesEquipamento = equipamento.descricao;
-                              await ctl.carregarListaMotivo();
-                              Get.toNamed('/cadastromotivo');
-                            },
-                            child: SizedBox(
-                              height: 50,
-                              child: Padding(
-                                padding: const EdgeInsets.only(left: 15.0, right: 15.0),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: TextoSimples(
-                                        texto: equipamento.descricao,
-                                        tamanho: 16,
-                                      ),
+                          return SizedBox(
+                            height: 50,
+                            child: Padding(
+                              padding: const EdgeInsets.only(left: 15.0, right: 10.0),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: TextoSimples(
+                                      texto: equipamento.descricao,
+                                      tamanho: 16,
                                     ),
-                                    IconButton(
-                                      icon: Icon(Icons.edit),
-                                      onPressed: () {
-                                        ctl.selecaoCodEquipamento = equipamento.codRecord;
-                                        ctl.insertDescricaoEquipamento.text = equipamento.descricao;
-                                        popupAlterarEquipamento(context);
-                                      }, //
-                                    ),
-                                    SizedBox(width: 20),
-                                    IconButton(
-                                      icon: Icon(Icons.delete),
-                                      onPressed: () {
-                                        AwesomeDialog(
-                                          context: context,
-                                          dialogType: DialogType.question,
-                                          width: 500,
-                                          headerAnimationLoop: false,
-                                          animType: AnimType.rightSlide,
-                                          showCloseIcon: true,
-                                          closeIcon: const Icon(
-                                            Icons.close_fullscreen_outlined,
-                                          ),
-                                          title: '',
-                                          desc: 't_141'.tr,
-                                          onDismissCallback: (type) {},
-                                          btnCancelOnPress: () {},
-                                          btnOkOnPress: () async {
-                                            ctl.selecaoCodEquipamento = equipamento.codRecord;
-                                            if (await ctl.excluirCadastroEquipamento() ==
-                                                'sucesso') {
-                                              await awesomeWarning(
-                                                context,
-                                                'sucesso ao excluir equipamento',
-                                              );
-                                              ctl.carregarListaEquipamento();
-                                            } else {
-                                              await awesomeWarning(
-                                                context,
-                                                'falha ao tentar excluir equipamento',
-                                              );
-                                            }
-                                          },
-                                          btnCancelText: 't_009'.tr,
-                                          btnOkText: 't_008'.tr,
-                                        ).show();
+                                  ),
+                                  IconButton(
+                                    icon: Icon(Icons.search),
+                                    onPressed: () async {
+                                      ctl.selecaoCodEquipamento = equipamento.codRecord;
+                                      ctl.selecaoDesEquipamento = equipamento.descricao;
+                                      await ctl.carregarListaMotivo();
+                                      Get.toNamed('/cadastromotivo');
+                                    }, //
+                                  ),
+                                  IconButton(
+                                    icon: Icon(Icons.edit),
+                                    onPressed: () {
+                                      ctl.selecaoCodEquipamento = equipamento.codRecord;
+                                      ctl.insertDescricaoEquipamento.text = equipamento.descricao;
+                                      popupAlterarEquipamento(context);
+                                    }, //
+                                  ),
+                                  IconButton(
+                                    icon: Icon(Icons.delete),
+                                    onPressed: () {
+                                      AwesomeDialog(
+                                        context: context,
+                                        dialogType: DialogType.question,
+                                        width: 500,
+                                        headerAnimationLoop: false,
+                                        animType: AnimType.rightSlide,
+                                        showCloseIcon: true,
+                                        closeIcon: const Icon(
+                                          Icons.close_fullscreen_outlined,
+                                        ),
+                                        title: '',
+                                        desc: 't_141'.tr,
+                                        onDismissCallback: (type) {},
+                                        btnCancelOnPress: () {},
+                                        btnOkOnPress: () async {
+                                          ctl.selecaoCodEquipamento = equipamento.codRecord;
+                                          if (await ctl.excluirCadastroEquipamento() ==
+                                              'sucesso') {
+                                            await awesomeWarning(
+                                              context,
+                                              'sucesso ao excluir equipamento',
+                                            );
+                                            ctl.carregarListaEquipamento();
+                                          } else {
+                                            await awesomeWarning(
+                                              context,
+                                              'falha ao tentar excluir equipamento',
+                                            );
+                                          }
+                                        },
+                                        btnCancelText: 't_009'.tr,
+                                        btnOkText: 't_008'.tr,
+                                      ).show();
 
-                                      }, //
-                                    ),
-                                  ],
-                                ),
+                                    }, //
+                                  ),
+                                ],
                               ),
                             ),
                           );

@@ -29,7 +29,7 @@ Future<String> getBuscarCadastroMotivo({required String codRecordEquipamento }) 
 
     //
     // aguarda a resposta da API
-    String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', true);
+    String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
 
     return respostaServidor;
     //

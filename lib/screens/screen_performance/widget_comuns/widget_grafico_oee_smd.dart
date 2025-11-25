@@ -6,7 +6,7 @@
 //
 //-----------------------------------------------------------
 import 'package:flutter/material.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_texto_simples.dart';
 import 'package:syncfusion_flutter_gauges/gauges.dart';
 
 //

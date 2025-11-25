@@ -6,7 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_chamado/controller/controller_chamado_grupo.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_mensagem_erro_leitura.dart';
+
+import '../../widget_comum/widget_mensagem_gerando_lista.dart';
+import '../../widget_comum/widget_texto_simples.dart';
 
 //
 //

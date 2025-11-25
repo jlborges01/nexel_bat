@@ -6,8 +6,9 @@
 import 'package:flutter/material.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:nexel/screens/screen_configurar_servidor/methods/screen_servidor_methods.dart';
+import 'package:nexel/widget_comum/widget_entrada_dados_simples.dart';
+import 'package:nexel/widget_comum/widget_texto_simples.dart';
 
 //
 //

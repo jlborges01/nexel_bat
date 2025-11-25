@@ -13,7 +13,9 @@ import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:get/get.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_mensagem_erro_leitura.dart';
+
+import '../../widget_comum/widget_texto_simples.dart';
 
 //
 //
@@ -42,9 +44,9 @@ class ScreenCadastroWorkcenter extends StatelessWidget {
                       child: Row(
                         children: [
                           TextoSimples(texto: ctl.selecaoDesFabrica, tamanho: 16, bold: true),
-                          SizedBox(width: 10,),
+                          SizedBox(width: 10),
                           TextoSimples(texto: '/', tamanho: 16),
-                          SizedBox(width: 10,),
+                          SizedBox(width: 10),
                           TextoSimples(texto: ctl.selecaoDesDepartamento, tamanho: 16, bold: true),
                         ],
                       ),
@@ -57,88 +59,90 @@ class ScreenCadastroWorkcenter extends StatelessWidget {
                           : MediaQuery.of(context).size.width * 0.5,
                       child: ctl.carregandoListaWorkcenter
                           ? aguardeCarregandoEstrutura()
+                          : ctl.erroLeituraWorkcenter
+                          ? mensagemErroLeitura()
                           : ListView.separated(
-                        separatorBuilder: (context, index) {
-                          return Divider(height: 5); // ou SizedBox(height: 20)
-                        },
-                        itemCount: ctl.listaWorkcenter.length,
-                        shrinkWrap: true, // ← diz para ocupar só o espaço necessário
-                        itemBuilder: (context, index) {
-                          var workcenter = ctl.listaWorkcenter[index];
-                          return GestureDetector(
-                            onTap: () async {
-                              ctl.selecaoCodWorkcenter = workcenter.codRecord;
-                              ctl.selecaoDesWorkcenter = workcenter.descricao;
-                              await ctl.carregarListaEquipamento();
-                              Get.toNamed('/cadastroequipamento');
-                            },
-                            child: SizedBox(
-                              height: 50,
-                              child: Padding(
-                                padding: const EdgeInsets.only(left: 15.0, right: 15.0),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: TextoSimples(
-                                        texto: workcenter.descricao,
-                                        tamanho: 16,
-                                      ),
-                                    ),
-                                    IconButton(
-                                      icon: Icon(Icons.edit),
-                                      onPressed: () {
-                                        ctl.selecaoCodWorkcenter = workcenter.codRecord;
-                                        ctl.insertDescricaoWorkcenter.text = workcenter.descricao;
-                                        popupAlterarWorkcenter(context);
-                                      }, //
-                                    ),
-                                    SizedBox(width: 20),
-                                    IconButton(
-                                      icon: Icon(Icons.delete),
-                                      onPressed: () {
-                                        AwesomeDialog(
-                                          context: context,
-                                          dialogType: DialogType.question,
-                                          width: 500,
-                                          headerAnimationLoop: false,
-                                          animType: AnimType.rightSlide,
-                                          showCloseIcon: true,
-                                          closeIcon: const Icon(
-                                            Icons.close_fullscreen_outlined,
+                              separatorBuilder: (context, index) {
+                                return Divider(height: 5); // ou SizedBox(height: 20)
+                              },
+                              itemCount: ctl.listaWorkcenter.length,
+                              shrinkWrap: true, // ← diz para ocupar só o espaço necessário
+                              itemBuilder: (context, index) {
+                                var workcenter = ctl.listaWorkcenter[index];
+                                return SizedBox(
+                                  height: 50,
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(left: 15.0, right: 10.0),
+                                    child: Row(
+                                      children: [
+                                        Expanded(
+                                          child: TextoSimples(
+                                            texto: workcenter.descricao,
+                                            tamanho: 16,
                                           ),
-                                          title: '',
-                                          desc: 't_141'.tr,
-                                          onDismissCallback: (type) {},
-                                          btnCancelOnPress: () {},
-                                          btnOkOnPress: () async {
+                                        ),
+                                        IconButton(
+                                          icon: Icon(Icons.search),
+                                          onPressed: () async {
                                             ctl.selecaoCodWorkcenter = workcenter.codRecord;
-                                            if (await ctl.excluirCadastroWorkcenter() ==
-                                                'sucesso') {
-                                              await awesomeWarning(
-                                                context,
-                                                'sucesso ao excluir workcenter',
-                                              );
-                                              ctl.carregarListaWorkcenter();
-                                            } else {
-                                              await awesomeWarning(
-                                                context,
-                                                'falha ao tentar excluir workcenter',
-                                              );
-                                            }
-                                          },
-                                          btnCancelText: 't_009'.tr,
-                                          btnOkText: 't_008'.tr,
-                                        ).show();
-
-                                      }, //
+                                            ctl.selecaoDesWorkcenter = workcenter.descricao;
+                                            await ctl.carregarListaEquipamento();
+                                            Get.toNamed('/cadastroequipamento');
+                                          }, //
+                                        ),
+                                        IconButton(
+                                          icon: Icon(Icons.edit),
+                                          onPressed: () {
+                                            ctl.selecaoCodWorkcenter = workcenter.codRecord;
+                                            ctl.insertDescricaoWorkcenter.text =
+                                                workcenter.descricao;
+                                            popupAlterarWorkcenter(context);
+                                          }, //
+                                        ),
+                                        IconButton(
+                                          icon: Icon(Icons.delete),
+                                          onPressed: () {
+                                            AwesomeDialog(
+                                              context: context,
+                                              dialogType: DialogType.question,
+                                              width: 500,
+                                              headerAnimationLoop: false,
+                                              animType: AnimType.rightSlide,
+                                              showCloseIcon: true,
+                                              closeIcon: const Icon(
+                                                Icons.close_fullscreen_outlined,
+                                              ),
+                                              title: '',
+                                              desc: 't_141'.tr,
+                                              onDismissCallback: (type) {},
+                                              btnCancelOnPress: () {},
+                                              btnOkOnPress: () async {
+                                                ctl.selecaoCodWorkcenter = workcenter.codRecord;
+                                                if (await ctl.excluirCadastroWorkcenter() ==
+                                                    'sucesso') {
+                                                  await awesomeWarning(
+                                                    context,
+                                                    'sucesso ao excluir workcenter',
+                                                  );
+                                                  ctl.carregarListaWorkcenter();
+                                                } else {
+                                                  await awesomeWarning(
+                                                    context,
+                                                    'falha ao tentar excluir workcenter',
+                                                  );
+                                                }
+                                              },
+                                              btnCancelText: 't_009'.tr,
+                                              btnOkText: 't_008'.tr,
+                                            ).show();
+                                          }, //
+                                        ),
+                                      ],
                                     ),
-                                  ],
-                                ),
-                              ),
+                                  ),
+                                );
+                              },
                             ),
-                          );
-                        },
-                      ),
                     ),
                   ],
                 ),

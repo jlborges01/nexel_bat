@@ -6,8 +6,10 @@ import 'package:get/get.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
+import 'package:nexel/widget_comum/widget_entrada_dados_password.dart';
+import 'package:nexel/widget_comum/widget_entrada_dados_simples.dart';
+import 'package:nexel/widget_comum/widget_texto_simples.dart';
 
 //
 //

@@ -8,7 +8,8 @@ import 'package:get/get.dart';
 import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/screens/screen_chat/controller/controller_chat_novo.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_mensagem_gerando_lista.dart';
+import 'package:nexel/widget_comum/widget_texto_simples.dart';
 
 //
 //

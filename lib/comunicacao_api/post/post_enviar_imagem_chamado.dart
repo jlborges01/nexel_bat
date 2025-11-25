@@ -26,9 +26,8 @@ void postEnviarImagem(Uint8List imagem) async {
 
     String url = '/nexel/chamado/addarquivo';
 
-    String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
+    await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
-    print('resposta addarquivo [$respostaServidor]');
   } catch (e) {
     print('Erro ao enviar imagem: $e');
   }

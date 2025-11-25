@@ -8,10 +8,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_entrada_dados_password.dart';
 import 'package:nexel/comunicacao_api/post/post_atualizar_senha_usuario.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
+import 'package:nexel/widget_comum/widget_texto_simples.dart';
 
 //
 //

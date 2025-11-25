@@ -6,8 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_cadastro_estrutura/controller/controller_cadastro_estrutura.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
+
+import '../../../widget_comum/widget_entrada_dados_simples.dart';
+import '../../../widget_comum/widget_texto_simples.dart';
 
 //
 //

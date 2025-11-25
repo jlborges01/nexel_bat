@@ -3,8 +3,9 @@
 //
 //----------------------------------------------
 import 'package:flutter/material.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:get/get.dart';
+
+import '../../../widget_comum/widget_texto_simples.dart';
 
 //
 //

@@ -12,7 +12,8 @@ import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:get/get.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_mensagem_erro_leitura.dart';
+import 'package:nexel/widget_comum/widget_texto_simples.dart';
 
 //
 //
@@ -43,6 +44,8 @@ class ScreenCadastroFabrica extends StatelessWidget {
                         : MediaQuery.of(context).size.width * 0.5,
                     child: ctl.carregandoListaFabrica
                         ? aguardeCarregandoEstrutura()
+                        : ctl.erroLeituraFabrica
+                        ? mensagemErroLeitura()
                         : ListView.separated(
                             separatorBuilder: (context, index) {
                               return Divider(height: 5); // ou SizedBox(height: 20)
@@ -52,74 +55,68 @@ class ScreenCadastroFabrica extends StatelessWidget {
                             //physics: NeverScrollableScrollPhysics(),
                             itemBuilder: (context, index) {
                               var fabrica = ctl.listaFabricas[index];
-                              return GestureDetector(
-                                onTap: () async {
-                                  ctl.selecaoCodFabrica = fabrica.codRecord;
-                                  ctl.selecaoDesFabrica = fabrica.descricao;
-                                  await ctl.carregarListaDepartamento();
-                                  Get.toNamed('/cadastrodepartamento');
-                                },
-                                child: SizedBox(
-                                  height: 50,
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(left: 15.0, right: 15.0),
-                                    child: Row(
-                                      children: [
-                                        Expanded(
-                                          child: TextoSimples(
-                                            texto: fabrica.descricao,
-                                            tamanho: 16,
-                                          ),
-                                        ),
-                                        IconButton(
-                                          icon: Icon(Icons.edit),
-                                          onPressed: () {
-                                            ctl.selecaoCodFabrica = fabrica.codRecord;
-                                            ctl.insertDescricaoFabrica.text = fabrica.descricao;
-                                            popupAlterarFabrica(context);
-                                          }, //
-                                        ),
-                                        SizedBox(width: 20),
-                                        IconButton(
-                                          icon: Icon(Icons.delete),
-                                          onPressed: () {
-                                            AwesomeDialog(
-                                              context: context,
-                                              dialogType: DialogType.question,
-                                              width: 500,
-                                              headerAnimationLoop: false,
-                                              animType: AnimType.rightSlide,
-                                              showCloseIcon: true,
-                                              closeIcon: const Icon(
-                                                Icons.close_fullscreen_outlined,
-                                              ),
-                                              title: '',
-                                              desc: 't_141'.tr,
-                                              onDismissCallback: (type) {},
-                                              btnCancelOnPress: () {},
-                                              btnOkOnPress: () async {
-                                                ctl.selecaoCodFabrica = fabrica.codRecord;
-                                                if (await ctl.excluirCadastroFabrica() ==
-                                                    'sucesso') {
-                                                  await awesomeWarning(
-                                                    context,
-                                                    'sucesso ao excluir fábrica',
-                                                  );
-                                                  ctl.carregarListaFabricas();
-                                                } else {
-                                                  await awesomeWarning(
-                                                    context,
-                                                    'falha ao tentar excluir fábrica',
-                                                  );
-                                                }
-                                              },
-                                              btnCancelText: 't_009'.tr,
-                                              btnOkText: 't_008'.tr,
-                                            ).show();
-                                          }, //
-                                        ),
-                                      ],
-                                    ),
+                              return SizedBox(
+                                height: 50,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(left: 15.0, right: 10.0),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: TextoSimples(texto: fabrica.descricao, tamanho: 16),
+                                      ),
+                                      IconButton(
+                                        icon: Icon(Icons.search),
+                                        onPressed: () async {
+                                          ctl.selecaoCodFabrica = fabrica.codRecord;
+                                          ctl.selecaoDesFabrica = fabrica.descricao;
+                                          await ctl.carregarListaDepartamento();
+                                          Get.toNamed('/cadastrodepartamento');
+                                        },
+                                      ),
+                                      IconButton(
+                                        icon: Icon(Icons.edit),
+                                        onPressed: () {
+                                          ctl.selecaoCodFabrica = fabrica.codRecord;
+                                          ctl.insertDescricaoFabrica.text = fabrica.descricao;
+                                          popupAlterarFabrica(context);
+                                        }, //
+                                      ),
+                                      IconButton(
+                                        icon: Icon(Icons.delete),
+                                        onPressed: () {
+                                          AwesomeDialog(
+                                            context: context,
+                                            dialogType: DialogType.question,
+                                            width: 500,
+                                            headerAnimationLoop: false,
+                                            animType: AnimType.rightSlide,
+                                            showCloseIcon: true,
+                                            closeIcon: const Icon(Icons.close_fullscreen_outlined),
+                                            title: '',
+                                            desc: 't_141'.tr,
+                                            onDismissCallback: (type) {},
+                                            btnCancelOnPress: () {},
+                                            btnOkOnPress: () async {
+                                              ctl.selecaoCodFabrica = fabrica.codRecord;
+                                              if (await ctl.excluirCadastroFabrica() == 'sucesso') {
+                                                await awesomeWarning(
+                                                  context,
+                                                  'sucesso ao excluir fábrica',
+                                                );
+                                                ctl.carregarListaFabricas();
+                                              } else {
+                                                await awesomeWarning(
+                                                  context,
+                                                  'falha ao tentar excluir fábrica',
+                                                );
+                                              }
+                                            },
+                                            btnCancelText: 't_009'.tr,
+                                            btnOkText: 't_008'.tr,
+                                          ).show();
+                                        }, //
+                                      ),
+                                    ],
                                   ),
                                 ),
                               );
@@ -134,8 +131,6 @@ class ScreenCadastroFabrica extends StatelessWidget {
       ),
     );
   }
-
-
 
   //
   //

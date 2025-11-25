@@ -10,7 +10,7 @@ import 'package:nexel/screens/screen_performance/widget_comuns/widget_grafico_oe
 import 'package:nexel/screens/screen_performance/widget_comuns/widget_rodape_mtbf_smd.dart';
 import 'package:nexel/screens/screen_performance/widget_comuns/widget_rodape_oee_smd.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_texto_simples.dart';
 
 //
 //

@@ -9,8 +9,9 @@ import 'package:nexel/screens/screen_chamado/method/method_selecionar_imagens_ab
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_popup_lista_pessoas_atender_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
+
+import '../../widget_comum/widget_texto_simples.dart';
 
 double tamanhoFonte = 14.0;
 

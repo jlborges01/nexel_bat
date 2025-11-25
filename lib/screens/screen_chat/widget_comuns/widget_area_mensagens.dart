@@ -9,7 +9,7 @@ import 'package:nexel/screens/screen_chat/controller/controller_chat_lista.dart'
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_mensagem_comum.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_mensagem_enviada.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_mensagem_recebida.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_mensagem_gerando_lista.dart';
 
 //
 //

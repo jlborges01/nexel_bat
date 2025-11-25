@@ -10,8 +10,8 @@ import 'package:nexel/screens/screen_chat/controller/controller_chat_lista.dart'
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_area_mensagens.dart';
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_barra_inferior_digitar_mensagem.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
+import '../../widget_comum/widget_texto_simples.dart';
 import 'widget_comuns/widget_mensagem_comum.dart';
 
 //

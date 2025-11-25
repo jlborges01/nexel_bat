@@ -7,7 +7,8 @@ import 'package:get/get.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/dialog_aguarde.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_mensagem_erro_leitura.dart';
+import 'package:nexel/widget_comum/widget_texto_simples.dart';
 import 'widget_circular.dart';
 
 //

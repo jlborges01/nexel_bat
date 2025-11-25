@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/screens/screen_home/controller/controller_home.dart';
 import 'package:nexel/screens/screen_home/widget_comum/widget_popup_alterar_senha_usuario_atual.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:get/get.dart';
+import 'package:nexel/widget_comum/widget_texto_simples.dart';
 
 //
 //

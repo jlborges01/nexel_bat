@@ -10,8 +10,9 @@ import 'package:nexel/screens/screen_chamado/controller/controller_chamado_aguar
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
 import 'dart:math' as math;
-import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
+
+import '../../widget_comum/widget_texto_simples.dart';
 
 //
 //

@@ -32,7 +32,7 @@ Future<String> getListaEstrutura() async {
 
     //
     // aguarda a resposta da API
-    retorno = await chamarApiGet(bodySend, url, usuario.token ?? '', true);
+    retorno = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
 
     //
     // valida a resposta da API

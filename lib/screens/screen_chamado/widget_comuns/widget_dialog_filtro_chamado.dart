@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_chamado/controller/controller_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
 import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
+
+import '../../../widget_comum/widget_texto_simples.dart';
 
 //
 //

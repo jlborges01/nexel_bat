@@ -11,8 +11,10 @@ import 'package:nexel/main.dart';
 import 'package:nexel/models/model_notificacao.dart';
 import 'package:nexel/screens/screen_lista_notificacao/controller/controller_lista_notificacao.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_mensagem_erro_leitura.dart';
 import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
+import 'package:nexel/widget_comum/widget_mensagem_gerando_lista.dart';
+import 'package:nexel/widget_comum/widget_texto_simples.dart';
 
 //
 //

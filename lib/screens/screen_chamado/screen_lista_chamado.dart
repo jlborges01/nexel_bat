@@ -10,7 +10,8 @@ import 'package:nexel/screens/screen_chamado/widget_comuns/widget_detalhe_chamad
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_dialog_filtro_chamado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_lista_chamados.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+
+import '../../widget_comum/widget_texto_simples.dart';
 
 //
 //

@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+import '../../../widget_comum/widget_texto_simples.dart';
 import 'widget_mostrar_imagem_destaque.dart';
 import 'widget_dados_chamado.dart';
 

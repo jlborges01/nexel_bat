@@ -9,9 +9,10 @@ import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/post/post_atualizar_senha_usuario_atual.dart';
 import 'package:nexel/screens/screen_home/controller/controller_home.dart';
 import 'package:nexel/widget_comum/awesome_warning.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_entrada_dados_password.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
+import 'package:nexel/widget_comum/widget_texto_simples.dart';
 
 //
 //

@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_chamado/controller/controller_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+import '../../../widget_comum/widget_texto_simples.dart';
 import 'widget_avatar_pessoa_associar_chamado.dart';
 
 //

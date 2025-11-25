@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 import 'package:nexel/preferences/preferences_limpar.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_texto_simples.dart';
 
 //
 //

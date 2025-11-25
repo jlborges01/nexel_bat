@@ -30,6 +30,7 @@ class ControllerEstrutura extends GetxController {
 
   // fabrica
   bool carregandoListaFabrica = false;
+  bool erroLeituraFabrica = false;
   String selecaoCodFabrica = '';
   String selecaoDesFabrica = '';
   List<ModelEtrutura> listaFabricas = [];
@@ -37,6 +38,7 @@ class ControllerEstrutura extends GetxController {
 
   // departamento
   bool carregandoListaDepartamento = true;
+  bool erroLeituraDepartamento = false;
   String selecaoCodDepartamento = '';
   String selecaoDesDepartamento = '';
   List<ModelEtrutura> listaDepartamento = [];
@@ -44,6 +46,7 @@ class ControllerEstrutura extends GetxController {
 
   // workcenter
   bool carregandoListaWorkcenter = true;
+  bool erroLeituraWorkcenter = false;
   String selecaoCodWorkcenter = '';
   String selecaoDesWorkcenter = '';
   List<ModelEtrutura> listaWorkcenter = [];
@@ -51,6 +54,7 @@ class ControllerEstrutura extends GetxController {
 
   // equipamento
   bool carregandoListaEquipamento = true;
+  bool erroLeituraEquipamento = false;
   String selecaoCodEquipamento = '';
   String selecaoDesEquipamento = '';
   List<ModelEtrutura> listaEquipamento = [];
@@ -58,6 +62,7 @@ class ControllerEstrutura extends GetxController {
 
   // motivo de chamado
   bool carregandoListaMotivo = true;
+  bool erroLeituraMotivo = false;
   String selecaoCodMotivo = '';
   List<ModelEtrutura> listaMotivo = [];
   TextEditingController insertDescricaoMotivo = TextEditingController();
@@ -87,13 +92,18 @@ class ControllerEstrutura extends GetxController {
   //------------------------------------------
   Future<void> carregarListaFabricas() async {
     try {
+
+      erroLeituraFabrica = false;
+
       listaFabricas.clear();
 
       String respostaServidor = await getBuscarCadastroFabricas();
 
       // resposta com erro
       if (respostaServidor == 'erro' || respostaServidor == '[]') {
+        print('passou aqui');
         carregandoListaFabrica = false;
+        erroLeituraFabrica = true;
         update(['listaFabricas']);
         return;
       }
@@ -113,6 +123,8 @@ class ControllerEstrutura extends GetxController {
 
       update(['listaFabricas']);
     } catch (e) {
+      erroLeituraFabrica = true;
+      update(['listaFabricas']);
       print('erro carregarListaFabricas: $e');
     }
   }
@@ -197,6 +209,9 @@ class ControllerEstrutura extends GetxController {
   //---------------------------
   Future<void> carregarListaDepartamento() async {
     try {
+
+      erroLeituraDepartamento = false;
+
       listaDepartamento.clear();
 
       String respostaServidor = await getBuscarCadastroDepartamento(
@@ -206,6 +221,7 @@ class ControllerEstrutura extends GetxController {
       // resposta com erro
       if (respostaServidor == 'erro' || respostaServidor == '[]') {
         carregandoListaDepartamento = false;
+        erroLeituraDepartamento = true;
         update(['listaDepartamentos']);
         return;
       }
@@ -223,6 +239,8 @@ class ControllerEstrutura extends GetxController {
 
       update(['listaDepartamentos']);
     } catch (e) {
+      erroLeituraDepartamento = true;
+      update(['listaDepartamentos']);
       print('erro carregarListaDepartamento: $e');
     }
   }
@@ -294,6 +312,9 @@ class ControllerEstrutura extends GetxController {
   //---------------------------
   Future<void> carregarListaWorkcenter() async {
     try {
+
+      erroLeituraWorkcenter = false;
+
       listaWorkcenter.clear();
 
       String respostaServidor = await getBuscarCadastroWorkcenter(
@@ -303,6 +324,7 @@ class ControllerEstrutura extends GetxController {
       // resposta com erro
       if (respostaServidor == 'erro' || respostaServidor == '[]') {
         carregandoListaWorkcenter = false;
+        erroLeituraWorkcenter = true;
         update(['listaWorkcenters']);
         return;
       }
@@ -322,6 +344,7 @@ class ControllerEstrutura extends GetxController {
       //
     } catch (e) {
       carregandoListaWorkcenter = false;
+      erroLeituraWorkcenter = true;
       update(['listaWorkcenters']);
       print('erro carregarListaWorkcenter: $e');
     }
@@ -398,24 +421,25 @@ class ControllerEstrutura extends GetxController {
     }
   }
 
-  //====================
-
 
   //
   //
   //---------------------------
   Future<void> carregarListaMotivo() async {
     try {
+
+      erroLeituraMotivo = false;
+
       listaMotivo.clear();
 
       String respostaServidor = await getBuscarCadastroMotivo(
         codRecordEquipamento: selecaoCodEquipamento,
       );
 
-      print('resposta $respostaServidor');
       // resposta com erro
       if (respostaServidor == 'erro' || respostaServidor == '[]') {
         carregandoListaMotivo = false;
+        erroLeituraMotivo = true;
         update(['listaMotivos']);
         return;
       }
@@ -431,11 +455,12 @@ class ControllerEstrutura extends GetxController {
 
       carregandoListaMotivo = false;
 
-      update(['listaMotivoa']);
+      update(['listaMotivos']);
       //
     } catch (e) {
       carregandoListaMotivo = false;
-      update(['listaMotivoa']);
+      erroLeituraMotivo = true;
+      update(['listaMotivos']);
       print('erro carregarListaMotivo: $e');
     }
   }
@@ -517,6 +542,9 @@ class ControllerEstrutura extends GetxController {
   //---------------------------
   Future<void> carregarListaEquipamento() async {
     try {
+
+      erroLeituraEquipamento = false;
+
       listaEquipamento.clear();
 
       String respostaServidor = await getBuscarCadastroEquipamento(
@@ -526,6 +554,7 @@ class ControllerEstrutura extends GetxController {
       // resposta com erro
       if (respostaServidor == 'erro' || respostaServidor == '[]') {
         carregandoListaEquipamento = false;
+        erroLeituraEquipamento = true;
         update(['listaEquipamentos']);
         return;
       }
@@ -545,6 +574,7 @@ class ControllerEstrutura extends GetxController {
       //
     } catch (e) {
       carregandoListaEquipamento = false;
+      erroLeituraEquipamento = true;
       update(['listaEquipamentos']);
       print('erro carregarListaEquipamento: $e');
     }

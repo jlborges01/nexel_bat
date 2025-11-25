@@ -12,10 +12,12 @@ import 'package:nexel/screens/screen_chat/widget_comuns/widget_mensagem_enviada.
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_mensagem_recebida.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_mensagem_erro_leitura.dart';
 import 'package:get/get.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:nexel/screens/screen_chat/controller/controller_chat_lista.dart';
+import 'package:nexel/widget_comum/widget_mensagem_gerando_lista.dart';
+import '../../widget_comum/widget_texto_simples.dart';
 import 'widget_comuns/widget_mensagem_comum.dart';
 
 //

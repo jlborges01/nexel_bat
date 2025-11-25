@@ -6,7 +6,8 @@ import 'package:get/get.dart';
 import 'package:nexel/servico_text_translation/atualizar_locale.dart';
 import 'package:nexel/servico_text_translation/controller/controller_idiomas.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/widget_comum/widget_comun.dart';
+import 'package:nexel/widget_comum/widget_mensagem_gerando_lista.dart';
+import 'package:nexel/widget_comum/widget_texto_simples.dart';
 
 //
 //

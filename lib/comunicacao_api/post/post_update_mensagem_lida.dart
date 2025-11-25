@@ -32,7 +32,6 @@ Future<void> postUpdateMensagemLida({required String codRecordChat}) async {
     // aguarda a resposta da API
     String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
-    print('resposta update [$respostaServidor]');
     //
     // valida a resposta da API
     if (respostaServidor == 'erro' || respostaServidor == 'falha') {
