@@ -4,12 +4,14 @@
 //
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nexel/screens/screen_performance/controller/controller_performance.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
 import 'package:nexel/screens/screen_performance/widget_comuns/widget_grafico_mtbf_smd.dart';
 import 'package:nexel/screens/screen_performance/widget_comuns/widget_grafico_oee_smd.dart';
 import 'package:nexel/screens/screen_performance/widget_comuns/widget_rodape_mtbf_smd.dart';
 import 'package:nexel/screens/screen_performance/widget_comuns/widget_rodape_oee_smd.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
+import 'package:nexel/widget_comum/widget_mensagem_gerando_lista.dart';
 import 'package:nexel/widget_comum/widget_texto_simples.dart';
 
 //
@@ -23,13 +25,21 @@ class ScreenPerformancePrincipal extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Globais.corBackgroundScaffold,
-      body: Column(
-        children: [
-          appBarPersonalizado(context),
-          Expanded(child: MediaQuery.of(context).size.width < 880
-          ? layoutTelaVertical(context) //
-          : layoutTelaHorizontal(),),
-        ],
+      body: GetBuilder<ControllerPerformance>(
+        id: 'graficoPrincipal',
+        init: ControllerPerformance(),
+        builder: (ctl) => Column(
+          children: [
+            appBarPersonalizado(context),
+            ctl.carregandoValores
+                ? Expanded(child: Center(child: mensagemAguardeGerandoLista()))
+                : Expanded(
+                    child: MediaQuery.of(context).size.width < 880
+                        ? layoutTelaVertical(context) //
+                        : layoutTelaHorizontal(),
+                  ),
+          ],
+        ),
       ),
     );
   }
@@ -198,7 +208,9 @@ class ScreenPerformancePrincipal extends StatelessWidget {
             ),
             Expanded(child: SizedBox(width: 5)),
             IconButton(
-              onPressed: () {},
+              onPressed: () {
+                Get.find<ControllerPerformance>().buscarValoresPerformance();
+              },
               icon: Icon(Icons.refresh, size: 25, color: Colors.white),
             ),
             SizedBox(width: 5),

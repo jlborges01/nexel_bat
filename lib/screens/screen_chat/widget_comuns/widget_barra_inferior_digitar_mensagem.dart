@@ -7,7 +7,7 @@ import 'package:nexel/screens/screen_chat/widget_comuns/widget_dialog_selecionar
 import 'package:nexel/screens/screen_chat/widget_comuns/widget_selecionar_imagem_galeria.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:get/get.dart';
-import 'package:nexel/widget_comum/awesome_warning.dart';
+import 'package:nexel/widget_comum/widget_awesome_warning.dart';
 
 //
 //

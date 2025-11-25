@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:nexel/comunicacao_api/get/get_buscar_lista_arquivos_anexados_chamado.dart';
 import 'package:nexel/models/model_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/widget_comum/dialog_aguarde.dart';
+import 'package:nexel/widget_comum/widget_dialog_aguarde.dart';
 import 'package:get/get.dart';
 
 //

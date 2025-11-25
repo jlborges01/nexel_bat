@@ -7,7 +7,7 @@ import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_
 import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_popup_alterar_senha.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_popup_configurar_fabrica.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_popup_configurar_menu.dart';
-import 'package:nexel/widget_comum/awesome_warning.dart';
+import 'package:nexel/widget_comum/widget_awesome_warning.dart';
 import 'package:nexel/widget_comum/widget_entrada_dados_simples.dart';
 import 'package:nexel/widget_comum/widget_texto_simples.dart';
 

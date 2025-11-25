@@ -8,7 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/post/post_atualizar_senha_usuario_atual.dart';
 import 'package:nexel/screens/screen_home/controller/controller_home.dart';
-import 'package:nexel/widget_comum/awesome_warning.dart';
+import 'package:nexel/utils/funcao_validar_senha_forte.dart';
+import 'package:nexel/widget_comum/widget_awesome_warning.dart';
 import 'package:nexel/widget_comum/widget_entrada_dados_password.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
@@ -121,6 +122,11 @@ void popupAtualizarSenhaUsuarioAtual(BuildContext context) {
 
                           if (ctl.controllerSenhaNova.text != ctl.controllerSenhaConfirmacao.text) {
                             await awesomeWarning(context, 't_041'.tr);
+                            return;
+                          }
+
+                          if( isStrongPassword(password: ctl.controllerSenhaNova.text ) == false ){
+                            await awesomeWarning(context, 't_155'.tr);
                             return;
                           }
 

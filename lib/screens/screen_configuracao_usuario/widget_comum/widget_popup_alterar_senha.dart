@@ -7,7 +7,8 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
-import 'package:nexel/widget_comum/awesome_warning.dart';
+import 'package:nexel/utils/funcao_validar_senha_forte.dart';
+import 'package:nexel/widget_comum/widget_awesome_warning.dart';
 import 'package:nexel/widget_comum/widget_entrada_dados_password.dart';
 import 'package:nexel/comunicacao_api/post/post_atualizar_senha_usuario.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
@@ -78,6 +79,12 @@ void popupConfigurarSenha(BuildContext context) {
                             return;
                           }
 
+                          if( isStrongPassword(password: ctl.controllerSenhaNova.text) == false ){
+                            await awesomeWarning(context, 't_155'.tr);
+                            return;
+                          }
+
+
                           //
                           final senhaCriptografada = sha256
                               .convert(utf8.encode(ctl.controllerSenhaNova.text.trim()))
@@ -110,3 +117,4 @@ void popupConfigurarSenha(BuildContext context) {
     ),
   );
 }
+

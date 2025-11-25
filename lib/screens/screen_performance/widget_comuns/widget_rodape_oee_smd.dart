@@ -7,6 +7,8 @@
 //
 //-----------------------------------------------------------
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:nexel/screens/screen_performance/controller/controller_performance.dart';
 import 'package:nexel/widget_comum/widget_texto_simples.dart';
 
 
@@ -23,7 +25,11 @@ Widget rodapeOeeSMD(){
   //
       SizedBox(width: 10),
 
-      TextoSimples(texto: '1.152', tamanho: 20, bold: true),
+      GetBuilder<ControllerPerformance>(builder: (ctl) => TextoSimples(texto: '${ctl
+      .smdVolumeTotal}',
+          tamanho:
+      20, bold:
+      true)),
       //
       SizedBox(width: 10),
       //

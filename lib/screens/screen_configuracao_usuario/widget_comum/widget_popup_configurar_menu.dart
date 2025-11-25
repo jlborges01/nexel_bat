@@ -6,8 +6,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
-import 'package:nexel/widget_comum/awesome_warning.dart';
-import 'package:nexel/widget_comum/dialog_aguarde.dart';
+import 'package:nexel/widget_comum/widget_awesome_warning.dart';
+import 'package:nexel/widget_comum/widget_dialog_aguarde.dart';
 import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
 import 'package:nexel/widget_comum/widget_texto_simples.dart';
 

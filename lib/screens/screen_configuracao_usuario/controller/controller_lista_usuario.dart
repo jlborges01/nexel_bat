@@ -12,7 +12,7 @@ import 'package:nexel/comunicacao_api/post/post_atualizar_parametros_usuario.dar
 import 'package:nexel/comunicacao_api/post/post_criar_novo_usuario.dart';
 import 'package:nexel/models/model_parametros.dart';
 import 'package:nexel/models/model_usuario.dart';
-import 'package:nexel/widget_comum/awesome_warning.dart';
+import 'package:nexel/widget_comum/widget_awesome_warning.dart';
 
 //
 //

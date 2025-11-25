@@ -10,7 +10,7 @@ import 'package:nexel/screens/screen_cadastro_estrutura/widget_comuns/widget_pop
 import 'package:nexel/screens/screen_cadastro_estrutura/widget_comuns/widget_popup_alterar_fabrica.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:get/get.dart';
-import 'package:nexel/widget_comum/awesome_warning.dart';
+import 'package:nexel/widget_comum/widget_awesome_warning.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
 import 'package:nexel/widget_comum/widget_mensagem_erro_leitura.dart';
 import 'package:nexel/widget_comum/widget_texto_simples.dart';

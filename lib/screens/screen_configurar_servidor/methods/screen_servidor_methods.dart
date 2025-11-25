@@ -11,8 +11,8 @@ import 'package:nexel/servico_text_translation/atualiza_globais_idioma.dart';
 import 'package:nexel/servico_text_translation/atualizar_locale.dart';
 import 'package:nexel/servico_text_translation/buscar_lista_idiomas.dart';
 import 'package:nexel/servico_text_translation/text_translation_buscar_lista.dart';
-import 'package:nexel/widget_comum/awesome_warning.dart';
-import 'package:nexel/widget_comum/dialog_aguarde.dart';
+import 'package:nexel/widget_comum/widget_awesome_warning.dart';
+import 'package:nexel/widget_comum/widget_dialog_aguarde.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

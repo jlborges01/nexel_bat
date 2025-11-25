@@ -11,7 +11,7 @@ import 'package:nexel/screens/screen_cadastro_estrutura/widget_comuns/widget_pop
 import 'package:nexel/screens/screen_cadastro_estrutura/widget_comuns/widget_popup_alterar_workcenter.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:get/get.dart';
-import 'package:nexel/widget_comum/awesome_warning.dart';
+import 'package:nexel/widget_comum/widget_awesome_warning.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
 import 'package:nexel/widget_comum/widget_mensagem_erro_leitura.dart';
 
@@ -41,14 +41,17 @@ class ScreenCadastroWorkcenter extends StatelessWidget {
                       width: MediaQuery.of(context).size.width < 880
                           ? MediaQuery.of(context).size.width * 0.9
                           : MediaQuery.of(context).size.width * 0.5,
-                      child: Row(
-                        children: [
-                          TextoSimples(texto: ctl.selecaoDesFabrica, tamanho: 16, bold: true),
-                          SizedBox(width: 10),
-                          TextoSimples(texto: '/', tamanho: 16),
-                          SizedBox(width: 10),
-                          TextoSimples(texto: ctl.selecaoDesDepartamento, tamanho: 16, bold: true),
-                        ],
+                      child: SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            TextoSimples(texto: ctl.selecaoDesFabrica, tamanho: 16, bold: true),
+                            SizedBox(width: 10),
+                            TextoSimples(texto: '/', tamanho: 16),
+                            SizedBox(width: 10),
+                            TextoSimples(texto: ctl.selecaoDesDepartamento, tamanho: 16, bold: true),
+                          ],
+                        ),
                       ),
                     ),
                     Container(
