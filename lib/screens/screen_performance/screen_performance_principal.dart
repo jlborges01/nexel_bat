@@ -57,19 +57,22 @@ class ScreenPerformancePrincipal extends StatelessWidget {
             children: [
               Expanded(
                 flex: 4,
-                child: Container(
-                  margin: EdgeInsets.all(50.0),
-                  padding: EdgeInsets.all(20.0),
-                  decoration: boxDecorationBordaSombra(),
-                  child: Column(
-                    children: [
-                      //
-                      TextoSimples(texto: 'OEE SMD', tamanho: 28, bold: true),
-                      //
-                      Expanded(child: graficoOeeSMD()),
-                      //
-                      rodapeOeeSMD(),
-                    ],
+                child: GestureDetector(
+                  onTap: () => Get.toNamed('/performancecelula'),
+                  child: Container(
+                    margin: EdgeInsets.all(50.0),
+                    padding: EdgeInsets.all(20.0),
+                    decoration: boxDecorationBordaSombra(),
+                    child: Column(
+                      children: [
+                        //
+                        TextoSimples(texto: 'OEE SMD', tamanho: 28, bold: true),
+                        //
+                        Expanded(child: graficoOeeSMD()),
+                        //
+                        rodapeOeeSMD(),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -79,15 +82,18 @@ class ScreenPerformancePrincipal extends StatelessWidget {
                   margin: EdgeInsets.all(50.0),
                   padding: EdgeInsets.all(20.0),
                   decoration: boxDecorationBordaSombra(),
-                  child: Column(
-                    children: [
-                      //
-                      TextoSimples(texto: 'MTBF SMD', tamanho: 28, bold: true),
-                      //
-                      Expanded(child: graficoMtbfSmd()),
-                      //
-                      rodapeMtbfSMD(),
-                    ],
+                  child: GestureDetector(
+                    onTap: () => Get.toNamed('/performancecelula'),
+                    child: Column(
+                      children: [
+                        //
+                        TextoSimples(texto: 'MTBF SMD', tamanho: 28, bold: true),
+                        //
+                        Expanded(child: graficoMtbfSmd()),
+                        //
+                        rodapeMtbfSMD(),
+                      ],
+                    ),
                   ),
                 ),
               ),

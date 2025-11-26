@@ -49,7 +49,11 @@ class ScreenCadastroWorkcenter extends StatelessWidget {
                             SizedBox(width: 10),
                             TextoSimples(texto: '/', tamanho: 16),
                             SizedBox(width: 10),
-                            TextoSimples(texto: ctl.selecaoDesDepartamento, tamanho: 16, bold: true),
+                            TextoSimples(
+                              texto: ctl.selecaoDesDepartamento,
+                              tamanho: 16,
+                              bold: true,
+                            ),
                           ],
                         ),
                       ),
@@ -123,16 +127,10 @@ class ScreenCadastroWorkcenter extends StatelessWidget {
                                                 ctl.selecaoCodWorkcenter = workcenter.codRecord;
                                                 if (await ctl.excluirCadastroWorkcenter() ==
                                                     'sucesso') {
-                                                  await awesomeWarning(
-                                                    context,
-                                                    'sucesso ao excluir workcenter',
-                                                  );
+                                                  await awesomeWarning(context, 't_164'.tr);
                                                   ctl.carregarListaWorkcenter();
                                                 } else {
-                                                  await awesomeWarning(
-                                                    context,
-                                                    'falha ao tentar excluir workcenter',
-                                                  );
+                                                  await awesomeWarning(context, 't_165'.tr);
                                                 }
                                               },
                                               btnCancelText: 't_009'.tr,

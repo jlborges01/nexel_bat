@@ -49,7 +49,11 @@ class ScreenCadastroMotivo extends StatelessWidget {
                             SizedBox(width: 10),
                             TextoSimples(texto: '/', tamanho: 16),
                             SizedBox(width: 10),
-                            TextoSimples(texto: ctl.selecaoDesDepartamento, tamanho: 16, bold: true),
+                            TextoSimples(
+                              texto: ctl.selecaoDesDepartamento,
+                              tamanho: 16,
+                              bold: true,
+                            ),
                             SizedBox(width: 10),
                             TextoSimples(texto: '/', tamanho: 16),
                             SizedBox(width: 10),
@@ -123,16 +127,10 @@ class ScreenCadastroMotivo extends StatelessWidget {
                                                   ctl.selecaoCodMotivo = motivo.codRecord;
                                                   if (await ctl.excluirCadastroMotivo() ==
                                                       'sucesso') {
-                                                    await awesomeWarning(
-                                                      context,
-                                                      'sucesso ao excluir motivo',
-                                                    );
+                                                    await awesomeWarning(context, 't_163'.tr);
                                                     ctl.carregarListaMotivo();
                                                   } else {
-                                                    await awesomeWarning(
-                                                      context,
-                                                      'falha ao tentar excluir motivo',
-                                                    );
+                                                    await awesomeWarning(context, 't_162'.tr);
                                                   }
                                                 },
                                                 btnCancelText: 't_009'.tr,

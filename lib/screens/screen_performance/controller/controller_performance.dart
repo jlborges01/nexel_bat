@@ -58,7 +58,11 @@ class ControllerPerformance extends GetxController {
 
       String respostaServidor = await getBuscaValoresPerformance();
 
+      print('resposta $respostaServidor');
+
       if (respostaServidor == 'erro' || respostaServidor == '') {
+        carregandoValores = false;
+        update(['graficoPrincipal']);
         return;
       }
 
@@ -68,7 +72,6 @@ class ControllerPerformance extends GetxController {
       double tempProducaoTeorica = 0.0;
 
       for (int x = 0; x < jsonChamados.length; x++) {
-
         ModelPerformance perf = ModelPerformance();
         perf.valDepartamento = jsonChamados[x]['val_departamento'];
         perf.valCelula = jsonChamados[x]['val_celula'];
@@ -104,8 +107,7 @@ class ControllerPerformance extends GetxController {
 
       smdVolumeTotal = tempProducaoTotal / 1000;
 
-      smdValorMtbf = double.parse( ( ( smdValorUptime / smdValorQtdParadas ) / 60 ).toStringAsFixed
-        (1) );
+      smdValorMtbf = double.parse(((smdValorUptime / smdValorQtdParadas) / 60).toStringAsFixed(1));
 
       carregandoValores = false;
 
@@ -118,13 +120,11 @@ class ControllerPerformance extends GetxController {
     }
   }
 
-
   //
   //
   //------------------------------------------
   Future<void> buscarValoresCelula() async {
     try {
-
       carregandoValoresCelula = true;
 
       listaDadosCelula.clear();
@@ -134,7 +134,6 @@ class ControllerPerformance extends GetxController {
       final Map<String, ModelPerformance> resultado = {};
 
       for (var item in listaDadosPerformance) {
-
         final chave = item.valCelula ?? '';
 
         if (!resultado.containsKey(chave)) {
@@ -151,22 +150,17 @@ class ControllerPerformance extends GetxController {
 
         // Conversões
         double schedule = double.tryParse(item.valScheduleTime ?? '0') ?? 0;
-        double teorica  = double.tryParse(item.valProducaoTeorica ?? '0') ?? 0;
-        double total    = double.tryParse(item.valProducaoTotal ?? '0') ?? 0;
-        double uptime   = double.tryParse(item.valUptime ?? '0') ?? 0;
-        double paradas  = double.tryParse(item.valQtdParadas ?? '0') ?? 0;
+        double teorica = double.tryParse(item.valProducaoTeorica ?? '0') ?? 0;
+        double total = double.tryParse(item.valProducaoTotal ?? '0') ?? 0;
+        double uptime = double.tryParse(item.valUptime ?? '0') ?? 0;
+        double paradas = double.tryParse(item.valQtdParadas ?? '0') ?? 0;
 
         // Soma (convertendo o acumulado atual)
-        double somaSchedule =
-            double.tryParse(atual.valScheduleTime ?? '0')! + schedule;
-        double somaTeorica =
-            double.tryParse(atual.valProducaoTeorica ?? '0')! + teorica;
-        double somaTotal =
-            double.tryParse(atual.valProducaoTotal ?? '0')! + total;
-        double somaUptime =
-            double.tryParse(atual.valUptime ?? '0')! + uptime;
-        double somaParadas =
-            double.tryParse(atual.valQtdParadas ?? '0')! + paradas;
+        double somaSchedule = double.tryParse(atual.valScheduleTime ?? '0')! + schedule;
+        double somaTeorica = double.tryParse(atual.valProducaoTeorica ?? '0')! + teorica;
+        double somaTotal = double.tryParse(atual.valProducaoTotal ?? '0')! + total;
+        double somaUptime = double.tryParse(atual.valUptime ?? '0')! + uptime;
+        double somaParadas = double.tryParse(atual.valQtdParadas ?? '0')! + paradas;
 
         // Armazena novamente como String
         atual.valScheduleTime = somaSchedule.toString();
@@ -178,19 +172,26 @@ class ControllerPerformance extends GetxController {
 
       resultado.forEach((celula, item) {
         //
-        item.valResultadoOEE = (double.parse( item.valProducaoTotal! ) / double.parse( item
-            .valProducaoTeorica! ) * 100).toStringAsFixed(1);
+        item.valResultadoOEE =
+            (double.parse(item.valProducaoTotal!) / double.parse(item.valProducaoTeorica!) * 100)
+                .toStringAsFixed(1);
         //
-        item.valResultadoMTBF = ( ( double.parse( item.valUptime! ) / double.parse( item.valQtdParadas!
-        ) ) /
-            60 ).toStringAsFixed(1);
+        item.valResultadoMTBF =
+            ((double.parse(item.valUptime!) / double.parse(item.valQtdParadas!)) / 60)
+                .toStringAsFixed(1);
         //
-        print("$celula  →  oee = [${item.valResultadoOEE}]  mtbf = [${item.valResultadoMTBF}]");
+        ModelPerformance novo = ModelPerformance();
+        novo.valCelula = celula;
+        novo.valProducaoTotal = (double.parse(item.valProducaoTotal!) / 1000).toStringAsFixed(0);
+        novo.valQtdParadas = double.parse(item.valQtdParadas!).toStringAsFixed(0);
+        novo.valResultadoOEE = item.valResultadoOEE;
+        novo.valResultadoMTBF = item.valResultadoMTBF;
+        listaDadosCelula.add(novo);
       });
 
-      //carregandoValoresCelula = false;
+      carregandoValoresCelula = false;
 
-      //update(['graficoCelula']);
+      update(['graficoCelula']);
       //
     } catch (e) {
       print('erro buscarValoresPerformance: $e');

@@ -92,7 +92,6 @@ class ControllerEstrutura extends GetxController {
   //------------------------------------------
   Future<void> carregarListaFabricas() async {
     try {
-
       erroLeituraFabrica = false;
 
       listaFabricas.clear();
@@ -136,7 +135,7 @@ class ControllerEstrutura extends GetxController {
     try {
       String resposta = await postAdicionarFabrica(descricaoFabrica: insertDescricaoFabrica.text);
 
-      if (resposta.contains('falha')) {
+      if (resposta.contains('erro') || resposta.contains('falha')) {
         return 'erro';
       }
 
@@ -175,7 +174,7 @@ class ControllerEstrutura extends GetxController {
     try {
       String resposta = await postExcluirFabrica(codRecordFabrica: selecaoCodFabrica);
 
-      if (resposta.contains('falha')) {
+      if (resposta.contains('erro') || resposta.contains('falha')) {
         return 'erro';
       }
 
@@ -209,7 +208,6 @@ class ControllerEstrutura extends GetxController {
   //---------------------------
   Future<void> carregarListaDepartamento() async {
     try {
-
       erroLeituraDepartamento = false;
 
       listaDepartamento.clear();
@@ -255,7 +253,7 @@ class ControllerEstrutura extends GetxController {
         descricaoDepartamento: insertDescricaoDepartamento.text,
       );
 
-      if (resposta.contains('falha')) {
+      if (resposta.contains('erro') || resposta.contains('falha')) {
         return 'erro';
       }
 
@@ -271,9 +269,11 @@ class ControllerEstrutura extends GetxController {
   //----------------------------
   Future<String> excluirCadastroDepartamento() async {
     try {
-      String resposta = await postExcluirDepartamento(codRecordDepartamento: selecaoCodDepartamento);
+      String resposta = await postExcluirDepartamento(
+        codRecordDepartamento: selecaoCodDepartamento,
+      );
 
-      if (resposta.contains('falha')) {
+      if (resposta.contains('erro') || resposta.contains('falha')) {
         return 'erro';
       }
 
@@ -283,7 +283,6 @@ class ControllerEstrutura extends GetxController {
       return 'erro';
     }
   }
-
 
   //
   //
@@ -306,13 +305,11 @@ class ControllerEstrutura extends GetxController {
     }
   }
 
-
   //
   //
   //---------------------------
   Future<void> carregarListaWorkcenter() async {
     try {
-
       erroLeituraWorkcenter = false;
 
       listaWorkcenter.clear();
@@ -359,7 +356,6 @@ class ControllerEstrutura extends GetxController {
     carregarListaWorkcenter();
   }
 
-
   //
   //
   //----------------------------
@@ -367,7 +363,7 @@ class ControllerEstrutura extends GetxController {
     try {
       String resposta = await postExcluirWorkcenter(codRecordWorkcenter: selecaoCodWorkcenter);
 
-      if (resposta.contains('falha')) {
+      if (resposta.contains('erro') || resposta.contains('falha')) {
         return 'erro';
       }
 
@@ -377,7 +373,6 @@ class ControllerEstrutura extends GetxController {
       return 'erro';
     }
   }
-
 
   //
   //
@@ -410,7 +405,7 @@ class ControllerEstrutura extends GetxController {
         descricaoWorkcenter: insertDescricaoWorkcenter.text,
       );
 
-      if (resposta.contains('falha')) {
+      if (resposta.contains('erro') || resposta.contains('falha')) {
         return 'erro';
       }
 
@@ -421,13 +416,11 @@ class ControllerEstrutura extends GetxController {
     }
   }
 
-
   //
   //
   //---------------------------
   Future<void> carregarListaMotivo() async {
     try {
-
       erroLeituraMotivo = false;
 
       listaMotivo.clear();
@@ -474,7 +467,6 @@ class ControllerEstrutura extends GetxController {
     carregarListaMotivo();
   }
 
-
   //
   //
   //----------------------------
@@ -482,7 +474,7 @@ class ControllerEstrutura extends GetxController {
     try {
       String resposta = await postExcluirMotivo(codRecordMotivo: selecaoCodMotivo);
 
-      if (resposta.contains('falha')) {
+      if (resposta.contains('erro') || resposta.contains('falha')) {
         return 'erro';
       }
 
@@ -492,7 +484,6 @@ class ControllerEstrutura extends GetxController {
       return 'erro';
     }
   }
-
 
   //
   //
@@ -525,7 +516,7 @@ class ControllerEstrutura extends GetxController {
         descricaoMotivo: insertDescricaoMotivo.text,
       );
 
-      if (resposta.contains('falha')) {
+      if (resposta.contains('erro') || resposta.contains('falha')) {
         return 'erro';
       }
 
@@ -536,13 +527,11 @@ class ControllerEstrutura extends GetxController {
     }
   }
 
-
   //
   //
   //---------------------------
   Future<void> carregarListaEquipamento() async {
     try {
-
       erroLeituraEquipamento = false;
 
       listaEquipamento.clear();
@@ -589,7 +578,6 @@ class ControllerEstrutura extends GetxController {
     carregarListaEquipamento();
   }
 
-
   //
   //
   //----------------------------
@@ -597,7 +585,7 @@ class ControllerEstrutura extends GetxController {
     try {
       String resposta = await postExcluirEquipamento(codRecordEquipamento: selecaoCodEquipamento);
 
-      if (resposta.contains('falha')) {
+      if (resposta.contains('erro') || resposta.contains('falha')) {
         return 'erro';
       }
 
@@ -607,7 +595,6 @@ class ControllerEstrutura extends GetxController {
       return 'erro';
     }
   }
-
 
   //
   //
@@ -640,7 +627,7 @@ class ControllerEstrutura extends GetxController {
         descricaoEquipamento: insertDescricaoEquipamento.text,
       );
 
-      if (resposta.contains('falha')) {
+      if (resposta.contains('erro') || resposta.contains('falha')) {
         return 'erro';
       }
 
@@ -651,8 +638,7 @@ class ControllerEstrutura extends GetxController {
     }
   }
 
-
-//
+  //
   //
   //
 }

@@ -99,16 +99,10 @@ class ScreenCadastroFabrica extends StatelessWidget {
                                             btnOkOnPress: () async {
                                               ctl.selecaoCodFabrica = fabrica.codRecord;
                                               if (await ctl.excluirCadastroFabrica() == 'sucesso') {
-                                                await awesomeWarning(
-                                                  context,
-                                                  'sucesso ao excluir fábrica',
-                                                );
+                                                await awesomeWarning(context, 't_160'.tr);
                                                 ctl.carregarListaFabricas();
                                               } else {
-                                                await awesomeWarning(
-                                                  context,
-                                                  'falha ao tentar excluir fábrica',
-                                                );
+                                                await awesomeWarning(context, 't_161'.tr);
                                               }
                                             },
                                             btnCancelText: 't_009'.tr,

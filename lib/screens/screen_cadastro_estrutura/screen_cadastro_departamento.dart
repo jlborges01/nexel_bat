@@ -119,16 +119,10 @@ class ScreenCadastroDepartamento extends StatelessWidget {
                                                 ctl.selecaoCodDepartamento = departamento.codRecord;
                                                 if (await ctl.excluirCadastroDepartamento() ==
                                                     'sucesso') {
-                                                  await awesomeWarning(
-                                                    context,
-                                                    'sucesso ao excluir departamento',
-                                                  );
+                                                  await awesomeWarning(context, 't_156'.tr);
                                                   ctl.carregarListaDepartamento();
                                                 } else {
-                                                  await awesomeWarning(
-                                                    context,
-                                                    'falha ao tentar excluir departamento',
-                                                  );
+                                                  await awesomeWarning(context, 't_157'.tr);
                                                 }
                                               },
                                               btnCancelText: 't_009'.tr,
