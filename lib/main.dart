@@ -13,7 +13,6 @@ import 'package:nexel/screens/screen_cadastro_estrutura/screen_cadastro_fabrica.
 import 'package:nexel/screens/screen_cadastro_estrutura/screen_cadastro_motivo.dart';
 import 'package:nexel/screens/screen_cadastro_estrutura/screen_cadastro_workcenter.dart';
 import 'package:nexel/screens/screen_chamado/screen_abertura_chamado.dart';
-import 'package:nexel/screens/screen_chamado/screen_chamado_aguardando.dart';
 import 'package:nexel/screens/screen_chamado/screen_chamado_grupo.dart';
 import 'package:nexel/screens/screen_chamado/screen_consulta_chamado.dart';
 import 'package:nexel/screens/screen_chamado/screen_lista_chamado.dart';
@@ -141,7 +140,6 @@ void main() async {
         GetPage(name: '/aberturachamado', page: () => ScreenAberturaChamado()),
         GetPage(name: '/listachamado', page: () => ScreenListaChamado()),
         GetPage(name: '/chamadogrupo', page: () => ScreenChamadoGrupo()),
-        GetPage(name: '/chamadoaguardando', page: () => ScreenChamadoAguardando()),
         GetPage(name: '/configurarusuario', page: () => ScreenParametrosUsuario()),
         GetPage(name: '/performanceprincipal', page: () => ScreenPerformancePrincipal()),
         GetPage(name: '/performancecelula', page: () => ScreenPerformanceCelula()),

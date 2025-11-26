@@ -49,94 +49,19 @@ class ScreenCadastroDepartamento extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Container(
-                      decoration: boxDecorationBordaSombra(),
-                      margin: const EdgeInsets.all(25.0),
-                      width: MediaQuery.of(context).size.width < 880
-                          ? MediaQuery.of(context).size.width * 0.9
-                          : MediaQuery.of(context).size.width * 0.5,
-                      child: ctl.carregandoListaDepartamento
-                          ? aguardeCarregandoEstrutura()
-                          : ctl.erroLeituraDepartamento
-                          ? mensagemErroLeitura()
-                          : ListView.separated(
-                              separatorBuilder: (context, index) {
-                                return Divider(height: 5); // ou SizedBox(height: 20)
-                              },
-                              itemCount: ctl.listaDepartamento.length,
-                              shrinkWrap: true, // ← diz para ocupar só o espaço necessário
-                              //physics: NeverScrollableScrollPhysics(),
-                              itemBuilder: (context, index) {
-                                var departamento = ctl.listaDepartamento[index];
-                                return SizedBox(
-                                  height: 50,
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(left: 15.0, right: 10.0),
-                                    child: Row(
-                                      children: [
-                                        Expanded(
-                                          child: TextoSimples(
-                                            texto: departamento.descricao,
-                                            tamanho: 16,
-                                          ),
-                                        ),
-                                        IconButton(
-                                          icon: Icon(Icons.search),
-                                          onPressed: () async {
-                                            ctl.selecaoCodDepartamento = departamento.codRecord;
-                                            ctl.selecaoDesDepartamento = departamento.descricao;
-                                            await ctl.carregarListaWorkcenter();
-                                            Get.toNamed('/cadastroworkcenter');
-                                          }, //
-                                        ),
-                                        IconButton(
-                                          icon: Icon(Icons.edit),
-                                          onPressed: () {
-                                            ctl.selecaoCodDepartamento = departamento.codRecord;
-                                            ctl.insertDescricaoDepartamento.text =
-                                                departamento.descricao;
-                                            popupAlterarDepartamento(context);
-                                          }, //
-                                        ),
-                                        IconButton(
-                                          icon: Icon(Icons.delete),
-                                          onPressed: () {
-                                            AwesomeDialog(
-                                              context: context,
-                                              dialogType: DialogType.question,
-                                              width: 500,
-                                              headerAnimationLoop: false,
-                                              animType: AnimType.rightSlide,
-                                              showCloseIcon: true,
-                                              closeIcon: const Icon(
-                                                Icons.close_fullscreen_outlined,
-                                              ),
-                                              title: '',
-                                              desc: 't_141'.tr,
-                                              onDismissCallback: (type) {},
-                                              btnCancelOnPress: () {},
-                                              btnOkOnPress: () async {
-                                                ctl.selecaoCodDepartamento = departamento.codRecord;
-                                                if (await ctl.excluirCadastroDepartamento() ==
-                                                    'sucesso') {
-                                                  await awesomeWarning(context, 't_156'.tr);
-                                                  ctl.carregarListaDepartamento();
-                                                } else {
-                                                  await awesomeWarning(context, 't_157'.tr);
-                                                }
-                                              },
-                                              btnCancelText: 't_009'.tr,
-                                              btnOkText: 't_008'.tr,
-                                            ).show();
-                                          }, //
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                    ),
+
+                    MediaQuery.of(context).size.width < 400
+                        //
+                        ? Container(child: listaDepartamento(ctl))
+                        //
+                        : Container(
+                            decoration: boxDecorationBordaSombra(),
+                            margin: const EdgeInsets.all(25.0),
+                            width: MediaQuery.of(context).size.width < 880
+                                ? MediaQuery.of(context).size.width * 0.9
+                                : MediaQuery.of(context).size.width * 0.5,
+                            child: listaDepartamento(ctl),
+                          ),
                   ],
                 ),
               ),
@@ -145,6 +70,90 @@ class ScreenCadastroDepartamento extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  //
+  //
+  //----------------------------------------------------------
+  Widget listaDepartamento(ControllerEstrutura ctl) {
+    return ctl.carregandoListaDepartamento
+        ? aguardeCarregandoEstrutura()
+        : ctl.erroLeituraDepartamento
+        ? mensagemErroLeitura()
+        : ListView.separated(
+            separatorBuilder: (context, index) {
+              return Divider(height: 5); // ou SizedBox(height: 20)
+            },
+            itemCount: ctl.listaDepartamento.length,
+            shrinkWrap: true, // ← diz para ocupar só o espaço necessário
+            //physics: NeverScrollableScrollPhysics(),
+            itemBuilder: (context, index) {
+              var departamento = ctl.listaDepartamento[index];
+              return SizedBox(
+                height: 50,
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 15.0, right: 10.0),
+                  child: Row(
+                    children: [
+                      Expanded(child: TextoSimples(texto: departamento.descricao, tamanho: 16)),
+                      SizedBox(
+                        width: MediaQuery.of(context).size.width < 400 ? 30 : 50,
+                        child: IconButton(
+                          icon: Icon(Icons.search),
+                          onPressed: () async {
+                            ctl.selecaoCodDepartamento = departamento.codRecord;
+                            ctl.selecaoDesDepartamento = departamento.descricao;
+                            await ctl.carregarListaWorkcenter();
+                            Get.toNamed('/cadastroworkcenter');
+                          }, //
+                        ),
+                      ),
+                      SizedBox(
+                        width: MediaQuery.of(context).size.width < 400 ? 30 : 50,
+                        child: IconButton(
+                          icon: Icon(Icons.edit),
+                          onPressed: () {
+                            ctl.selecaoCodDepartamento = departamento.codRecord;
+                            ctl.insertDescricaoDepartamento.text = departamento.descricao;
+                            popupAlterarDepartamento(context);
+                          }, //
+                        ),
+                      ),
+                      IconButton(
+                        icon: Icon(Icons.delete),
+                        onPressed: () {
+                          AwesomeDialog(
+                            context: context,
+                            dialogType: DialogType.question,
+                            width: 500,
+                            headerAnimationLoop: false,
+                            animType: AnimType.rightSlide,
+                            showCloseIcon: true,
+                            closeIcon: const Icon(Icons.close_fullscreen_outlined),
+                            title: '',
+                            desc: 't_141'.tr,
+                            onDismissCallback: (type) {},
+                            btnCancelOnPress: () {},
+                            btnOkOnPress: () async {
+                              ctl.selecaoCodDepartamento = departamento.codRecord;
+                              if (await ctl.excluirCadastroDepartamento() == 'sucesso') {
+                                await awesomeWarning(context, 't_156'.tr);
+                                ctl.carregarListaDepartamento();
+                              } else {
+                                await awesomeWarning(context, 't_157'.tr);
+                              }
+                            },
+                            btnCancelText: 't_009'.tr,
+                            btnOkText: 't_008'.tr,
+                          ).show();
+                        }, //
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            },
+          );
   }
 
   //

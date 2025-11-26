@@ -1,6 +1,8 @@
 //
 //
 //------------------------------------------
+// ignore_for_file: use_build_context_synchronously
+
 import 'dart:convert';
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
@@ -9,13 +11,16 @@ import 'package:nexel/comunicacao_api/get/get_lista_completa_chamado.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_completa_usuarios_chamado.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_estrutura.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_chamado.dart';
+import 'package:nexel/comunicacao_api/post/post_chamado_cancelado_pelo_usuario.dart';
 import 'package:nexel/comunicacao_api/post/post_enviar_imagem_chamado.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_chamado.dart';
 import 'package:nexel/models/model_estrutura_chamado.dart';
 import 'package:nexel/models/model_imagem_selecionada.dart';
 import 'package:nexel/models/model_usuario.dart';
+import 'package:nexel/screens/screen_chamado/widget_comuns/widget_dialog_comentario_chamado_nao_aceito.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
+import 'package:nexel/widget_comum/widget_dialog_aguarde.dart';
 
 //
 //
@@ -38,6 +43,7 @@ class ControllerChamado extends GetxController {
   bool statusAccepted = true;
   bool statusWorking = true;
   bool statusResolved = true;
+  bool aguardandoAceite = false;
   var indiceSelecionado = -1;
 
   //-------------------------
@@ -55,7 +61,9 @@ class ControllerChamado extends GetxController {
   List<DropdownMenuItem<String>> listaEquipamento = [];
   List<DropdownMenuItem<String>> listaMotivo = [];
   TextEditingController comentarioController = TextEditingController();
+  TextEditingController comentarioChamadoNaoAceitoController = TextEditingController();
   bool aguardeCarregandoEstrutura = false;
+  int tempoAguardandoAtendimento = 60;
 
   //--------------------------------
   // associar usuario
@@ -382,10 +390,7 @@ class ControllerChamado extends GetxController {
         return;
       }
       //
-
-      aguardeGravandoChamado = true;
-
-      update();
+      mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_116'.tr);
 
       //
       // aguarda a resposta da API
@@ -401,7 +406,6 @@ class ControllerChamado extends GetxController {
       // valida a resposta da API
       if (respostaServidor == 'erro' || respostaServidor == 'falha') {
         await AwesomeDialog(
-          // ignore: use_build_context_synchronously
           context: context,
           dialogType: DialogType.warning,
           width: 500,
@@ -410,12 +414,11 @@ class ControllerChamado extends GetxController {
           showCloseIcon: true,
           closeIcon: const Icon(Icons.close_fullscreen_outlined),
           title: '',
-          desc: 'erro ao gravar chamado, tente novamente',
+          desc: 't_166'.tr,
           onDismissCallback: (type) {},
           btnOkOnPress: () {},
         ).show();
-        aguardeGravandoChamado = false;
-        update();
+        Get.back();
         return;
       }
 
@@ -426,13 +429,14 @@ class ControllerChamado extends GetxController {
         postEnviarImagem(imagensSelecionadas[x].bytes);
       }
 
-      aguardeGravandoChamado = false;
+      Get.back();
 
-      update();
+      aguardandoAceite = true;
 
+      update(['aberturaChamado']);
       //
-      //
-      Get.toNamed('/chamadoaguardando');
+
+      loopAguardarAceiteChamado(context);
 
       //
     } catch (e) {
@@ -496,6 +500,34 @@ class ControllerChamado extends GetxController {
 
   //
   //
+  //------------------------------------------
+  void loopAguardarAceiteChamado(BuildContext context) async {
+    try {
+      tempoAguardandoAtendimento = 60;
+
+      while (aguardandoAceite) {
+        await Future.delayed(const Duration(seconds: 1));
+
+        tempoAguardandoAtendimento--;
+
+        update(['tempoAguardandoAtendimento']);
+
+        if (tempoAguardandoAtendimento <= 0) {
+          aguardandoAceite = false;
+          update(['aberturaChamado']);
+          dialogChamadoNaoAceito(context);
+          //chamadoCanceladoPeloUsuario();
+        }else{
+        }
+
+      }
+    } catch (e) {
+      print('erro loopAguardarAceiteChamado: $e');
+    }
+  }
+
+  //
+  //
   //
   void pesquisarUsuarioNaLista() {
     //
@@ -535,7 +567,6 @@ class ControllerChamado extends GetxController {
     update();
     //
   }
-
 
   //
   //
@@ -590,6 +621,23 @@ class ControllerChamado extends GetxController {
     }
     //
   }
+
   //
   //
+  //------------------------------------
+  void cancelarAberturaChamado(BuildContext context) {
+    if (tempoAguardandoAtendimento <= 0) {
+      // abrir dialog para o usuario comentar alguma coisa
+      dialogChamadoNaoAceito(context);
+    } else {
+      // post para atualizar o chamado como cancelado pelo usuario
+      chamadoCanceladoPeloUsuario();
+      aguardandoAceite = false;
+      update(['aberturaChamado']);
+    }
+  }
+
+
+
+
 }

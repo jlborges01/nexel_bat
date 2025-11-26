@@ -163,6 +163,8 @@ class ControllerCadastroUsuario extends GetxController {
         codRecordUser: usuarioSelecionadoCodRecord,
       );
 
+      print('respostaServidor parametros: $respostaServidor');
+
       if (respostaServidor == 'erro' || respostaServidor == '[]') {
         return;
       }

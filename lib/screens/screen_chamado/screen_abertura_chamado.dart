@@ -6,11 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_chamado/controller/controller_chamado.dart';
 import 'package:nexel/screens/screen_chamado/method/method_selecionar_imagens_abertura_chamado.dart';
+import 'package:nexel/screens/screen_chamado/widget_comuns/widget_container_aguardando_chamado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_popup_lista_pessoas_atender_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
 import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
-
 import '../../widget_comum/widget_texto_simples.dart';
 
 double tamanhoFonte = 14.0;
@@ -26,7 +26,6 @@ class ScreenAberturaChamado extends StatelessWidget {
   //------------------------------------------------------------
   @override
   Widget build(BuildContext context) {
-
     double margin = MediaQuery.of(context).size.width >= 880 ? 25.0 : 10.0;
 
     return Scaffold(
@@ -43,70 +42,27 @@ class ScreenAberturaChamado extends StatelessWidget {
               builder: (ctl) => Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Container(
-                    width: MediaQuery.of(context).size.width < 880
-                        ? MediaQuery.of(context).size.width * 0.9
-                        : MediaQuery.of(context).size.width * 0.5,
-                    margin: EdgeInsets.only(top: 50.0, left: margin, right: margin),
-                    padding: const EdgeInsets.all(25.0),
-                    decoration: boxDecorationBordaSombra(),
-                    child: ctl.aguardeCarregandoEstrutura
-                        ? aguardeCarregandoEstrutura()
-                        : Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              //
-                              dropDownDepartamento(),
-        
-                              //
-                              SizedBox(height: 10),
-        
-                              //
-                              dropDownWorkcenter(),
-        
-                              //
-                              SizedBox(height: 10),
-        
-                              //
-                              dropDownEquipamento(),
-        
-                              //
-                              SizedBox(height: 10),
-        
-                              //
-                              dropDownMotivo(),
-        
-                              //
-                              SizedBox(height: 10),
-        
-                              //
-                              comentarioAdicional(),
-        
-                              //
-                              SizedBox(height: 10),
-        
-                              //
-                              atendidoPor(context),
-        
-                              //
-                              SizedBox(height: 10),
-        
-                              //
-                              botaoAbrirChamado(context),
-        
-                              //
-                              SizedBox(height: 10),
-        
-                              //
-                              botaoAdicionarImagem(),
-        
-                              // lista de imagens do chamado
-                              listaImagensChamado(),
-                              //
-                            ],
+                  // se estiver gravando o chamado
+                  ctl.aguardandoAceite
+                      //
+                      ? containerAguardandoChamado(context)
+                      //
+                      : MediaQuery.of(context).size.width < 400
+                      ? Expanded(
+                          child: Container(
+                            margin: EdgeInsets.only(top: 50.0, left: margin, right: margin),
+                            child: dadosEntradaNovoChamado(context, ctl),
                           ),
-                  ),
+                        )
+                      : Container(
+                          width: MediaQuery.of(context).size.width < 880
+                              ? MediaQuery.of(context).size.width * 0.9
+                              : MediaQuery.of(context).size.width * 0.5,
+                          margin: EdgeInsets.only(top: 50.0, left: margin, right: margin),
+                          padding: const EdgeInsets.all(25.0),
+                          decoration: boxDecorationBordaSombra(),
+                          child: dadosEntradaNovoChamado(context, ctl),
+                        ),
                 ],
               ),
             ),
@@ -114,6 +70,68 @@ class ScreenAberturaChamado extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  //
+  //
+  //----------------------------------------------
+  Widget dadosEntradaNovoChamado(BuildContext context, ControllerChamado ctl) {
+    return ctl.aguardeCarregandoEstrutura
+        ? aguardeCarregandoEstrutura()
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              //
+              dropDownDepartamento(),
+
+              //
+              SizedBox(height: 10),
+
+              //
+              dropDownWorkcenter(),
+
+              //
+              SizedBox(height: 10),
+
+              //
+              dropDownEquipamento(),
+
+              //
+              SizedBox(height: 10),
+
+              //
+              dropDownMotivo(),
+
+              //
+              SizedBox(height: 10),
+
+              //
+              comentarioAdicional(),
+
+              //
+              SizedBox(height: 10),
+
+              //
+              atendidoPor(context),
+
+              //
+              SizedBox(height: 10),
+
+              //
+              botaoAbrirChamado(context),
+
+              //
+              SizedBox(height: 10),
+
+              //
+              botaoAdicionarImagem(),
+
+              // lista de imagens do chamado
+              listaImagensChamado(),
+              //
+            ],
+          );
   }
 
   //
@@ -205,6 +223,7 @@ class ScreenAberturaChamado extends StatelessWidget {
         builder: (ctl) => Container(
           height: 40,
           decoration: BoxDecoration(
+            color: Colors.white,
             border: Border.all(color: Colors.grey, width: 1),
             borderRadius: BorderRadius.circular(5),
           ),
@@ -244,6 +263,7 @@ class ScreenAberturaChamado extends StatelessWidget {
           width: 300,
           height: 40,
           decoration: BoxDecoration(
+            color: Colors.white,
             border: Border.all(color: Colors.grey, width: 1),
             borderRadius: BorderRadius.circular(5),
           ),
@@ -283,6 +303,7 @@ class ScreenAberturaChamado extends StatelessWidget {
           width: 300,
           height: 40,
           decoration: BoxDecoration(
+            color: Colors.white,
             border: Border.all(color: Colors.grey, width: 1),
             borderRadius: BorderRadius.circular(5),
           ),
@@ -323,6 +344,7 @@ class ScreenAberturaChamado extends StatelessWidget {
           width: 300,
           height: 40,
           decoration: BoxDecoration(
+            color: Colors.white,
             border: Border.all(color: Colors.grey, width: 1),
             borderRadius: BorderRadius.circular(5),
           ),
@@ -362,6 +384,8 @@ class ScreenAberturaChamado extends StatelessWidget {
         maxLines: 5,
         minLines: 1,
         decoration: InputDecoration(
+          filled: true,
+          fillColor: Colors.white,
           border: OutlineInputBorder(),
           labelText: 't_072'.tr,
           labelStyle: TextStyle(fontSize: 13),

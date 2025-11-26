@@ -66,86 +66,18 @@ class ScreenCadastroMotivo extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Container(
-                      decoration: boxDecorationBordaSombra(),
-                      margin: const EdgeInsets.all(25.0),
-                      width: MediaQuery.of(context).size.width < 880
-                          ? MediaQuery.of(context).size.width * 0.9
-                          : MediaQuery.of(context).size.width * 0.5,
-                      child: ctl.carregandoListaMotivo
-                          ? aguardeCarregandoEstrutura()
-                          : ctl.erroLeituraMotivo
-                          ? mensagemErroLeitura()
-                          : ListView.separated(
-                              separatorBuilder: (context, index) {
-                                return Divider(height: 5); // ou SizedBox(height: 20)
-                              },
-                              itemCount: ctl.listaMotivo.length,
-                              shrinkWrap: true, // ← diz para ocupar só o espaço necessário
-                              itemBuilder: (context, index) {
-                                var motivo = ctl.listaMotivo[index];
-                                return GestureDetector(
-                                  onTap: () async {},
-                                  child: SizedBox(
-                                    height: 50,
-                                    child: Padding(
-                                      padding: const EdgeInsets.only(left: 15.0, right: 10.0),
-                                      child: Row(
-                                        children: [
-                                          Expanded(
-                                            child: TextoSimples(
-                                              texto: motivo.descricao,
-                                              tamanho: 16,
-                                            ),
-                                          ),
-                                          IconButton(
-                                            icon: Icon(Icons.edit),
-                                            onPressed: () {
-                                              ctl.selecaoCodMotivo = motivo.codRecord;
-                                              ctl.insertDescricaoMotivo.text = motivo.descricao;
-                                              popupAlterarMotivo(context);
-                                            }, //
-                                          ),
-                                          IconButton(
-                                            icon: Icon(Icons.delete),
-                                            onPressed: () {
-                                              AwesomeDialog(
-                                                context: context,
-                                                dialogType: DialogType.question,
-                                                width: 500,
-                                                headerAnimationLoop: false,
-                                                animType: AnimType.rightSlide,
-                                                showCloseIcon: true,
-                                                closeIcon: const Icon(
-                                                  Icons.close_fullscreen_outlined,
-                                                ),
-                                                title: '',
-                                                desc: 't_141'.tr,
-                                                onDismissCallback: (type) {},
-                                                btnCancelOnPress: () {},
-                                                btnOkOnPress: () async {
-                                                  ctl.selecaoCodMotivo = motivo.codRecord;
-                                                  if (await ctl.excluirCadastroMotivo() ==
-                                                      'sucesso') {
-                                                    await awesomeWarning(context, 't_163'.tr);
-                                                    ctl.carregarListaMotivo();
-                                                  } else {
-                                                    await awesomeWarning(context, 't_162'.tr);
-                                                  }
-                                                },
-                                                btnCancelText: 't_009'.tr,
-                                                btnOkText: 't_008'.tr,
-                                              ).show();
-                                            }, //
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                    ),
+                    MediaQuery.of(context).size.width < 400
+                        //
+                        ? Container(child: listaMotivo(ctl))
+                        //
+                        : Container(
+                            decoration: boxDecorationBordaSombra(),
+                            margin: const EdgeInsets.all(25.0),
+                            width: MediaQuery.of(context).size.width < 880
+                                ? MediaQuery.of(context).size.width * 0.9
+                                : MediaQuery.of(context).size.width * 0.5,
+                            child: listaMotivo(ctl),
+                          ),
                   ],
                 ),
               ),
@@ -154,6 +86,80 @@ class ScreenCadastroMotivo extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  //
+  //
+  //  //----------------------------
+  Widget listaMotivo(ControllerEstrutura ctl) {
+    return ctl.carregandoListaMotivo
+        ? aguardeCarregandoEstrutura()
+        : ctl.erroLeituraMotivo
+        ? mensagemErroLeitura()
+        : ListView.separated(
+            separatorBuilder: (context, index) {
+              return Divider(height: 5); // ou SizedBox(height: 20)
+            },
+            itemCount: ctl.listaMotivo.length,
+            shrinkWrap: true, // ← diz para ocupar só o espaço necessário
+            itemBuilder: (context, index) {
+              var motivo = ctl.listaMotivo[index];
+              return GestureDetector(
+                onTap: () async {},
+                child: SizedBox(
+                  height: 50,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 15.0, right: 10.0),
+                    child: Row(
+                      children: [
+                        Expanded(child: TextoSimples(texto: motivo.descricao, tamanho: 16)),
+                        SizedBox(
+                          width: MediaQuery.of(context).size.width < 400 ? 30 : 50,
+                          child: IconButton(
+                            icon: Icon(Icons.edit),
+                            onPressed: () {
+                              ctl.selecaoCodMotivo = motivo.codRecord;
+                              ctl.insertDescricaoMotivo.text = motivo.descricao;
+                              popupAlterarMotivo(context);
+                            }, //
+                          ),
+                        ),
+                        IconButton(
+                          icon: Icon(Icons.delete),
+                          onPressed: () {
+                            AwesomeDialog(
+                              context: context,
+                              dialogType: DialogType.question,
+                              width: 500,
+                              headerAnimationLoop: false,
+                              animType: AnimType.rightSlide,
+                              showCloseIcon: true,
+                              closeIcon: const Icon(Icons.close_fullscreen_outlined),
+                              title: '',
+                              desc: 't_141'.tr,
+                              onDismissCallback: (type) {},
+                              btnCancelOnPress: () {},
+                              btnOkOnPress: () async {
+                                ctl.selecaoCodMotivo = motivo.codRecord;
+                                if (await ctl.excluirCadastroMotivo() == 'sucesso') {
+                                  await awesomeWarning(context, 't_163'.tr);
+                                  ctl.carregarListaMotivo();
+                                } else {
+                                  await awesomeWarning(context, 't_162'.tr);
+                                }
+                              },
+                              btnCancelText: 't_009'.tr,
+                              btnOkText: 't_008'.tr,
+                            ).show();
+                          }, //
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              );
+            },
+          );
   }
 
   //
