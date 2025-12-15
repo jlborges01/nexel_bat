@@ -217,9 +217,13 @@ class ControllerChat extends GetxController {
     //
     for (int x = 0; x < listaChat.length; x++) {
       //
-      String dataMensagem = buscarDataHoraMensagemMaisNova(
-        dataHoraRegistro: listaChat[x]['dtt_record'],
-      );
+      String dataMensagem = '';
+      //
+      if( listaChat[x]['dtt_record'] != '' ){
+        dataMensagem = buscarDataHoraMensagemMaisNova(
+          dataHoraRegistro: listaChat[x]['dtt_record'],
+        );
+      }
       //
       Mensagem novaMensagem = Mensagem();
       novaMensagem.codRecordChat = listaChat[x]['cod_record_chat'] ?? '';

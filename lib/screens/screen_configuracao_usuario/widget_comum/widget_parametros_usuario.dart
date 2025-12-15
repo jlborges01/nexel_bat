@@ -16,7 +16,7 @@ Widget parametrosUsuario(BuildContext context) {
       children: [
         Container(
           decoration: boxDecorationBordaSombra(),
-          margin: EdgeInsets.only(top: 30.0, left: 50.0, right: 50.0),
+          margin: EdgeInsets.only(top: 30.0, left: 20.0, right: 20.0),
           padding: EdgeInsets.only(left: 10.0, right: 10.0, bottom: 10.0),
           //color: Colors.white,
           child: cabecalhoUsuarioSelecionado(context),

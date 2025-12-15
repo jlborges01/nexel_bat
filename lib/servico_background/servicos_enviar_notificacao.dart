@@ -33,6 +33,8 @@ void enviarNotificacao(String notificacaoNova, String codRecordChatAberto) async
       String mensagem = '';
       String codRecordChat = jsonNot['codRecordChat'] ?? 'vazio';
 
+      print('notificacao recebida: ${jsonNotificacoes[x]['tipo_notificacao']}');
+
       //==============================================================
       // notificacao de performance
       //
@@ -76,6 +78,14 @@ void enviarNotificacao(String notificacaoNova, String codRecordChatAberto) async
         }
       }
 
+
+
+      //==============================================================
+      // notificacao de imagem
+      //
+      if (jsonNotificacoes[x]['tipo_notificacao'] == 'imagem') {
+
+      }
       //==============================================================
       // vai confirmar notificacao
       //

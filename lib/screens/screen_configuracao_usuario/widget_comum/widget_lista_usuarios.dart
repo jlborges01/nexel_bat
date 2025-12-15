@@ -44,8 +44,10 @@ Widget listaUsuarios() {
                           onTap: () async {
                             //
 
+                            print('entrou aqui');
+
                             //
-                            mostrarDialogAguardePersonalizado(context, 't_030'.tr, 'carregando dados do usuário');
+                            mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_167'.tr);
 
                             ctl.usuarioSelecionadoCodRecord = user.codRecord.toString();
                             ctl.usuarioSelecionadoLogin.text = user.userLogin.toString();
@@ -60,12 +62,12 @@ Widget listaUsuarios() {
                             Globais.alterouStatusUsuario = false;
                             ctl.indexUsuarioSelecionado = index;
 
+                            Get.back();
+
                             // ignore: use_build_context_synchronously
                             if (MediaQuery.of(context).size.width < 880) {
                               Get.toNamed('/configurarusuario');
                             }
-
-                            Get.back();
 
                           },
                           leading: CircleAvatar(child: Icon(Icons.person)),
