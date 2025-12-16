@@ -2,15 +2,17 @@
 //
 //
 // importar pacotes
-import 'package:nexel/comunicacao_api/api_post.dart';
+import 'package:nexel/comunicacao_api/api_post_servico_background.dart';
 import 'package:nexel/servico_background/on_start/servicos_on_start_android.dart';
 
 //
 //
 //
 //--------------------------------------------------
-Future<void> postAtualizarStatusChamadoBackground({required String codRecordChamado , required
-String desMotivo}) async {
+Future<void> postAtualizarStatusChamadoBackground({
+  required String inCodRecordChamado,
+  required String inStatusChamado,
+}) async {
   //
   try {
     // json que será enviado para a API
@@ -18,9 +20,9 @@ String desMotivo}) async {
       "nomeDevice": nomeDevice,
       "ipDevice": ipDevice,
       "codRecordUser": codRecordUser,
-      "codRecordChamado": codRecordChamado,
+      "codRecordChamado": inCodRecordChamado,
       "desComentario": '',
-      "desMotivo": 'received',
+      "desMotivo": inStatusChamado,
     };
 
     //
@@ -29,7 +31,13 @@ String desMotivo}) async {
 
     //
     // aguarda a resposta da API
-    String respostaServidor = await chamarApiPost(bodySend, url, token, false);
+    String respostaServidor = await chamarApiPostBackground(
+      ipServidor,
+      bodySend,
+      url,
+      token,
+      true,
+    );
 
     //
     // valida a resposta da API

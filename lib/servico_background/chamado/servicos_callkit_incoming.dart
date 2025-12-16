@@ -4,30 +4,30 @@
 //------------------------------------------------
 import 'package:flutter_callkit_incoming_yoer/entities/entities.dart';
 import 'package:flutter_callkit_incoming_yoer/flutter_callkit_incoming.dart';
-import 'package:uuid/uuid.dart';
 
 //
 //
 //
 //------------------------------------------------
 void realizarChamadaCallkit({
-  required String nomeRemetente,
-  required String localChamado
+  required String inCodRecordChamado,
+  required String inNomeRemetente,
+  required String inLocalChamado
 }) async {
   //
   try {
     //
     CallKitParams callKitParams = CallKitParams(
-      id: Uuid().v4().toString(),
-      nameCaller: nomeRemetente,
+      id: inCodRecordChamado,
+      nameCaller: inNomeRemetente,
       appName: 'Nexel',
-      handle: localChamado,
+      handle: inLocalChamado,
       type: 0,
       textAccept: 'Aceitar',
       textDecline: 'Recusar',
       duration: 30000,
-      extra: <String, dynamic>{'userId': '1a2b3c4d'},
-      headers: <String, dynamic>{'apiKey': 'Abc@123!', 'platform': 'flutter'},
+      extra: <String, dynamic>{'codRecordChamado': inCodRecordChamado},
+      headers: <String, dynamic>{'nomeRemetente': inNomeRemetente, 'localChamado': inLocalChamado},
       android: const AndroidParams(
         isCustomNotification: false,
         isShowLogo: false,

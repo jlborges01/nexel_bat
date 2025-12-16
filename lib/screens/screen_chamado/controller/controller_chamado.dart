@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nexel/comunicacao_api/get/get_busca_detalhe_chamado.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_completa_chamado.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_completa_usuarios_chamado.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_estrutura.dart';
@@ -18,6 +19,7 @@ import 'package:nexel/models/model_chamado.dart';
 import 'package:nexel/models/model_estrutura_chamado.dart';
 import 'package:nexel/models/model_imagem_selecionada.dart';
 import 'package:nexel/models/model_usuario.dart';
+import 'package:nexel/screens/screen_chamado/widget_comuns/widget_dialog_chamado_aceito.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_dialog_comentario_chamado_nao_aceito.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_dialog_aguarde.dart';
@@ -507,6 +509,30 @@ class ControllerChamado extends GetxController {
 
       while (aguardandoAceite) {
         await Future.delayed(const Duration(seconds: 1));
+
+        String respostaServidor = await getBuscarDetalheChamado();
+
+        if( respostaServidor != 'erro' && respostaServidor.isNotEmpty && respostaServidor != '[]' ){
+
+          List<dynamic> detalheChamado = json.decode(respostaServidor);
+
+          if( detalheChamado[0]['ind_status'] == 'accepted' ){
+            print('aceitou o chamado');
+            aguardandoAceite = false;
+            update(['aberturaChamado']);
+            dialogChamadoAceito(context);
+            return;
+          }
+
+          if( detalheChamado[0]['ind_status'] == 'not_answered' ){
+            print('não aceitou o chamado');
+            aguardandoAceite = false;
+            update(['aberturaChamado']);
+            dialogChamadoNaoAceito(context);
+            return;
+          }
+
+        }
 
         tempoAguardandoAtendimento--;
 

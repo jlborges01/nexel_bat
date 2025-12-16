@@ -2,7 +2,7 @@
 //
 //
 //
-import 'package:nexel/comunicacao_api/api_get.dart';
+import 'package:nexel/comunicacao_api/api_get_servico_background.dart';
 import 'package:nexel/servico_background/on_start/servicos_on_start_android.dart';
 
 //
@@ -25,9 +25,14 @@ Future<String> getBuscarNovosChamados() async {
     String url = '/nexel/usuario/novochamado';
 
     //
-    String respostaServidor = await chamarApiGet(bodySend, url, token, false);
+    String respostaServidor = await chamarApiGetBackground(ipServidor , bodySend, url, token,
+        false);
 
-    print('respostaServidor novos chamados: $respostaServidor');
+    if( respostaServidor == 'autenticacao_token' || respostaServidor == 'erro' ) {
+      //
+      return '';
+      //
+    }
 
     //
     return respostaServidor;

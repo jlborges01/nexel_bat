@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:flutter_callkit_incoming_yoer/entities/call_event.dart';
 import 'package:flutter_callkit_incoming_yoer/flutter_callkit_incoming.dart';
+import 'package:nexel/comunicacao_api/post/post_atualizar_status_chamado_background.dart';
 import 'package:nexel/servico_background/notificacao/servicos_buscar_novas_mensagens.dart';
 import 'package:nexel/servico_background/chamado/servicos_buscar_novos_chamados.dart';
 
@@ -131,8 +132,6 @@ void onStart(ServiceInstance service) async {
       // buscar novos chamados direcionados para o usuario
       final qtdChamadosAtivos = await FlutterCallkitIncoming.activeCalls();
 
-      print('Chamados ativos: ${qtdChamadosAtivos.length}');
-
       if (qtdChamadosAtivos.length == 0) {
         buscarNovosChamados();
       }
@@ -156,21 +155,36 @@ Future<void> ativarListenersCallkitIncoming() async {
       switch (event.event) {
         case Event.actionCallAccept:
           await FlutterCallkitIncoming.endAllCalls();
-          print('-----------------------------------');
-          print('aceitou a chamada  =   ${event.body}');
-          print('-----------------------------------');
+          //print('-----------------------------------');
+          //print('aceitou a chamada  =   ${event.body}');
+          //print('id do chamado = ${event.body!['id']}');
+          //print('-----------------------------------');
+          await postAtualizarStatusChamadoBackground(
+            inCodRecordChamado: event.body!['id'],
+            inStatusChamado: 'accepted',
+          );
           break;
         case Event.actionCallDecline:
           await FlutterCallkitIncoming.endAllCalls();
-          print('-----------------------------------');
-          print('recusou a chamada  =  ${event.body}');
-          print('-----------------------------------');
+          //print('-----------------------------------');
+          //print('recusou a chamada  =  ${event.body}');
+          //print('id do chamado = ${event.body!['id']}');
+          //print('-----------------------------------');
+          await postAtualizarStatusChamadoBackground(
+            inCodRecordChamado: event.body!['id'],
+            inStatusChamado: 'not_answered',
+          );
           break;
         case Event.actionCallTimeout:
           await FlutterCallkitIncoming.endAllCalls();
-          print('-----------------------------------');
-          print('timeout da chamada  =  ${event.body}');
-          print('-----------------------------------');
+          //print('-----------------------------------');
+          //print('timeout da chamada  =  ${event.body}');
+          //print('id do chamado = ${event.body!['id']}');
+          //print('-----------------------------------');
+          await postAtualizarStatusChamadoBackground(
+            inCodRecordChamado: event.body!['id'],
+            inStatusChamado: 'not_answered',
+          );
           break;
         case Event.actionCallEnded:
         case Event.actionCallCallback:

@@ -99,6 +99,6 @@ void enviarNotificacao(String notificacaoNova, String codRecordChatAberto) async
     //
     //
   } catch (e) {
-    print('erro enviarNotificao(): $e');
+    print('erro enviarNotificacao(): $e');
   }
 }

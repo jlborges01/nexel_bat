@@ -27,19 +27,26 @@ Future<void> buscarNovosChamados() async {
         print('des_notificacao = $jsonNot');
         //
         if (jsonNotificacoes[x]['tipo_notificacao'] == 'chamado') {
+          //
+          //
           String localChamado =
               '${jsonNot['departamento']} / ${jsonNot['workcenter']} / '
               '${jsonNot['equipamento']}';
+          //
+          //
           realizarChamadaCallkit(
-            nomeRemetente: jsonNot['nomeRemetente'],
-            localChamado: localChamado
+            inCodRecordChamado: jsonNotificacoes[x]['cod_record_notificacao'],
+            inNomeRemetente: jsonNot['nomeRemetente'],
+            inLocalChamado: localChamado,
           );
+          //
         }
         //
         // vai confirmar notificacao
         //
         await postAtualizarStatusChamadoBackground(
-          codRecordChamado: jsonNotificacoes[x]['cod_record_notificacao'], desMotivo: 'received'
+          inCodRecordChamado: jsonNotificacoes[x]['cod_record_notificacao'],
+          inStatusChamado: 'received',
         );
         //
       }
