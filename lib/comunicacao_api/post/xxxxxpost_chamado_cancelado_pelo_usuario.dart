@@ -9,8 +9,8 @@ import 'package:nexel/utils/variaveis_globais.dart';
 //
 //
 //
-//----------------------------------------------
-void chamadoNaoAceito({required String comentarioController}) async {
+//--------------------------------------------------------------
+void xxxpostChamadoCanceladoPeloUsuario() async {
   //
   try {
     // json que será enviado para a API
@@ -19,13 +19,13 @@ void chamadoNaoAceito({required String comentarioController}) async {
       "ipDevice": usuario.ipDevice,
       "codRecordUser": usuario.codRecord,
       "codRecordChamado": Globais.codRecordChamadoCriado,
-      "desComentario": comentarioController,
-      "desMotivo": 'not_answered',
+      "desComentario": '',
+      "desMotivo": 'canceled_user',
     };
 
     //
     // monta a url
-    String url = '/nexel/chamado/cancelarchamado';
+    String url = '/nexel/chamado/atualizarstatuschamado';
 
     //
     // aguarda a resposta da API
@@ -36,7 +36,6 @@ void chamadoNaoAceito({required String comentarioController}) async {
     if (respostaServidor == 'erro' || respostaServidor == 'falha') {
       return;
     }
-
     //
   } catch (e) {
     print('erro: [$e]');

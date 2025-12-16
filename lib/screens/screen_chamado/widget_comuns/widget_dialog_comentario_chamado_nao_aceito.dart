@@ -5,7 +5,7 @@
 //-------------------------------------------------------
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexel/comunicacao_api/post/post_chamado_nao_aceito.dart';
+import 'package:nexel/comunicacao_api/post/post_atualizar_status_chamado.dart';
 import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
 import 'package:nexel/widget_comum/widget_texto_simples.dart';
 import 'package:nexel/screens/screen_chamado/controller/controller_chamado.dart';
@@ -90,10 +90,10 @@ Widget textoContadorDecrescente() {
 Widget botaoChamadoNaoAceito() {
   //
   return customElevatedButton(
-    funcao: () {
-      chamadoNaoAceito(
-        comentarioController: Get.find<ControllerChamado>().comentarioChamadoNaoAceitoController.text,
-      );
+    funcao: () async {
+      await postAtualizarStatusChamado(inComentario: Get.find<ControllerChamado>()
+          .comentarioChamadoNaoAceitoController.text
+          , inStatus: 'not_answered');
       Get.back();
     },
     texto: 't_008'.tr,

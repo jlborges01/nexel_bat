@@ -302,14 +302,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "3.4.1"
-  flutter_callkit_incoming:
+  flutter_callkit_incoming_yoer:
     dependency: "direct main"
     description:
-      name: flutter_callkit_incoming
-      sha256: "3589deb8b71e43f2d520a9c8a5240243f611062a8b246cdca4b1fda01fbbf9b8"
+      name: flutter_callkit_incoming_yoer
+      sha256: b7d818fefaf6cdb8475c6f0d1e3aea73dc76098cbd266c79628cf7c891f1c033
       url: "https://pub.dev"
     source: hosted
-    version: "3.0.0"
+    version: "2.0.4+4"
   flutter_colorpicker:
     dependency: "direct main"
     description:

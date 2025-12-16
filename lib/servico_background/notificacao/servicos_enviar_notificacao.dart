@@ -5,7 +5,7 @@
 
 import 'dart:convert';
 import 'package:nexel/comunicacao_api/post/post_servicos_confirmar_notificacao.dart';
-import 'package:nexel/servico_background/servicos_notificar_dispositivo.dart';
+import 'package:nexel/servico_background/notificacao/servicos_notificar_dispositivo.dart';
 import 'package:encrypt/encrypt.dart' as encrypt;
 
 //
@@ -22,6 +22,7 @@ final encrypter = encrypt.Encrypter(encrypt.AES(key));
 void enviarNotificacao(String notificacaoNova, String codRecordChatAberto) async {
   //
   try {
+    //
     List<dynamic> jsonNotificacoes = json.decode(notificacaoNova);
 
     for (int x = 0; x < jsonNotificacoes.length; x++) {
@@ -83,7 +84,9 @@ void enviarNotificacao(String notificacaoNova, String codRecordChatAberto) async
       //==============================================================
       // notificacao de imagem
       //
-      if (jsonNotificacoes[x]['tipo_notificacao'] == 'imagem') {
+      if (jsonNotificacoes[x]['tipo_notificacao'] == 'chamado') {
+
+        print('notificacao de chamado recebida');
 
       }
       //==============================================================

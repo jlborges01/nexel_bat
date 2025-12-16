@@ -2,7 +2,6 @@
 //
 //
 import 'package:permission_handler/permission_handler.dart';
-import 'package:flutter_callkit_incoming/flutter_callkit_incoming.dart';
 
 //
 //
@@ -19,11 +18,10 @@ Future<void> solicitarPermissaoNotificacao() async {
       await Permission.phone.request();
     }
 
-    final can = await FlutterCallkitIncoming.canUseFullScreenIntent();
-
-    if (can == false) {
-      await FlutterCallkitIncoming.requestFullIntentPermission();
-    }
+    //final can = await FlutterCallkitIncoming.canUseFullScreenIntent();
+    //if (can == false) {
+    //  await FlutterCallkitIncoming.requestFullIntentPermission();
+    //}
 
     //
   } catch (e) {

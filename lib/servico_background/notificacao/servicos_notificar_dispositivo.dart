@@ -6,7 +6,7 @@
 import 'dart:math';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'servicos_inicializar_notificacao.dart';
+import '../servicos_inicializar_notificacao.dart';
 
 //
 //

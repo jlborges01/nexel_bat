@@ -11,7 +11,7 @@ import 'package:nexel/comunicacao_api/get/get_lista_completa_chamado.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_completa_usuarios_chamado.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_estrutura.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_chamado.dart';
-import 'package:nexel/comunicacao_api/post/post_chamado_cancelado_pelo_usuario.dart';
+import 'package:nexel/comunicacao_api/post/post_atualizar_status_chamado.dart';
 import 'package:nexel/comunicacao_api/post/post_enviar_imagem_chamado.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/models/model_chamado.dart';
@@ -631,7 +631,11 @@ class ControllerChamado extends GetxController {
       dialogChamadoNaoAceito(context);
     } else {
       // post para atualizar o chamado como cancelado pelo usuario
-      chamadoCanceladoPeloUsuario();
+      //postChamadoCanceladoPeloUsuario();
+      postAtualizarStatusChamado(
+        inComentario: '',
+        inStatus: 'canceled_user',
+      );
       aguardandoAceite = false;
       update(['aberturaChamado']);
     }

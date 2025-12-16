@@ -48,8 +48,6 @@ Future<String> chamarApiPost(
       ),
     );
 
-    print('resposta chamada api post [$response]');
-
     if (response.statusCode == 401) {
       Get.offNamed('/semcomunicacao');
       return "autenticacao_token";

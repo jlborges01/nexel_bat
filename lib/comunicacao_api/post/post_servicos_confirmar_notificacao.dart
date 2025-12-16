@@ -3,7 +3,7 @@
 //
 //
 import 'package:nexel/comunicacao_api/api_post_servico_background.dart';
-import 'package:nexel/servico_background/servicos_on_start_android.dart';
+import 'package:nexel/servico_background/on_start/servicos_on_start_android.dart';
 
 //
 //

@@ -2,7 +2,7 @@
 //
 //
 import 'package:flutter_background_service/flutter_background_service.dart';
-import 'servicos_on_start_android.dart';
+import 'on_start/servicos_on_start_android.dart';
 
 //
 //

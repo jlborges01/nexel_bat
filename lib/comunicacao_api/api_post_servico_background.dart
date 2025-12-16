@@ -45,8 +45,6 @@ Future<String> chamarApiPostBackground(
       ),
     );
 
-    print('resposta chamada api post [$response]');
-
     if (response.statusCode == 401) {
       return "autenticacao_token";
     }
