@@ -224,7 +224,7 @@ class ScreenAberturaChamado extends StatelessWidget {
           height: 40,
           decoration: BoxDecoration(
             color: Colors.white,
-            border: Border.all(color: Colors.grey, width: 1),
+            border: Border.all(color: Colors.grey, width: 0.3),
             borderRadius: BorderRadius.circular(5),
           ),
           padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
@@ -264,7 +264,7 @@ class ScreenAberturaChamado extends StatelessWidget {
           height: 40,
           decoration: BoxDecoration(
             color: Colors.white,
-            border: Border.all(color: Colors.grey, width: 1),
+            border: Border.all(color: Colors.grey, width: 0.3),
             borderRadius: BorderRadius.circular(5),
           ),
           padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
@@ -304,7 +304,7 @@ class ScreenAberturaChamado extends StatelessWidget {
           height: 40,
           decoration: BoxDecoration(
             color: Colors.white,
-            border: Border.all(color: Colors.grey, width: 1),
+            border: Border.all(color: Colors.grey, width: 0.3),
             borderRadius: BorderRadius.circular(5),
           ),
           padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
@@ -345,7 +345,7 @@ class ScreenAberturaChamado extends StatelessWidget {
           height: 40,
           decoration: BoxDecoration(
             color: Colors.white,
-            border: Border.all(color: Colors.grey, width: 1),
+            border: Border.all(color: Colors.grey, width: 0.3),
             borderRadius: BorderRadius.circular(5),
           ),
           padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
@@ -386,7 +386,14 @@ class ScreenAberturaChamado extends StatelessWidget {
         decoration: InputDecoration(
           filled: true,
           fillColor: Colors.white,
-          border: OutlineInputBorder(),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(5),
+            borderSide: const BorderSide(color: Colors.grey, width: 0.1),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(5),
+            borderSide: const BorderSide(color: Colors.grey, width: 0.2),
+          ),
           labelText: 't_072'.tr,
           labelStyle: TextStyle(fontSize: 13),
         ),

@@ -34,7 +34,7 @@ bool telaAberta = true;
 void onStart(ServiceInstance service) async {
   //
   // REGISTRA plugins no isolate de background
-  WidgetsFlutterBinding.ensureInitialized();
+  //WidgetsFlutterBinding.ensureInitialized();
 
   //
   DartPluginRegistrant.ensureInitialized();

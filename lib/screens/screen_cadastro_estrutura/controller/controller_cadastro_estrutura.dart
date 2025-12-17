@@ -217,7 +217,7 @@ class ControllerEstrutura extends GetxController {
       );
 
       // resposta com erro
-      if (respostaServidor == 'erro' || respostaServidor == '[]') {
+      if (respostaServidor == 'erro' ) {
         carregandoListaDepartamento = false;
         erroLeituraDepartamento = true;
         update(['listaDepartamentos']);
@@ -319,7 +319,7 @@ class ControllerEstrutura extends GetxController {
       );
 
       // resposta com erro
-      if (respostaServidor == 'erro' || respostaServidor == '[]') {
+      if (respostaServidor == 'erro' ) {
         carregandoListaWorkcenter = false;
         erroLeituraWorkcenter = true;
         update(['listaWorkcenters']);
@@ -430,7 +430,7 @@ class ControllerEstrutura extends GetxController {
       );
 
       // resposta com erro
-      if (respostaServidor == 'erro' || respostaServidor == '[]') {
+      if (respostaServidor == 'erro' ) {
         carregandoListaMotivo = false;
         erroLeituraMotivo = true;
         update(['listaMotivos']);
@@ -541,7 +541,7 @@ class ControllerEstrutura extends GetxController {
       );
 
       // resposta com erro
-      if (respostaServidor == 'erro' || respostaServidor == '[]') {
+      if (respostaServidor == 'erro' ) {
         carregandoListaEquipamento = false;
         erroLeituraEquipamento = true;
         update(['listaEquipamentos']);

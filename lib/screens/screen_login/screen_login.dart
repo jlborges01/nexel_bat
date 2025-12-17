@@ -74,12 +74,6 @@ class _ScreenLoginState extends State<ScreenLogin> {
   //
   @override
   Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(
-      SystemUiOverlayStyle(
-        statusBarColor: Colors.black, // Mantém a barra transparente
-        statusBarIconBrightness: Brightness.dark, // Ícones claros (brancos)
-      ),
-    );
 
     mostrarTelaHorizontal =
         (MediaQuery.of(context).size.width > 750 && MediaQuery.of(context).size.height < 500);

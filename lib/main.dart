@@ -54,7 +54,18 @@ Usuario usuario = Usuario();
 void main() async {
   //
   //
-  WidgetsFlutterBinding.ensureInitialized();
+  //
+  print('===================================');
+  print('iniciar o Main');
+  print('===================================');
+
+  //
+  //
+  try {
+    WidgetsFlutterBinding.ensureInitialized();
+  }catch(e){
+    print('erro ao iniciar o WidgetsFlutterBinding.ensureInitialized() -> $e');
+  }
 
   //
   print('===================================');

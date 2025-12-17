@@ -18,39 +18,40 @@ void dialogChamadoAceito(BuildContext context) {
     context: context,
     barrierDismissible: false,
     builder: (BuildContext context) {
-      return StatefulBuilder(
-        builder: (context, setStateDialog) {
-          return Dialog(
-            backgroundColor: Colors.white,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            child: Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: Container(
-                color: Colors.white,
-                height: 400,
-                child: ListView(
-                  children: [
-                    //
-                    TextoSimples(texto: 't_083'.tr, tamanho: 20),
-
-                    //
-                    SizedBox(height: 20),
-
-                    //
-                    TextoSimples(texto: 't_084'.tr, tamanho: 16),
-
-                    //
-                    SizedBox(height: 12),
-
-                    //
-                    botaoRetornar(),
-                    //
-                  ],
+      return Dialog(
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        child: Padding(
+          padding: const EdgeInsets.all(20.0),
+          child: Container(
+            color: Colors.white,
+            height: 240,
+            child: ListView(
+              children: [
+                //
+                Image.asset(
+                  "lib/assets/chamado-aceito.png",
+                  width: 80,
+                  height: 80,
+                  fit: BoxFit.contain,
                 ),
-              ),
+
+                //
+                SizedBox(height: 30),
+
+                //
+                Center(child: TextoSimples(texto: 't_120'.tr, tamanho: 18)),
+
+                //
+                SizedBox(height: 30),
+
+                //
+                botaoRetornar(),
+                //
+              ],
             ),
-          );
-        },
+          ),
+        ),
       );
     },
   );
@@ -85,7 +86,7 @@ Widget botaoRetornar() {
   //
   return customElevatedButton(
     funcao: () async {
-      Get.offNamed('/home');
+      Get.back();
     },
     texto: 't_008'.tr,
   );

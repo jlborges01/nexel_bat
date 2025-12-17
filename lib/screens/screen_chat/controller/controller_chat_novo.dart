@@ -101,7 +101,7 @@ class ControllerChatNovo extends GetxController {
       chatSelecionadoIndGrupo = '0';
       //
       //
-      Get.toNamed('/chat');
+      Get.toNamed('/listachat');
       //
       //
     } catch (e) {

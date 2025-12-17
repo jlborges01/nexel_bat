@@ -30,6 +30,9 @@ Future<void> initializeBackgroundService() async {
       ),
       iosConfiguration: IosConfiguration(onForeground: onStart, onBackground: onIosBackground),
     );
+
+    //service.startService();
+
   } catch (e) {
     print('erro initializeBackgroundService(): $e');
   }

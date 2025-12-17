@@ -206,6 +206,13 @@ class ScreenCadastroEquipamento extends StatelessWidget {
               icon: const Icon(Icons.arrow_back),
               color: Colors.white,
             ),
+            IconButton(
+              onPressed: () {
+                Get.offNamed('/home');
+              },
+              icon: const Icon(Icons.home),
+              color: Colors.white,
+            ),
             SizedBox(width: 5),
             TextoSimples(
               texto: 't_149'.tr,
