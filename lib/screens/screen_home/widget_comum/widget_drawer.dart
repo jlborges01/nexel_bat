@@ -5,8 +5,9 @@
 import 'package:flutter/material.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/screens/screen_home/controller/controller_home.dart';
-import 'package:nexel/screens/screen_home/widget_comum/widget_popup_alterar_senha_usuario_atual.dart';
+import 'package:nexel/screens/screen_home/widget_comum/widget_popup_alterar_senha_atual_horizontal.dart';
 import 'package:get/get.dart';
+import 'package:nexel/screens/screen_home/widget_comum/widget_popup_alterar_senha_atual_vertical.dart';
 import 'package:nexel/widget_comum/widget_texto_simples.dart';
 
 //
@@ -54,7 +55,11 @@ Widget buildDrawer(BuildContext context) {
                   leading: Icon(Icons.lock),
                   title: Text("t_035".tr),
                   onTap: () {
-                    popupAtualizarSenhaUsuarioAtual(context);
+                    if( MediaQuery.of(context).size.width > 880 ){
+                      popupAtualizarSenhaUsuarioAtual(context);
+                    }else{
+                      popupAtualizarSenhaUsuarioAtualVertical(context);
+                    }
                   }, //
                 ),
                 ListTile(

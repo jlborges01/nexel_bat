@@ -184,13 +184,16 @@ class ScreenCadastroMotivo extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            SizedBox(width: 15),
-            IconButton(
-              onPressed: () {
-                Get.back();
-              },
-              icon: const Icon(Icons.arrow_back),
-              color: Colors.white,
+            SizedBox(width: 5),
+            SizedBox(
+              width: 25,
+              child: IconButton(
+                onPressed: () {
+                  Get.back();
+                },
+                icon: const Icon(Icons.arrow_back),
+                color: Colors.white,
+              ),
             ),
             IconButton(
               onPressed: () {
@@ -206,24 +209,30 @@ class ScreenCadastroMotivo extends StatelessWidget {
               cor: Colors.white, //
             ),
             Expanded(child: SizedBox(width: 1)),
-            IconButton(
-              onPressed: () {
-                Get.find<ControllerEstrutura>().atualizarListaMotivo();
-              },
-              icon: Icon(
-                Icons.refresh,
-                size: 25,
-                color: Colors.white, //
+            SizedBox(
+              width: 25,
+              child: IconButton(
+                onPressed: () {
+                  Get.find<ControllerEstrutura>().atualizarListaMotivo();
+                },
+                icon: Icon(
+                  Icons.refresh,
+                  size: 25,
+                  color: Colors.white, //
+                ),
               ),
             ),
-            IconButton(
-              onPressed: () {
-                popupAdicionarMotivo(context);
-              },
-              icon: Icon(
-                Icons.add,
-                size: 25,
-                color: Colors.white, //
+            SizedBox(
+              width: 25,
+              child: IconButton(
+                onPressed: () {
+                  popupAdicionarMotivo(context);
+                },
+                icon: Icon(
+                  Icons.add,
+                  size: 25,
+                  color: Colors.white, //
+                ),
               ),
             ),
             SizedBox(width: 15),

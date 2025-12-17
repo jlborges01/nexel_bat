@@ -2,7 +2,6 @@
 //
 //----------------------------------------------------------
 import 'dart:convert';
-
 import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -25,7 +24,7 @@ final encrypter = encrypt.Encrypter(encrypt.AES(key));
 //
 //
 //----------------------------------------------------------
-void popupAtualizarSenhaUsuarioAtual(BuildContext context) {
+void popupAtualizarSenhaUsuarioAtualVertical(BuildContext context) {
   //
   showDialog(
     context: context,
@@ -35,15 +34,15 @@ void popupAtualizarSenhaUsuarioAtual(BuildContext context) {
       insetPadding: EdgeInsets.all(5),
       child: Container(
         width:
-            MediaQuery.of(context).size.width *
+        MediaQuery.of(context).size.width *
             (MediaQuery.of(context).size.width < 400 ? 0.9 : 0.4),
-        height: 340,
+        height: 380,
         margin: EdgeInsets.all(20),
         child: StatefulBuilder(
           builder: (context, setState) {
             return GetBuilder<ControllerHome>(
               id: 'parametroSenha',
-              builder: (ctl) => Column(
+              builder: (ctl) => ListView(
                 children: [
                   TextoSimples(texto: 't_137'.tr, tamanho: 14, bold: true),
                   SizedBox(height: 10),
@@ -52,53 +51,26 @@ void popupAtualizarSenhaUsuarioAtual(BuildContext context) {
                   Expanded(
                     child: Column(
                       children: [
-                        Row(
-                          children: [
-                            SizedBox(
-                              width: 200,
-                              child: TextoSimples(texto: 't_038'.tr, tamanho: 14),
-                            ),
-                            Expanded(
-                              child: EntradaDadosPassword(
-                                controllerPassword: ctl.controllerSenhaAtual,
-                              ),
-                            ),
-                          ],
+                        TextoSimples(texto: 't_038'.tr, tamanho: 14),
+                        EntradaDadosPassword(
+                          controllerPassword: ctl.controllerSenhaAtual,
                         ),
-                        SizedBox(height: 10),
-                        Row(
-                          children: [
-                            SizedBox(
-                              width: 200,
-                              child: TextoSimples(texto: 't_039'.tr, tamanho: 14),
-                            ),
-                            Expanded(
-                              child: EntradaDadosPassword(
-                                controllerPassword: ctl.controllerSenhaNova,
-                              ),
-                            ),
-                          ],
+                        //
+                        SizedBox(height: 15),
+                        TextoSimples(texto: 't_039'.tr, tamanho: 14),
+                        EntradaDadosPassword(
+                          controllerPassword: ctl.controllerSenhaNova,
                         ),
-                        SizedBox(height: 10),
-                        Row(
-                          children: [
-                            SizedBox(
-                              width: 200,
-                              child: TextoSimples(texto: 't_040'.tr, tamanho: 14),
-                            ),
-                            Expanded(
-                              child: EntradaDadosPassword(
-                                controllerPassword: ctl.controllerSenhaConfirmacao,
-                              ),
-                            ),
-                          ],
+                        //
+                        SizedBox(height: 15),
+                        TextoSimples(texto: 't_040'.tr, tamanho: 14),
+                        EntradaDadosPassword(
+                          controllerPassword: ctl.controllerSenhaConfirmacao,
                         ),
                       ],
                     ),
                   ),
-                  SizedBox(height: 10),
-                  Divider(height: 1),
-                  SizedBox(height: 10),
+                  SizedBox(height: 20),
                   Row(
                     mainAxisSize: MainAxisSize.max,
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,

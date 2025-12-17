@@ -111,14 +111,17 @@ class _ScreenChatBatState extends State<ScreenChatBat> {
           builder: (ControllerChat ctl) => Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              IconButton(
-                onPressed: () {
-                  Get.back();
-                },
-                icon: const Icon(Icons.arrow_back),
-                color: Colors.white,
+              SizedBox(
+                width: 25,
+                child: IconButton(
+                  onPressed: () {
+                    Get.back();
+                  },
+                  icon: const Icon(Icons.arrow_back),
+                  color: Colors.white,
+                ),
               ),
-              SizedBox(width: 20),
+              SizedBox(width: 10),
               buildAvatarChat(ctl.chatSelecionadoIndGrupo, ctl.chatSelecionadoProfile),
               SizedBox(width: 5),
               TextoSimples(

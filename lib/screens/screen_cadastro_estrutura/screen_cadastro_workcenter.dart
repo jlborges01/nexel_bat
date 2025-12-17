@@ -185,13 +185,16 @@ class ScreenCadastroWorkcenter extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            SizedBox(width: 15),
-            IconButton(
-              onPressed: () {
-                Get.back();
-              },
-              icon: const Icon(Icons.arrow_back),
-              color: Colors.white,
+            SizedBox(width: 5),
+            SizedBox(
+              width: 25,
+              child: IconButton(
+                onPressed: () {
+                  Get.back();
+                },
+                icon: const Icon(Icons.arrow_back),
+                color: Colors.white,
+              ),
             ),
             IconButton(
               onPressed: () {
@@ -200,31 +203,36 @@ class ScreenCadastroWorkcenter extends StatelessWidget {
               icon: const Icon(Icons.home),
               color: Colors.white,
             ),
-            SizedBox(width: 5),
             TextoSimples(
               texto: 't_146'.tr,
               tamanho: 18,
               cor: Colors.white, //
             ),
             Expanded(child: SizedBox(width: 1)),
-            IconButton(
-              onPressed: () {
-                Get.find<ControllerEstrutura>().atualizarListaWorkcenter();
-              },
-              icon: Icon(
-                Icons.refresh,
-                size: 25,
-                color: Colors.white, //
+            SizedBox(
+              width: 25,
+              child: IconButton(
+                onPressed: () {
+                  Get.find<ControllerEstrutura>().atualizarListaWorkcenter();
+                },
+                icon: Icon(
+                  Icons.refresh,
+                  size: 25,
+                  color: Colors.white, //
+                ),
               ),
             ),
-            IconButton(
-              onPressed: () {
-                popupAdicionarWorkcenter(context);
-              },
-              icon: Icon(
-                Icons.add,
-                size: 25,
-                color: Colors.white, //
+            SizedBox(
+              width: 25,
+              child: IconButton(
+                onPressed: () {
+                  popupAdicionarWorkcenter(context);
+                },
+                icon: Icon(
+                  Icons.add,
+                  size: 25,
+                  color: Colors.white, //
+                ),
               ),
             ),
             SizedBox(width: 15),
