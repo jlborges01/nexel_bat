@@ -53,6 +53,7 @@ class ControllerPerformance extends GetxController {
   Future<void> buscarValoresPerformance() async {
     try {
       carregandoValores = true;
+      smdValorQtdParadas = 0;
 
       update(['graficoPrincipal']);
 

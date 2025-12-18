@@ -29,9 +29,10 @@ Future<String> getBuscarDetalheChamado() async {
 
     //
     String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '',
-        true);
+        false //
+    );
 
-    if( respostaServidor == 'autenticacao_token' || respostaServidor == 'erro' ) {
+    if (respostaServidor == 'autenticacao_token' || respostaServidor == 'erro') {
       //
       return '';
       //

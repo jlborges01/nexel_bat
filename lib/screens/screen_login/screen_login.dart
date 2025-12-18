@@ -3,6 +3,7 @@
 //
 //
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 //import 'package:flutter/services.dart';
 import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:get/get.dart';
@@ -12,7 +13,6 @@ import 'package:nexel/servico_background/servicos_recebe_falha_token.dart';
 import 'package:nexel/servico_background/servicos_tela_sinal_aberta.dart';
 import 'package:nexel/servico_text_translation/mostrar_bandeira_idioma_selecionado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
 import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
 import 'package:nexel/widget_comum/widget_entrada_dados_password.dart';
 import 'package:nexel/widget_comum/widget_entrada_dados_simples.dart';
@@ -75,6 +75,13 @@ class _ScreenLoginState extends State<ScreenLogin> {
   @override
   Widget build(BuildContext context) {
 
+    SystemChrome.setSystemUIOverlayStyle(
+      SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent, // Mantém a barra transparente
+        statusBarIconBrightness: Brightness.light, // Ícones claros (brancos)
+      ),
+    );
+
     mostrarTelaHorizontal =
         (MediaQuery.of(context).size.width > 750 && MediaQuery.of(context).size.height < 500);
 
@@ -104,41 +111,84 @@ class _ScreenLoginState extends State<ScreenLogin> {
       return PopScope(
         canPop: false,
         child: Scaffold(
-          backgroundColor: Globais.corBackgroundScaffold,
-          body: Center(
-            child: Container(
-              decoration: boxDecorationBordaSombra(),
-              padding: const EdgeInsets.all(20.0),
-              width: MediaQuery.of(context).size.width < 880
-              ? MediaQuery.of(context).size.width * 0.8
-              : MediaQuery.of(context).size.width * 0.4,
-              height: 550,
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-
-                  children: [
-                    //
-                    // Row com as bandeiras de idiomas
-                    Row(mainAxisAlignment: MainAxisAlignment.end, children: [BandeiraIdiomas()]),
-
-                    // espaçamento
-                    SizedBox(height: 50),
-
-                    //
-                    logoTitulo(),
-
-                    //
-                    SizedBox(height: 32),
-                    //
-                    // input user
-                    entradaDados(),
-                    //
-                  ],
+          backgroundColor: Globais.corAppBar,
+          body: Column(
+            children: [
+              SizedBox(
+                height: MediaQuery.of(context).size.height * 0.25,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 15.0),
+                  child: Center(
+                    child: TextoSimples(texto: 'Login Nexel', tamanho: MediaQuery.of(context).size
+                        .width < 400 ? 30 : 50, cor: Colors.white),
+                  ),
                 ),
               ),
-            ),
+              Expanded(
+                child: Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.only(top: 10, left: 20.0, right: 20.0),
+                  decoration: BoxDecoration(
+                    color: Globais.corBackgroundScaffold,
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(50),
+                      //topRight: Radius.circular(50),
+                    ),
+                  ),
+                  child: SingleChildScrollView(
+                    child: Padding(
+                      padding: EdgeInsets.only(left: MediaQuery.of(context).size.width <= 400 ? 10 :
+                      200 ,  right: MediaQuery.of(context).size.width <= 400 ? 10 :
+                      200, top: 20.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Row(mainAxisAlignment: MainAxisAlignment.end, children: [BandeiraIdiomas()]),
+                          SizedBox(height: 30),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 10.0),
+                            child: TextoSimples(texto: 't_001'.tr, tamanho: 12),
+                          ),
+                          EntradaDadosSimples(
+                            controllerServidor: userController,
+                            iconeSufixo: Icon(Icons.person),
+                          ),
+                          SizedBox(height: 30),
+                          Padding(
+                            padding: const EdgeInsets.only(left: 10.0),
+                            child: TextoSimples(texto: 't_002'.tr, tamanho: 12),
+                          ),
+                          EntradaDadosPassword(controllerPassword: passwordController),
+                          SizedBox(height: 20),
+                          // botão esqueci a senha
+                          Center(
+                            child: TextButton(
+                              style: TextButton.styleFrom(foregroundColor: Color(0xFF0062C3)),
+                              onPressed: () {},
+                              child: TextoSimples(
+                                texto: 't_003'.tr,
+                                tamanho: 12,
+                              ), // senha // esqueci a senha
+                            ),
+                          ),
+                          // Botão Entrar
+                          customElevatedButton(
+                            funcao: () {
+                              validarLogin(
+                                context,
+                                userController.text.trim(),
+                                passwordController.text.trim(), //
+                              );
+                            },
+                            texto: 't_008'.tr,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
       );

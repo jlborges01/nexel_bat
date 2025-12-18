@@ -15,7 +15,7 @@ Widget parametrosUsuario(BuildContext context) {
     child: ListView(
       children: [
         Container(
-          decoration: boxDecorationBordaSombra(),
+          decoration: MediaQuery.of(context).size.width < 400 ? null : boxDecorationBordaSombra(),
           margin: EdgeInsets.only(top: 30.0, left: 20.0, right: 20.0),
           padding: EdgeInsets.only(left: 10.0, right: 10.0, bottom: 10.0),
           //color: Colors.white,

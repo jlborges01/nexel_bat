@@ -108,11 +108,11 @@ Widget cabecalhoUsuarioSelecionado(BuildContext context) {
             onPressed: () {
               if (ctl.indexUsuarioSelecionado != -1) {
                 ctl.salvarAlteracaoCabecalho();
-                awesomeWarning(context, 'dados salvos com sucesso');
+                awesomeWarning(context, 't_023'.tr);
               }
             },
             icon: const Icon(Icons.save),
-            label: Text('Salvar alterações'),
+            label: Text('t_023'.tr),
             style: ButtonStyle(
               shape: WidgetStateProperty.all<RoundedRectangleBorder>(
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
@@ -139,7 +139,7 @@ Widget cabecalhoUsuarioSelecionado(BuildContext context) {
             children: [
               Icon(Icons.factory, size: 40),
               SizedBox(width: 20),
-              TextoSimples(texto: 'configurar fábrica', tamanho: 17),
+              TextoSimples(texto: 't_135'.tr, tamanho: 17),
             ],
           ),
         ),
@@ -154,7 +154,7 @@ Widget cabecalhoUsuarioSelecionado(BuildContext context) {
             children: [
               Icon(Icons.menu, size: 40),
               SizedBox(width: 20),
-              TextoSimples(texto: 'configurar menu', tamanho: 17),
+              TextoSimples(texto: 't_136'.tr, tamanho: 17),
             ],
           ),
         ),
