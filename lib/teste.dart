@@ -20,7 +20,7 @@ class Teste extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var userController = TextEditingController(text: 'usuario2');
+    var userController = TextEditingController(text: '10.42.34.186');
     final passwordController = TextEditingController(text: '1');
 
     SystemChrome.setSystemUIOverlayStyle(
@@ -42,7 +42,7 @@ class Teste extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.only(top: 15.0),
               child: Center(
-                child: TextoSimples(texto: 'Login Nexel', tamanho: MediaQuery.of(context).size
+                child: TextoSimples(texto: 'Nexel Server', tamanho: MediaQuery.of(context).size
                     .width < 400 ? 30 : 50, cor: Colors.white),
               ),
             ),
@@ -62,48 +62,33 @@ class Teste extends StatelessWidget {
                 child: Padding(
                   padding: EdgeInsets.only(left: MediaQuery.of(context).size.width <= 400 ? 10 :
                   200 ,  right: MediaQuery.of(context).size.width <= 400 ? 10 :
-                  200, top: 20.0),
+                  200, top: 70.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Row(mainAxisAlignment: MainAxisAlignment.end, children: [BandeiraIdiomas()]),
-                      SizedBox(height: 30),
                       Padding(
                         padding: const EdgeInsets.only(left: 10.0),
-                        child: TextoSimples(texto: 't_001'.tr, tamanho: 12),
+                        child: TextoSimples(texto: 'IP or Hostname server', tamanho: 12),
                       ),
                       EntradaDadosSimples(
                         controllerServidor: userController,
-                        iconeSufixo: Icon(Icons.person),
-                      ),
-                      SizedBox(height: 30),
-                      Padding(
-                        padding: const EdgeInsets.only(left: 10.0),
-                        child: TextoSimples(texto: 't_002'.tr, tamanho: 12),
-                      ),
-                      EntradaDadosPassword(controllerPassword: passwordController),
-                      SizedBox(height: 20),
-                      // botão esqueci a senha
-                      Center(
-                        child: TextButton(
-                          style: TextButton.styleFrom(foregroundColor: Color(0xFF0062C3)),
-                          onPressed: () {},
-                          child: TextoSimples(
-                            texto: 't_003'.tr,
-                            tamanho: 12,
-                          ), // senha // esqueci a senha
-                        ),
+                        iconeSufixo: Icon(Icons.dns_outlined),
                       ),
                       // Botão Entrar
-                      customElevatedButton(
-                        funcao: () {
-                          validarLogin(
-                            context,
-                            userController.text.trim(),
-                            passwordController.text.trim(), //
-                          );
+                      SizedBox(height: 30),
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          print('teste');
                         },
-                        texto: 't_008'.tr,
+                        icon: const Icon(Icons.save),
+                        label: Text('Save configuration'),
+                        style: ButtonStyle(
+                          shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                            RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+                          ),
+                          backgroundColor: WidgetStateProperty.all(const Color(0xFF0062C3)),
+                          foregroundColor: WidgetStateProperty.all(const Color.fromARGB(255, 255, 255, 255)),
+                        ),
                       ),
                     ],
                   ),

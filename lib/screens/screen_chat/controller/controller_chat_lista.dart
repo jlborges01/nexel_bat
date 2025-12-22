@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:nexel/comunicacao_api/post/post_adicionar_user_screen.dart';
 import 'package:nexel/comunicacao_api/post/post_enviar_mensagem_texto_chat.dart';
 import 'package:nexel/comunicacao_api/post/post_update_mensagem_lida.dart';
 import 'package:nexel/database_sqlite/sqlite_buscar_codigo_ultima_mensagem_lida.dart';
@@ -86,6 +87,8 @@ class ControllerChat extends GetxController {
     //
     loopBuscarDadosServidorAtualizarSqlite();
     //
+    enviarAtualizacaoScreen(descricaoScreen: 'ScreenChat');
+
   }
 
   //

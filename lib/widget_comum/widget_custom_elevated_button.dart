@@ -11,10 +11,11 @@ import 'package:nexel/utils/variaveis_globais.dart';
 //---------------------------------------------------------------
 Widget customElevatedButton({
   required VoidCallback funcao,
-  required String texto, //
+  required String texto,
+  Icon? icone,//
 }) {
   //
-  return ElevatedButton(
+  return ElevatedButton.icon(
     onPressed: funcao,
     style: ButtonStyle(
       shape: MaterialStateProperty.all<RoundedRectangleBorder>(
@@ -23,7 +24,8 @@ Widget customElevatedButton({
       backgroundColor: MaterialStateProperty.all(Globais.corAppBar),
       foregroundColor: MaterialStateProperty.all(Colors.white),
     ),
-    child: Text(texto, style: TextStyle(fontSize: 16)),
+    icon: icone,
+    label: Text(texto, style: TextStyle(fontSize: 16)),
   );
   //
 }

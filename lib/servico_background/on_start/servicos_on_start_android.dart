@@ -154,10 +154,6 @@ Future<void> ativarListenersCallkitIncoming() async {
       switch (event.event) {
         case Event.actionCallAccept:
           await FlutterCallkitIncoming.endAllCalls();
-          //print('-----------------------------------');
-          //print('aceitou a chamada  =   ${event.body}');
-          //print('id do chamado = ${event.body!['id']}');
-          //print('-----------------------------------');
           await postAtualizarStatusChamadoBackground(
             inCodRecordChamado: event.body!['id'],
             inStatusChamado: 'accepted',
@@ -165,10 +161,6 @@ Future<void> ativarListenersCallkitIncoming() async {
           break;
         case Event.actionCallDecline:
           await FlutterCallkitIncoming.endAllCalls();
-          //print('-----------------------------------');
-          //print('recusou a chamada  =  ${event.body}');
-          //print('id do chamado = ${event.body!['id']}');
-          //print('-----------------------------------');
           await postAtualizarStatusChamadoBackground(
             inCodRecordChamado: event.body!['id'],
             inStatusChamado: 'not_answered',
@@ -176,10 +168,6 @@ Future<void> ativarListenersCallkitIncoming() async {
           break;
         case Event.actionCallTimeout:
           await FlutterCallkitIncoming.endAllCalls();
-          //print('-----------------------------------');
-          //print('timeout da chamada  =  ${event.body}');
-          //print('id do chamado = ${event.body!['id']}');
-          //print('-----------------------------------');
           await postAtualizarStatusChamadoBackground(
             inCodRecordChamado: event.body!['id'],
             inStatusChamado: 'not_answered',

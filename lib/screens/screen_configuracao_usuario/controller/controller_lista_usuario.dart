@@ -8,6 +8,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/get/get_busca_lista_parametros.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_completa_cadastro_usuarios.dart';
+import 'package:nexel/comunicacao_api/post/post_adicionar_user_screen.dart';
 import 'package:nexel/comunicacao_api/post/post_atualizar_parametros_usuario.dart';
 import 'package:nexel/comunicacao_api/post/post_criar_novo_usuario.dart';
 import 'package:nexel/models/model_parametros.dart';
@@ -71,6 +72,9 @@ class ControllerCadastroUsuario extends GetxController {
     erroLeitura = false;
 
     atualizarListaUsuarios();
+
+    enviarAtualizacaoScreen(descricaoScreen: 'ScreenCadastroUsuario');
+
   }
 
   //

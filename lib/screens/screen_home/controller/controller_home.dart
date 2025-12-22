@@ -9,6 +9,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:nexel/comunicacao_api/post/post_adicionar_user_screen.dart';
 import 'package:nexel/comunicacao_api/post/post_atualizar_imagem_profile.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/preferences/preferences_limpar.dart';
@@ -38,6 +39,7 @@ class ControllerHome extends GetxController {
     super.onInit();
     print('onInit home: $hashCode');
     inicializarVariaveis();
+    enviarAtualizacaoScreen(descricaoScreen: 'ScreenHome');
   }
 
   //

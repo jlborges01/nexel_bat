@@ -12,6 +12,7 @@ import 'package:nexel/comunicacao_api/get/get_lista_completa_chamado.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_completa_usuarios_chamado.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_estrutura.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_chamado.dart';
+import 'package:nexel/comunicacao_api/post/post_adicionar_user_screen.dart';
 import 'package:nexel/comunicacao_api/post/post_atualizar_status_chamado.dart';
 import 'package:nexel/comunicacao_api/post/post_enviar_imagem_chamado.dart';
 import 'package:nexel/main.dart';
@@ -31,6 +32,10 @@ import 'package:nexel/widget_comum/widget_dialog_aguarde.dart';
 class ControllerChamado extends GetxController {
   //
   static ControllerChamado get to => Get.find();
+
+  final String nomeTelaChamando;
+
+  ControllerChamado({required this.nomeTelaChamando});
 
   //
   //------------------------------------------
@@ -86,8 +91,15 @@ class ControllerChamado extends GetxController {
     print('iniciou o controller lista chamado [$hashCode]');
     Globais.chamadoSelecionadoParaConsulta = EstruturaChamado();
     Globais.listaArquivosAnexados = [];
-    carregarListaChamados();
-    carregarListaEstrutura();
+    if(nomeTelaChamando == 'ScreenListaChamado'){
+      enviarAtualizacaoScreen(descricaoScreen: 'ScreenListaChamado');
+      carregarListaChamados();
+    }
+
+    if(nomeTelaChamando == 'ScreenAberturaChamado'){
+      enviarAtualizacaoScreen(descricaoScreen: 'ScreenAberturaChamado');
+      carregarListaEstrutura();
+    }
   }
 
   //
@@ -143,7 +155,7 @@ class ControllerChamado extends GetxController {
         chamado.nomeUsuarioEnderecado = jsonChamados[x]['nome_usuario_enderecado'];
         chamado.codRecordGrupoSolucionador = jsonChamados[x]['cod_record_grupo_solucionador'];
         chamado.desGrupoSolucionadorEnderecado =
-            jsonChamados[x]['des_grupo_solucionador_enderecado'];
+        jsonChamados[x]['des_grupo_solucionador_enderecado'];
         chamado.indStatus = jsonChamados[x]['ind_status'];
         chamado.dttAceite = jsonChamados[x]['dtt_aceite'];
         chamado.dttStart = jsonChamados[x]['dtt_start'];
@@ -513,24 +525,22 @@ class ControllerChamado extends GetxController {
 
         String respostaServidor = await getBuscarDetalheChamado();
 
-        if( respostaServidor != 'erro' && respostaServidor.isNotEmpty && respostaServidor != '[]' ){
-
+        if (respostaServidor != 'erro' && respostaServidor.isNotEmpty && respostaServidor != '[]') {
           List<dynamic> detalheChamado = json.decode(respostaServidor);
 
-          if( detalheChamado[0]['ind_status'] == 'accepted' ){
+          if (detalheChamado[0]['ind_status'] == 'accepted') {
             aguardandoAceite = false;
             Get.back();
             dialogChamadoAceito(context);
             return;
           }
 
-          if( detalheChamado[0]['ind_status'] == 'not_answered' ){
+          if (detalheChamado[0]['ind_status'] == 'not_answered') {
             aguardandoAceite = false;
             update(['aberturaChamado']);
             dialogChamadoRejeitado(context);
             return;
           }
-
         }
 
         tempoAguardandoAtendimento--;
@@ -541,9 +551,7 @@ class ControllerChamado extends GetxController {
           aguardandoAceite = false;
           update(['aberturaChamado']);
           dialogChamadoNaoAceito(context);
-        }else{
-        }
-
+        } else {}
       }
     } catch (e) {
       print('erro loopAguardarAceiteChamado: $e');
@@ -664,8 +672,6 @@ class ControllerChamado extends GetxController {
       update(['aberturaChamado']);
     }
   }
-
-
 
 
 }

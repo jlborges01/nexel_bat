@@ -35,7 +35,7 @@ class ScreenListaChamado extends StatelessWidget {
     print('largura da tela = [$larguraTela]');
     //
     return GetBuilder<ControllerChamado>(
-      init: ControllerChamado(),
+      init: ControllerChamado(nomeTelaChamando: 'ScreenListaChamado'),
       builder: (ctl) => Scaffold(
         backgroundColor: Globais.corBackgroundScaffold,
         //appBar: appBar(context),

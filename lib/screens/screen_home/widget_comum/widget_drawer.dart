@@ -2,8 +2,10 @@
 //
 //
 //---------------------------------------
+import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:nexel/main.dart';
+import 'package:nexel/preferences/preferences_limpar.dart';
 import 'package:nexel/screens/screen_home/controller/controller_home.dart';
 import 'package:nexel/screens/screen_home/widget_comum/widget_popup_alterar_senha_atual_horizontal.dart';
 import 'package:get/get.dart';
@@ -62,6 +64,35 @@ Widget buildDrawer(BuildContext context) {
                     }
                   }, //
                 ),
+
+                ListTile(
+                  leading: Icon(Icons.dns_outlined),
+                  title: Text("Trocar servidor"),
+                  onTap: () {
+                    AwesomeDialog(
+                      context: context,
+                      dialogType: DialogType.question,
+                      width: 500,
+                      headerAnimationLoop: false,
+                      animType: AnimType.rightSlide,
+                      showCloseIcon: true,
+                      closeIcon: const Icon(Icons.close_fullscreen_outlined),
+                      title: '',
+                      desc: 'realmente deseja trocar o servidor de comunicação?'.tr,
+                      onDismissCallback: (type) {},
+                      btnCancelOnPress: () {
+                        print('cancelar');
+                      },
+                      btnOkOnPress: () async {
+                        await limparPreferences();
+                        Get.offNamed('/servidor');
+                      },
+                      btnCancelText: 't_009'.tr,
+                      btnOkText: 't_008'.tr,
+                    ).show();
+                  },
+                ),
+
                 ListTile(
                   leading: Icon(Icons.exit_to_app),
                   title: Text("Logout"),

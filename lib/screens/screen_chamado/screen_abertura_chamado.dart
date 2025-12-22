@@ -38,7 +38,7 @@ class ScreenAberturaChamado extends StatelessWidget {
             appBarPersonalizado(context),
             GetBuilder<ControllerChamado>(
               id: 'aberturaChamado',
-              init: ControllerChamado(),
+              init: ControllerChamado( nomeTelaChamando: 'ScreenAberturaChamado'),
               builder: (ctl) => Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [

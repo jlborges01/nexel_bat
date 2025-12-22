@@ -5,6 +5,7 @@ import 'dart:convert';
 
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/get/get_busca_valores_performance.dart';
+import 'package:nexel/comunicacao_api/post/post_adicionar_user_screen.dart';
 import 'package:nexel/models/model_performance.dart';
 
 //
@@ -36,6 +37,8 @@ class ControllerPerformance extends GetxController {
     super.onInit();
     print('iniciou o controller estrutura [$hashCode]');
     buscarValoresPerformance();
+    enviarAtualizacaoScreen(descricaoScreen: 'ScreenPerformance');
+
   }
 
   //

@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/get/get_busca_detalhe_mensagem.dart';
 import 'package:nexel/comunicacao_api/get/get_buscar_lista_notificacao.dart';
+import 'package:nexel/comunicacao_api/post/post_adicionar_user_screen.dart';
 import 'package:nexel/comunicacao_api/post/post_excluir_notificacao.dart';
 import 'package:nexel/comunicacao_api/post/post_excluir_todas_notificacao.dart';
 import 'package:nexel/models/model_mensagem.dart';
@@ -42,6 +43,8 @@ class ControllerListaNotificacao extends GetxController {
     super.onInit();
     print('iniciou o controller lista notificacao');
     buscaListaNotificacao();
+    enviarAtualizacaoScreen(descricaoScreen: 'ScreenListaNotificacao');
+
   }
 
   //

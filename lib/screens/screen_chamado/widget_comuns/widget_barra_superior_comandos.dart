@@ -1,83 +1,67 @@
+// Dart
 //
-//
-//---------------------------------------------
-import 'package:flutter/material.dart';
+// Barra superior com comandos utilizados na tela de chamado.
+// Cada botão possui ícone, label (com tradução via GetX) e ação placeholder (print).
+// Mantive a estrutura original e os estilos já aplicados no código.
 
-//
-//
-//---------------------------------------------
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
+
+// Retorna um widget contendo uma linha de botões com espaçamento uniforme.
+// A altura global do container é controlada pelo SizedBox externo.
 Widget barraSuperiorComandos() {
   return SizedBox(
-    height: 100, //
+    height: 100, // Define a altura fixa da barra superior
     child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly, // Espaça os botões igualmente
       children: [
+        //
+        // Botão 1: Iniciar chamado
         SizedBox(
           width: 150,
-          child: ElevatedButton.icon(
-            onPressed: () {
+          child: customElevatedButton(
+            funcao: () {
               print('iniciar chamado');
             },
-            icon: const Icon(Icons.play_arrow),
-            label: Text('Iniciar'),
-            style: ButtonStyle(
-              shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-              ),
-              backgroundColor: WidgetStateProperty.all(const Color(0xFF0062C3)),
-              foregroundColor: WidgetStateProperty.all(const Color.fromARGB(255, 255, 255, 255)),
-            ),
+            texto: 't_168'.tr,
+            icone: Icon(Icons.play_arrow),
           ),
         ),
+
+        // Botão 2: Parar chamado
         SizedBox(
           width: 150,
-          child: ElevatedButton.icon(
-            onPressed: () {
-              print('parar');
+          child: customElevatedButton(
+            funcao: () {
+              print('parar chamado');
             },
-            icon: const Icon(Icons.stop),
-            label: Text('Parar'),
-            style: ButtonStyle(
-              shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-              ),
-              backgroundColor: WidgetStateProperty.all(const Color(0xFF0062C3)),
-              foregroundColor: WidgetStateProperty.all(const Color.fromARGB(255, 255, 255, 255)),
-            ),
+            texto: 't_169'.tr,
+            icone: Icon(Icons.stop),
           ),
         ),
+
+        // Botão 3: Deletar chamado
         SizedBox(
           width: 150,
-          child: ElevatedButton.icon(
-            onPressed: () {
-              print('iniciar chamado');
+          child: customElevatedButton(
+            funcao: () {
+              print('excluir chamado');
             },
-            icon: const Icon(Icons.delete),
-            label: Text('Excluir'),
-            style: ButtonStyle(
-              shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-              ),
-              backgroundColor: WidgetStateProperty.all(const Color(0xFF0062C3)),
-              foregroundColor: WidgetStateProperty.all(const Color.fromARGB(255, 255, 255, 255)),
-            ),
+            texto: 't_170'.tr,
+            icone: Icon(Icons.delete_forever),
           ),
         ),
+
+        // Botão 4: encaminhar para outra pessoa
         SizedBox(
           width: 150,
-          child: ElevatedButton.icon(
-            onPressed: () {
-              print('iniciar chamado');
+          child: customElevatedButton(
+            funcao: () {
+              print('encaminhar chamado');
             },
-            icon: const Icon(Icons.send_rounded),
-            label: Text('Encaminhar'),
-            style: ButtonStyle(
-              shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-              ),
-              backgroundColor: WidgetStateProperty.all(const Color(0xFF0062C3)),
-              foregroundColor: WidgetStateProperty.all(const Color.fromARGB(255, 255, 255, 255)),
-            ),
+            texto: 't_171'.tr,
+            icone: Icon(Icons.send_rounded),
           ),
         ),
       ],

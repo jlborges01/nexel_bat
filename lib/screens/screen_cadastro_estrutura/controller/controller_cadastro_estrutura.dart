@@ -8,6 +8,7 @@ import 'package:nexel/comunicacao_api/get/get_busca_cadastro_fabricas.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_cadastro_departamento.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_cadastro_equipamento.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_cadastro_fabrica.dart';
+import 'package:nexel/comunicacao_api/post/post_adicionar_user_screen.dart';
 import 'package:nexel/comunicacao_api/post/post_alterar_cadastro_departamento.dart';
 import 'package:nexel/comunicacao_api/post/post_alterar_cadastro_fabrica.dart';
 import 'package:nexel/comunicacao_api/post/post_alterar_cadastro_workcenter.dart';
@@ -76,6 +77,7 @@ class ControllerEstrutura extends GetxController {
     print('iniciou o controller estrutura [$hashCode]');
     carregandoListaFabrica = true;
     carregarListaFabricas();
+    enviarAtualizacaoScreen(descricaoScreen: 'ScreenCadastroEstrutura');
   }
 
   //
