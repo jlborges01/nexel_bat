@@ -55,7 +55,7 @@ Widget listaUsuarios() {
                             ctl.usuarioSelecionadoEmail.text = user.email.toString();
                             ctl.usuarioSelecionadoAtivo = user.indActive.toString() == '1';
 
-                            //await ctl.buscaListaParametros();
+                            await ctl.buscaListaParametros();
 
                             ctl.update(['cabecalhoUsuarioSelecionado']);
 

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_popup_alterar_senha.dart';
+import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_popup_configurar_atendimento.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_popup_configurar_fabrica.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_popup_configurar_menu.dart';
 import 'package:nexel/widget_comum/widget_awesome_warning.dart';
@@ -155,6 +156,21 @@ Widget cabecalhoUsuarioSelecionado(BuildContext context) {
               Icon(Icons.menu, size: 40),
               SizedBox(width: 20),
               TextoSimples(texto: 't_136'.tr, tamanho: 17),
+            ],
+          ),
+        ),
+        SizedBox(height: 20),
+        GestureDetector(
+          onTap: () {
+            if (ctl.indexUsuarioSelecionado != -1) {
+              popupConfigurarAtendimento(context);
+            }
+          },
+          child: Row(
+            children: [
+              Icon(Icons.pan_tool_sharp, size: 40),
+              SizedBox(width: 20),
+              TextoSimples(texto: 't_172'.tr, tamanho: 17),
             ],
           ),
         ),

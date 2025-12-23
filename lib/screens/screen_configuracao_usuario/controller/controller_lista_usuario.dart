@@ -43,6 +43,7 @@ class ControllerCadastroUsuario extends GetxController {
   List<ParametrosModel> listaParametrosFabrica = [];
   List<ParametrosModel> listaParametrosMenu = [];
   List<ParametrosModel> listaParametrosSolucionadores = [];
+  List<ParametrosModel> listaParametrosAtendimento = [];
 
   //
   //
@@ -161,6 +162,7 @@ class ControllerCadastroUsuario extends GetxController {
       listaParametrosFabrica.clear();
       listaParametrosMenu.clear();
       listaParametrosSolucionadores.clear();
+      listaParametrosAtendimento.clear();
 
       // aguarda a resposta da API
       String respostaServidor = await getBuscaListaParametros(
@@ -210,6 +212,16 @@ class ControllerCadastroUsuario extends GetxController {
           solucionador.valValorOriginal = jsonParametros[x]['val_valor'] == '1' ? true : false;
           listaParametrosSolucionadores.add(solucionador);
         }
+
+        if (jsonParametros[x]['val_grupo'] == 'atendimento') {
+          ParametrosModel atendimento = ParametrosModel();
+          atendimento.codRecordParametro = jsonParametros[x]['cod_record_parametro'];
+          atendimento.desParametro = jsonParametros[x]['des_parametro'];
+          atendimento.valValor = jsonParametros[x]['val_valor'] == '1' ? true : false;
+          atendimento.valValorOriginal = jsonParametros[x]['val_valor'] == '1' ? true : false;
+          listaParametrosAtendimento.add(atendimento);
+        }
+
 
         //
       }
@@ -315,4 +327,29 @@ class ControllerCadastroUsuario extends GetxController {
       print('erro atualizarParametroMenu: $e');
     }
   }
+
+
+  //
+  //
+  //-----------------------------------------------
+  Future<void> atualizarParametroAtendimento() async {
+    try {
+      for (int x = 0; x < listaParametrosAtendimento.length; x++) {
+        if (listaParametrosAtendimento[x].valValor != listaParametrosAtendimento[x].valValorOriginal) {
+          listaParametrosAtendimento[x].valValorOriginal = listaParametrosAtendimento[x].valValor;
+          await atualizarParametrosUsuario(
+            codRecordUser: usuarioSelecionadoCodRecord,
+            codRecordParametro: listaParametrosAtendimento[x].codRecordParametro,
+            indSelecao: listaParametrosAtendimento[x].valValor,
+          );
+        }
+      }
+    } catch (e) {
+      print('erro atualizarParametroAtendimento: $e');
+    }
+  }
+
+//
+//
+
 }
