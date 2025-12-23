@@ -9,7 +9,7 @@ import 'package:nexel/main.dart';
 //
 //
 //---------------------------------------------------
-Future<String> getListaCompletaUsuariosChamado() async {
+Future<String> getListaCompletaUsuariosChamado({required String codRecordDepartamento}) async {
   //
   String retorno = '';
 
@@ -20,6 +20,7 @@ Future<String> getListaCompletaUsuariosChamado() async {
       "nomeDevice": usuario.nomeDevice,
       "ipDevice": usuario.ipDevice,
       "codRecordUser": usuario.codRecord,
+      "codRecordDepartamento": codRecordDepartamento,
     };
 
     //

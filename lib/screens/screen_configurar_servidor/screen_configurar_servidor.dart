@@ -49,7 +49,6 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
   //
   @override
   Widget build(BuildContext context) {
-
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
         statusBarColor: Colors.transparent, // Mantém a barra transparente
@@ -57,82 +56,94 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
       ),
     );
 
-    return Scaffold(
-      backgroundColor: Globais.corAppBar,
-      body: listaCamposConfiguracao(),
-    );
+    return Scaffold(backgroundColor: Globais.corAppBar, body: listaCamposConfiguracao());
   }
 
   //
   //
   //
   Widget listaCamposConfiguracao() {
-    return Column(
-      children: [
-        //
-        //BandeiraIdiomas(),
-        SizedBox(
-          height: MediaQuery.of(context).size.height * 0.25,
-          child: Padding(
-            padding: const EdgeInsets.only(top: 15.0),
-            child: Center(
-              child: TextoSimples(texto: 'Nexel Server', tamanho: MediaQuery.of(context).size
-                  .width < 400 ? 30 : 50, cor: Colors.white),
-            ),
-          ),
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Globais.corAppBar, Colors.white, Globais.corAppBar],
+          stops: [
+            0.0,
+            0.7, // até 80% branco
+            1.0, // últimos 20% azul
+          ],
         ),
-
-        Expanded(
-          child: Container(
-            width: double.infinity,
-            padding: EdgeInsets.only(top: 10, left: 20.0, right: 20.0),
-            decoration: BoxDecoration(
-              color: Globais.corBackgroundScaffold,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(50),
-                //topRight: Radius.circular(50),
-              ),
-            ),
-            child: SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.only(left: MediaQuery.of(context).size.width <= 400 ? 10 :
-                200 ,  right: MediaQuery.of(context).size.width <= 400 ? 10 :
-                200, top: 70.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(left: 10.0),
-                      child: TextoSimples(texto: 'IP or Hostname server', tamanho: 12),
-                    ),
-                    EntradaDadosSimples(
-                      controllerServidor: controllerEnderecoServidor,
-                      iconeSufixo: Icon(Icons.dns_outlined),
-                    ),
-                    // Botão Entrar
-                    SizedBox(height: 30),
-                    ElevatedButton.icon(
-                      onPressed: () {
-                        salvarConfiguracao(context, controllerEnderecoServidor.text.trim());
-                      },
-                      icon: const Icon(Icons.save),
-                      label: Text('Save configuration'),
-                      style: ButtonStyle(
-                        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-                          RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
-                        ),
-                        backgroundColor: WidgetStateProperty.all(const Color(0xFF0062C3)),
-                        foregroundColor: WidgetStateProperty.all(const Color.fromARGB(255, 255, 255, 255)),
-                      ),
-                    ),
-                  ],
+      ),
+      child: Column(
+        children: [
+          //
+          //BandeiraIdiomas(),
+          SizedBox(
+            height: MediaQuery.of(context).size.height * 0.25,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 15.0),
+              child: Center(
+                child: TextoSimples(
+                  texto: 'Nexel Server',
+                  tamanho: MediaQuery.of(context).size.width < 400 ? 30 : 50,
+                  cor: Colors.white,
                 ),
               ),
             ),
           ),
-        ),
 
-      ],
+          Expanded(
+            child: Container(
+              width: double.infinity,
+              padding: EdgeInsets.only(top: 10, left: 20.0, right: 20.0),
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: EdgeInsets.only(
+                    left: MediaQuery.of(context).size.width <= 400 ? 10 : 200,
+                    right: MediaQuery.of(context).size.width <= 400 ? 10 : 200,
+                    top: 70.0,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10.0),
+                        child: TextoSimples(texto: 'IP or Hostname server', tamanho: 12),
+                      ),
+                      EntradaDadosSimples(
+                        controllerServidor: controllerEnderecoServidor,
+                        iconeSufixo: Icon(Icons.dns_outlined),
+                      ),
+                      // Botão Entrar
+                      SizedBox(height: 30),
+                      ElevatedButton.icon(
+                        onPressed: () {
+                          salvarConfiguracao(context, controllerEnderecoServidor.text.trim());
+                        },
+                        icon: const Icon(Icons.save),
+                        label: Text('Save configuration'),
+                        style: ButtonStyle(
+                          shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+                            RoundedRectangleBorder(borderRadius: BorderRadius.circular(10.0)),
+                          ),
+                          backgroundColor: WidgetStateProperty.all(const Color(0xFF0062C3)),
+                          foregroundColor: WidgetStateProperty.all(
+                            const Color.fromARGB(255, 255, 255, 255),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

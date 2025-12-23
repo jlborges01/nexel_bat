@@ -432,8 +432,8 @@ class ScreenAberturaChamado extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         //
-        Get.find<ControllerChamado>().buscarListaUsuarios();
-        popupListaPessoasAtenderChamado(context);
+        Get.find<ControllerChamado>().buscarListaUsuarios(context);
+        //popupListaPessoasAtenderChamado(context);
         //
       },
       child: Container(

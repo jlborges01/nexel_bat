@@ -128,7 +128,7 @@ void main() async {
       fallbackLocale: Locale(languageCode, countryCode),
       //
       debugShowCheckedModeBanner: false,
-      initialRoute: '/',
+      initialRoute: '/servidor',
       theme: ThemeData.light(),
       darkTheme: ThemeData.dark(),
       //

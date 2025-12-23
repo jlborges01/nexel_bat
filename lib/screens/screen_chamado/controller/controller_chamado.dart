@@ -23,6 +23,7 @@ import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_dialog_chamado_aceito.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_dialog_chamado_rejeitado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_dialog_comentario_chamado_nao_aceito.dart';
+import 'package:nexel/screens/screen_chamado/widget_comuns/widget_popup_lista_pessoas_atender_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_dialog_aguarde.dart';
 
@@ -91,12 +92,12 @@ class ControllerChamado extends GetxController {
     print('iniciou o controller lista chamado [$hashCode]');
     Globais.chamadoSelecionadoParaConsulta = EstruturaChamado();
     Globais.listaArquivosAnexados = [];
-    if(nomeTelaChamando == 'ScreenListaChamado'){
+    if (nomeTelaChamando == 'ScreenListaChamado') {
       enviarAtualizacaoScreen(descricaoScreen: 'ScreenListaChamado');
       carregarListaChamados();
     }
 
-    if(nomeTelaChamando == 'ScreenAberturaChamado'){
+    if (nomeTelaChamando == 'ScreenAberturaChamado') {
       enviarAtualizacaoScreen(descricaoScreen: 'ScreenAberturaChamado');
       carregarListaEstrutura();
     }
@@ -155,7 +156,7 @@ class ControllerChamado extends GetxController {
         chamado.nomeUsuarioEnderecado = jsonChamados[x]['nome_usuario_enderecado'];
         chamado.codRecordGrupoSolucionador = jsonChamados[x]['cod_record_grupo_solucionador'];
         chamado.desGrupoSolucionadorEnderecado =
-        jsonChamados[x]['des_grupo_solucionador_enderecado'];
+            jsonChamados[x]['des_grupo_solucionador_enderecado'];
         chamado.indStatus = jsonChamados[x]['ind_status'];
         chamado.dttAceite = jsonChamados[x]['dtt_aceite'];
         chamado.dttStart = jsonChamados[x]['dtt_start'];
@@ -603,8 +604,25 @@ class ControllerChamado extends GetxController {
   //
   //
   //
-  void buscarListaUsuarios() async {
+  void buscarListaUsuarios(BuildContext context) async {
     try {
+      if (codRecordDepartamentoSelecionado == null || codRecordWorkcenterSelecionado == '') {
+        await AwesomeDialog(
+          context: Get.context!,
+          dialogType: DialogType.warning,
+          width: 500,
+          headerAnimationLoop: false,
+          animType: AnimType.rightSlide,
+          showCloseIcon: true,
+          closeIcon: const Icon(Icons.close_fullscreen_outlined),
+          title: '',
+          desc: 't_175'.tr,
+          onDismissCallback: (type) {},
+          btnOkOnPress: () {},
+        ).show();
+        return;
+      }
+
       //
       aguardeCarregandoListaUsuarios = true;
       searchController.text = '';
@@ -614,7 +632,9 @@ class ControllerChamado extends GetxController {
       listaUsuariosChamado.clear();
 
       // aguarda a resposta da API
-      String respostaServidor = await getListaCompletaUsuariosChamado();
+      String respostaServidor = await getListaCompletaUsuariosChamado(
+        codRecordDepartamento: codRecordDepartamentoSelecionado!,
+      );
 
       //
       // resposta com erro
@@ -636,9 +656,9 @@ class ControllerChamado extends GetxController {
         user.indActive = jsonUsuarios[x]['ind_active'];
         //user.profile = jsonUsuarios[x]['profile'];
 
-        if (user.codRecord != usuario.codRecord) {
+        //if (user.codRecord != usuario.codRecord) {
           listaUsuariosChamado.add(user);
-        }
+        //}
       }
 
       listaUsuariosChamadoFiltrada = List.from(listaUsuariosChamado);
@@ -646,6 +666,8 @@ class ControllerChamado extends GetxController {
       aguardeCarregandoListaUsuarios = false;
 
       update(['listaPessoasAssociarChamado']);
+
+      popupListaPessoasAtenderChamado(context);
 
       //
     } catch (e) {
@@ -664,14 +686,9 @@ class ControllerChamado extends GetxController {
     } else {
       // post para atualizar o chamado como cancelado pelo usuario
       //postChamadoCanceladoPeloUsuario();
-      postAtualizarStatusChamado(
-        inComentario: '',
-        inStatus: 'canceled_user',
-      );
+      postAtualizarStatusChamado(inComentario: '', inStatus: 'canceled_user');
       aguardandoAceite = false;
       update(['aberturaChamado']);
     }
   }
-
-
 }

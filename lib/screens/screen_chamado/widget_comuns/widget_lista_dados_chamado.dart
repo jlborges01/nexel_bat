@@ -25,7 +25,7 @@ Widget dadosDoChamado(EstruturaChamado chamado) {
             //
             textoResponsavel(chamado.nomeUsuarioEnderecado),
             //
-            textoComentario(chamado.desComentario),
+            textoMotivoChamado(chamado.desMotivoChamado),
             //
             textoStatus(chamado.indStatus),
             //
@@ -75,14 +75,14 @@ Widget textoResponsavel(String responsavel) {
 //
 //
 //
-Widget textoComentario(String comentario) {
+Widget textoMotivoChamado(String motivoChamado) {
   return Row(
     children: [
       SizedBox(
         width: 80,
         child: TextoSimples(texto: 't_068'.tr, tamanho: 12, bold: false), // label
       ),
-      TextoSimples(texto: comentario, tamanho: 14, bold: false),
+      TextoSimples(texto: motivoChamado, tamanho: 14, bold: false),
     ],
   );
 }
