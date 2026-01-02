@@ -15,7 +15,6 @@ import 'package:nexel/comunicacao_api/post/post_adicionar_chamado.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_user_screen.dart';
 import 'package:nexel/comunicacao_api/post/post_atualizar_status_chamado.dart';
 import 'package:nexel/comunicacao_api/post/post_enviar_imagem_chamado.dart';
-import 'package:nexel/main.dart';
 import 'package:nexel/models/model_chamado.dart';
 import 'package:nexel/models/model_estrutura_chamado.dart';
 import 'package:nexel/models/model_imagem_selecionada.dart';

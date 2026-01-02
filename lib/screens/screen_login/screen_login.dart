@@ -129,18 +129,16 @@ class _ScreenLoginState extends State<ScreenLogin> {
             ),
             child: Column(
               children: [
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.25,
-                  child: Padding(
-                    padding: const EdgeInsets.only(top: 15.0),
-                    child: Center(
-                      child: TextoSimples(
-                        texto: 'Login Nexel',
-                        tamanho: MediaQuery.of(context).size.width < 400 ? 30 : 50,
-                        cor: Colors.white,
-                      ),
-                    ),
+                Padding(
+                  padding: const EdgeInsets.only(top: 60.0, bottom: 20.0),
+                  child: Center(
+                    child: Image.asset('lib/assets/logo-bat-branco.png', height: 80),
                   ),
+                ),
+                TextoSimples(
+                  texto: 'Login Nexel',
+                  tamanho: MediaQuery.of(context).size.width < 400 ? 30 : 50,
+                  cor: Colors.white,
                 ),
                 Expanded(
                   child: Container(

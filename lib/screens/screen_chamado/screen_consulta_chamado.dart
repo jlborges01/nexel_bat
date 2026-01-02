@@ -4,6 +4,7 @@
 //
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nexel/screens/screen_chamado/widget_comuns/widget_barra_superior_comandos.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_detalhe_chamado_selecionado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 
@@ -26,6 +27,7 @@ class ScreenConsultaChamado extends StatelessWidget {
       body: Column(
         children: [
           appBarPersonalizado(context),
+          barraSuperiorComandos(context),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.only(left: 20.0, right: 20.0),

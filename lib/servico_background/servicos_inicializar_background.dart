@@ -21,7 +21,7 @@ Future<void> initializeBackgroundService() async {
     await service.configure(
       androidConfiguration: AndroidConfiguration(
         onStart: onStart,
-        autoStart: true, // deixa só o autoStart
+        autoStart: false, // deixa só o autoStart
         isForegroundMode: true,
         autoStartOnBoot: false,
         notificationChannelId: kServiceChannelId,
@@ -31,7 +31,7 @@ Future<void> initializeBackgroundService() async {
       iosConfiguration: IosConfiguration(onForeground: onStart, onBackground: onIosBackground),
     );
 
-    //service.startService();
+    await service.startService();
 
   } catch (e) {
     print('erro initializeBackgroundService(): $e');

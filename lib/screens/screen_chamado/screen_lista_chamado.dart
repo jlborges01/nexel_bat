@@ -46,7 +46,7 @@ class ScreenListaChamado extends StatelessWidget {
             //
             larguraTela <= 880
                 ? Expanded(child: listaChamadoDispositivoVertical())
-                : Expanded(child: listaChamadoDispositivoTablet()),
+                : Expanded(child: listaChamadoDispositivoTablet(context)),
           ],
         ),
       ),
@@ -64,7 +64,7 @@ class ScreenListaChamado extends StatelessWidget {
   //
   //
   //
-  Widget listaChamadoDispositivoTablet() {
+  Widget listaChamadoDispositivoTablet(BuildContext context) {
     //
     return Row(
       mainAxisSize: MainAxisSize.max,
@@ -84,7 +84,7 @@ class ScreenListaChamado extends StatelessWidget {
           child: Column(
             children: [
               //
-              barraSuperiorComandos(),
+              barraSuperiorComandos(context),
 
               //
               Divider(height: 1, color: const Color.fromARGB(255, 202, 201, 201)),

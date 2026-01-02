@@ -4,14 +4,9 @@
 //
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:nexel/screens/screen_login/methods/screen_login_validar_login.dart';
-import 'package:nexel/servico_text_translation/mostrar_bandeira_idioma_selecionado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
-import 'package:nexel/widget_comum/widget_entrada_dados_password.dart';
 import 'package:nexel/widget_comum/widget_entrada_dados_simples.dart';
 import 'package:nexel/widget_comum/widget_texto_simples.dart';
-import 'package:get/get.dart';
 
 //
 //
@@ -21,7 +16,7 @@ class Teste extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var userController = TextEditingController(text: '10.42.34.186');
-    final passwordController = TextEditingController(text: '1');
+    //final passwordController = TextEditingController(text: '1');
 
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(

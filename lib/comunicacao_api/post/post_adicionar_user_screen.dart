@@ -26,7 +26,7 @@ void enviarAtualizacaoScreen({
 
     String url = '/nexel/usuario/navegacaotela';
 
-    String resposta = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
+    await chamarApiPost(bodySend, url, usuario.token ?? '', false);
 
     //
   } catch (e) {

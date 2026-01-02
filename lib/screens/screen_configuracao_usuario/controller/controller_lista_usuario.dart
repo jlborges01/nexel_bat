@@ -44,6 +44,7 @@ class ControllerCadastroUsuario extends GetxController {
   List<ParametrosModel> listaParametrosMenu = [];
   List<ParametrosModel> listaParametrosSolucionadores = [];
   List<ParametrosModel> listaParametrosAtendimento = [];
+  List<ParametrosModel> listaParametrosGerais = [];
 
   //
   //
@@ -163,6 +164,8 @@ class ControllerCadastroUsuario extends GetxController {
       listaParametrosMenu.clear();
       listaParametrosSolucionadores.clear();
       listaParametrosAtendimento.clear();
+      listaParametrosGerais.clear();
+
 
       // aguarda a resposta da API
       String respostaServidor = await getBuscaListaParametros(
@@ -222,6 +225,15 @@ class ControllerCadastroUsuario extends GetxController {
           listaParametrosAtendimento.add(atendimento);
         }
 
+        if (jsonParametros[x]['val_grupo'] == 'gerais') {
+          ParametrosModel gerais = ParametrosModel();
+          gerais.codRecordParametro = jsonParametros[x]['cod_record_parametro'];
+          String descricao = jsonParametros[x]['des_parametro'];
+          gerais.desParametro = descricao.tr;
+          gerais.valValor = jsonParametros[x]['val_valor'] == '1' ? true : false;
+          gerais.valValorOriginal = jsonParametros[x]['val_valor'] == '1' ? true : false;
+          listaParametrosGerais.add(gerais);
+        }
 
         //
       }
@@ -349,7 +361,28 @@ class ControllerCadastroUsuario extends GetxController {
     }
   }
 
-//
+
+  //
+  //
+  //-----------------------------------------------
+  Future<void> atualizarParametroGerais() async {
+    try {
+      for (int x = 0; x < listaParametrosGerais.length; x++) {
+        if (listaParametrosGerais[x].valValor != listaParametrosGerais[x].valValorOriginal) {
+          listaParametrosGerais[x].valValorOriginal = listaParametrosGerais[x].valValor;
+          await atualizarParametrosUsuario(
+            codRecordUser: usuarioSelecionadoCodRecord,
+            codRecordParametro: listaParametrosGerais[x].codRecordParametro,
+            indSelecao: listaParametrosGerais[x].valValor,
+          );
+        }
+      }
+    } catch (e) {
+      print('erro atualizarParametroGerais: $e');
+    }
+  }
+
+  //
 //
 
 }

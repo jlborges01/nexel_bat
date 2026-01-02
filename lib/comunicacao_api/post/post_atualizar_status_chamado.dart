@@ -10,7 +10,8 @@ import 'package:nexel/utils/variaveis_globais.dart';
 //
 //
 //--------------------------------------------------------------
-Future<void> postAtualizarStatusChamado({ required String inComentario , required String inStatus})
+Future<String> postAtualizarStatusChamado({ required String inComentario , required String
+inStatus})
 async {
   //
   try {
@@ -35,11 +36,15 @@ async {
     //
     // valida a resposta da API
     if (respostaServidor == 'erro' || respostaServidor == 'falha') {
-      return;
+      return respostaServidor;
     }
+
+    return respostaServidor;
+
     //
   } catch (e) {
     print('erro: [$e]');
+    return 'erro';
   }
   //
 }

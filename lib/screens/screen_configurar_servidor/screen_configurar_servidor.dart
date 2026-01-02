@@ -5,7 +5,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
-import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
 import 'package:nexel/screens/screen_configurar_servidor/methods/screen_servidor_methods.dart';
 import 'package:nexel/widget_comum/widget_entrada_dados_simples.dart';
 import 'package:nexel/widget_comum/widget_texto_simples.dart';
@@ -82,18 +81,16 @@ class _ScreenConfigurarServidorState extends State<ScreenConfigurarServidor> {
         children: [
           //
           //BandeiraIdiomas(),
-          SizedBox(
-            height: MediaQuery.of(context).size.height * 0.25,
-            child: Padding(
-              padding: const EdgeInsets.only(top: 15.0),
-              child: Center(
-                child: TextoSimples(
-                  texto: 'Nexel Server',
-                  tamanho: MediaQuery.of(context).size.width < 400 ? 30 : 50,
-                  cor: Colors.white,
-                ),
-              ),
+          Padding(
+            padding: const EdgeInsets.only(top: 60.0, bottom: 20.0),
+            child: Center(
+              child: Image.asset('lib/assets/logo-bat-branco.png', height: 80),
             ),
+          ),
+          TextoSimples(
+            texto: 'Nexel Server',
+            tamanho: MediaQuery.of(context).size.width < 400 ? 30 : 50,
+            cor: Colors.white,
           ),
 
           Expanded(

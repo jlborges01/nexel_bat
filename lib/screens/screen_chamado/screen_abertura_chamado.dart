@@ -7,7 +7,6 @@ import 'package:get/get.dart';
 import 'package:nexel/screens/screen_chamado/controller/controller_chamado.dart';
 import 'package:nexel/screens/screen_chamado/method/method_selecionar_imagens_abertura_chamado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_container_aguardando_chamado.dart';
-import 'package:nexel/screens/screen_chamado/widget_comuns/widget_popup_lista_pessoas_atender_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
 import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
