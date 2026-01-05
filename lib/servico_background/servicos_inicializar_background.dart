@@ -18,6 +18,12 @@ Future<void> initializeBackgroundService() async {
   try {
     final service = FlutterBackgroundService();
 
+    // garante que não existe instância antiga
+    if (await service.isRunning()) {
+      service.invoke("stopService");
+      await Future.delayed(const Duration(milliseconds: 300));
+    }
+
     await service.configure(
       androidConfiguration: AndroidConfiguration(
         onStart: onStart,

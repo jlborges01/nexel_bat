@@ -15,6 +15,8 @@ class Usuario {
   String? nomeDevice = '';
   String? ipDevice = '';
   String? indActive = '';
+  String? codRecordDepartamento = '';
+  String? codRecordWorkcenter = '';
 
   Usuario({
     this.codRecord,

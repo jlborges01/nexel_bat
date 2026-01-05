@@ -44,9 +44,6 @@ Widget listaUsuarios() {
                           onTap: () async {
                             //
 
-                            print('entrou aqui');
-
-                            //
                             mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_167'.tr);
 
                             ctl.usuarioSelecionadoCodRecord = user.codRecord.toString();
@@ -54,6 +51,18 @@ Widget listaUsuarios() {
                             ctl.usuarioSelecionadoNome.text = user.nomeUsuario.toString();
                             ctl.usuarioSelecionadoEmail.text = user.email.toString();
                             ctl.usuarioSelecionadoAtivo = user.indActive.toString() == '1';
+                            ctl.codRecordFabricaSelecionada = user.codRecordFabrica.toString();
+
+                            await ctl.atualizarListaDepartamento();
+                            ctl.codRecordDepartamentoSelecionado = user.codRecordDepartamento.toString();
+
+                            print('codRecordDepartamentoSelecionado: ${ctl.codRecordDepartamentoSelecionado}');
+
+                            ctl.update(['dropDownDepartamento']);
+
+                            await ctl.atualizarListaWorkcenter();
+                            ctl.codRecordWorkcenterSelecionado = user.codRecordWorkcenter.toString();
+                            ctl.update(['dropDownWorkcenter']);
 
                             await ctl.buscaListaParametros();
 

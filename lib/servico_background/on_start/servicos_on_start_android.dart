@@ -96,7 +96,7 @@ void onStart(ServiceInstance service) async {
   //
   // Comandos
   //
-  service.on('stop').listen((_) async {
+  service.on('stopService').listen((_) async {
     continuarRodandoLoopPrincipal = false;
     await service.stopSelf();
   });

@@ -1,6 +1,8 @@
 //
 //
 //----------------------------------------------------------
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
@@ -12,6 +14,8 @@ import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_po
 import 'package:nexel/widget_comum/widget_awesome_warning.dart';
 import 'package:nexel/widget_comum/widget_entrada_dados_simples.dart';
 import 'package:nexel/widget_comum/widget_texto_simples.dart';
+
+double tamanhoFonte = 14.0;
 
 //
 //
@@ -71,12 +75,15 @@ Widget cabecalhoUsuarioSelecionado(BuildContext context) {
         Row(
           children: [
             SizedBox(width: 80, child: TextoSimples(texto: 't_052'.tr, tamanho: 12)),
-            Checkbox(
-              value: ctl.usuarioSelecionadoAtivo,
-              onChanged: (bool? novoValor) {
-                ctl.usuarioSelecionadoAtivo = novoValor ?? false;
-                ctl.update(['cabecalhoUsuarioSelecionado']);
-              },
+            SizedBox(
+              width: 20,
+              child: Checkbox(
+                value: ctl.usuarioSelecionadoAtivo,
+                onChanged: (bool? novoValor) {
+                  ctl.usuarioSelecionadoAtivo = novoValor ?? false;
+                  ctl.update(['cabecalhoUsuarioSelecionado']);
+                },
+              ),
             ),
           ],
         ),
@@ -103,14 +110,46 @@ Widget cabecalhoUsuarioSelecionado(BuildContext context) {
           ),
         ),
         //
+        SizedBox(height: 10),
+        //
+        Row(
+          children: [
+            SizedBox(width: 80, child: TextoSimples(texto: 't_047'.tr, tamanho: 12)),
+            dropDownFabrica(),
+          ],
+        ),
+        //
+        SizedBox(height: 10),
+        //
+        Row(
+          children: [
+            SizedBox(width: 80, child: TextoSimples(texto: 't_065'.tr, tamanho: 12)),
+            dropDownDepartamento(),
+          ],
+        ),
+        //
+        SizedBox(height: 10),
+        //
+        Row(
+          children: [
+            SizedBox(width: 80, child: TextoSimples(texto: 't_066'.tr, tamanho: 12)),
+            dropDownWorkcenter(),
+          ],
+        ),
+        //
         SizedBox(height: 20),
+        //
         SizedBox(
           width: 250,
           child: ElevatedButton.icon(
-            onPressed: () {
+            onPressed: () async {
               if (ctl.indexUsuarioSelecionado != -1) {
-                ctl.salvarAlteracaoCabecalho();
-                awesomeWarning(context, 't_023'.tr);
+                String resposta = await ctl.salvarAlteracaoCabecalho();
+                if (resposta == 'sucesso') {
+                  awesomeWarning(context, 't_023'.tr);
+                } else {
+                  awesomeWarning(context, 'erro ao atualizar cadastro usuario');
+                }
               }
             },
             icon: const Icon(Icons.save),
@@ -124,16 +163,15 @@ Widget cabecalhoUsuarioSelecionado(BuildContext context) {
             ),
           ),
         ),
+
         SizedBox(height: 10),
         Divider(height: 1),
         SizedBox(height: 10),
         GestureDetector(
           onTap: () async {
             if (ctl.indexUsuarioSelecionado != -1) {
-
               await ctl.buscaListaParametros();
 
-              // ignore: use_build_context_synchronously
               popupConfigurarFabrica(context);
             }
           },
@@ -192,6 +230,113 @@ Widget cabecalhoUsuarioSelecionado(BuildContext context) {
         ),
         SizedBox(height: 20),
       ],
+    ),
+  );
+}
+
+//
+//
+//----------------------------------------------
+Widget dropDownFabrica() {
+  return Expanded(
+    child: GetBuilder<ControllerCadastroUsuario>(
+      id: 'dropDownFabrica',
+      builder: (ctl) => Container(
+        height: 40,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border.all(color: Colors.grey, width: 0.3),
+          borderRadius: BorderRadius.circular(5),
+        ),
+        padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
+        child: DropdownButton<String>(
+          isExpanded: true,
+          value: ctl.listaFabrica.any((item) => item.value == ctl.codRecordFabricaSelecionada)
+              ? ctl.codRecordFabricaSelecionada
+              : null,
+          items: ctl.listaFabrica,
+          onChanged: (String? newValue) {
+            ctl.codRecordFabricaSelecionada = newValue;
+            ctl.update(['dropDownFabrica']);
+            ctl.atualizarListaDepartamento();
+          },
+          style: TextStyle(color: Colors.black, fontSize: tamanhoFonte, fontFamily: 'Roboto-Light'),
+          hint: TextoSimples(texto: '', tamanho: tamanhoFonte),
+          // Optional hint text
+          underline: SizedBox(),
+        ),
+      ),
+    ),
+  );
+}
+
+//
+//
+//----------------------------------------------
+Widget dropDownDepartamento() {
+  return Expanded(
+    child: GetBuilder<ControllerCadastroUsuario>(
+      id: 'dropDownDepartamento',
+      builder: (ctl) => Container(
+        height: 40,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border.all(color: Colors.grey, width: 0.3),
+          borderRadius: BorderRadius.circular(5),
+        ),
+        padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
+        child: DropdownButton<String>(
+          isExpanded: true,
+          value: ctl.listaDepartamento.any((item) => item.value == ctl.codRecordDepartamentoSelecionado)
+              ? ctl.codRecordDepartamentoSelecionado
+              : null,
+          items: ctl.listaDepartamento,
+          onChanged: (String? newValue) {
+            ctl.codRecordDepartamentoSelecionado = newValue;
+            ctl.update(['dropDownDepartamento']);
+            ctl.atualizarListaWorkcenter();
+          },
+          style: TextStyle(color: Colors.black, fontSize: tamanhoFonte, fontFamily: 'Roboto-Light'),
+          hint: TextoSimples(texto: '', tamanho: tamanhoFonte),
+          // Optional hint text
+          underline: SizedBox(),
+        ),
+      ),
+    ),
+  );
+}
+
+//
+//
+//----------------------------------------------
+Widget dropDownWorkcenter() {
+  return Expanded(
+    child: GetBuilder<ControllerCadastroUsuario>(
+      id: 'dropDownWorkcenter',
+      builder: (ctl) => Container(
+        height: 40,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          border: Border.all(color: Colors.grey, width: 0.3),
+          borderRadius: BorderRadius.circular(5),
+        ),
+        padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
+        child: DropdownButton<String>(
+          isExpanded: true,
+          value: ctl.listaWorkcenter.any((item) => item.value == ctl.codRecordWorkcenterSelecionado)
+              ? ctl.codRecordWorkcenterSelecionado
+              : null,
+          items: ctl.listaWorkcenter,
+          onChanged: (String? newValue) {
+            ctl.codRecordWorkcenterSelecionado = newValue;
+            ctl.update(['dropDownWorkcenter']);
+          },
+          style: TextStyle(color: Colors.black, fontSize: tamanhoFonte, fontFamily: 'Roboto-Light'),
+          hint: TextoSimples(texto: '', tamanho: tamanhoFonte),
+          // Optional hint text
+          underline: SizedBox(),
+        ),
+      ),
     ),
   );
 }

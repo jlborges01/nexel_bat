@@ -4,8 +4,11 @@
 //
 import 'dart:convert';
 import 'package:crypto/crypto.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nexel/comunicacao_api/get/get_busca_cadastro_departamento.dart';
+import 'package:nexel/comunicacao_api/get/get_busca_cadastro_fabricas.dart';
+import 'package:nexel/comunicacao_api/get/get_busca_cadastro_workcenter.dart';
 import 'package:nexel/comunicacao_api/get/get_busca_lista_parametros.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_completa_cadastro_usuarios.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_user_screen.dart';
@@ -14,6 +17,7 @@ import 'package:nexel/comunicacao_api/post/post_criar_novo_usuario.dart';
 import 'package:nexel/models/model_parametros.dart';
 import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/widget_comum/widget_awesome_warning.dart';
+import 'package:nexel/comunicacao_api/post/post_alterar_cadastro_usuario.dart';
 
 //
 //
@@ -57,7 +61,21 @@ class ControllerCadastroUsuario extends GetxController {
   bool usuarioAtivoCadastrar = false;
 
   //
+  //  dados fabrica / departamento / workcenter
   //--------------------------------------
+
+  List<DropdownMenuItem<String>> listaFabrica = [];
+  List<DropdownMenuItem<String>> listaDepartamento = [];
+  List<DropdownMenuItem<String>> listaWorkcenter = [];
+
+  String? codRecordFabricaSelecionada;
+  String? codRecordDepartamentoSelecionado;
+  String? codRecordWorkcenterSelecionado;
+
+  //
+  //
+  //
+  //
   @override
   void onInit() {
     super.onInit();
@@ -77,11 +95,13 @@ class ControllerCadastroUsuario extends GetxController {
 
     enviarAtualizacaoScreen(descricaoScreen: 'ScreenCadastroUsuario');
 
+    carregarListaFabricas();
   }
 
   //
   //
-  //----------------------------------------
+  //
+  //
   @override
   void onClose() {
     print('onClose()');
@@ -90,7 +110,8 @@ class ControllerCadastroUsuario extends GetxController {
 
   //
   //
-  //----------------------------------------
+  //
+  //
   void atualizarListaUsuarios() async {
     await buscaListaCompletaUsuarios();
   }
@@ -125,7 +146,9 @@ class ControllerCadastroUsuario extends GetxController {
       user.nomeUsuario = jsonUsuarios[x]['nome_usuario'];
       user.email = jsonUsuarios[x]['email'];
       user.indActive = jsonUsuarios[x]['ind_active'];
-      //user.profile = jsonUsuarios[x]['profile'];
+      user.codRecordFabrica = jsonUsuarios[x]['cod_record_fabrica'];
+      user.codRecordDepartamento = jsonUsuarios[x]['cod_record_departamento'];
+      user.codRecordWorkcenter = jsonUsuarios[x]['cod_record_workcenter'];
 
       listaUsuarioCompleta.add(user);
     }
@@ -141,21 +164,47 @@ class ControllerCadastroUsuario extends GetxController {
 
   //
   //
-  //--------------------------------------
-  void salvarAlteracaoCabecalho() {
-    listaUsuarioCompleta[indexUsuarioSelecionado].userLogin = usuarioSelecionadoLogin.text;
-    listaUsuarioCompleta[indexUsuarioSelecionado].nomeUsuario = usuarioSelecionadoNome.text;
-    listaUsuarioCompleta[indexUsuarioSelecionado].email = usuarioSelecionadoEmail.text;
-    listaUsuarioCompleta[indexUsuarioSelecionado].indActive = usuarioSelecionadoAtivo ? '1' : '0';
+  //
+  //
+  Future<String> salvarAlteracaoCabecalho() async {
+    try {
+      listaUsuarioCompleta[indexUsuarioSelecionado].userLogin = usuarioSelecionadoLogin.text;
+      listaUsuarioCompleta[indexUsuarioSelecionado].nomeUsuario = usuarioSelecionadoNome.text;
+      listaUsuarioCompleta[indexUsuarioSelecionado].email = usuarioSelecionadoEmail.text;
+      listaUsuarioCompleta[indexUsuarioSelecionado].indActive = usuarioSelecionadoAtivo ? '1' : '0';
+      listaUsuarioCompleta[indexUsuarioSelecionado].codRecordFabrica = codRecordFabricaSelecionada;
+      listaUsuarioCompleta[indexUsuarioSelecionado].codRecordDepartamento =
+          codRecordDepartamentoSelecionado;
+      listaUsuarioCompleta[indexUsuarioSelecionado].codRecordWorkcenter =
+          codRecordWorkcenterSelecionado;
 
-    update(['listaUsuarios']);
+      String resposta = await postAlterarCadastroUsuario(
+        inCodRecord: usuarioSelecionadoCodRecord,
+        inUserLogin: usuarioSelecionadoLogin.text,
+        inNomeUsuario: usuarioSelecionadoNome.text,
+        inEmailUsuario: usuarioSelecionadoEmail.text,
+        inIndActive: usuarioSelecionadoAtivo ? '1' : '0',
+        inCodRecordFabrica: codRecordFabricaSelecionada ?? '',
+        codRecordDepartamento: codRecordDepartamentoSelecionado ?? '',
+        codRecordWorkcenter: codRecordWorkcenterSelecionado ?? '',
+      );
+
+      print('salvarAlteracaoCabecalho resposta: $resposta');
+
+      update(['listaUsuarios']);
+
+      return resposta;
+      //
+    } catch (e) {
+      print('erro salvarAlteracaoCabecalho: $e');
+      return 'erro';
+    }
   }
 
-
   //
   //
   //
-  //-------------------------------------------------
+  //
   Future<void> buscaListaParametros() async {
     try {
       //
@@ -165,7 +214,6 @@ class ControllerCadastroUsuario extends GetxController {
       listaParametrosSolucionadores.clear();
       listaParametrosAtendimento.clear();
       listaParametrosGerais.clear();
-
 
       // aguarda a resposta da API
       String respostaServidor = await getBuscaListaParametros(
@@ -249,7 +297,8 @@ class ControllerCadastroUsuario extends GetxController {
 
   //
   //
-  //-----------------------------------------------------------
+  //
+  //
   void cadastrarUsuario(BuildContext context) async {
     //
     try {
@@ -302,7 +351,8 @@ class ControllerCadastroUsuario extends GetxController {
 
   //
   //
-  //-----------------------------------------------
+  //
+  //
   Future<void> atualizarParametroFabrica() async {
     try {
       for (int x = 0; x < listaParametrosFabrica.length; x++) {
@@ -322,7 +372,8 @@ class ControllerCadastroUsuario extends GetxController {
 
   //
   //
-  //-----------------------------------------------
+  //
+  //
   Future<void> atualizarParametroMenu() async {
     try {
       for (int x = 0; x < listaParametrosMenu.length; x++) {
@@ -340,14 +391,15 @@ class ControllerCadastroUsuario extends GetxController {
     }
   }
 
-
   //
   //
-  //-----------------------------------------------
+  //
+  //
   Future<void> atualizarParametroAtendimento() async {
     try {
       for (int x = 0; x < listaParametrosAtendimento.length; x++) {
-        if (listaParametrosAtendimento[x].valValor != listaParametrosAtendimento[x].valValorOriginal) {
+        if (listaParametrosAtendimento[x].valValor !=
+            listaParametrosAtendimento[x].valValorOriginal) {
           listaParametrosAtendimento[x].valValorOriginal = listaParametrosAtendimento[x].valValor;
           await atualizarParametrosUsuario(
             codRecordUser: usuarioSelecionadoCodRecord,
@@ -361,10 +413,10 @@ class ControllerCadastroUsuario extends GetxController {
     }
   }
 
-
   //
   //
-  //-----------------------------------------------
+  //
+  //
   Future<void> atualizarParametroGerais() async {
     try {
       for (int x = 0; x < listaParametrosGerais.length; x++) {
@@ -383,6 +435,125 @@ class ControllerCadastroUsuario extends GetxController {
   }
 
   //
-//
+  //
+  //
+  //
+  Future<void> atualizarListaDepartamento() async {
+    try {
+      listaDepartamento.clear();
 
+      String respostaServidor = await getBuscarCadastroDepartamento(
+        codRecordFabrica: codRecordFabricaSelecionada!,
+      );
+
+      // resposta com erro
+      if (respostaServidor == 'erro') {
+        update(['dropDownDepartamento']);
+        return;
+      }
+
+      List<dynamic> jsonDepartamento = json.decode(respostaServidor);
+
+      for (int x = 0; x < jsonDepartamento.length; x++) {
+        print('jsonDepartamento[x]: ${jsonDepartamento[x]['cod_record_departamento']}');
+
+        listaDepartamento.add(
+          DropdownMenuItem<String>(
+            value: jsonDepartamento[x]['cod_record_departamento'],
+            child: Text(jsonDepartamento[x]['des_departamento']),
+          ),
+        );
+      }
+
+      update(['dropDownDepartamento']);
+
+      listaWorkcenter.clear();
+      codRecordWorkcenterSelecionado = null;
+
+      update(['dropDownWorkcenter']);
+    } catch (e) {
+      update(['dropDownDepartamento']);
+      print('erro carregarListaDepartamento: $e');
+    }
+  }
+
+  //
+  //
+  //
+  //
+  Future<void> atualizarListaWorkcenter() async {
+    try {
+      listaWorkcenter.clear();
+
+      String respostaServidor = await getBuscarCadastroWorkcenter(
+        codRecordDepartamento: codRecordDepartamentoSelecionado!,
+      );
+
+      // resposta com erro
+      if (respostaServidor == 'erro') {
+        update(['dropDownWorkcenter']);
+        return;
+      }
+
+      List<dynamic> jsonWorkcenter = json.decode(respostaServidor);
+
+      for (int x = 0; x < jsonWorkcenter.length; x++) {
+        listaWorkcenter.add(
+          DropdownMenuItem<String>(
+            value: jsonWorkcenter[x]['cod_record_workcenter'],
+            child: Text(jsonWorkcenter[x]['des_workcenter']),
+          ),
+        );
+      }
+
+      codRecordWorkcenterSelecionado = null;
+
+      update(['dropDownWorkcenter']);
+
+      //
+    } catch (e) {
+      update(['dropDownWorkcenter']);
+      print('erro carregarListaWorkcenter: $e');
+    }
+  }
+
+  //
+  //
+  //
+  //
+  Future<void> carregarListaFabricas() async {
+    try {
+      listaFabrica.clear();
+
+      String respostaServidor = await getBuscarCadastroFabricas();
+
+      // resposta com erro
+      if (respostaServidor == 'erro' || respostaServidor == '[]') {
+        update(['dropDownFabrica']);
+        return;
+      }
+
+      List<dynamic> jsonFabricas = json.decode(respostaServidor);
+
+      for (int x = 0; x < jsonFabricas.length; x++) {
+        listaFabrica.add(
+          DropdownMenuItem<String>(
+            value: jsonFabricas[x]['cod_record_fabrica'],
+            child: Text(jsonFabricas[x]['des_fabrica']),
+          ),
+        );
+      }
+
+      update(['dropDownFabrica']);
+      //
+    } catch (e) {
+      update(['dropDownFabrica']);
+      print('erro carregarListaFabricas: $e');
+    }
+  }
+
+  //
+  //
+  //
+  //
 }
