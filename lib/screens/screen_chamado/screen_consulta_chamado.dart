@@ -2,8 +2,12 @@
 //
 //
 //
+// ignore_for_file: use_build_context_synchronously
+
+import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nexel/comunicacao_api/get/get_busca_codigo_chat_chamado.dart';
 import 'package:nexel/screens/screen_chamado/controller/controller_chamado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_barra_superior_comandos.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_detalhe_chamado_selecionado.dart';
@@ -25,8 +29,8 @@ class ScreenConsultaChamado extends StatelessWidget {
   Widget build(BuildContext context) {
     return PopScope(
       canPop: true,
-      onPopInvoked: (didPop){
-        if( didPop ){
+      onPopInvoked: (didPop) {
+        if (didPop) {
           Get.find<ControllerChamado>().carregarListaChamados();
         }
       },
@@ -35,6 +39,7 @@ class ScreenConsultaChamado extends StatelessWidget {
         body: Column(
           children: [
             appBarPersonalizado(context),
+            SizedBox(height: 10),
             barraSuperiorComandos(context),
             Expanded(
               child: Padding(
@@ -47,7 +52,6 @@ class ScreenConsultaChamado extends StatelessWidget {
       ),
     );
   }
-
 
   //
   //
@@ -82,7 +86,45 @@ class ScreenConsultaChamado extends StatelessWidget {
             ),
             SizedBox(width: 5),
             TextoSimples(texto: 't_126'.tr, tamanho: 18, cor: Colors.white),
-            Expanded(child: SizedBox(width: 1)),
+            Expanded(child: SizedBox()),
+            IconButton(
+              onPressed: () async {
+
+                String codigoChat = await getBuscarCodigoChatChamado(
+                  inCodRecordChamado: Globais.codRecordChamadoCriado,
+                );
+
+                if( codigoChat.isNotEmpty ){
+                  AwesomeDialog(
+                    context: context,
+                    dialogType: DialogType.question,
+                    width: 500,
+                    headerAnimationLoop: false,
+                    animType: AnimType.rightSlide,
+                    showCloseIcon: true,
+                    closeIcon: const Icon(Icons.close_fullscreen_outlined),
+                    title: '',
+                    desc: 't_184'.tr,
+                    onDismissCallback: (type) {},
+                    btnCancelOnPress: () {
+                      print('cancelar criar novo chat');
+                    },
+                    btnOkOnPress: () async {
+                      print('confirmar para criar novo chat');
+                    },
+                    btnCancelText: 't_009'.tr,
+                    btnOkText: 't_008'.tr,
+                  ).show();
+                }
+
+              },
+              icon: Icon(
+                Icons.message_outlined,
+                size: 25,
+                color: Colors.white, //
+              ),
+            ),
+            SizedBox(width: 10),
           ],
         ),
       ), //

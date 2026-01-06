@@ -14,7 +14,6 @@ import 'package:get/get.dart';
 import 'package:nexel/widget_comum/widget_awesome_warning.dart';
 import 'package:nexel/widget_comum/widget_boxdecoration_borda_sombra.dart';
 import 'package:nexel/widget_comum/widget_mensagem_erro_leitura.dart';
-
 import '../../widget_comum/widget_texto_simples.dart';
 
 //
