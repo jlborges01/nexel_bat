@@ -4,6 +4,7 @@
 //
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nexel/screens/screen_chamado/controller/controller_chamado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_barra_superior_comandos.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_detalhe_chamado_selecionado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
@@ -22,19 +23,27 @@ class ScreenConsultaChamado extends StatelessWidget {
   //--------------------------------------------
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Globais.corBackgroundScaffold,
-      body: Column(
-        children: [
-          appBarPersonalizado(context),
-          barraSuperiorComandos(context),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(left: 20.0, right: 20.0),
-              child: detalheChamadoSelecionado(),
+    return PopScope(
+      canPop: true,
+      onPopInvoked: (didPop){
+        if( didPop ){
+          Get.find<ControllerChamado>().carregarListaChamados();
+        }
+      },
+      child: Scaffold(
+        backgroundColor: Globais.corBackgroundScaffold,
+        body: Column(
+          children: [
+            appBarPersonalizado(context),
+            barraSuperiorComandos(context),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(left: 20.0, right: 20.0),
+                child: detalheChamadoSelecionado(),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -65,6 +74,7 @@ class ScreenConsultaChamado extends StatelessWidget {
             SizedBox(width: 15),
             IconButton(
               onPressed: () {
+                Get.find<ControllerChamado>().carregarListaChamados();
                 Get.back();
               },
               icon: const Icon(Icons.arrow_back),

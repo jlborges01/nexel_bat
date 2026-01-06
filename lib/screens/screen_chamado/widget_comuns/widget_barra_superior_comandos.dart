@@ -9,6 +9,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/post/post_atualizar_status_chamado.dart';
+import 'package:nexel/screens/screen_chamado/controller/controller_chamado.dart';
 import 'package:nexel/widget_comum/widget_awesome_warning.dart';
 import 'package:nexel/widget_comum/widget_custom_elevated_button.dart';
 
@@ -78,7 +79,8 @@ Widget barraSuperiorComandos(BuildContext context) {
           child: customElevatedButton(
             funcao: () {
               print('encaminhar chamado');
-              postAtualizarStatusChamado(inComentario: '', inStatus: 'forwarded');
+              //postAtualizarStatusChamado(inComentario: '', inStatus: 'forwarded');
+              Get.find<ControllerChamado>().buscarListaUsuariosRedirecionar(context: context);
             },
             texto: 't_171'.tr,
             icone: Icon(Icons.send_rounded),

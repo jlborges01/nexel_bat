@@ -11,7 +11,6 @@ import 'package:nexel/screens/screen_chamado/widget_comuns/widget_lista_dados_ch
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_dialog_aguarde.dart';
 import 'package:get/get.dart';
-
 import '../../../widget_comum/widget_mensagem_gerando_lista.dart';
 
 
@@ -35,16 +34,6 @@ Widget listaChamados() {
             padding: EdgeInsets.only(left: constraint.maxWidth * 0.05, right: constraint.maxWidth * 0.05),
             child: GestureDetector(
               onTap: () async {
-                /*
-                if (MediaQuery.of(context).size.width >= 880) {
-                  mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_053'.tr);
-                  ctl.indiceSelecionado = index;
-                  Globais.chamadoSelecionadoParaConsulta = chamado;
-                  await buscarListaArquivosAnexadosChamado();
-                  Get.back();
-                  ctl.update();
-                }
-                */
 
                 mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_053'.tr);
                 ctl.indiceSelecionado = index;
@@ -74,10 +63,6 @@ Widget listaChamados() {
                         barraLateralColorida(chamado.indStatus),
                         //
                         dadosDoChamado(chamado),
-                        //
-                        //MediaQuery.of(context).size.width <= 880
-                        //    ? iconeAcaoChamado(context, chamado.indStatus, chamado)
-                        //    : SizedBox(),
                         //
                       ],
                     ),

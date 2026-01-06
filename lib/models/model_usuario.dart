@@ -32,6 +32,8 @@ class Usuario {
     this.nomeDevice,
     this.ipDevice,
     this.indActive,
+    this.codRecordDepartamento,
+    this.codRecordWorkcenter
   });
 
   void limpar() {
@@ -52,6 +54,8 @@ class Usuario {
     'nome_device': nomeDevice,
     'ip_device': ipDevice,
     'ind_active': indActive,
+    'cod_record_departamento': codRecordDepartamento,
+    'cod_record_workcenter': codRecordWorkcenter,
   };
 
   factory Usuario.fromJson(Map<String, dynamic> json) => Usuario(
@@ -68,5 +72,7 @@ class Usuario {
     nomeDevice: json['nome_device'] ?? '',
     ipDevice: json['ip_device'] ?? '',
     indActive: json['ind_active'] ?? '',
+    codRecordDepartamento: json['cod_record_departamento'] ?? '',
+    codRecordWorkcenter: json['cod_record_workcenter'] ?? '',
   );
 }

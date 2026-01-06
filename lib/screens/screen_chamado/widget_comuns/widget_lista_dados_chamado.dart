@@ -14,7 +14,7 @@ import '../../../widget_comum/widget_texto_simples.dart';
 Widget dadosDoChamado(EstruturaChamado chamado) {
   return Expanded(
     child: Padding(
-      padding: EdgeInsets.only(left: 10.0, top: 10.0),
+      padding: EdgeInsets.only(left: 10.0, top: 10.0, bottom: 10.0),
       child: SingleChildScrollView(
         scrollDirection: Axis.horizontal,
         child: Column(

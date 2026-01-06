@@ -5,6 +5,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/main.dart';
+import 'package:nexel/screens/screen_chamado/controller/controller_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import '../../../widget_comum/widget_texto_simples.dart';
 import 'widget_mostrar_imagem_destaque.dart';
@@ -65,9 +66,12 @@ Widget detalheChamadoSelecionado() {
 
       //
       // endereçado para
-      dadosChamado(
-        titulo: 't_075'.tr,
-        conteudo: Globais.chamadoSelecionadoParaConsulta.nomeUsuarioEnderecado,
+      GetBuilder<ControllerChamado>(
+        id: 'nomeUsuarioChamado',
+        builder: (ctl) => dadosChamado(
+          titulo: 't_075'.tr,
+          conteudo: Globais.chamadoSelecionadoParaConsulta.nomeUsuarioEnderecado,
+        ),
       ),
 
       //

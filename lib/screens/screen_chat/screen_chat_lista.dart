@@ -118,7 +118,9 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                     ),
                     //
                     // icone adicionar novo chat
-                    iconeAdicionarNovoChat(),
+                    ctl.usuarioPodeAdicionarNovoChat == true
+                        ? iconeAdicionarNovoChat() //
+                        : SizedBox(),
                     //
                   ],
                 ),
@@ -137,23 +139,25 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           // lista de chats
-          Stack(
-            children: [
-              SizedBox(
-                height: double.infinity,
-                width: 400,
-                child: GetBuilder<ControllerChat>(
-                  id: 'areaListaChat',
-                  builder: (ctl) => Padding(
+          GetBuilder<ControllerChat>(
+            id: 'areaListaChat',
+            builder: (ctl) => Stack(
+              children: [
+                SizedBox(
+                  height: double.infinity,
+                  width: 400,
+                  child: Padding(
                     padding: EdgeInsets.only(top: 15.0, left: 10.0, right: 10.0),
                     child: ctl.gerandoListaChats
                         ? mensagemAguardeGerandoLista() //
                         : listaChat(), //
-                  ),
-                ), //
-              ),
-              iconeAdicionarNovoChat(),
-            ],
+                  ), //
+                ),
+                ctl.usuarioPodeAdicionarNovoChat == true
+                    ? iconeAdicionarNovoChat() //
+                    : SizedBox(),
+              ],
+            ),
           ),
 
           // separacao
@@ -315,7 +319,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
       id: 'listaChat',
       builder: (ctl) => ListView.separated(
         separatorBuilder: (context, index) {
-          return SizedBox(height: 10,); // ou SizedBox(height: 20)
+          return SizedBox(height: 10); // ou SizedBox(height: 20)
         },
         itemCount: ctl.chatListaMensagens.length,
         shrinkWrap: true, // ← diz para ocupar só o espaço necessário
@@ -488,28 +492,34 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
               cor: Colors.white, //
             ),
             Expanded(child: SizedBox(width: 1)),
-            PopupMenuButton<String>(
-              icon: Icon(
-                Icons.add,
-                color: Colors.white, //
-              ),
-              onSelected: (value) {
-                if (value == 'nova_conversa') {
-                  //iniciarNovaConversa();
-                } else if (value == 'criar_grupo') {
-                  //criarGrupo();
-                }
-              },
-              itemBuilder: (context) => [
-                PopupMenuItem(
-                  child: InkWell(
-                    onTap: () {
-                      Get.toNamed('/addchat');
-                    },
-                    child: Text('t_059'.tr),
-                  ),
-                ),
-              ],
+
+            GetBuilder<ControllerChat>(
+              id: 'iconeAdicionarChat',
+              builder: (ctl) => ctl.usuarioPodeAdicionarNovoChat == true
+                  ? PopupMenuButton<String>(
+                      icon: Icon(
+                        Icons.add,
+                        color: Colors.white, //
+                      ),
+                      onSelected: (value) {
+                        if (value == 'nova_conversa') {
+                          //iniciarNovaConversa();
+                        } else if (value == 'criar_grupo') {
+                          //criarGrupo();
+                        }
+                      },
+                      itemBuilder: (context) => [
+                        PopupMenuItem(
+                          child: InkWell(
+                            onTap: () {
+                              Get.toNamed('/addchat');
+                            },
+                            child: Text('t_059'.tr),
+                          ),
+                        ),
+                      ],
+                    )
+                  : SizedBox(),
             ),
             IconButton(
               onPressed: () {

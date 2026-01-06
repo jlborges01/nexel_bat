@@ -7,6 +7,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:nexel/comunicacao_api/get/get_busca_parametro_usuario.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_user_screen.dart';
 import 'package:nexel/comunicacao_api/post/post_enviar_mensagem_texto_chat.dart';
 import 'package:nexel/comunicacao_api/post/post_update_mensagem_lida.dart';
@@ -14,6 +15,7 @@ import 'package:nexel/database_sqlite/sqlite_buscar_codigo_ultima_mensagem_lida.
 import 'package:nexel/database_sqlite/sqlite_buscar_lista_chat.dart';
 import 'package:nexel/database_sqlite/sqlite_buscar_lista_mensagens.dart';
 import 'package:nexel/database_sqlite/sqlite_buscar_tamanho_font_chat.dart';
+import 'package:nexel/main.dart';
 import 'package:nexel/models/model_mensagem.dart';
 import 'package:collection/collection.dart';
 import 'package:nexel/models/model_mensagem_chat.dart';
@@ -65,6 +67,8 @@ class ControllerChat extends GetxController {
   int intervaloAtualizacaoListas = 1;
   String dataAnterior = '';
 
+  bool usuarioPodeAdicionarNovoChat = false;
+
   //
   //
   //
@@ -89,6 +93,9 @@ class ControllerChat extends GetxController {
     //
     enviarAtualizacaoScreen(descricaoScreen: 'ScreenChat');
 
+    usuarioPodeAdicionarNovoChat = false;
+
+    buscarParametroAdicionarChat();
   }
 
   //
@@ -118,7 +125,7 @@ class ControllerChat extends GetxController {
         // atualiza a lista de chat
         if (listaChat.isNotEmpty) {
           atualizarListaChat(listaChat);
-        }else{
+        } else {
           gerandoListaChats = false;
           update(['areaListaChat']);
         }
@@ -222,10 +229,8 @@ class ControllerChat extends GetxController {
       //
       String dataMensagem = '';
       //
-      if( listaChat[x]['dtt_record'] != '' ){
-        dataMensagem = buscarDataHoraMensagemMaisNova(
-          dataHoraRegistro: listaChat[x]['dtt_record'],
-        );
+      if (listaChat[x]['dtt_record'] != '') {
+        dataMensagem = buscarDataHoraMensagemMaisNova(dataHoraRegistro: listaChat[x]['dtt_record']);
       }
       //
       Mensagem novaMensagem = Mensagem();
@@ -270,7 +275,6 @@ class ControllerChat extends GetxController {
     }
 
     gerandoListaChats = false;
-
   }
 
   //
@@ -383,6 +387,38 @@ class ControllerChat extends GetxController {
       print('erro enviarMensagemChat: $e');
       return 'erro';
     }
+  }
+
+  //
+  //
+  //
+  Future<void> buscarParametroAdicionarChat() async {
+
+    try{
+
+      usuarioPodeAdicionarNovoChat = false;
+
+      String resposta = await getBuscarParametroUsuario(
+        inCodRecordUser: usuario.codRecord!,
+        inValGrupo: 'gerais',
+        inDesParametro: 't_183'  // se o usuario pode adicionar novo chat
+      );
+
+      if( resposta != 'erro' ){
+
+        if(resposta == '1'){
+          usuarioPodeAdicionarNovoChat = true;
+        }
+
+      }
+
+      update(['iconeAdicionarChat']);
+      update(['areaListaChat']);
+
+    }catch(e){
+      print('erro buscarParametroAdicionarChat: $e');
+    }
+
   }
 
   //

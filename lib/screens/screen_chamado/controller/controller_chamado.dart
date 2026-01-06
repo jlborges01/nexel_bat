@@ -22,7 +22,7 @@ import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_dialog_chamado_aceito.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_dialog_chamado_rejeitado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_dialog_comentario_chamado_nao_aceito.dart';
-import 'package:nexel/screens/screen_chamado/widget_comuns/widget_popup_lista_pessoas_atender_chamado.dart';
+import 'package:nexel/screens/screen_chamado/widget_comuns/widget_popup_lista_pessoas_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_dialog_aguarde.dart';
 
@@ -603,9 +603,35 @@ class ControllerChamado extends GetxController {
   //
   //
   //
-  void buscarListaUsuarios(BuildContext context) async {
+  void buscarListaUsuariosAbertura({required BuildContext context}) {
+    buscarListaUsuarios(
+      context: context,
+      codRecordDepartamento: codRecordDepartamentoSelecionado ?? '',
+      adicionarRedirecionar: 'ADICIONAR',
+    );
+  }
+
+  //
+  //
+  //
+  void buscarListaUsuariosRedirecionar({required BuildContext context}) {
+    buscarListaUsuarios(
+      context: context,
+      codRecordDepartamento: Globais.chamadoSelecionadoParaConsulta.codRecordDepartamento,
+      adicionarRedirecionar: 'REDIRECIONAR',
+    );
+  }
+
+  //
+  //
+  //
+  void buscarListaUsuarios({
+    required BuildContext context,
+    required String codRecordDepartamento,
+    required String adicionarRedirecionar,
+  }) async {
     try {
-      if (codRecordDepartamentoSelecionado == null || codRecordWorkcenterSelecionado == '') {
+      if (codRecordDepartamento == '') {
         await AwesomeDialog(
           context: Get.context!,
           dialogType: DialogType.warning,
@@ -632,7 +658,7 @@ class ControllerChamado extends GetxController {
 
       // aguarda a resposta da API
       String respostaServidor = await getListaCompletaUsuariosChamado(
-        codRecordDepartamento: codRecordDepartamentoSelecionado!,
+        codRecordDepartamento: codRecordDepartamento,
       );
 
       //
@@ -656,7 +682,7 @@ class ControllerChamado extends GetxController {
         //user.profile = jsonUsuarios[x]['profile'];
 
         //if (user.codRecord != usuario.codRecord) {
-          listaUsuariosChamado.add(user);
+        listaUsuariosChamado.add(user);
         //}
       }
 
@@ -666,7 +692,12 @@ class ControllerChamado extends GetxController {
 
       update(['listaPessoasAssociarChamado']);
 
-      popupListaPessoasAtenderChamado(context);
+      if( adicionarRedirecionar == 'ADICIONAR') {
+        //popupListaPessoasAtenderChamado(context);
+        popupListaPessoasChamado(context: context, adicionarRedimencionar: 'ADICIONAR');
+      }else{
+        popupListaPessoasChamado(context: context, adicionarRedimencionar: 'REDIRECIONAR');
+      }
 
       //
     } catch (e) {
