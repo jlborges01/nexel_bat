@@ -26,7 +26,7 @@ Future<String> getBuscarCodigoChatChamado({required String  inCodRecordChamado})
     String url = '/nexel/chamado/getchat';
 
     //
-    String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
+    String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', true);
 
     if (respostaServidor == 'autenticacao_token' || respostaServidor == 'erro') {
       //

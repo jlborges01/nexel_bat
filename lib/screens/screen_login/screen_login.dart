@@ -159,22 +159,33 @@ class _ScreenLoginState extends State<ScreenLogin> {
                               children: [BandeiraIdiomas()],
                             ),
                             SizedBox(height: 30),
+                            //
+                            // label user
                             Padding(
                               padding: const EdgeInsets.only(left: 10.0),
                               child: TextoSimples(texto: 't_001'.tr, tamanho: 12),
                             ),
+                            //
+                            // input user
                             EntradaDadosSimples(
                               controllerServidor: userController,
                               iconeSufixo: Icon(Icons.person),
                             ),
                             SizedBox(height: 30),
+                            //
+                            // label password
                             Padding(
                               padding: const EdgeInsets.only(left: 10.0),
                               child: TextoSimples(texto: 't_002'.tr, tamanho: 12),
                             ),
+                            //
+                            // input password
                             EntradaDadosPassword(controllerPassword: passwordController),
-                            SizedBox(height: 20),
+                            SizedBox(height: 30),
+                            //
+                            //
                             // botão esqueci a senha
+                            /*
                             Center(
                               child: TextButton(
                                 style: TextButton.styleFrom(foregroundColor: Color(0xFF0062C3)),
@@ -185,6 +196,7 @@ class _ScreenLoginState extends State<ScreenLogin> {
                                 ), // senha // esqueci a senha
                               ),
                             ),
+                            */
                             // Botão Entrar
                             customElevatedButton(
                               funcao: () {

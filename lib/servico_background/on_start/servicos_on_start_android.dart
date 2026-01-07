@@ -40,10 +40,10 @@ void onStart(ServiceInstance service) async {
 
   if (service is AndroidServiceInstance) {
     await service.setAsForegroundService();
-    await service.setForegroundNotificationInfo(
-      title: 'Serviço ativo',
-      content: 'Executando tarefas em background…',
-    );
+    //await service.setForegroundNotificationInfo(
+    //  title: 'Serviço ativo',
+    //  content: 'Executando tarefas em background…',
+    //);
   }
 
   bool continuarRodandoLoopPrincipal = true;
@@ -119,7 +119,7 @@ void onStart(ServiceInstance service) async {
     // para manter o background ativo
 
     if (service is AndroidServiceInstance) {
-      await service.setForegroundNotificationInfo(title: 'Nexel', content: '${DateTime.now()}');
+      //await service.setForegroundNotificationInfo(title: 'Nexel', content: '${DateTime.now()}');
     }
 
     //print('timer tick: ${DateTime.now()} - codRecord [$codRecordUser]');
@@ -146,6 +146,11 @@ void onStart(ServiceInstance service) async {
   }
 }
 
+
+//
+//
+//
+//
 Future<void> ativarListenersCallkitIncoming() async {
   try {
     FlutterCallkitIncoming.onEvent.listen((CallEvent? event) async {

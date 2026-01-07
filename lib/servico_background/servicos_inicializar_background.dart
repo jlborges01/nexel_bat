@@ -19,15 +19,15 @@ Future<void> initializeBackgroundService() async {
     final service = FlutterBackgroundService();
 
     // garante que não existe instância antiga
-    if (await service.isRunning()) {
-      service.invoke("stopService");
-      await Future.delayed(const Duration(milliseconds: 300));
-    }
+    //if (await service.isRunning()) {
+    //  service.invoke("stopService");
+    //  await Future.delayed(const Duration(milliseconds: 300));
+    //}
 
     await service.configure(
       androidConfiguration: AndroidConfiguration(
         onStart: onStart,
-        autoStart: false, // deixa só o autoStart
+        autoStart: true, // deixa só o autoStart
         isForegroundMode: true,
         autoStartOnBoot: false,
         notificationChannelId: kServiceChannelId,
@@ -37,7 +37,7 @@ Future<void> initializeBackgroundService() async {
       iosConfiguration: IosConfiguration(onForeground: onStart, onBackground: onIosBackground),
     );
 
-    await service.startService();
+    //await service.startService();
 
   } catch (e) {
     print('erro initializeBackgroundService(): $e');

@@ -7,11 +7,13 @@ import 'dart:convert';
 import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:intl/intl.dart';
 import 'package:nexel/comunicacao_api/get/get_busca_detalhe_chamado.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_completa_chamado.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_completa_usuarios_chamado.dart';
 import 'package:nexel/comunicacao_api/get/get_lista_estrutura.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_chamado.dart';
+import 'package:nexel/comunicacao_api/post/post_adicionar_novo_chat_chamado.dart';
 import 'package:nexel/comunicacao_api/post/post_adicionar_user_screen.dart';
 import 'package:nexel/comunicacao_api/post/post_atualizar_status_chamado.dart';
 import 'package:nexel/comunicacao_api/post/post_enviar_imagem_chamado.dart';
@@ -692,10 +694,10 @@ class ControllerChamado extends GetxController {
 
       update(['listaPessoasAssociarChamado']);
 
-      if( adicionarRedirecionar == 'ADICIONAR') {
+      if (adicionarRedirecionar == 'ADICIONAR') {
         //popupListaPessoasAtenderChamado(context);
         popupListaPessoasChamado(context: context, adicionarRedimencionar: 'ADICIONAR');
-      }else{
+      } else {
         popupListaPessoasChamado(context: context, adicionarRedimencionar: 'REDIRECIONAR');
       }
 
@@ -721,4 +723,41 @@ class ControllerChamado extends GetxController {
       update(['aberturaChamado']);
     }
   }
+
+  //
+  //
+  //--------------------------------------------------
+  Future<void> adicionarNovoChatAoChamadoSelecionado() async {
+    try {
+      //DateFormat formatoEntrada = DateFormat('dd/MM/yyyy HH:mm:ss');
+      //DateTime data = formatoEntrada.parse(Globais.chamadoSelecionadoParaConsulta.dataCriacao);
+
+      DateTime data = DateFormat(
+        'dd/MM/yyyy HH:mm:ss',
+      ).parse(Globais.chamadoSelecionadoParaConsulta.dataCriacao);
+
+      String dataFormatada = DateFormat('dd/MM HH:mm').format(data);
+
+      String desChat =
+          '${Globais.chamadoSelecionadoParaConsulta.desDepartamento}-${Globais.chamadoSelecionadoParaConsulta.desWorkcenter} [$dataFormatada]';
+
+      String resposta = await postAdicionarNovoChatChamado(
+        inCodRecordChamado: Globais.codRecordChamadoCriado,
+        inCodRecordUserOrigem: Globais.chamadoSelecionadoParaConsulta.codRecordCriadoPor,
+        inCodRecordUserDestino: Globais.chamadoSelecionadoParaConsulta.codRecordUsuario,
+        inDesChat: desChat,
+      );
+
+      if (resposta != 'erro') {
+        Get.toNamed('/listachat');
+      }
+
+    } catch (e) {
+      print('erro adicionarNovoChatAoChamadoSelecionado: $e');
+    }
+  }
+
+  //
+  //
+  //
 }

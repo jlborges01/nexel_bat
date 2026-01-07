@@ -124,10 +124,15 @@ class ControllerChat extends GetxController {
         // quando encontrar valor...
         // atualiza a lista de chat
         if (listaChat.isNotEmpty) {
+          //
           atualizarListaChat(listaChat);
+          //
         } else {
+          //
+          chatListaMensagens.clear();
           gerandoListaChats = false;
           update(['areaListaChat']);
+          //
         }
 
         //

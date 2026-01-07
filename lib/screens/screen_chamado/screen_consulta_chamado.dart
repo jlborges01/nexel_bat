@@ -87,41 +87,48 @@ class ScreenConsultaChamado extends StatelessWidget {
             SizedBox(width: 5),
             TextoSimples(texto: 't_126'.tr, tamanho: 18, cor: Colors.white),
             Expanded(child: SizedBox()),
-            IconButton(
-              onPressed: () async {
+            GetBuilder<ControllerChamado>(
+              builder: (ctl) => IconButton(
+                onPressed: () async {
 
-                String codigoChat = await getBuscarCodigoChatChamado(
-                  inCodRecordChamado: Globais.codRecordChamadoCriado,
-                );
+                  print('clicou para adicionar novo chat ao chamado ${Globais
+                      .codRecordChamadoCriado}');
 
-                if( codigoChat.isNotEmpty ){
-                  AwesomeDialog(
-                    context: context,
-                    dialogType: DialogType.question,
-                    width: 500,
-                    headerAnimationLoop: false,
-                    animType: AnimType.rightSlide,
-                    showCloseIcon: true,
-                    closeIcon: const Icon(Icons.close_fullscreen_outlined),
-                    title: '',
-                    desc: 't_184'.tr,
-                    onDismissCallback: (type) {},
-                    btnCancelOnPress: () {
-                      print('cancelar criar novo chat');
-                    },
-                    btnOkOnPress: () async {
-                      print('confirmar para criar novo chat');
-                    },
-                    btnCancelText: 't_009'.tr,
-                    btnOkText: 't_008'.tr,
-                  ).show();
-                }
+                  String codigoChat = await getBuscarCodigoChatChamado(
+                    inCodRecordChamado: Globais.codRecordChamadoCriado,
+                  );
 
-              },
-              icon: Icon(
-                Icons.message_outlined,
-                size: 25,
-                color: Colors.white, //
+                  if( codigoChat == '' ){
+                    AwesomeDialog(
+                      context: context,
+                      dialogType: DialogType.question,
+                      width: 500,
+                      headerAnimationLoop: false,
+                      animType: AnimType.rightSlide,
+                      showCloseIcon: true,
+                      closeIcon: const Icon(Icons.close_fullscreen_outlined),
+                      title: '',
+                      desc: 't_184'.tr,
+                      onDismissCallback: (type) {},
+                      btnCancelOnPress: () {
+                        print('cancelar criar novo chat');
+                      },
+                      btnOkOnPress: () async {
+                        await ctl.adicionarNovoChatAoChamadoSelecionado();
+                      },
+                      btnCancelText: 't_009'.tr,
+                      btnOkText: 't_008'.tr,
+                    ).show();
+                  }else{
+                    Get.toNamed('/listachat');
+                  }
+
+                },
+                icon: Icon(
+                  Icons.message_outlined,
+                  size: 25,
+                  color: Colors.white, //
+                ),
               ),
             ),
             SizedBox(width: 10),

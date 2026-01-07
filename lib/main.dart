@@ -54,8 +54,8 @@ void main() async {
 
   print('===================================');
   print('atualiza languageCode');
-  var languageCode = Globais.idiomaLanguageCode != '' ? Globais.idiomaLanguageCode : 'es';
-  var countryCode = Globais.idiomaCountryCode != '' ? Globais.idiomaCountryCode : 'US';
+  var languageCode = Globais.idiomaLanguageCode != '' ? Globais.idiomaLanguageCode : 'pt';
+  var countryCode = Globais.idiomaCountryCode != '' ? Globais.idiomaCountryCode : 'BR';
   print('idioma que será utilizado - language [$languageCode] country [$countryCode]');
 
 

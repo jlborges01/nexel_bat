@@ -21,14 +21,14 @@ Future<void> buscarPreferencias() async {
     usuario.userLogin = prefs.getString('userLogin') ?? '';
     usuario.email = prefs.getString('email') ?? '';
     usuario.nomeUsuario = prefs.getString('nomeUsuario') ?? '';
-    usuario.ipServidor = prefs.getString('ipServidor') ?? '';
+    usuario.ipServidor = prefs.getString('ipServidor') ?? '10.42.34.186';
     usuario.codRecordFabrica = prefs.getString('codRecordFabrica') ?? '';
     usuario.codFabrica = prefs.getString('codFabrica') ?? '';
     usuario.desFabrica = prefs.getString('desFabrica') ?? '';
     usuario.profile = prefs.getString('profile') ?? '';
 
-    Globais.idiomaLanguageCode = prefs.getString('language_code') ?? 'en';
-    Globais.idiomaCountryCode = prefs.getString('country_code') ?? 'US';
+    Globais.idiomaLanguageCode = prefs.getString('language_code') ?? 'pt';
+    Globais.idiomaCountryCode = prefs.getString('country_code') ?? 'BR';
     Globais.idiomaSelecionado = prefs.getString('idioma') ?? '';
 
     //

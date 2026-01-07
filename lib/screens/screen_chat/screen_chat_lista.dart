@@ -351,12 +351,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
             padding: EdgeInsets.only(left: 8.0, right: 8.0, top: 4.0, bottom: 4.0),
             child: ListTile(
               onLongPress: () {
-                if (chat.indGrupo == '1') {
-                  print('VAI ABRIR O GRUPO PARA EDICAO');
-                  //_abrirEdicaoGrupo(chat);
-                }
 
-                if (chat.indGrupo == '0') {
                   AwesomeDialog(
                     context: context,
                     dialogType: DialogType.question,
@@ -377,7 +372,7 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                     btnCancelText: 't_009'.tr,
                     btnOkText: 't_008'.tr,
                   ).show();
-                }
+
               },
               onTap: () {
                 //

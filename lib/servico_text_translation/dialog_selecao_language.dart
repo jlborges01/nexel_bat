@@ -24,22 +24,20 @@ void dialogSelecionarIdioma(BuildContext context) {
           return Dialog(
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             child: Padding(
-              padding: const EdgeInsets.all(20.0),
+              padding: const EdgeInsets.all(10.0),
               child: SizedBox(
                 height: 350,
                 width: 300,
                 child: GetBuilder<ControllerIdiomas>(
                   init: ControllerIdiomas(),
                   builder: (ctl) => Padding(
-                    padding: EdgeInsets.only(left: 20.0, right: 20.0),
+                    padding: EdgeInsets.only(left: 10.0, right: 10.0),
                     child: ctl.carregandoLista
                         ? mensagemAguardeGerandoLista()
                         : ListView(
                             children: [
-                              SizedBox(height: 20),
                               Center(
                                 child: SizedBox(
-                                  width: 250,
                                   height: 200,
                                   child: ListView.separated(
                                     itemCount: ctl.listaIdiomas.length,
@@ -51,25 +49,25 @@ void dialogSelecionarIdioma(BuildContext context) {
                                           ctl.atualizaIdiomaSelecionado(idiomas.codRecord);
                                         },
                                         child: Card(
-                                          elevation: 4,
-                                          child: Row(
-                                            mainAxisSize: MainAxisSize.max,
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              SizedBox(
-                                                height: 43,
-                                                width: 60,
-                                                child: Image.memory(
-                                                  idiomas.valPicture,
-                                                  fit: BoxFit.cover,
+                                          child: SizedBox(
+                                            height: 40,
+                                            child: Row(
+                                              mainAxisSize: MainAxisSize.max,
+                                              crossAxisAlignment: CrossAxisAlignment.center,
+                                              children: [
+                                                SizedBox(width: 15,),
+                                                //
+                                                TextoSimples(
+                                                  texto: '${idiomas.valLanguageCode} - ${idiomas.valCountryCode}',
+                                                  tamanho: 16,
                                                 ),
-                                              ),
-                                              SizedBox(width: 10),
-                                              TextoSimples(
-                                                texto: idiomas.desName,
-                                                tamanho: 16,
-                                              ),
-                                            ],
+                                                SizedBox(width: 10),
+                                                TextoSimples(
+                                                  texto: idiomas.desName,
+                                                  tamanho: 16,
+                                                ),
+                                              ],
+                                            ),
                                           ),
                                         ),
                                       );
