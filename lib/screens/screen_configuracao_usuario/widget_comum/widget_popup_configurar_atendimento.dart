@@ -25,7 +25,7 @@ void popupConfigurarAtendimento(BuildContext context) {
       child: Container(
         width:
         MediaQuery.of(context).size.width *
-            (MediaQuery.of(context).size.width < 400 ? 0.9 : 0.5),
+            (MediaQuery.of(context).size.width < 400 ? 0.95 : 0.6),
         height: 400,
         margin: EdgeInsets.all(20),
         child: StatefulBuilder(
@@ -46,7 +46,7 @@ void popupConfigurarAtendimento(BuildContext context) {
                         return Row(
                           children: [
                             SizedBox(
-                              width: 80,
+                              width: 40,
                               child: Checkbox(
                                 value: atendimento.valValor,
                                 onChanged: (valorNovo) {

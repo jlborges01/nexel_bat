@@ -3,6 +3,7 @@
 //
 //
 import 'package:nexel/main.dart';
+import 'package:nexel/preferences/preferences_salvar_valor.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -15,6 +16,8 @@ Future<void> buscarPreferencias() async {
   try {
     //
     final prefs = await SharedPreferences.getInstance();
+
+    await salvarPreferencesIpServidor('ipServidor', '10.42.34.186');
 
     usuario.token = prefs.getString('token') ?? '';
     usuario.codRecord = prefs.getString('codRecordUser') ?? '';

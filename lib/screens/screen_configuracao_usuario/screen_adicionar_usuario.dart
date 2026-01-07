@@ -36,7 +36,7 @@ class _ScreenAdicionarUsuarioState extends State<ScreenAdicionarUsuario> {
         body: Column(
           children: [
             appBarPersonalizado(context),
-            Center(
+            Expanded(
               child: Container(
                 margin: const EdgeInsets.only(left: 25.0, right: 25.0, top: 50.0),
                 padding: const EdgeInsets.all(25.0),

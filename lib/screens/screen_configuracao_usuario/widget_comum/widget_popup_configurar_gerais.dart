@@ -46,7 +46,7 @@ void popupConfigurarGerais(BuildContext context) {
                         return Row(
                           children: [
                             SizedBox(
-                              width: 80,
+                              width: 40,
                               child: Checkbox(
                                 value: gerais.valValor,
                                 onChanged: (valorNovo) {

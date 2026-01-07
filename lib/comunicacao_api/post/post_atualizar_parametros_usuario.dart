@@ -31,7 +31,7 @@ Future<void> atualizarParametrosUsuario({
 
   //
   // aguarda a resposta da API
-  String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
+  String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', true);
 
   //
   // resposta com erro

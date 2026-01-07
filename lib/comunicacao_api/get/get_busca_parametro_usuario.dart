@@ -23,7 +23,8 @@ Future<String> getBuscarParametroUsuario({
     var bodySend = {
       "nomeDevice": usuario.nomeDevice,
       "ipDevice": usuario.ipDevice,
-      "codRecordUser": inCodRecordUser,
+      "codRecordUser": usuario.codRecord,
+      "codRecordUsuario": inCodRecordUser,
       "valGrupo": inValGrupo,
       "desParametro": inDesParametro,
     };

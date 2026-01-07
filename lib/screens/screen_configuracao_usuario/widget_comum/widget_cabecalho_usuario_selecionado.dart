@@ -169,32 +169,49 @@ Widget cabecalhoUsuarioSelecionado(BuildContext context) {
         SizedBox(height: 10),
         GestureDetector(
           onTap: () async {
-            if (ctl.indexUsuarioSelecionado != -1) {
+            if (ctl.usuarioPodeAlterarConfiguracaoFabrica == true &&
+                ctl.indexUsuarioSelecionado != -1) {
               await ctl.buscaListaParametros();
-
               popupConfigurarFabrica(context);
             }
           },
           child: Row(
             children: [
-              Icon(Icons.factory, size: 40),
+              Icon(
+                Icons.factory,
+                size: 40,
+                color: ctl.usuarioPodeAlterarConfiguracaoFabrica ? Colors.black : Colors.black12,
+              ),
               SizedBox(width: 20),
-              TextoSimples(texto: 't_135'.tr, tamanho: 17),
+              TextoSimples(
+                texto: 't_135'.tr,
+                tamanho: 17,
+                cor: ctl.usuarioPodeAlterarConfiguracaoFabrica ? Colors.black : Colors.black12,
+              ),
             ],
           ),
         ),
         SizedBox(height: 20),
         GestureDetector(
           onTap: () {
-            if (ctl.indexUsuarioSelecionado != -1) {
+            if (ctl.usuarioPodeAlterarConfiguracaoMenu == true &&
+                ctl.indexUsuarioSelecionado != -1) {
               popupConfigurarMenu(context);
             }
           },
           child: Row(
             children: [
-              Icon(Icons.menu, size: 40),
+              Icon(
+                Icons.menu,
+                size: 40,
+                color: ctl.usuarioPodeAlterarConfiguracaoMenu ? Colors.black : Colors.black12,
+              ),
               SizedBox(width: 20),
-              TextoSimples(texto: 't_136'.tr, tamanho: 17),
+              TextoSimples(
+                texto: 't_136'.tr,
+                tamanho: 17,
+                cor: ctl.usuarioPodeAlterarConfiguracaoMenu ? Colors.black : Colors.black12,
+              ),
             ],
           ),
         ),
@@ -216,15 +233,25 @@ Widget cabecalhoUsuarioSelecionado(BuildContext context) {
         SizedBox(height: 20),
         GestureDetector(
           onTap: () {
-            if (ctl.indexUsuarioSelecionado != -1) {
+
+            if (ctl.usuarioPodeAlterarConfiguracaoGerais == true &&
+                ctl.indexUsuarioSelecionado != -1) {
               popupConfigurarGerais(context);
             }
           },
           child: Row(
             children: [
-              Icon(Icons.public, size: 40),
+              Icon(
+                Icons.public,
+                size: 40,
+                color: ctl.usuarioPodeAlterarConfiguracaoGerais ? Colors.black : Colors.black12,
+              ),
               SizedBox(width: 20),
-              TextoSimples(texto: 't_176'.tr, tamanho: 17),
+              TextoSimples(
+                texto: 't_176'.tr,
+                tamanho: 17,
+                cor: ctl.usuarioPodeAlterarConfiguracaoGerais ? Colors.black : Colors.black12,
+              ),
             ],
           ),
         ),
@@ -287,7 +314,10 @@ Widget dropDownDepartamento() {
         padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
         child: DropdownButton<String>(
           isExpanded: true,
-          value: ctl.listaDepartamento.any((item) => item.value == ctl.codRecordDepartamentoSelecionado)
+          value:
+              ctl.listaDepartamento.any(
+                (item) => item.value == ctl.codRecordDepartamentoSelecionado,
+              )
               ? ctl.codRecordDepartamentoSelecionado
               : null,
           items: ctl.listaDepartamento,
