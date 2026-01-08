@@ -4,6 +4,7 @@
 // ignore_for_file: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:nexel/screens/screen_chamado/controller/controller_chamado.dart';
 import 'package:nexel/screens/screen_chamado/method/method_selecionar_imagens_abertura_chamado.dart';
 import 'package:nexel/screens/screen_chamado/widget_comuns/widget_container_aguardando_chamado.dart';
@@ -85,43 +86,22 @@ class ScreenAberturaChamado extends StatelessWidget {
               dropDownDepartamento(),
 
               //
-              SizedBox(height: 10),
-
-              //
               dropDownWorkcenter(),
-
-              //
-              SizedBox(height: 10),
 
               //
               dropDownEquipamento(),
 
               //
-              SizedBox(height: 10),
-
-              //
               dropDownMotivo(),
-
-              //
-              SizedBox(height: 10),
 
               //
               comentarioAdicional(),
 
               //
-              SizedBox(height: 10),
-
-              //
               atendidoPor(context),
 
               //
-              SizedBox(height: 10),
-
-              //
               botaoAbrirChamado(context),
-
-              //
-              SizedBox(height: 10),
 
               //
               botaoAdicionarImagem(),
@@ -214,7 +194,7 @@ class ScreenAberturaChamado extends StatelessWidget {
   //
   //
   //----------------------------------------------
-  SizedBox dropDownDepartamento() {
+  Widget dropDownDepartamento() {
     return SizedBox(
       width: double.infinity,
       child: GetBuilder<ControllerChamado>(
@@ -253,8 +233,9 @@ class ScreenAberturaChamado extends StatelessWidget {
   //
   //
   //----------------------------------------------
-  SizedBox dropDownWorkcenter() {
-    return SizedBox(
+  Widget dropDownWorkcenter() {
+    return Container(
+      margin: EdgeInsets.only(top: 10),
       width: double.infinity,
       child: GetBuilder<ControllerChamado>(
         id: 'dropDownWorkcenter',
@@ -293,8 +274,9 @@ class ScreenAberturaChamado extends StatelessWidget {
   //
   //
   //----------------------------------------------
-  SizedBox dropDownEquipamento() {
-    return SizedBox(
+  Widget dropDownEquipamento() {
+    return Container(
+      margin: EdgeInsets.only(top: 10),
       width: double.infinity,
       child: GetBuilder<ControllerChamado>(
         id: 'dropDownEquipamento',
@@ -334,8 +316,9 @@ class ScreenAberturaChamado extends StatelessWidget {
   //
   //
   //----------------------------------------------
-  SizedBox dropDownMotivo() {
-    return SizedBox(
+  Widget dropDownMotivo() {
+    return Container(
+      margin: EdgeInsets.only(top: 10),
       width: double.infinity,
       child: GetBuilder<ControllerChamado>(
         id: 'dropDownMotivo',
@@ -375,26 +358,29 @@ class ScreenAberturaChamado extends StatelessWidget {
   //
   //----------------------------------------------
   Widget comentarioAdicional() {
-    return GetBuilder<ControllerChamado>(
-      id: 'comentarioAdicional',
-      builder: (ctl) => TextField(
-        controller: ctl.comentarioController,
-        keyboardType: TextInputType.multiline,
-        maxLines: 5,
-        minLines: 1,
-        decoration: InputDecoration(
-          filled: true,
-          fillColor: Colors.white,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(5),
-            borderSide: const BorderSide(color: Colors.grey, width: 0.1),
+    return Container(
+      margin: EdgeInsets.only(top: 10),
+      child: GetBuilder<ControllerChamado>(
+        id: 'comentarioAdicional',
+        builder: (ctl) => TextField(
+          controller: ctl.comentarioController,
+          keyboardType: TextInputType.multiline,
+          maxLines: 5,
+          minLines: 1,
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: Colors.white,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(5),
+              borderSide: const BorderSide(color: Colors.grey, width: 0.1),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(5),
+              borderSide: const BorderSide(color: Colors.grey, width: 0.2),
+            ),
+            labelText: 't_072'.tr,
+            labelStyle: TextStyle(fontSize: 13),
           ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(5),
-            borderSide: const BorderSide(color: Colors.grey, width: 0.2),
-          ),
-          labelText: 't_072'.tr,
-          labelStyle: TextStyle(fontSize: 13),
         ),
       ),
     );
@@ -403,31 +389,34 @@ class ScreenAberturaChamado extends StatelessWidget {
   //
   //
   //----------------------------------------------
-  Row atendidoPor(BuildContext context) {
-    return Row(
-      children: [
-        //
-        TextoSimples(texto: 't_075'.tr, tamanho: 13),
-        //
-        SizedBox(width: 20),
-        //
-        iconeAssociarChamadoUsuario(context),
-        //
-        SizedBox(width: 20),
-        //
-        GetBuilder<ControllerChamado>(
-          id: 'nomeUsuarioChamado',
-          builder: (ctl) => TextoSimples(texto: ctl.nomeUsuarioChamado, tamanho: 14),
-        ),
-        //
-      ],
+  Widget atendidoPor(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.only(top: 10),
+      child: Row(
+        children: [
+          //
+          TextoSimples(texto: 't_075'.tr, tamanho: 13),
+          //
+          SizedBox(width: 20),
+          //
+          iconeAssociarChamadoUsuario(context),
+          //
+          SizedBox(width: 20),
+          //
+          GetBuilder<ControllerChamado>(
+            id: 'nomeUsuarioChamado',
+            builder: (ctl) => TextoSimples(texto: ctl.nomeUsuarioChamado, tamanho: 14),
+          ),
+          //
+        ],
+      ),
     );
   }
 
   //
   //
   //----------------------------------------------
-  GestureDetector iconeAssociarChamadoUsuario(BuildContext context) {
+  Widget iconeAssociarChamadoUsuario(BuildContext context) {
     return GestureDetector(
       onTap: () {
         //
@@ -458,7 +447,7 @@ class ScreenAberturaChamado extends StatelessWidget {
   //
   //
   //----------------------------------------------
-  GestureDetector iconeAssociarChamadoGrupo() {
+  Widget iconeAssociarChamadoGrupo() {
     return GestureDetector(
       onTap: () {
         //
@@ -492,10 +481,33 @@ class ScreenAberturaChamado extends StatelessWidget {
   //
   //----------------------------------------------
   Widget botaoAdicionarImagem() {
-    return ElevatedButton.icon(
-      onPressed: selecionarImagens,
-      icon: Icon(Icons.add_a_photo),
-      label: Text('t_073'.tr),
+    return Container(
+      margin: EdgeInsets.only(top: 10),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          SizedBox(
+            width: 150,
+            child: ElevatedButton.icon(
+              onPressed: () async{
+                await selecionarImagens(ImageSource.camera);
+              },
+              icon: Icon(Icons.add_a_photo),
+              label: Text('t_073'.tr),
+            ),
+          ),
+          SizedBox(
+            width: 150,
+            child: ElevatedButton.icon(
+              onPressed: () async{
+                await selecionarImagens(ImageSource.gallery);
+              },
+              icon: Icon(Icons.file_copy_outlined),
+              label: Text('t_073'.tr),
+            ),
+          )
+        ],
+      ),
     );
   }
 

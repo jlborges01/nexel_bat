@@ -44,6 +44,10 @@ class _ScreenHomeState extends State<ScreenHome> {
     //enviar sinal de tela aberta
     enviarSinalTelaAberta();
     //
+
+    FlutterBackgroundService().on("token").listen((event) {
+      Get.offNamed('/semcomunicacao');
+    });
   }
 
 

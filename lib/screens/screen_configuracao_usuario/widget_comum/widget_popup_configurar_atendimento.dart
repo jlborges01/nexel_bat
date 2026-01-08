@@ -84,6 +84,7 @@ void popupConfigurarAtendimento(BuildContext context) {
                           await ctl.atualizarParametroAtendimento();
                           await awesomeWarning(context, 't_174'.tr);
                           Get.back();
+                          Get.back();
                         },
                         texto: 't_008'.tr,
                       ),

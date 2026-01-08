@@ -84,6 +84,7 @@ void popupConfigurarGerais(BuildContext context) {
                           await ctl.atualizarParametroGerais();
                           await awesomeWarning(context, 't_178'.tr);
                           Get.back();
+                          Get.back();
                         },
                         texto: 't_008'.tr,
                       ),

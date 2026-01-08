@@ -83,6 +83,7 @@ void popupConfigurarMenu(BuildContext context) {
                           await ctl.atualizarParametroMenu();
                           await awesomeWarning(context, 't_132'.tr);
                           Get.back();
+                          Get.back();
                         },
                         texto: 't_008'.tr,
                       ),

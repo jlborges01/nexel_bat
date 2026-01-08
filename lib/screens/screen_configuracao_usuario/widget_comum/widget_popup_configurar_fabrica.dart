@@ -83,6 +83,7 @@ void popupConfigurarFabrica(BuildContext context) {
                           await ctl.atualizarParametroFabrica();
                           await awesomeWarning(context, 't_134'.tr);
                           Get.back();
+                          Get.back();
                         },
                         texto: 't_008'.tr,
                       ),

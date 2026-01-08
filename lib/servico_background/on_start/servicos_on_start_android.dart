@@ -118,11 +118,11 @@ void onStart(ServiceInstance service) async {
     //
     // para manter o background ativo
 
-    if (service is AndroidServiceInstance) {
+    //if (service is AndroidServiceInstance) {
       //await service.setForegroundNotificationInfo(title: 'Nexel', content: '${DateTime.now()}');
-    }
+    //}
 
-    //print('timer tick: ${DateTime.now()} - codRecord [$codRecordUser]');
+    print('timer tick: ${DateTime.now()} - codRecord [$codRecordUser]');
 
     //
     if (codRecordUser != '') {
@@ -137,7 +137,19 @@ void onStart(ServiceInstance service) async {
 
       //
       // busca novas notificações
-      buscarNovasMensagensNotificacao(codRecordChat: codRecordChat);
+      String respostaBuscaNotificacao = await buscarNovasMensagensNotificacao(codRecordChat:
+      codRecordChat);
+
+      if( respostaBuscaNotificacao == 'autenticacao_token' ) {
+        print('passou aqui autenticacao_token');
+        service.invoke('token');
+        ipServidor = '';
+        nomeDevice = '';
+        ipDevice = '';
+        codRecordUser = '';
+        token = '';
+      }
+
     }
     //
 
