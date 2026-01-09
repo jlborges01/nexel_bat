@@ -15,10 +15,6 @@ Future<String> buscarNovasMensagensNotificacao({required String codRecordChat}) 
     //
     String notificacaoNova = await pesquisarMensagemNovaChat();
 
-    print('----------------------------------');
-    print('notificacaoNova: $notificacaoNova');
-    print('----------------------------------');
-
     if (notificacaoNova == 'autenticacao_token') {
       return 'autenticacao_token';
     } else {

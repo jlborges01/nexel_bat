@@ -122,7 +122,7 @@ void onStart(ServiceInstance service) async {
       //await service.setForegroundNotificationInfo(title: 'Nexel', content: '${DateTime.now()}');
     //}
 
-    print('timer tick: ${DateTime.now()} - codRecord [$codRecordUser]');
+    //print('timer tick: ${DateTime.now()} - codRecord [$codRecordUser]');
 
     //
     if (codRecordUser != '') {

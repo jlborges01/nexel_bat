@@ -390,6 +390,7 @@ class ControllerChamado extends GetxController {
       }
       //
       //
+      /*
       if (Globais.codRecordUserChamado == '' && Globais.codRecordGrupoChamado == '') {
         await AwesomeDialog(
           context: context,
@@ -406,6 +407,7 @@ class ControllerChamado extends GetxController {
         ).show();
         return;
       }
+      */
       //
       mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_116'.tr);
 
@@ -608,7 +610,7 @@ class ControllerChamado extends GetxController {
   void buscarListaUsuariosAbertura({required BuildContext context}) {
     buscarListaUsuarios(
       context: context,
-      codRecordDepartamento: codRecordDepartamentoSelecionado ?? '',
+      codRecordDepartamento: codRecordWorkcenterSelecionado ?? '',
       adicionarRedirecionar: 'ADICIONAR',
     );
   }
@@ -633,7 +635,10 @@ class ControllerChamado extends GetxController {
     required String adicionarRedirecionar,
   }) async {
     try {
-      if (codRecordDepartamento == '') {
+
+      print('codRecordDepartamento: $codRecordWorkcenterSelecionado');
+
+      if (codRecordWorkcenterSelecionado ==  null || codRecordWorkcenterSelecionado == '') {
         await AwesomeDialog(
           context: Get.context!,
           dialogType: DialogType.warning,
@@ -660,7 +665,7 @@ class ControllerChamado extends GetxController {
 
       // aguarda a resposta da API
       String respostaServidor = await getListaCompletaUsuariosChamado(
-        codRecordDepartamento: codRecordDepartamento,
+        inCodRecordWorkcenter: codRecordWorkcenterSelecionado!,
       );
 
       //
