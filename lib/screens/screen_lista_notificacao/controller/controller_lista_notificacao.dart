@@ -3,6 +3,8 @@
 //
 //
 import 'dart:convert';
+import 'package:awesome_dialog/awesome_dialog.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/get/get_busca_detalhe_mensagem.dart';
 import 'package:nexel/comunicacao_api/get/get_buscar_lista_notificacao.dart';
@@ -153,29 +155,61 @@ class ControllerListaNotificacao extends GetxController {
   //
   //
   //------------------------------------------
-  void excluirNotificacao(String codRecordNotificacao) async {
+  void excluirNotificacao(BuildContext context , String codRecordNotificacao) {
     try {
-      erroLeitura = false;
-      //
-      String respostaServidor = await postExcluirNotificacao(codRecordNotificacao: codRecordNotificacao);
 
-      // resposta com erro
-      if (respostaServidor == 'erro') {
-        erroLeitura = true;
-        update(['listaNotificacao']);
-        return;
-      }
+      AwesomeDialog(
+        context: context,
+        dialogType: DialogType.question,
+        width: 500,
+        headerAnimationLoop: false,
+        animType: AnimType.rightSlide,
+        showCloseIcon: true,
+        closeIcon: const Icon(Icons.close_fullscreen_outlined),
+        title: '',
+        desc: 't_108'.tr,
+        onDismissCallback: (type) {},
+        btnCancelOnPress: () {
+          return;
+        },
+        btnOkOnPress: () {
+          removerItemListaNotificacao(codRecordNotificacao);
+        },
+        btnCancelText: 't_009'.tr,
+        btnOkText: 't_008'.tr,
+      ).show();
 
-      listaNotificacao.removeWhere((notif) => notif.codRecordNotificacao == codRecordNotificacao);
-
-      //buscaListaNotificacao();
-      update(['listaNotificacao']);
 
       //
     } catch (e) {
       print('erro em excluirNotificacao: $e');
     }
   }
+
+
+  //
+  //
+  //
+  void removerItemListaNotificacao(String codRecordNotificacao) async {
+
+    erroLeitura = false;
+    //
+    String respostaServidor = await postExcluirNotificacao(codRecordNotificacao: codRecordNotificacao);
+
+    // resposta com erro
+    if (respostaServidor == 'erro') {
+      erroLeitura = true;
+      update(['listaNotificacoes']);
+      return;
+    }
+
+    listaNotificacao.removeWhere((notif) => notif.codRecordNotificacao == codRecordNotificacao);
+
+    //buscaListaNotificacao();
+    update(['listaNotificacoes']);
+
+  }
+
 
   //
   //

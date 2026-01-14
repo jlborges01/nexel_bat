@@ -25,10 +25,9 @@ Future<String> getBuscarNovosChamados() async {
     String url = '/nexel/usuario/novochamado';
 
     //
-    String respostaServidor = await chamarApiGetBackground(ipServidor , bodySend, url, token,
-        false);
+    String respostaServidor = await chamarApiGetBackground(ipServidor, bodySend, url, token, false);
 
-    if( respostaServidor == 'autenticacao_token' || respostaServidor == 'erro' ) {
+    if (respostaServidor == 'autenticacao_token' || respostaServidor == 'erro') {
       //
       return '';
       //

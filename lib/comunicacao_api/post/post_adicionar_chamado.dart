@@ -43,7 +43,7 @@ Future<String> postAdicionarChamado({
 
     //
     // aguarda a resposta da API
-    String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
+    String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', true);
 
     return respostaServidor;
 

@@ -5,7 +5,6 @@
 import 'dart:convert';
 import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:nexel/comunicacao_api/get/get_busca_novos_chamados.dart';
-import 'package:nexel/comunicacao_api/post/post_atualizar_status_chamado_background.dart';
 import 'package:nexel/servico_background/chamado/servicos_callkit_incoming.dart';
 
 //
@@ -44,10 +43,10 @@ Future<void> buscarNovosChamados() async {
         //
         // vai confirmar notificacao
         //
-        await postAtualizarStatusChamadoBackground(
-          inCodRecordChamado: jsonNotificacoes[x]['cod_record_notificacao'],
-          inStatusChamado: 'received',
-        );
+        //await postAtualizarStatusChamadoBackground(
+        //  inCodRecordChamado: jsonNotificacoes[x]['cod_record_notificacao'],
+        //  inStatusChamado: 'received',
+        //);
         //
       }
       //

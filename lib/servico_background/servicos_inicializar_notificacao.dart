@@ -52,6 +52,7 @@ Future<void> inicializaServicoNotificacao() async {
       importance: Importance.low,
       playSound: false,
       enableVibration: false,
+      showBadge: false,
     ),
   );
 

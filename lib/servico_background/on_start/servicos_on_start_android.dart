@@ -6,9 +6,8 @@
 import 'dart:async';
 import 'dart:ui';
 import 'package:flutter_background_service/flutter_background_service.dart';
-import 'package:flutter_callkit_incoming_yoer/entities/call_event.dart';
 import 'package:flutter_callkit_incoming_yoer/flutter_callkit_incoming.dart';
-import 'package:nexel/comunicacao_api/post/post_atualizar_status_chamado_background.dart';
+import 'package:nexel/servico_background/chamado/servicos_listner_chamado.dart';
 import 'package:nexel/servico_background/notificacao/servicos_buscar_novas_mensagens.dart';
 import 'package:nexel/servico_background/chamado/servicos_buscar_novos_chamados.dart';
 
@@ -118,9 +117,9 @@ void onStart(ServiceInstance service) async {
     //
     // para manter o background ativo
 
-    //if (service is AndroidServiceInstance) {
-      //await service.setForegroundNotificationInfo(title: 'Nexel', content: '${DateTime.now()}');
-    //}
+    if (service is AndroidServiceInstance) {
+      await service.setForegroundNotificationInfo(title: 'Nexel', content: '${DateTime.now()}');
+    }
 
     //print('timer tick: ${DateTime.now()} - codRecord [$codRecordUser]');
 
@@ -159,52 +158,3 @@ void onStart(ServiceInstance service) async {
 }
 
 
-//
-//
-//
-//
-Future<void> ativarListenersCallkitIncoming() async {
-  try {
-    FlutterCallkitIncoming.onEvent.listen((CallEvent? event) async {
-      if (event == null) return;
-
-      switch (event.event) {
-        case Event.actionCallAccept:
-          await FlutterCallkitIncoming.endAllCalls();
-          await postAtualizarStatusChamadoBackground(
-            inCodRecordChamado: event.body!['id'],
-            inStatusChamado: 'accepted',
-          );
-          break;
-        case Event.actionCallDecline:
-          await FlutterCallkitIncoming.endAllCalls();
-          await postAtualizarStatusChamadoBackground(
-            inCodRecordChamado: event.body!['id'],
-            inStatusChamado: 'not_answered',
-          );
-          break;
-        case Event.actionCallTimeout:
-          await FlutterCallkitIncoming.endAllCalls();
-          await postAtualizarStatusChamadoBackground(
-            inCodRecordChamado: event.body!['id'],
-            inStatusChamado: 'not_answered',
-          );
-          break;
-        case Event.actionCallEnded:
-        case Event.actionCallCallback:
-        case Event.actionCallToggleHold:
-        case Event.actionCallToggleMute:
-        case Event.actionCallToggleDmtf:
-        case Event.actionCallToggleGroup:
-        case Event.actionCallToggleAudioSession:
-        case Event.actionDidUpdateDevicePushTokenVoip:
-        case Event.actionCallCustom:
-        case Event.actionCallIncoming:
-        case Event.actionCallStart:
-          break;
-      }
-    });
-  } catch (e) {
-    print('erro ao escutar eventos do callkit no background: $e');
-  }
-}

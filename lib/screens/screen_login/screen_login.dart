@@ -37,7 +37,7 @@ class _ScreenLoginState extends State<ScreenLogin> {
   //
   //
   var userController = TextEditingController(text: usuario.userLogin);
-  final passwordController = TextEditingController(text: '1');
+  final passwordController = TextEditingController(text: '');
   bool mostrarTelaHorizontal = false;
 
   //

@@ -397,36 +397,12 @@ class ScreenListaNotificacao extends StatelessWidget {
   Widget iconeLixeiraExcluirNotificacao(BuildContext context, String codRecordNotificacao) {
     return GestureDetector(
       onTap: () {
-        excluirNotificacaoIndividual(context, codRecordNotificacao);
+        Get.find<ControllerListaNotificacao>().excluirNotificacao(context , codRecordNotificacao);
       },
       child: Icon(Icons.delete, size: 22, color: Colors.red),
     );
   }
 
-  //
-  //
-  //
-  //
-  void excluirNotificacaoIndividual(BuildContext context, String codRecordNotificacao) {
-    AwesomeDialog(
-      context: context,
-      dialogType: DialogType.question,
-      width: 500,
-      headerAnimationLoop: false,
-      animType: AnimType.rightSlide,
-      showCloseIcon: true,
-      closeIcon: const Icon(Icons.close_fullscreen_outlined),
-      title: '',
-      desc: 't_108'.tr,
-      onDismissCallback: (type) {},
-      btnCancelOnPress: () {},
-      btnOkOnPress: () {
-        Get.find<ControllerListaNotificacao>().excluirNotificacao(codRecordNotificacao);
-      },
-      btnCancelText: 't_009'.tr,
-      btnOkText: 't_008'.tr,
-    ).show();
-  }
 
   //
   //

@@ -36,7 +36,7 @@ Future<void> postAtualizarStatusChamadoBackground({
       bodySend,
       url,
       token,
-      true,
+      false,
     );
 
     //

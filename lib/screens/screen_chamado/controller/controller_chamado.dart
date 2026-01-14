@@ -388,26 +388,7 @@ class ControllerChamado extends GetxController {
         ).show();
         return;
       }
-      //
-      //
-      /*
-      if (Globais.codRecordUserChamado == '' && Globais.codRecordGrupoChamado == '') {
-        await AwesomeDialog(
-          context: context,
-          dialogType: DialogType.warning,
-          width: 500,
-          headerAnimationLoop: false,
-          animType: AnimType.rightSlide,
-          showCloseIcon: true,
-          closeIcon: const Icon(Icons.close_fullscreen_outlined),
-          title: '',
-          desc: 't_079'.tr,
-          onDismissCallback: (type) {},
-          btnOkOnPress: () {},
-        ).show();
-        return;
-      }
-      */
+
       //
       mostrarDialogAguardePersonalizado(context, 't_030'.tr, 't_116'.tr);
 
@@ -610,7 +591,7 @@ class ControllerChamado extends GetxController {
   void buscarListaUsuariosAbertura({required BuildContext context}) {
     buscarListaUsuarios(
       context: context,
-      codRecordDepartamento: codRecordWorkcenterSelecionado ?? '',
+      codRecordWorkCenter: codRecordWorkcenterSelecionado ?? '',
       adicionarRedirecionar: 'ADICIONAR',
     );
   }
@@ -621,7 +602,7 @@ class ControllerChamado extends GetxController {
   void buscarListaUsuariosRedirecionar({required BuildContext context}) {
     buscarListaUsuarios(
       context: context,
-      codRecordDepartamento: Globais.chamadoSelecionadoParaConsulta.codRecordDepartamento,
+      codRecordWorkCenter: Globais.chamadoSelecionadoParaConsulta.codRecordDepartamento,
       adicionarRedirecionar: 'REDIRECIONAR',
     );
   }
@@ -631,12 +612,10 @@ class ControllerChamado extends GetxController {
   //
   void buscarListaUsuarios({
     required BuildContext context,
-    required String codRecordDepartamento,
+    required String codRecordWorkCenter,
     required String adicionarRedirecionar,
   }) async {
     try {
-
-      print('codRecordDepartamento: $codRecordWorkcenterSelecionado');
 
       if (codRecordWorkcenterSelecionado ==  null || codRecordWorkcenterSelecionado == '') {
         await AwesomeDialog(
@@ -668,11 +647,45 @@ class ControllerChamado extends GetxController {
         inCodRecordWorkcenter: codRecordWorkcenterSelecionado!,
       );
 
+      print('respostaServidor: $respostaServidor');
+
       //
       // resposta com erro
-      if (respostaServidor == 'erro' || respostaServidor == '[]') {
+      if (respostaServidor == 'erro') {
         aguardeCarregandoListaUsuarios = false;
-        update(['listaPessoasAssociarChamado']);
+        await AwesomeDialog(
+          context: Get.context!,
+          dialogType: DialogType.warning,
+          width: 500,
+          headerAnimationLoop: false,
+          animType: AnimType.rightSlide,
+          showCloseIcon: true,
+          closeIcon: const Icon(Icons.close_fullscreen_outlined),
+          title: '',
+          desc: 't_110'.tr,
+          onDismissCallback: (type) {},
+          btnOkOnPress: () {},
+        ).show();
+        return;
+      }
+
+      //
+      // resposta com erro
+      if (respostaServidor == '[]') {
+        aguardeCarregandoListaUsuarios = false;
+        await AwesomeDialog(
+          context: Get.context!,
+          dialogType: DialogType.warning,
+          width: 500,
+          headerAnimationLoop: false,
+          animType: AnimType.rightSlide,
+          showCloseIcon: true,
+          closeIcon: const Icon(Icons.close_fullscreen_outlined),
+          title: '',
+          desc: 't_191'.tr,
+          onDismissCallback: (type) {},
+          btnOkOnPress: () {},
+        ).show();
         return;
       }
 

@@ -24,7 +24,9 @@ Future<String> postValidarToken() async {
 
     //
     // aguarda a resposta da API
-    String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', false);
+    String respostaServidor = await chamarApiPost(bodySend, url, usuario.token ?? '', true);
+
+    print('resposta postValidarToken: $respostaServidor');
 
     return respostaServidor;
     //

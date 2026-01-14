@@ -2,6 +2,7 @@
 //
 //
 // ignore_for_file: deprecated_member_use
+import 'package:awesome_dialog/awesome_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -28,45 +29,50 @@ class ScreenAberturaChamado extends StatelessWidget {
   Widget build(BuildContext context) {
     double margin = MediaQuery.of(context).size.width >= 880 ? 25.0 : 10.0;
 
-    return Scaffold(
-      backgroundColor: Globais.corBackgroundScaffold,
-      //appBar: appBar(),
-      //
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            appBarPersonalizado(context),
-            GetBuilder<ControllerChamado>(
-              id: 'aberturaChamado',
-              init: ControllerChamado( nomeTelaChamando: 'ScreenAberturaChamado'),
-              builder: (ctl) => Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  // se estiver gravando o chamado
-                  ctl.aguardandoAceite
-                      //
-                      ? containerAguardandoChamado(context)
-                      //
-                      : MediaQuery.of(context).size.width < 400
-                      ? Expanded(
-                          child: Container(
+    return WillPopScope(
+      onWillPop: () async {
+        return false;
+      },
+      child: Scaffold(
+        backgroundColor: Globais.corBackgroundScaffold,
+        //appBar: appBar(),
+        //
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              appBarPersonalizado(context),
+              GetBuilder<ControllerChamado>(
+                id: 'aberturaChamado',
+                init: ControllerChamado( nomeTelaChamando: 'ScreenAberturaChamado'),
+                builder: (ctl) => Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    // se estiver gravando o chamado
+                    ctl.aguardandoAceite
+                        //
+                        ? containerAguardandoChamado(context)
+                        //
+                        : MediaQuery.of(context).size.width < 400
+                        ? Expanded(
+                            child: Container(
+                              margin: EdgeInsets.only(top: 50.0, left: margin, right: margin),
+                              child: dadosEntradaNovoChamado(context, ctl),
+                            ),
+                          )
+                        : Container(
+                            width: MediaQuery.of(context).size.width < 880
+                                ? MediaQuery.of(context).size.width * 0.9
+                                : MediaQuery.of(context).size.width * 0.5,
                             margin: EdgeInsets.only(top: 50.0, left: margin, right: margin),
+                            padding: const EdgeInsets.all(25.0),
+                            decoration: boxDecorationBordaSombra(),
                             child: dadosEntradaNovoChamado(context, ctl),
                           ),
-                        )
-                      : Container(
-                          width: MediaQuery.of(context).size.width < 880
-                              ? MediaQuery.of(context).size.width * 0.9
-                              : MediaQuery.of(context).size.width * 0.5,
-                          margin: EdgeInsets.only(top: 50.0, left: margin, right: margin),
-                          padding: const EdgeInsets.all(25.0),
-                          decoration: boxDecorationBordaSombra(),
-                          child: dadosEntradaNovoChamado(context, ctl),
-                        ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -82,19 +88,25 @@ class ScreenAberturaChamado extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
             children: [
+
               //
+              TextoSimples(texto: 't_065'.tr, tamanho: 10),
               dropDownDepartamento(),
 
               //
+              TextoSimples(texto: 't_066'.tr, tamanho: 10),
               dropDownWorkcenter(),
 
               //
+              TextoSimples(texto: 't_067'.tr, tamanho: 10),
               dropDownEquipamento(),
 
               //
+              TextoSimples(texto: 't_068'.tr, tamanho: 10),
               dropDownMotivo(),
 
               //
+              TextoSimples(texto: 't_072'.tr, tamanho: 10),
               comentarioAdicional(),
 
               //
@@ -201,11 +213,6 @@ class ScreenAberturaChamado extends StatelessWidget {
         id: 'dropDownDepartamento',
         builder: (ctl) => Container(
           height: 40,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            border: Border.all(color: Colors.grey, width: 0.3),
-            borderRadius: BorderRadius.circular(5),
-          ),
           padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
           child: DropdownButton<String>(
             isExpanded: true,
@@ -221,7 +228,7 @@ class ScreenAberturaChamado extends StatelessWidget {
               fontSize: tamanhoFonte,
               fontFamily: 'Roboto-Light',
             ),
-            hint: TextoSimples(texto: 't_065'.tr, tamanho: tamanhoFonte),
+            hint: TextoSimples(texto: 't_190'.tr, tamanho: 12),
             // Optional hint text
             underline: SizedBox(),
           ),
@@ -242,11 +249,6 @@ class ScreenAberturaChamado extends StatelessWidget {
         builder: (ctl) => Container(
           width: 300,
           height: 40,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            border: Border.all(color: Colors.grey, width: 0.3),
-            borderRadius: BorderRadius.circular(5),
-          ),
           padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
           child: DropdownButton<String>(
             isExpanded: true,
@@ -262,7 +264,7 @@ class ScreenAberturaChamado extends StatelessWidget {
               fontSize: tamanhoFonte,
               fontFamily: 'Roboto-Light',
             ),
-            hint: TextoSimples(texto: 't_066'.tr, tamanho: tamanhoFonte),
+            hint: TextoSimples(texto: 't_190'.tr, tamanho: 12),
             // Optional hint text
             underline: SizedBox(),
           ),
@@ -283,11 +285,6 @@ class ScreenAberturaChamado extends StatelessWidget {
         builder: (ctl) => Container(
           width: 300,
           height: 40,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            border: Border.all(color: Colors.grey, width: 0.3),
-            borderRadius: BorderRadius.circular(5),
-          ),
           padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
           child: DropdownButton<String>(
             isExpanded: true,
@@ -304,7 +301,7 @@ class ScreenAberturaChamado extends StatelessWidget {
               fontSize: tamanhoFonte,
               fontFamily: 'Roboto-Light',
             ),
-            hint: TextoSimples(texto: 't_067'.tr, tamanho: tamanhoFonte),
+            hint: TextoSimples(texto: 't_190'.tr, tamanho: 12),
             // Optional hint text
             underline: SizedBox(),
           ),
@@ -325,11 +322,6 @@ class ScreenAberturaChamado extends StatelessWidget {
         builder: (ctl) => Container(
           width: 300,
           height: 40,
-          decoration: BoxDecoration(
-            color: Colors.white,
-            border: Border.all(color: Colors.grey, width: 0.3),
-            borderRadius: BorderRadius.circular(5),
-          ),
           padding: EdgeInsets.symmetric(horizontal: 15, vertical: 2),
           child: DropdownButton<String>(
             isExpanded: true,
@@ -345,7 +337,7 @@ class ScreenAberturaChamado extends StatelessWidget {
               fontSize: tamanhoFonte,
               fontFamily: 'Roboto-Light',
             ),
-            hint: TextoSimples(texto: 't_068'.tr, tamanho: tamanhoFonte),
+            hint: TextoSimples(texto: 't_190'.tr, tamanho: 12),
             // Optional hint text
             underline: SizedBox(),
           ),
@@ -548,7 +540,26 @@ class ScreenAberturaChamado extends StatelessWidget {
             SizedBox(width: 15),
             IconButton(
               onPressed: () {
-                Get.back();
+                AwesomeDialog(
+                  context: context,
+                  dialogType: DialogType.question,
+                  width: 500,
+                  headerAnimationLoop: false,
+                  animType: AnimType.rightSlide,
+                  showCloseIcon: true,
+                  closeIcon: const Icon(Icons.close_fullscreen_outlined),
+                  title: '',
+                  desc: 't_189'.tr,
+                  onDismissCallback: (type) {},
+                  btnCancelOnPress: () {
+                  },
+                  btnOkOnPress: () {
+                    Get.back();
+                  },
+                  btnCancelText: 't_009'.tr,
+                  btnOkText: 't_008'.tr,
+                ).show();
+
               },
               icon: const Icon(Icons.arrow_back),
               color: Colors.white,
@@ -564,4 +575,8 @@ class ScreenAberturaChamado extends StatelessWidget {
       ), //
     );
   }
+
+  //
+//
+//
 }

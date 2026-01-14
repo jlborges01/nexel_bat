@@ -29,7 +29,7 @@ Future<String> getListaCompletaUsuariosChamado({required String inCodRecordWorkc
 
     //
     // aguarda a resposta da API
-    String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', false);
+    String respostaServidor = await chamarApiGet(bodySend, url, usuario.token ?? '', true);
 
     return respostaServidor;
     //
