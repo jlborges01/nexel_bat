@@ -24,7 +24,7 @@ Widget barraSuperiorComandos(BuildContext context) {
         //
         // Botão 1: Iniciar chamado
         SizedBox(
-          width: 150,
+          width: 170,
           child: customElevatedButton(
             funcao: () async {
               print('iniciar chamado');
@@ -47,7 +47,7 @@ Widget barraSuperiorComandos(BuildContext context) {
 
         // Botão 2: Parar chamado
         SizedBox(
-          width: 150,
+          width: 170,
           child: customElevatedButton(
             funcao: () {
               print('parar chamado');
@@ -61,7 +61,7 @@ Widget barraSuperiorComandos(BuildContext context) {
 
         // Botão 3: Deletar chamado
         SizedBox(
-          width: 150,
+          width: 170,
           child: customElevatedButton(
             funcao: () {
               print('excluir chamado');
@@ -75,7 +75,7 @@ Widget barraSuperiorComandos(BuildContext context) {
 
         // Botão 4: encaminhar para outra pessoa
         SizedBox(
-          width: 150,
+          width: 170,
           child: customElevatedButton(
             funcao: () {
               print('encaminhar chamado');

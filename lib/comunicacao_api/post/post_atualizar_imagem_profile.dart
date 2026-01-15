@@ -27,7 +27,7 @@ Future<void> postAtualizarImagemProfile({
 
     //
     // aguarda a resposta da API
-    await chamarApiPost(bodySend, url, usuario.token ?? '', false);
+    await chamarApiPost(bodySend, url, usuario.token ?? '', true);
   } catch (e) {
     print('erro getListaEstrutura: $e');
   }

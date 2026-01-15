@@ -2,8 +2,10 @@
 //
 //
 //--------------------------------------
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nexel/main.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/controller/controller_lista_usuario.dart';
 import 'package:nexel/screens/screen_configuracao_usuario/widget_comum/widget_barra_pesquisa_usuario.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
@@ -80,7 +82,27 @@ Widget listaUsuarios() {
                           }
 
                         },
-                        leading: CircleAvatar(child: Icon(Icons.person)),
+                        //leading: CircleAvatar(child: Icon(Icons.person)),
+                        leading: SizedBox(
+                          width: 40,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(50),
+                            child: CachedNetworkImage(
+                              imageUrl:
+                              'http://${usuario
+                                  .ipServidor}:5000/nexel/usuario/arquivomensagem?cod_record_mensagem=${user.codRecord}&v=${DateTime.now().millisecondsSinceEpoch}',
+                              placeholder: (context, url) => Center(
+                                child: SizedBox(
+                                  height: 30,
+                                  width: 30,
+                                  child: CircularProgressIndicator(strokeWidth: 2),
+                                ),
+                              ),
+                              errorWidget: (context, url, error) => Icon(Icons.error),
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                        ),
                         title: TextoSimples(
                           texto:
                           '${user.userLogin.toString()} - ${user.nomeUsuario.toString()}',

@@ -10,23 +10,31 @@ import 'package:nexel/database_sqlite/sqlite_crud.dart';
 //
 //
 //-----------------------------------------------------------------
-Future<void> buscarMensagemChatServidorAtualizarSqlite() async {
+Future<String> buscarMensagemChatServidorAtualizarSqlite() async {
   //
   try {
     //
     String listaMensagensApi = await getListaMensagemUsuario();
 
+
+    if (listaMensagensApi == 'autenticacao_token' ) {
+      return 'autenticacao_token';
+    }
+
     if (listaMensagensApi == 'erro' || listaMensagensApi.isEmpty ){
       print('não encontrou nenhuma mensagem para atualizar');
-      return;
+      return '';
     }
 
     List<dynamic> jsonApi = jsonDecode(listaMensagensApi);
 
     await SqliteCrud.insertListaMensagem(listaMensagem: jsonApi);
+
+    return 'ok';
     //
   } catch (e) {
     print('erro buscarMensagemChatServidorAtualizarSqlite: $e');
+    return 'erro';
   }
   //
 }

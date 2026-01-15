@@ -6,6 +6,7 @@ import 'dart:convert';
 import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:nexel/comunicacao_api/get/get_busca_novos_chamados.dart';
 import 'package:nexel/servico_background/chamado/servicos_callkit_incoming.dart';
+import 'package:nexel/servico_background/on_start/servicos_on_start_android.dart';
 
 //
 //
@@ -23,9 +24,10 @@ Future<void> buscarNovosChamados() async {
         //
         Map<String, dynamic> jsonNot = jsonDecode(jsonNotificacoes[x]['des_notificacao']);
 
-        print('des_notificacao = $jsonNot');
         //
         if (jsonNotificacoes[x]['tipo_notificacao'] == 'chamado') {
+
+          codRecordChamado = jsonNotificacoes[x]['cod_record_chamado'];
           //
           //
           String localChamado =

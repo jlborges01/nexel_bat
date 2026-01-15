@@ -22,6 +22,7 @@ void dialogSelecionarIdioma(BuildContext context) {
       return StatefulBuilder(
         builder: (context, setStateDialog) {
           return Dialog(
+            backgroundColor: Colors.white,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
             child: Padding(
               padding: const EdgeInsets.all(10.0),
@@ -49,6 +50,7 @@ void dialogSelecionarIdioma(BuildContext context) {
                                           ctl.atualizaIdiomaSelecionado(idiomas.codRecord);
                                         },
                                         child: Card(
+                                          color: Colors.white,
                                           child: SizedBox(
                                             height: 40,
                                             child: Row(

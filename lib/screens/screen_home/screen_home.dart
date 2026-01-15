@@ -8,6 +8,7 @@ import 'package:get/get.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/screens/screen_chamado/screen_lista_chamado.dart';
 import 'package:nexel/screens/screen_home/controller/controller_home.dart';
+import 'package:nexel/screens/screen_home/widget_comum/widget_barra_inferior_padrao_bat.dart';
 import 'package:nexel/screens/screen_home/widget_comum/widget_cabecalho_home_horizontal.dart';
 import 'package:nexel/screens/screen_home/widget_comum/widget_cabecalho_home_vertical.dart';
 import 'package:nexel/screens/screen_home/widget_comum/widget_circular.dart';
@@ -30,8 +31,6 @@ class ScreenHome extends StatefulWidget {
 //
 //------------------------------------------
 class _ScreenHomeState extends State<ScreenHome> {
-
-
   //
   //
   //---------------------------------------
@@ -49,8 +48,6 @@ class _ScreenHomeState extends State<ScreenHome> {
       Get.offNamed('/semcomunicacao');
     });
   }
-
-
 
   //
   //
@@ -111,21 +108,28 @@ class _ScreenHomeState extends State<ScreenHome> {
         builder: (ctl) => Scaffold(
           backgroundColor: Globais.corBackgroundScaffold,
           drawer: buildDrawer(context),
-          body: Column(
+          body: Stack(
             children: [
-              //
-              deviceHorizontal ? cabecalhoHomeHorizontal() : cabecalhoHomeVertical(),
-              //
-              ctl.carregandoMenu ? circular() : gridMenu(context),
-              //
+              Column(
+                children: [
+                  //
+                  deviceHorizontal ? cabecalhoHomeHorizontal() : cabecalhoHomeVertical(),
+
+                  //
+                  ctl.carregandoMenu ? circular() : gridMenu(context),
+
+                  SizedBox(height: 30,),
+
+                  //
+                ],
+              ),
+              barraInferiorPadraoBAT(context: context),
             ],
           ),
         ),
       ),
     );
   }
-
-
 
   //
   //

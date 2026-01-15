@@ -19,13 +19,13 @@ void abrirDialogSelecionarImoji(BuildContext context) {
     builder: (BuildContext context) {
       return Dialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 500),
-          child: SizedBox(
-            height: 320,
-            child: Column(
-              children: [
-                EmojiPicker(
+        child: SizedBox(
+          height: 420,
+          width: double.infinity,
+          child: Column(
+            children: [
+              Expanded(
+                child: EmojiPicker(
                   onEmojiSelected: (category, emoji) {
                     Get.find<ControllerChat>().mensagemTextoController.text += emoji.emoji;
                     Get.find<ControllerChat>().mensagemTextoController.selection =
@@ -36,21 +36,27 @@ void abrirDialogSelecionarImoji(BuildContext context) {
                         );
                   },
                   config: Config(
-                    emojiViewConfig: EmojiViewConfig(emojiSizeMax: 28),
+                    emojiViewConfig: EmojiViewConfig(
+                      columns: MediaQuery.of(context).size.width < 400 ? 7 : 8,
+                      emojiSizeMax: MediaQuery.of(context).size.width * 0.07,
+                      verticalSpacing: 8,
+                      horizontalSpacing: 8,
+                    ),
+
                     checkPlatformCompatibility: true,
                   ),
                 ),
-                Container(
-                  color: Colors.white,
-                  child: customElevatedButton(
-                    funcao: () {
-                      Get.back();
-                    },
-                    texto: 't_008'.tr,
-                  ),
+              ),
+              Container(
+                color: Colors.white,
+                child: customElevatedButton(
+                  funcao: () {
+                    Get.back();
+                  },
+                  texto: 't_008'.tr,
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       );

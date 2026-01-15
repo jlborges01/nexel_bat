@@ -22,6 +22,7 @@ String codRecordUser = '';
 String token = '';
 String codRecordChat = '';
 bool telaAberta = true;
+String codRecordChamado = '';
 
 //
 //
@@ -100,15 +101,6 @@ void onStart(ServiceInstance service) async {
     await service.stopSelf();
   });
 
-  //
-  //
-  // para manter o background ativo
-  if (service is AndroidServiceInstance) {
-    await service.setForegroundNotificationInfo(
-      title: 'Serviço ativo',
-      content: 'Última atualização: ${DateTime.now()}',
-    );
-  }
 
   //
   // loop principal
@@ -131,7 +123,11 @@ void onStart(ServiceInstance service) async {
       final qtdChamadosAtivos = await FlutterCallkitIncoming.activeCalls();
 
       if (qtdChamadosAtivos.length == 0) {
+        codRecordChamado  = '';
         buscarNovosChamados();
+      }else{
+        // buscar o status do chamado ativo, para saber se ainda está created..
+        // se não estiver mais created, encerra a chamada do callkit
       }
 
       //
@@ -139,6 +135,7 @@ void onStart(ServiceInstance service) async {
       String respostaBuscaNotificacao = await buscarNovasMensagensNotificacao(codRecordChat:
       codRecordChat);
 
+      //
       if( respostaBuscaNotificacao == 'autenticacao_token' ) {
         print('passou aqui autenticacao_token');
         service.invoke('token');

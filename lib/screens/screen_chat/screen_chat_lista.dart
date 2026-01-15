@@ -381,6 +381,9 @@ class _ChatListScreenStateBAT extends State<ScreenListChat> {
                   ctl.update(['listaChat']);
                 }
 
+                ctl.listaMensagensChat.clear();
+                ctl.update(['listaMensagens']);
+
                 ctl.chatSelecionadoCodRecord = chat.codRecordChat;
                 ctl.chatSelecionadoProfile = chat.profilePicture;
                 ctl.chatSelecionadoNome = chat.nomeExibicao;

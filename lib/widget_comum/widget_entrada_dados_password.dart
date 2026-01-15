@@ -32,6 +32,9 @@ class _EntradaDadosPasswordState extends State<EntradaDadosPassword> {
     return TextField(
       obscureText: _obscureText,
       controller: widget.controllerPassword,
+      style: TextStyle(
+        color: Colors.black,
+      ),
       decoration: InputDecoration(
         labelText: widget.labelTextParameter,
         enabledBorder: OutlineInputBorder(
@@ -50,7 +53,7 @@ class _EntradaDadosPasswordState extends State<EntradaDadosPassword> {
               _obscureText = !_obscureText;
             });
           },
-          child: Icon(_obscureText ? Icons.visibility : Icons.visibility_off),
+          child: Icon(_obscureText ? Icons.visibility : Icons.visibility_off, color: Colors.black45,),
         ),
       ),
     );

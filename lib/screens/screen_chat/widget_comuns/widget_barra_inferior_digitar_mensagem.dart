@@ -51,6 +51,9 @@ Widget barraInferiorDigitarMensagemNew(BuildContext context) {
                   contentPadding: EdgeInsets.only(left: 6.0, top: 12.0),
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
                 ),
+                style: const TextStyle(
+                  color: Colors.black, // 👈 cor do texto digitado
+                ),
               ),
             ),
           ),

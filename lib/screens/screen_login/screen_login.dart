@@ -10,6 +10,8 @@ import 'package:flutter_background_service/flutter_background_service.dart';
 import 'package:get/get.dart';
 import 'package:nexel/main.dart';
 import 'package:nexel/screens/screen_login/methods/screen_login_validar_login.dart';
+import 'package:nexel/servico_background/servicos_inicializar_background.dart';
+import 'package:nexel/servico_background/servicos_inicializar_notificacao.dart';
 import 'package:nexel/servico_background/servicos_recebe_falha_token.dart';
 import 'package:nexel/servico_background/servicos_tela_sinal_aberta.dart';
 import 'package:nexel/servico_text_translation/mostrar_bandeira_idioma_selecionado.dart';
@@ -66,6 +68,19 @@ class _ScreenLoginState extends State<ScreenLogin> {
 
     // recebe do serviço background falha de token para redirecionar
     recebeFalhaToken();
+
+    inicializarServicoBackground();
+  }
+
+
+  void inicializarServicoBackground() async {
+    print('===================================');
+    print('inicializaServicoNotificacao');
+    await inicializaServicoNotificacao();
+
+    print('===================================');
+    print('inicializaServicoBackground');
+    await initializeBackgroundService();
   }
 
   //
@@ -141,75 +156,63 @@ class _ScreenLoginState extends State<ScreenLogin> {
                   cor: Colors.white,
                 ),
                 Expanded(
-                  child: Container(
-                    width: double.infinity,
-                    padding: EdgeInsets.only(top: 10, left: 20.0, right: 20.0),
-                    child: SingleChildScrollView(
-                      child: Padding(
-                        padding: EdgeInsets.only(
-                          left: MediaQuery.of(context).size.width <= 400 ? 10 : 200,
-                          right: MediaQuery.of(context).size.width <= 400 ? 10 : 200,
-                          top: 20.0,
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              children: [BandeiraIdiomas()],
+                  child: SingleChildScrollView(
+                    child: Padding(
+                      padding: EdgeInsets.only(right: 30.0, left: 30.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          SizedBox(height: 30),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [BandeiraIdiomas(),],
+                          ),
+                          SizedBox(height: 30),
+                          //
+                          // label user
+                          TextoSimples(texto: 't_001'.tr, tamanho: 12),
+                          //
+                          // input user
+                          EntradaDadosSimples(
+                            controllerServidor: userController,
+                            iconeSufixo: Icon(Icons.person,color: Colors.black45,),
+                          ),
+                          SizedBox(height: 30),
+                          //
+                          // label password
+                          TextoSimples(texto: 't_002'.tr, tamanho: 12),
+                          //
+                          // input password
+                          EntradaDadosPassword(controllerPassword: passwordController),
+                          //
+                          SizedBox(height: 30),
+                          //
+                          //
+                          // botão esqueci a senha
+                          /*
+                          Center(
+                            child: TextButton(
+                              style: TextButton.styleFrom(foregroundColor: Color(0xFF0062C3)),
+                              onPressed: () {},
+                              child: TextoSimples(
+                                texto: 't_003'.tr,
+                                tamanho: 12,
+                              ), // senha // esqueci a senha
                             ),
-                            SizedBox(height: 30),
-                            //
-                            // label user
-                            Padding(
-                              padding: const EdgeInsets.only(left: 10.0),
-                              child: TextoSimples(texto: 't_001'.tr, tamanho: 12),
-                            ),
-                            //
-                            // input user
-                            EntradaDadosSimples(
-                              controllerServidor: userController,
-                              iconeSufixo: Icon(Icons.person),
-                            ),
-                            SizedBox(height: 30),
-                            //
-                            // label password
-                            Padding(
-                              padding: const EdgeInsets.only(left: 10.0),
-                              child: TextoSimples(texto: 't_002'.tr, tamanho: 12),
-                            ),
-                            //
-                            // input password
-                            EntradaDadosPassword(controllerPassword: passwordController),
-                            SizedBox(height: 30),
-                            //
-                            //
-                            // botão esqueci a senha
-                            /*
-                            Center(
-                              child: TextButton(
-                                style: TextButton.styleFrom(foregroundColor: Color(0xFF0062C3)),
-                                onPressed: () {},
-                                child: TextoSimples(
-                                  texto: 't_003'.tr,
-                                  tamanho: 12,
-                                ), // senha // esqueci a senha
-                              ),
-                            ),
-                            */
-                            // Botão Entrar
-                            customElevatedButton(
-                              funcao: () {
-                                validarLogin(
-                                  context,
-                                  userController.text.trim(),
-                                  passwordController.text.trim(), //
-                                );
-                              },
-                              texto: 't_008'.tr,
-                            ),
-                          ],
-                        ),
+                          ),
+                          */
+                          // Botão Entrar
+                          customElevatedButton(
+                            funcao: () {
+                              validarLogin(
+                                context,
+                                userController.text.trim(),
+                                passwordController.text.trim(), //
+                              );
+                            },
+                            texto: 't_008'.tr,
+                          ),
+                        ],
                       ),
                     ),
                   ),

@@ -647,8 +647,6 @@ class ControllerChamado extends GetxController {
         inCodRecordWorkcenter: codRecordWorkcenterSelecionado!,
       );
 
-      print('respostaServidor: $respostaServidor');
-
       //
       // resposta com erro
       if (respostaServidor == 'erro') {
@@ -772,6 +770,25 @@ class ControllerChamado extends GetxController {
 
     } catch (e) {
       print('erro adicionarNovoChatAoChamadoSelecionado: $e');
+    }
+  }
+
+
+
+  //
+//
+//
+  Future<void> removerUsuariosAssociadoAoChamado() async {
+
+    try {
+
+      Globais.codRecordUserChamado = '';
+      nomeUsuarioChamado = '';
+      update(['nomeUsuarioChamado']);
+
+      //
+    } catch (e) {
+      print('erro removerUsuariosAssociadoAoChamado: $e');
     }
   }
 

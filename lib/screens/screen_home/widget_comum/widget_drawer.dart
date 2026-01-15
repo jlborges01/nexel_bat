@@ -16,12 +16,13 @@ import 'package:nexel/widget_comum/widget_texto_simples.dart';
 //---------------------------------------
 Widget buildDrawer(BuildContext context) {
   return Drawer(
+    backgroundColor: Colors.white,
     child: GetBuilder<ControllerHome>(
       id: 'drawer',
       builder: (ctl) => Column(
         children: [
           UserAccountsDrawerHeader(
-            accountName: Text(usuario.nomeUsuario ?? ''),
+            accountName: Text(usuario.nomeUsuario ?? '',style: TextStyle(color: Colors.black),),
             accountEmail: Text(''),
             currentAccountPicture: GestureDetector(
               onTap: () async {
@@ -39,11 +40,11 @@ Widget buildDrawer(BuildContext context) {
             padding: const EdgeInsets.only(left: 20.0),
             child: Row(
               children: [
-                TextoSimples(texto: '${usuario.codFabrica}', tamanho: 14),
+                TextoSimples(texto: '${usuario.codFabrica}', tamanho: 14,cor: Colors.black,),
                 SizedBox(width: 6),
                 TextoSimples(texto: '-', tamanho: 14),
                 SizedBox(width: 6),
-                TextoSimples(texto: '${usuario.desFabrica}', tamanho: 14),
+                TextoSimples(texto: '${usuario.desFabrica}', tamanho: 14,cor: Colors.black,),
               ],
             ),
           ),
@@ -51,9 +52,11 @@ Widget buildDrawer(BuildContext context) {
           Expanded(
             child: ListView(
               children: [
+
+
                 ListTile(
-                  leading: Icon(Icons.lock),
-                  title: Text("t_035".tr),
+                  leading: Icon(Icons.lock,color: Colors.black,),
+                  title: Text("t_035".tr,style: TextStyle(color: Colors.black),),
                   onTap: () {
                     if( MediaQuery.of(context).size.width > 880 ){
                       popupAtualizarSenhaUsuarioAtual(context);
@@ -63,39 +66,9 @@ Widget buildDrawer(BuildContext context) {
                   }, //
                 ),
 
-                /*
                 ListTile(
-                  leading: Icon(Icons.dns_outlined),
-                  title: Text("Trocar servidor"),
-                  onTap: () {
-                    AwesomeDialog(
-                      context: context,
-                      dialogType: DialogType.question,
-                      width: 500,
-                      headerAnimationLoop: false,
-                      animType: AnimType.rightSlide,
-                      showCloseIcon: true,
-                      closeIcon: const Icon(Icons.close_fullscreen_outlined),
-                      title: '',
-                      desc: 'realmente deseja trocar o servidor de comunicação?'.tr,
-                      onDismissCallback: (type) {},
-                      btnCancelOnPress: () {
-                        print('cancelar');
-                      },
-                      btnOkOnPress: () async {
-                        await limparPreferences();
-                        Get.offNamed('/servidor');
-                      },
-                      btnCancelText: 't_009'.tr,
-                      btnOkText: 't_008'.tr,
-                    ).show();
-                  },
-                ),
-                */
-
-                ListTile(
-                  leading: Icon(Icons.exit_to_app),
-                  title: Text("Logout"),
+                  leading: Icon(Icons.exit_to_app,color: Colors.black,),
+                  title: Text("Logout",style: TextStyle(color: Colors.black),),
                   onTap: () {
                     Get.back();
                     ctl.logout();

@@ -11,7 +11,8 @@ import 'package:nexel/main.dart';
 //
 //
 //------------------------------------------
-Future<void> buscarChatListServidorAtualizarSqlite({required String chatSelecionadoCodRecord}) async {
+Future<String> buscarChatListServidorAtualizarSqlite({required String chatSelecionadoCodRecord})
+async {
   //
   try {
     //
@@ -30,7 +31,11 @@ Future<void> buscarChatListServidorAtualizarSqlite({required String chatSelecion
 
     String listaCodRecordApi = await pesquisarMensagemListaChat(chatSelecionadoCodRecord: chatSelecionadoCodRecord);
 
-    if (listaCodRecordApi == 'erro') return;
+    if (listaCodRecordApi == 'autenticacao_token' ) {
+      return 'autenticacao_token';
+    }
+
+    if (listaCodRecordApi == 'erro') return 'erro';
 
     List<dynamic> jsonApi = jsonDecode(listaCodRecordApi);
 
@@ -49,9 +54,11 @@ Future<void> buscarChatListServidorAtualizarSqlite({required String chatSelecion
 
     }
 
+    return 'ok';
     //
   } catch (e) {
     print('erro sincronismoSqliteBancoServidor: $e');
+    return 'erro';
   }
   //
 }

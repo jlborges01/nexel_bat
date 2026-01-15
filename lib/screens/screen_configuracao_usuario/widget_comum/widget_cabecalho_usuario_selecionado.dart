@@ -103,7 +103,7 @@ Widget cabecalhoUsuarioSelecionado(BuildContext context) {
                       popupConfigurarSenha(context);
                     }
                   },
-                  child: Icon(Icons.edit),
+                  child: Icon(Icons.edit,color: Colors.black,),
                 ),
               ),
             ],
@@ -224,7 +224,7 @@ Widget cabecalhoUsuarioSelecionado(BuildContext context) {
           },
           child: Row(
             children: [
-              Icon(Icons.pan_tool_sharp, size: 40),
+              Icon(Icons.pan_tool_sharp, size: 40, color: Colors.black,),
               SizedBox(width: 20),
               TextoSimples(texto: 't_172'.tr, tamanho: 17),
             ],
@@ -288,6 +288,7 @@ Widget dropDownFabrica() {
             ctl.atualizarListaDepartamento();
           },
           style: TextStyle(color: Colors.black, fontSize: tamanhoFonte, fontFamily: 'Roboto-Light'),
+          dropdownColor: Colors.white, // 👈 FUNDO DO DROPDOWN
           hint: TextoSimples(texto: '', tamanho: tamanhoFonte),
           // Optional hint text
           underline: SizedBox(),
@@ -327,6 +328,7 @@ Widget dropDownDepartamento() {
             ctl.atualizarListaWorkcenter();
           },
           style: TextStyle(color: Colors.black, fontSize: tamanhoFonte, fontFamily: 'Roboto-Light'),
+          dropdownColor: Colors.white, // 👈 FUNDO DO DROPDOWN
           hint: TextoSimples(texto: '', tamanho: tamanhoFonte),
           // Optional hint text
           underline: SizedBox(),
@@ -362,6 +364,7 @@ Widget dropDownWorkcenter() {
             ctl.update(['dropDownWorkcenter']);
           },
           style: TextStyle(color: Colors.black, fontSize: tamanhoFonte, fontFamily: 'Roboto-Light'),
+          dropdownColor: Colors.white, // 👈 FUNDO DO DROPDOWN
           hint: TextoSimples(texto: '', tamanho: tamanhoFonte),
           // Optional hint text
           underline: SizedBox(),

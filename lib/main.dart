@@ -8,8 +8,6 @@ import 'package:nexel/database_sqlite/sqlite_criar_tabelas.dart';
 import 'package:nexel/models/model_usuario.dart';
 import 'package:nexel/preferences/preferences.dart';
 import 'package:nexel/routes/app_pages_routes.dart';
-import 'package:nexel/servico_background/servicos_inicializar_background.dart';
-import 'package:nexel/servico_background/servicos_inicializar_notificacao.dart';
 import 'package:nexel/servico_background/permissao/servicos_permissao_notificacao.dart';
 import 'package:nexel/servico_text_translation/arquivo_inicial_traducoes.dart';
 import 'package:nexel/servico_text_translation/text_translation_buscar_lista.dart';
@@ -32,13 +30,7 @@ void main() async {
   print('iniciar o Main');
   print('===================================');
 
-  //
-  //
-  try {
-    WidgetsFlutterBinding.ensureInitialized();
-  }catch(e){
-    print('erro ao iniciar o WidgetsFlutterBinding.ensureInitialized() -> $e');
-  }
+  WidgetsFlutterBinding.ensureInitialized();
 
   //
   print('===================================');
@@ -76,11 +68,11 @@ void main() async {
 
   print('===================================');
   print('inicializaServicoNotificacao');
-  await inicializaServicoNotificacao();
+  //await inicializaServicoNotificacao();
 
   print('===================================');
   print('inicializaServicoBackground');
-  await initializeBackgroundService();
+  //await initializeBackgroundService();
 
 
   print('===================================');

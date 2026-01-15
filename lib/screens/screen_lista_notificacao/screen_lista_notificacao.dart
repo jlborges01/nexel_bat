@@ -184,7 +184,11 @@ class ScreenListaNotificacao extends StatelessWidget {
                             Expanded(
                               child: TextoSimples(texto: chat.remetente, tamanho: 15, bold: true),
                             ),
-                            TextoSimples(texto: chat.dataHoraNotificacao, tamanho: 12),
+                            TextoSimples(
+                              texto: chat.dataHoraNotificacao,
+                              tamanho: 12,
+                              cor: Colors.black,
+                            ),
                           ],
                         ),
                         Row(
@@ -193,7 +197,7 @@ class ScreenListaNotificacao extends StatelessWidget {
                               child: TextoSimples(
                                 texto: chat.mensagem,
                                 tamanho: 12,
-                                cor: Colors.grey,
+                                cor: Colors.black,
                               ),
                             ),
                             SizedBox(width: 10),
@@ -257,7 +261,11 @@ class ScreenListaNotificacao extends StatelessWidget {
                           Expanded(
                             child: TextoSimples(texto: chat.remetente, tamanho: 14, bold: true),
                           ),
-                          TextoSimples(texto: chat.dataHoraNotificacao, tamanho: 12),
+                          TextoSimples(
+                            texto: chat.dataHoraNotificacao,
+                            tamanho: 12,
+                            cor: Colors.black,
+                          ),
                         ],
                       ),
                       Row(
@@ -266,7 +274,7 @@ class ScreenListaNotificacao extends StatelessWidget {
                             child: TextoSimples(
                               texto: chat.mensagem,
                               tamanho: 12,
-                              cor: Colors.grey,
+                              cor: Colors.black,
                             ),
                           ),
                           SizedBox(width: 10),
@@ -325,7 +333,11 @@ class ScreenListaNotificacao extends StatelessWidget {
                           Expanded(
                             child: TextoSimples(texto: chat.remetente, tamanho: 15, bold: true),
                           ),
-                          TextoSimples(texto: chat.dataHoraNotificacao, tamanho: 12),
+                          TextoSimples(
+                            texto: chat.dataHoraNotificacao,
+                            tamanho: 12,
+                            cor: Colors.black,
+                          ),
                         ],
                       ),
                       Row(
@@ -334,7 +346,7 @@ class ScreenListaNotificacao extends StatelessWidget {
                             child: TextoSimples(
                               texto: 'departamento: [${chat.departamento}]',
                               tamanho: 12,
-                              cor: Colors.grey,
+                              cor: Colors.black,
                             ),
                           ),
                           SizedBox(width: 10),
@@ -349,7 +361,7 @@ class ScreenListaNotificacao extends StatelessWidget {
                             child: TextoSimples(
                               texto: 'workcenter: [${chat.workcenter}]',
                               tamanho: 12,
-                              cor: Colors.grey,
+                              cor: Colors.black,
                             ),
                           ),
                         ],
@@ -360,7 +372,7 @@ class ScreenListaNotificacao extends StatelessWidget {
                             child: TextoSimples(
                               texto: 'equipamento: [${chat.equipamento}]',
                               tamanho: 12,
-                              cor: Colors.grey,
+                              cor: Colors.black,
                             ),
                           ),
                         ],
@@ -373,7 +385,7 @@ class ScreenListaNotificacao extends StatelessWidget {
                               child: TextoSimples(
                                 texto: 'motivo: [${chat.motivo}]',
                                 tamanho: 12,
-                                cor: Colors.grey,
+                                cor: Colors.black,
                               ),
                             ),
                           ),
@@ -397,12 +409,11 @@ class ScreenListaNotificacao extends StatelessWidget {
   Widget iconeLixeiraExcluirNotificacao(BuildContext context, String codRecordNotificacao) {
     return GestureDetector(
       onTap: () {
-        Get.find<ControllerListaNotificacao>().excluirNotificacao(context , codRecordNotificacao);
+        Get.find<ControllerListaNotificacao>().excluirNotificacao(context, codRecordNotificacao);
       },
       child: Icon(Icons.delete, size: 22, color: Colors.red),
     );
   }
-
 
   //
   //

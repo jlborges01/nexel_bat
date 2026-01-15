@@ -111,7 +111,7 @@ Widget textoDataChamado(String dataChamado) {
     children: [
       SizedBox(
         width: 80,
-        child: TextoSimples(texto: 'data chamado', tamanho: 12, bold: false), //label
+        child: TextoSimples(texto: 't_193'.tr, tamanho: 12, bold: false), //label
       ),
       TextoSimples(texto: dataChamado, tamanho: 12, bold: false),
     ],

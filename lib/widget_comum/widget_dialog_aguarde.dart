@@ -40,10 +40,12 @@ void mostrarDialogAguardePersonalizado(
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 18,
+                          color: Colors.black,
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Text(textoMensagem),
+                      Text(textoMensagem,
+                          style: TextStyle(fontSize: 16, color: Colors.black)),
                     ],
                   ),
                 ),

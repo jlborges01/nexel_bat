@@ -227,8 +227,10 @@ class ScreenAberturaChamado extends StatelessWidget {
               color: Colors.black,
               fontSize: tamanhoFonte,
               fontFamily: 'Roboto-Light',
+              fontWeight: FontWeight.bold,
             ),
             hint: TextoSimples(texto: 't_190'.tr, tamanho: 12),
+            dropdownColor: Colors.white, // 👈 FUNDO DO DROPDOWN
             // Optional hint text
             underline: SizedBox(),
           ),
@@ -263,8 +265,10 @@ class ScreenAberturaChamado extends StatelessWidget {
               color: Colors.black,
               fontSize: tamanhoFonte,
               fontFamily: 'Roboto-Light',
+              fontWeight: FontWeight.bold,
             ),
             hint: TextoSimples(texto: 't_190'.tr, tamanho: 12),
+            dropdownColor: Colors.white, // 👈 FUNDO DO DROPDOWN
             // Optional hint text
             underline: SizedBox(),
           ),
@@ -300,8 +304,10 @@ class ScreenAberturaChamado extends StatelessWidget {
               color: Colors.black,
               fontSize: tamanhoFonte,
               fontFamily: 'Roboto-Light',
+              fontWeight: FontWeight.bold,
             ),
             hint: TextoSimples(texto: 't_190'.tr, tamanho: 12),
+            dropdownColor: Colors.white, // 👈 FUNDO DO DROPDOWN
             // Optional hint text
             underline: SizedBox(),
           ),
@@ -336,8 +342,10 @@ class ScreenAberturaChamado extends StatelessWidget {
               color: Colors.black,
               fontSize: tamanhoFonte,
               fontFamily: 'Roboto-Light',
+              fontWeight: FontWeight.bold,
             ),
             hint: TextoSimples(texto: 't_190'.tr, tamanho: 12),
+            dropdownColor: Colors.white, // 👈 FUNDO DO DROPDOWN
             // Optional hint text
             underline: SizedBox(),
           ),
@@ -384,23 +392,23 @@ class ScreenAberturaChamado extends StatelessWidget {
   Widget atendidoPor(BuildContext context) {
     return Container(
       margin: EdgeInsets.only(top: 10),
-      child: Row(
-        children: [
-          //
-          TextoSimples(texto: 't_075'.tr, tamanho: 13),
-          //
-          SizedBox(width: 20),
-          //
-          iconeAssociarChamadoUsuario(context),
-          //
-          SizedBox(width: 20),
-          //
-          GetBuilder<ControllerChamado>(
-            id: 'nomeUsuarioChamado',
-            builder: (ctl) => TextoSimples(texto: ctl.nomeUsuarioChamado, tamanho: 14),
-          ),
-          //
-        ],
+      child: GetBuilder<ControllerChamado>(
+        id: 'nomeUsuarioChamado',
+        builder: (ctl) => Row(
+          children: [
+            //
+            TextoSimples(texto: 't_075'.tr, tamanho: 13),
+            //
+            SizedBox(width: 10),
+            //
+            iconeAssociarChamadoUsuario(context),
+            //
+            SizedBox(width: 10),
+            //
+            TextoSimples(texto: ctl.nomeUsuarioChamado, tamanho: 14, bold: true,),
+            //
+          ],
+        ),
       ),
     );
   }
@@ -412,8 +420,30 @@ class ScreenAberturaChamado extends StatelessWidget {
     return GestureDetector(
       onTap: () {
         //
-        Get.find<ControllerChamado>().buscarListaUsuariosAbertura(context: context);
-        //popupListaPessoasAtenderChamado(context);
+        if( Globais.codRecordUserChamado == '' ){
+          Get.find<ControllerChamado>().buscarListaUsuariosAbertura(context: context);
+        }else{
+
+          AwesomeDialog(
+            context: context,
+            dialogType: DialogType.question,
+            width: 500,
+            headerAnimationLoop: false,
+            animType: AnimType.rightSlide,
+            showCloseIcon: true,
+            closeIcon: const Icon(Icons.close_fullscreen_outlined),
+            title: '',
+            desc: 't_192'.tr,
+            onDismissCallback: (type) {},
+            btnCancelOnPress: () {
+            },
+            btnOkOnPress: () {
+              Get.find<ControllerChamado>().removerUsuariosAssociadoAoChamado();
+            },
+            btnCancelText: 't_009'.tr,
+            btnOkText: 't_008'.tr,
+          ).show();
+        }
         //
       },
       child: Container(
@@ -426,10 +456,10 @@ class ScreenAberturaChamado extends StatelessWidget {
           ),
         ),
         child: CircleAvatar(
-          backgroundColor: Globais.codRecordUserChamado == '' ? Colors.white : Colors.green,
+          backgroundColor: Globais.codRecordUserChamado == '' ? Colors.white : Colors.transparent,
           child: Icon(
-            Icons.person,
-            color: Globais.codRecordUserChamado == '' ? Color(0xFF0062C3) : Colors.white,
+            Globais.codRecordUserChamado == '' ? Icons.person : Icons.delete_forever,
+            color: Globais.codRecordUserChamado == '' ? Color(0xFF0062C3) : Colors.red,
           ),
         ),
       ),
@@ -486,7 +516,15 @@ class ScreenAberturaChamado extends StatelessWidget {
               },
               icon: Icon(Icons.add_a_photo),
               label: Text('t_073'.tr),
-            ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white, // 👈 fundo
+                foregroundColor: Colors.black, // 👈 texto + ícone
+                elevation: 2,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  side: const BorderSide(color: Colors.grey), // borda opcional
+                ),
+              ),            ),
           ),
           SizedBox(
             width: 150,
@@ -496,7 +534,15 @@ class ScreenAberturaChamado extends StatelessWidget {
               },
               icon: Icon(Icons.file_copy_outlined),
               label: Text('t_073'.tr),
-            ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white, // 👈 fundo
+                foregroundColor: Colors.black, // 👈 texto + ícone
+                elevation: 2,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                  side: const BorderSide(color: Colors.grey), // borda opcional
+                ),
+              ),            ),
           )
         ],
       ),

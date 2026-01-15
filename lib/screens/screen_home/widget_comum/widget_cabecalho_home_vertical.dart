@@ -20,7 +20,7 @@ Widget cabecalhoHomeVertical() {
   olaNomeUsuario = '$olaNomeUsuario ${usuario.nomeUsuario}';
   //
   return Container(
-    height: 140,
+    height: 130,
     width: double.infinity,
     padding: EdgeInsets.only(left: 20.0, right: 20.0),
     decoration: BoxDecoration(

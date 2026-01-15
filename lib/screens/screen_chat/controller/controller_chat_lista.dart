@@ -172,7 +172,10 @@ class ControllerChat extends GetxController {
       );
 
       //
-      if (jsonMensagens.isEmpty) return;
+      if (jsonMensagens.isEmpty){
+        return;
+      }
+
       //
       for (int x = 0; x < jsonMensagens.length; x++) {
         //
@@ -299,15 +302,24 @@ class ControllerChat extends GetxController {
 
       //
       // atualiza a lista de chat´s
-      await buscarChatListServidorAtualizarSqlite(
+      String resp = await buscarChatListServidorAtualizarSqlite(
         chatSelecionadoCodRecord: chatSelecionadoCodRecord,
       );
+
+      if( resp == 'autenticacao_token' ){
+        procurarNovasMensagensLista = false;
+      }
+
 
       // atualiza a lista de mensagens de acordo com o último codRecordMensagem
       if (Globais.codRecordUltimaMensagemLida == 'start') {
         buscarCodigoUltimaMensagemLidaSqlite();
       } else {
-        await buscarMensagemChatServidorAtualizarSqlite();
+        String resposta = await buscarMensagemChatServidorAtualizarSqlite();
+
+        if( resposta == 'autenticacao_token' ){
+          procurarNovasMensagensLista = false;
+        }
       }
 
       //

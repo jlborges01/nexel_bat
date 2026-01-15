@@ -7,14 +7,15 @@
 //
 //----------------------------------------------
 import 'package:awesome_dialog/awesome_dialog.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexel/comunicacao_api/post/post_atualizar_chamado_usuario_novo.dart';
+import 'package:nexel/main.dart';
 import 'package:nexel/screens/screen_chamado/controller/controller_chamado.dart';
 import 'package:nexel/utils/variaveis_globais.dart';
 import 'package:nexel/widget_comum/widget_awesome_warning.dart';
 import '../../../widget_comum/widget_texto_simples.dart';
-import 'widget_avatar_pessoa_associar_chamado.dart';
 
 //
 //
@@ -77,7 +78,26 @@ Widget listaPessoas({required String adicionarRedimencionar}) {
               }
 
             },
-            leading: buildAvatar(''),
+            leading: SizedBox(
+              width: 40,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(50),
+                child: CachedNetworkImage(
+                  imageUrl:
+                  'http://${usuario
+                      .ipServidor}:5000/nexel/usuario/arquivomensagem?cod_record_mensagem=${user.codRecord}',
+                  placeholder: (context, url) => Center(
+                    child: SizedBox(
+                      height: 30,
+                      width: 30,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    ),
+                  ),
+                  errorWidget: (context, url, error) => Icon(Icons.error),
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
             title: TextoSimples(
               texto: user.nomeUsuario.toString(),
               tamanho: 16,

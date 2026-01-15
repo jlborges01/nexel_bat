@@ -30,6 +30,9 @@ class EntradaDadosSimples extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextField(
       controller: controllerServidor,
+      style: const TextStyle(
+        color: Colors.black, // 👈 cor do texto digitado
+      ),
       decoration: InputDecoration(
         labelText: labelText,
         enabledBorder: OutlineInputBorder(
@@ -43,7 +46,6 @@ class EntradaDadosSimples extends StatelessWidget {
         filled: true,
         fillColor: corPreenchimento,
         hintText: textoHint,
-        hintStyle: TextStyle(color: Colors.grey),
         suffixIcon: iconeSufixo,
       ),
     );
